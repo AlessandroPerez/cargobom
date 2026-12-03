@@ -1,0 +1,539 @@
+# Ground truth for fuel-relayer-0.15.3 (second held-out set): Layer 1 crypto packages with their kinds and
+# Layer 2 operation sites in the package's own source, written from source by two independent
+# labellers (agents, blind to each other and to any tool output), by docs/suite/RULES.md with its
+# section for this set (R16, L1), and compared before any tool run (3 December 2026). The
+# labellers agreed that the package's own source holds no site, and on every package and kind
+# but four entries, which a third agent, as blind, decided by the rules alone; all four came out
+# as labeller b has them, and this file is labeller b's, as written:
+# - base58check 0.1.0: listed, `support` (a: not listed). A judgement, the rules not deciding it:
+#   its own code is the version byte and the double SHA-256 check of an encoding (the base-58
+#   conversion is another package), and its only user in the build is coins-core, which is listed.
+# - coins-core 0.7.0: `algorithm` (a: protocol). By the algorithm row: it implements the digest
+#   interfaces for its own Hash256, Hash160 and Blake2b256, the reason both labellers list it.
+# - fuel-merkle 0.4.1: `algorithm` (a: protocol). A judgement: a hash construction over SHA-256,
+#   as hmac and hkdf are constructions over a hash; no parties, messages or interchange format.
+# - rustls-pemfile 1.0.4: `support` (a: pki). By the support row and the nearest precedents by
+#   function (pem, pem-rfc7468): a PEM parser that validates nothing and decodes no certificate.
+
+# Ground-truth labels: fuel-relayer 0.15.3 (/var/tmp/rcbom-nosnap/heldout2-src/fuel-relayer-0.15.3), labeller b,
+# written from source only, blind to the other labeller and to any tool output (3 December 2026).
+#
+# What it is: the Fuel relayer. It follows an Ethereum node over JSON-RPC (ethers-providers Http transport),
+# downloads the logs of the FuelMessagePortal contract page by page, decodes the SentMessage events and writes
+# them as Fuel messages to a database handed in by the caller.
+# Library-only package (src/lib.rs, no binary): analysed as its public API (R14), default features (the package
+# declares no `default`), host x86_64-unknown-linux-gnu, release profile.
+# Entry points: Config (public fields and consts, Default, Clone, Debug), RelayerHandle::start / listen_synced /
+# is_running / shutdown, RelayerSynced::await_synced (and Clone), and the re-exported ethers-core types H160 and
+# H256. RelayerHandle::start spawns the background task of relayer::run, which reaches run::run,
+# syncing::wait_if_eth_syncing, state::build_eth, get_logs::download_logs and write_logs,
+# log::EthEventLog::try_from (with the abigen-generated SentMessageFilter::decode_log) and synced::update_synced.
+# Feature off: test-helpers (the only feature). With cfg(test) it gates src/mock_db.rs, src/test_helpers.rs,
+# src/test_helpers/middleware.rs, RelayerHandle::start_test and `pub use abi::*`; none of it is compiled.
+# Out of scope: the #[cfg(test)] modules (src/relayer/test.rs, get_logs/test.rs, run/test.rs, state/test.rs,
+# syncing/tests.rs, the tests module of synced.rs, test_builder of state/state_builder.rs) and tests/.
+#
+# Layer 2 has no site, live or dead. Every source file was read and the macro expansion of the library
+# (rustc -Zunpretty=expanded, default features) was searched; the package's own source holds no call into a
+# cryptographic library. What was considered, and what I decided (the first is the one I was least sure of):
+#  1. src/relayer/get_logs.rs:73 `m.id()`. fuel_core_interfaces::model::Message::id (no doc comment) calls
+#     fuel_tx Input::compute_message_id, which hashes sender, recipient, nonce, amount and data with
+#     fuel_crypto::Hasher (sha2 Sha256, input.rs:514-520). So SHA-256 does run for every message the relayer
+#     stores, on a live path. But the hashing call is written in fuel-tx and fuel-crypto, two libraries below the
+#     one the package calls, and Message::id is the identifier getter of a model type in a library that is not a
+#     cryptographic one; it is none of the calls of R1 / R8. Decided: not a site (R1.1, calls made inside
+#     libraries). Were R1 read the other way, the site would be: file src/relayer/get_logs.rs, line 73,
+#     callee "id", function digest, must ["SHA-256"], may [].
+#  2. src/config.rs:14 `SentMessageFilter::signature`, handed as a function to Lazy::new (static ETH_LOG_MESSAGE,
+#     read at src/log.rs:63). EthEvent::signature is documented as "the Keccak-256 hash of the ABI signature of
+#     this event", but the derive computes that hash when the macro is expanded: the generated function returns
+#     the 32 bytes as a constant (seen in the expansion). Nothing is hashed in the built artifact, and it is a
+#     getter (R1.1). Not a site. The same holds for `E::signature()` at src/test_helpers.rs:64 (feature off).
+#  3. src/abi.rs:5 `abigen!` (a procedural macro of ethers-contract, not a macro_rules! of the package, so R12.1
+#     does not apply). In the expansion the four event signatures and the 22 function selectors are all
+#     constants: there is no call to keccak256 or ethers_core::utils::id (the derive falls back to utils::id at
+#     run time only when it cannot parse the ABI signature, which does not happen here). The generated contract
+#     methods call Contract::event / method_hash, whose hashing (Filter::event) is inside ethers-core, and
+#     under default features nothing constructs the contract type. No site.
+#  4. TLS. RelayerHandle::start builds ethers_providers::Http at src/relayer.rs:173 (reqwest with rustls); when
+#     Config.eth_client is an https URL the JSON-RPC calls get_block_number (src/relayer.rs:245), get_logs
+#     (src/relayer/get_logs.rs:46) and syncing (src/relayer/syncing.rs:47) run a TLS handshake and record
+#     protection inside reqwest, rustls and ring. R1 / R8 / R16 have no row for opening a TLS connection, and
+#     the calls are made inside libraries (R1.1). No site.
+#  5. src/test_helpers.rs (feature off): `.check()` at line 46 is Message::check, which calls Message::id as in
+#     1; `todo!("Hash the encoded bytes as Keccak256")` at line 77 is a placeholder with no call. Not sites, so
+#     not listed as dead sites either.
+#  6. sha3 is a direct dependency, but no source file of the package (src/, tests/) names it: it is in the build
+#     (Layer 1) and is never called from the package's own source.
+#
+# Layer 1: `cargo tree -e normal --target x86_64-unknown-linux-gnu` (Cargo.lock untouched), without procedural
+# macros and what only they reach: 237 packages besides fuel-relayer, 72 listed here. I listed a package when
+# cryptography is what it is for: it fits one of the kinds by its own purpose, or it is a helper made for such
+# packages. I did not list a package that only calls those for another job. Cases I was unsure of:
+#  - hashbrown 0.12.3 and 0.17.2: kinds.txt gives hashbrown as support, so both are listed with that kind to
+#    stay in line with the earlier label sets. Here they are only the hash tables of fuel-merkle's in-memory
+#    storage and of indexmap (under h2); by the rule text alone I would not have listed them.
+#  - coins-core: an "abstract UTXO transaction" library, listed as algorithm because it implements the
+#    RustCrypto digest traits for its own hash types (Hash256 = SHA-256 twice, Hash160 = RIPEMD-160 of SHA-256,
+#    Blake2b256) that coins-bip32 uses for key fingerprints and checksums.
+#  - base58check: listed as support. It is an encoding of keys and addresses that computes its SHA-256d
+#    checksum itself (the only user of sha2 0.8.2). The plain codecs base58, bs58 (feature check off), bech32,
+#    base64 and hex are not listed.
+#  - fuel-merkle: listed as algorithm (binary, sum and sparse Merkle trees over SHA-256: a hash construction).
+#  - kinds I chose for names kinds.txt does not have: fuel-crypto algorithm (a wrapper library, like
+#    aws-lc-rs); secp256k1 algorithm and secp256k1-sys binding (as aws-lc-rs / aws-lc-sys); k256, ripemd,
+#    sha-1, tiny-keccak algorithm; coins-bip32 and coins-bip39 protocol (standards built on HMAC-SHA-512,
+#    secp256k1 and PBKDF2, as TOTP is on HMAC; "algorithm" for the BIP-32 key derivation is the other reading);
+#    webpki, webpki-roots and sct pki; rustls-pemfile support (as pem, pem-rfc7468; pki is the other reading);
+#    byte-tools and fake-simd support (RustCrypto/utils helpers of block-buffer 0.7 and sha2 0.8).
+#  - not listed, callers of cryptography with another job: ethers-core (Ethereum types; it has
+#    utils::keccak256 / hash_message over tiny-keccak and Signature::recover / verify over k256, and is the one
+#    I was least sure about leaving out, as protocol), fuel-tx (transaction ids by SHA-256, signature checks
+#    through fuel-crypto), fuel-vm (the ECR, K256 and S256 opcodes), fuel-core-interfaces (block and message
+#    ids), ethabi (Keccak-256 selectors), ethbloom (Keccak-256 bloom filter), tungstenite (SHA-1 handshake key,
+#    TLS through rustls), tokio-tungstenite, reqwest, ethers-providers, ethers-contract and its abigen.
+#  - not listed, hashes that are not cryptographic: ahash, fxhash, fnv, hashers.
+#  - not listed: the procedural macro zeroize_derive (earlier sets list no procedural macro), and the general
+#    helpers spin (ring 0.16), crunchy (tiny-keccak), lazy_static, byteorder, zerocopy, libc, cfg-if, once_cell.
+
+# No site (see the header). An empty array, so that a reader of `site` finds none; if a [[site]] is ever added
+# below, this line has to go.
+site = []
+
+# ---------------------------------------------------------------- Layer 1
+
+[[package]]
+name = "base16ct"
+version = "0.1.1"
+kind = "support"
+why = "constant-time hex encoding for elliptic-curve and sec1 (scalar and point encodings)"
+
+[[package]]
+name = "base58check"
+version = "0.1.0"
+kind = "support"
+why = "Base58Check encoding of keys and addresses for coins-core; computes the double SHA-256 checksum itself with sha2 0.8"
+
+[[package]]
+name = "base64ct"
+version = "1.8.3"
+kind = "support"
+why = "constant-time Base64 for password-hash (PHC strings) and spki"
+
+[[package]]
+name = "blake2"
+version = "0.10.6"
+kind = "algorithm"
+why = "BLAKE2b, behind coins-core's Blake2b256 digest"
+
+[[package]]
+name = "block-buffer"
+version = "0.10.4"
+kind = "support"
+why = "RustCrypto block buffering for the digest 0.10 hashes (sha2, sha3, sha-1, ripemd, blake2)"
+
+[[package]]
+name = "block-buffer"
+version = "0.7.3"
+kind = "support"
+why = "RustCrypto block buffering for sha2 0.8 (digest 0.8 line)"
+
+[[package]]
+name = "block-padding"
+version = "0.1.5"
+kind = "support"
+why = "RustCrypto padding schemes, used by block-buffer 0.7 to pad the last hash block"
+
+[[package]]
+name = "byte-tools"
+version = "0.3.1"
+kind = "support"
+why = "RustCrypto/utils byte helpers for block-buffer 0.7 and block-padding 0.1"
+
+[[package]]
+name = "coins-bip32"
+version = "0.7.0"
+kind = "protocol"
+why = "BIP-32 hierarchical deterministic keys: child key derivation with HMAC-SHA-512 over secp256k1 (k256) and extended-key encoding; used by fuel-crypto and coins-bip39"
+
+[[package]]
+name = "coins-bip39"
+version = "0.7.0"
+kind = "protocol"
+why = "BIP-39 mnemonics: SHA-256 checksum of the entropy and PBKDF2-HMAC-SHA-512 seed derivation; used by fuel-crypto"
+
+[[package]]
+name = "coins-core"
+version = "0.7.0"
+kind = "algorithm"
+why = "implements the digest traits for Hash256 (double SHA-256), Hash160 (RIPEMD-160 of SHA-256) and Blake2b256, used by coins-bip32"
+
+[[package]]
+name = "const-oid"
+version = "0.9.6"
+kind = "support"
+why = "object identifier type and constants for der (and through it spki and pkcs8)"
+
+[[package]]
+name = "cpufeatures"
+version = "0.2.17"
+kind = "support"
+why = "run-time CPU feature detection for the SHA extensions in sha2 0.10 and sha-1"
+
+[[package]]
+name = "crypto-bigint"
+version = "0.4.9"
+kind = "support"
+why = "constant-time big integers for elliptic-curve scalars and rfc6979"
+
+[[package]]
+name = "crypto-common"
+version = "0.1.6"
+kind = "trait"
+why = "common RustCrypto traits (KeyInit, OutputSizeUser, BlockSizeUser) under digest 0.10"
+
+[[package]]
+name = "der"
+version = "0.6.1"
+kind = "support"
+why = "ASN.1 DER encoding for ECDSA signatures and for the sec1, pkcs8 and spki key formats"
+
+[[package]]
+name = "digest"
+version = "0.10.7"
+kind = "trait"
+why = "RustCrypto hash and MAC traits (Digest, Mac) implemented by sha2, sha3, sha-1, ripemd, blake2 and hmac"
+
+[[package]]
+name = "digest"
+version = "0.8.1"
+kind = "trait"
+why = "RustCrypto hash traits, 0.8 line, implemented by sha2 0.8 (base58check)"
+
+[[package]]
+name = "ecdsa"
+version = "0.14.8"
+kind = "algorithm"
+why = "ECDSA signing and verification generic over the curve, instantiated by k256"
+
+[[package]]
+name = "elliptic-curve"
+version = "0.12.3"
+kind = "trait"
+why = "elliptic-curve traits and types (curves, scalars, points, secret and public keys) implemented by k256"
+
+[[package]]
+name = "fake-simd"
+version = "0.1.2"
+kind = "support"
+why = "RustCrypto/utils stand-in for SIMD vector types, used by the compression functions of sha2 0.8"
+
+[[package]]
+name = "ff"
+version = "0.12.1"
+kind = "trait"
+why = "finite-field traits under elliptic-curve and group"
+
+[[package]]
+name = "fuel-crypto"
+version = "0.6.2"
+kind = "algorithm"
+why = "Fuel cryptographic primitives: SHA-256 Hasher, secp256k1 recoverable ECDSA signatures, secret and public keys, mnemonic key derivation (over sha2, secp256k1, coins-bip32/39)"
+
+[[package]]
+name = "fuel-merkle"
+version = "0.4.1"
+kind = "algorithm"
+why = "binary, sum and sparse Merkle trees hashed with SHA-256 (roots and proofs for fuel-tx and fuel-vm)"
+
+[[package]]
+name = "generic-array"
+version = "0.12.4"
+kind = "support"
+why = "fixed-size arrays with type-level lengths for digest 0.8 and block-buffer 0.7"
+
+[[package]]
+name = "generic-array"
+version = "0.14.9"
+kind = "support"
+why = "fixed-size arrays with type-level lengths for crypto-common, block-buffer 0.10, elliptic-curve, sec1 and crypto-bigint"
+
+[[package]]
+name = "getrandom"
+version = "0.2.17"
+kind = "rng"
+why = "the operating system's random source, under rand_core (OsRng) and ring 0.17"
+
+[[package]]
+name = "group"
+version = "0.12.1"
+kind = "trait"
+why = "elliptic-curve group traits under elliptic-curve"
+
+[[package]]
+name = "hashbrown"
+version = "0.12.3"
+kind = "support"
+why = "hash table (with ahash) of fuel-merkle's in-memory storage map; kind as kinds.txt gives it"
+
+[[package]]
+name = "hashbrown"
+version = "0.17.2"
+kind = "support"
+why = "hash table under indexmap (h2); kind as kinds.txt gives it"
+
+[[package]]
+name = "hmac"
+version = "0.12.1"
+kind = "algorithm"
+why = "HMAC: HMAC-SHA-512 in coins-bip32 key derivation and as the PRF of PBKDF2 in coins-bip39; HMAC-DRBG in rfc6979"
+
+[[package]]
+name = "hyper-rustls"
+version = "0.24.2"
+kind = "protocol"
+why = "rustls TLS connector for hyper, the HTTPS transport of reqwest (ethers-providers Http)"
+
+[[package]]
+name = "k256"
+version = "0.11.6"
+kind = "algorithm"
+why = "secp256k1 curve arithmetic and ECDSA (features ecdsa, keccak256, sha256, schnorr) for ethers-core and coins-bip32"
+
+[[package]]
+name = "keccak"
+version = "0.1.6"
+kind = "algorithm"
+why = "Keccak-f[1600] permutation under sha3"
+
+[[package]]
+name = "opaque-debug"
+version = "0.2.3"
+kind = "support"
+why = "Debug impls that do not print internal state, for sha2 0.8"
+
+[[package]]
+name = "password-hash"
+version = "0.4.2"
+kind = "trait"
+why = "password hashing traits and PHC string format, enabled by pbkdf2's simple feature"
+
+[[package]]
+name = "pbkdf2"
+version = "0.11.0"
+kind = "algorithm"
+why = "PBKDF2, used with HMAC-SHA-512 to derive the seed from a BIP-39 mnemonic in coins-bip39"
+
+[[package]]
+name = "pkcs8"
+version = "0.9.0"
+kind = "support"
+why = "PKCS#8 private key format for elliptic-curve and sec1 (k256 feature pkcs8)"
+
+[[package]]
+name = "ppv-lite86"
+version = "0.2.21"
+kind = "support"
+why = "SIMD helpers for the ChaCha core of rand_chacha"
+
+[[package]]
+name = "rand"
+version = "0.8.8"
+kind = "rng"
+why = "random generators (ThreadRng, StdRng, Rng) for fuel-crypto, fuel-tx, fuel-types, fuel-vm, secp256k1, coins-bip39, ethers-core, fixed-hash and tungstenite"
+
+[[package]]
+name = "rand_chacha"
+version = "0.3.1"
+kind = "rng"
+why = "ChaCha12 generator behind rand's StdRng and ThreadRng"
+
+[[package]]
+name = "rand_core"
+version = "0.6.4"
+kind = "rng"
+why = "RngCore / CryptoRng traits and OsRng, for rand and the RustCrypto elliptic-curve and signature crates"
+
+[[package]]
+name = "rfc6979"
+version = "0.3.1"
+kind = "algorithm"
+why = "RFC 6979 deterministic ECDSA nonce generation (HMAC-DRBG) for ecdsa"
+
+[[package]]
+name = "ring"
+version = "0.16.20"
+kind = "algorithm"
+why = "cryptographic primitives (AEAD, ECDH, signatures, HKDF, hashes) of rustls 0.20, the TLS stack of the WebSocket transport"
+
+[[package]]
+name = "ring"
+version = "0.17.14"
+kind = "algorithm"
+why = "cryptographic primitives of rustls 0.21 (reqwest HTTPS), rustls-webpki, webpki 0.22 and sct"
+
+[[package]]
+name = "ripemd"
+version = "0.1.3"
+kind = "algorithm"
+why = "RIPEMD-160, the outer hash of coins-core's Hash160"
+
+[[package]]
+name = "rustls"
+version = "0.20.9"
+kind = "protocol"
+why = "TLS 1.2 / 1.3 for the WebSocket transport (tokio-tungstenite, tungstenite, tokio-rustls 0.23)"
+
+[[package]]
+name = "rustls"
+version = "0.21.12"
+kind = "protocol"
+why = "TLS 1.2 / 1.3 for the HTTPS transport (reqwest, hyper-rustls, tokio-rustls 0.24)"
+
+[[package]]
+name = "rustls-pemfile"
+version = "1.0.4"
+kind = "support"
+why = "PEM parser for certificates and private keys, used by reqwest's TLS configuration"
+
+[[package]]
+name = "rustls-webpki"
+version = "0.101.7"
+kind = "pki"
+why = "X.509 certificate chain verification for rustls 0.21"
+
+[[package]]
+name = "sct"
+version = "0.7.1"
+kind = "pki"
+why = "Certificate Transparency SCT verification for rustls 0.20 and 0.21"
+
+[[package]]
+name = "sec1"
+version = "0.3.0"
+kind = "support"
+why = "SEC1 elliptic-curve point and private key encodings for elliptic-curve"
+
+[[package]]
+name = "secp256k1"
+version = "0.24.3"
+kind = "algorithm"
+why = "ECDSA (recoverable) and keys on secp256k1 through libsecp256k1, the signature backend of fuel-crypto"
+
+[[package]]
+name = "secp256k1-sys"
+version = "0.6.1"
+kind = "binding"
+why = "FFI binding to the vendored C library libsecp256k1, under secp256k1"
+
+[[package]]
+name = "secrecy"
+version = "0.8.0"
+kind = "support"
+why = "Secret wrapper types (zeroize on drop) around the secret key in fuel-core-interfaces"
+
+[[package]]
+name = "sha-1"
+version = "0.10.1"
+kind = "algorithm"
+why = "SHA-1, for the WebSocket handshake accept key in tungstenite"
+
+[[package]]
+name = "sha2"
+version = "0.10.9"
+kind = "algorithm"
+why = "SHA-256 and SHA-512: fuel-crypto's Hasher, fuel-merkle, coins-core, coins-bip32, coins-bip39, pbkdf2 and k256"
+
+[[package]]
+name = "sha2"
+version = "0.8.2"
+kind = "algorithm"
+why = "SHA-256 (digest 0.8 line) for the Base58Check checksum in base58check"
+
+[[package]]
+name = "sha3"
+version = "0.10.9"
+kind = "algorithm"
+why = "SHA-3 and Keccak-256; direct dependency of the package (its source never calls it), used by ethabi, fuel-vm, k256 and coins-core"
+
+[[package]]
+name = "signature"
+version = "1.6.4"
+kind = "trait"
+why = "Signer / Verifier traits (with digest and rand variants) implemented by ecdsa"
+
+[[package]]
+name = "spki"
+version = "0.6.0"
+kind = "support"
+why = "X.509 SubjectPublicKeyInfo format under pkcs8"
+
+[[package]]
+name = "subtle"
+version = "2.6.1"
+kind = "support"
+why = "constant-time comparison and selection for digest (mac), elliptic-curve, ff, group, crypto-bigint, sec1 and password-hash"
+
+[[package]]
+name = "tiny-keccak"
+version = "2.0.2"
+kind = "algorithm"
+why = "Keccak-256 (feature keccak) behind ethers-core's keccak256 / id helpers and ethbloom"
+
+[[package]]
+name = "tokio-rustls"
+version = "0.23.4"
+kind = "protocol"
+why = "async TLS streams on rustls 0.20 for tokio-tungstenite (WebSocket transport)"
+
+[[package]]
+name = "tokio-rustls"
+version = "0.24.1"
+kind = "protocol"
+why = "async TLS streams on rustls 0.21 for reqwest and hyper-rustls"
+
+[[package]]
+name = "typenum"
+version = "1.20.1"
+kind = "support"
+why = "type-level integers for generic-array and crypto-common sizes"
+
+[[package]]
+name = "untrusted"
+version = "0.7.1"
+kind = "support"
+why = "safe parsing of untrusted input for ring 0.16"
+
+[[package]]
+name = "untrusted"
+version = "0.9.0"
+kind = "support"
+why = "safe parsing of untrusted input for ring 0.17, rustls-webpki, webpki and sct"
+
+[[package]]
+name = "webpki"
+version = "0.22.4"
+kind = "pki"
+why = "X.509 certificate chain verification for rustls 0.20 (WebSocket transport)"
+
+[[package]]
+name = "webpki-roots"
+version = "0.22.6"
+kind = "pki"
+why = "Mozilla root certificates as trust anchors for tokio-tungstenite's TLS"
+
+[[package]]
+name = "webpki-roots"
+version = "0.25.4"
+kind = "pki"
+why = "Mozilla root certificates as trust anchors for reqwest's TLS"
+
+[[package]]
+name = "zeroize"
+version = "1.9.2"
+kind = "support"
+why = "zeroing of secrets in memory for fuel-crypto, fuel-core-interfaces, secrecy, elliptic-curve, crypto-bigint, der, sec1 and rfc6979"
+
+# ---------------------------------------------------------------- Layer 2
+
+# No [[site]]: the package's own source makes no call into a cryptographic library (header, points 1 to 6).
