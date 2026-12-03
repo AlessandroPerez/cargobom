@@ -133,6 +133,19 @@ impl Files<'_> {
             o.context = c.to_string();
         }
         let o = &o;
+        // (the package each crate it names is of, where two of the build share the name)
+        self.said = re!(r"\[crate ([A-Za-z_]\w*): ([^\[\]]*)\]")
+            .captures_iter(split_context(&o.context).tags)
+            .map(|m| {
+                (
+                    m[1].to_string(),
+                    m[2].split(", ")
+                        .filter_map(|pv| pv.rsplit_once(' '))
+                        .map(|(p, v)| (p.to_string(), v.to_string()))
+                        .collect(),
+                )
+            })
+            .collect();
         let path = self.resolve(&o.location)?;
         let src = self
             .source(&path)

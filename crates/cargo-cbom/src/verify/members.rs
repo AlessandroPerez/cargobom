@@ -2,6 +2,10 @@
 
 use super::*;
 
+/// What `check_witness_of` answers for a package that declares no function of the name, while
+/// the function is looked for in each package that has a crate of its path's name.
+const NOT_DECLARED: &str = "no text of this package declares the function";
+
 impl Files<'_> {
     /// The constants of other files and packages of the build `r` reads (`algs::CHOSEN`, `use
     /// picklib::CALG as X`, `picklib::SHALLOW` re-exporting `inner::DEEP`): found by the module
@@ -60,13 +64,9 @@ impl Files<'_> {
                     // the package the path names, else the file's own
                     let named = prefix.first().and_then(|first| {
                         let first = renamed_dep(&dir, first).unwrap_or_else(|| first.clone());
-                        self.man
-                            .packages
-                            .iter()
-                            .find(|p| {
-                                p.lib_name.as_deref() == Some(first.as_str())
-                                    || p.name.replace('-', "_") == first
-                            })
+                        self.packages_named(&first, Some(&dir))
+                            .into_iter()
+                            .next()
                             .map(|p| (p.manifest_dir.clone(), p.local))
                     });
                     let (d2, l2) = named.unwrap_or((dir.clone(), true));
@@ -141,12 +141,11 @@ impl Files<'_> {
                 .trim()
                 .to_string();
             let tname = type_name(&ty);
-            let mut dirs: Vec<PathBuf> = Vec::new();
-            if let Some(p) = self.man.packages.iter().find(|p| {
-                p.lib_name.as_deref() == Some(krate.as_str()) || p.name.replace('-', "_") == krate
-            }) {
-                dirs.push(p.manifest_dir.clone());
-            }
+            let mut dirs: Vec<PathBuf> = self
+                .packages_named(&krate, None)
+                .into_iter()
+                .map(|p| p.manifest_dir.clone())
+                .collect();
             if let Some(p) = self.man.owner_of(path)
                 && !dirs.contains(&p.manifest_dir)
             {
@@ -535,17 +534,58 @@ impl Files<'_> {
         if let Some(m) = re!(r" as ([A-Za-z_]\w*)::").captures(w) {
             krates.push(m[1].to_string());
         }
+        // Two packages of the build may have a crate of the name, and the context not say
+        // which one's function this is: it is read in each. One that gives the value where
+        // another does not is a witness the text does not tell from the other.
+        let of = self.packages_named(&krates[0], None);
+        if of.len() > 1 {
+            let (mut gives, mut declared) = (0, 0);
+            let mut not: Option<String> = None;
+            for p in &of {
+                let before = self
+                    .forced
+                    .replace((krates[0].clone(), p.manifest_dir.clone()));
+                let r = self.check_witness_of(path, kind, w, d, component_ref, beside, rivals);
+                self.forced = before;
+                match r {
+                    Ok(()) => {
+                        gives += 1;
+                        declared += 1;
+                    }
+                    // (not this one's function: a version that has none of the name)
+                    Err(e) if e == NOT_DECLARED => {}
+                    Err(e) => {
+                        declared += 1;
+                        not = not.or(Some(e));
+                    }
+                }
+            }
+            if declared == 0 {
+                unshown(format!(
+                    "no text of its package declares the function `{w}` (a macro may write it)"
+                ));
+                return Ok(());
+            }
+            return match not {
+                Some(e) if gives == 0 => Err(e),
+                Some(_) => {
+                    unshown(format!(
+                        "{} packages of the build have a crate `{}`, and the context does not \
+                         say which one's `{w}` it names",
+                        of.len(),
+                        krates[0]
+                    ));
+                    Ok(())
+                }
+                None => Ok(()),
+            };
+        }
         let dirs: Vec<PathBuf> = krates
             .iter()
             .filter_map(|k| {
-                self.man
-                    .packages
-                    .iter()
-                    .find(|p| {
-                        p.lib_name.as_deref() == Some(k.as_str())
-                            || p.name.replace('-', "_") == *k
-                            || (p.local && p.bins.iter().any(|b| b == k))
-                    })
+                self.packages_named(k, None)
+                    .into_iter()
+                    .next()
                     .map(|p| p.manifest_dir.clone())
             })
             .collect();
@@ -751,6 +791,10 @@ impl Files<'_> {
             }
         }
         if !found {
+            // (tried in one package of several of the crate's name: not that one's)
+            if self.forced.as_ref().is_some_and(|(k, _)| *k == krates[0]) {
+                return Err(NOT_DECLARED.to_string());
+            }
             // (no text declares it: a macro may write it, `suite!(S6, SHA384)` with `pub fn
             // alg()` in its body; that there is such a function is the compiler's word)
             unshown(format!(
@@ -853,13 +897,9 @@ impl Files<'_> {
         let declared = (segs.len() >= 2)
             .then(|| {
                 let dir = self
-                    .man
-                    .packages
-                    .iter()
-                    .find(|p| {
-                        p.lib_name.as_deref() == Some(segs[0].as_str())
-                            || p.name.replace('-', "_") == segs[0]
-                    })?
+                    .packages_named(&segs[0], None)
+                    .into_iter()
+                    .next()?
                     .manifest_dir
                     .clone();
                 self.find_item(&dir, &segs[1..segs.len() - 1], name, 4)

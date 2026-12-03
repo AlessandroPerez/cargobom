@@ -668,6 +668,8 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
         chains: HashMap::new(),
         found_items: HashMap::new(),
         open_fns: HashMap::new(),
+        said: Vec::new(),
+        forced: None,
         occs: &occs,
         at_pos,
         at_line,
@@ -1045,6 +1047,12 @@ struct Files<'a> {
     /// (package, function path) -> whether it runs for a type its caller gives
     /// (`runs_for_a_type`)
     open_fns: HashMap<(String, String), bool>,
+    /// The crates the context under check says the package of (`[crate webpki: rustls-webpki
+    /// 0.103.1]`): crate name -> (package, version) of each it names (`packages_named`).
+    said: Vec<(String, Vec<(String, String)>)>,
+    /// The one package a crate's name stands for while a check is tried with each of several
+    /// (`check_witness_of`): the crate, the package's directory.
+    forced: Option<(String, PathBuf)>,
     occs: &'a [Occ],
     at_pos: HashMap<(String, usize, usize), Vec<usize>>,
     at_line: HashMap<(String, usize), Vec<usize>>,

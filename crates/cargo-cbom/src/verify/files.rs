@@ -548,10 +548,7 @@ impl Files<'_> {
             _ => {
                 // (a dependency the manifest renames: `algs = { package = "picklib" }`)
                 let first = renamed_dep(dir, first).unwrap_or_else(|| first.clone());
-                let pkg = self.man.packages.iter().find(|p| {
-                    p.lib_name.as_deref() == Some(first.as_str())
-                        || p.name.replace('-', "_") == first
-                });
+                let pkg = self.packages_named(&first, Some(dir)).into_iter().next();
                 match pkg {
                     // (another package's, unless a child module of the same name shadows it:
                     // the caller tries both)
@@ -588,11 +585,10 @@ impl Files<'_> {
             .next()
             .unwrap_or("")
             .to_string();
-        if let Some(p) = self.man.packages.iter().find(|p| {
-            p.lib_name.as_deref() == Some(krate.as_str()) || p.name.replace('-', "_") == krate
-        }) && !dirs.contains(&p.manifest_dir)
-        {
-            dirs.push(p.manifest_dir.clone());
+        for p in self.packages_named(&krate, None) {
+            if !dirs.contains(&p.manifest_dir) {
+                dirs.push(p.manifest_dir.clone());
+            }
         }
         let mut out: HashMap<String, Vec<String>> = HashMap::new();
         for d in dirs {
@@ -757,4 +753,63 @@ pub(super) fn generic_header(head: &str) -> bool {
         }
     }
     re!(r"\bimpl\b").is_match(&rest[open..end])
+}
+
+impl<'a> Files<'a> {
+    /// The packages of the build whose crate a path names `krate`: by its library's name, else
+    /// by its own (or, of the program's, a binary's). Two packages may share the name (two
+    /// versions of one, or `md5` and `md-5`), and a path the compiler printed is then of one
+    /// of them: the one the context under check says (`said`), where it says; of those, the
+    /// ones the package `from` depends on, for a path its own code writes.
+    pub(super) fn packages_named(
+        &self,
+        krate: &str,
+        from: Option<&Path>,
+    ) -> Vec<&'a rcbom_manifest::Pkg> {
+        let man = self.man;
+        let by = |f: &dyn Fn(&rcbom_manifest::Pkg) -> bool| -> Vec<&'a rcbom_manifest::Pkg> {
+            man.packages.iter().filter(|p| f(p)).collect()
+        };
+        let mut v = by(&|p| p.lib_name.as_deref() == Some(krate));
+        if v.is_empty() {
+            v = by(&|p| p.name.replace('-', "_") == krate);
+        }
+        if v.is_empty() {
+            v = by(&|p| p.local && p.bins.iter().any(|b| b == krate));
+        }
+        if let Some((k, dir)) = &self.forced
+            && k == krate
+        {
+            v.retain(|p| p.manifest_dir == *dir);
+            return v;
+        }
+        if v.len() > 1
+            && let Some((_, of)) = self.said.iter().find(|(k, _)| k == krate)
+        {
+            let named: Vec<_> = v
+                .iter()
+                .copied()
+                .filter(|p| {
+                    of.iter()
+                        .any(|(n, ver)| *n == p.name && *ver == p.version.to_string())
+                })
+                .collect();
+            if !named.is_empty() {
+                v = named;
+            }
+        }
+        if v.len() > 1
+            && let Some(own) = from.and_then(|f| man.owner_of(f))
+        {
+            let direct: Vec<_> = v
+                .iter()
+                .copied()
+                .filter(|p| own.deps.contains(&p.id))
+                .collect();
+            if !direct.is_empty() {
+                v = direct;
+            }
+        }
+        v
+    }
 }
