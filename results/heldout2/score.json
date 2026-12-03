@@ -1,0 +1,410 @@
+{
+ "equs-one-core-crypto-0.2.0": {
+  "layer1": {
+   "crypto_found": 59,
+   "crypto_labelled": 66,
+   "crypto_missed": [
+    "blst 0.3.10",
+    "cocoon 0.4.3",
+    "equs-one-core-standardized-types 0.2.0",
+    "module-lattice 0.1.0",
+    "pairing 0.22.0",
+    "pairing 0.23.0",
+    "rand_xorshift 0.3.0"
+   ],
+   "reported": 59,
+   "reported_correct": 59,
+   "reported_not_crypto": [],
+   "support_agree": 25,
+   "support_labelled": 31,
+   "support_listed": 27
+  },
+  "layer2": {
+   "not_correct": [
+    {
+     "callee": "wrap",
+     "line": "src/encryption.rs:96",
+     "may": [],
+     "must": [
+      "ChaCha20-Poly1305"
+     ],
+     "reported": [],
+     "verdict": "miss"
+    },
+    {
+     "callee": "unwrap",
+     "line": "src/encryption.rs:119",
+     "may": [],
+     "must": [
+      "ChaCha20-Poly1305"
+     ],
+     "reported": [],
+     "verdict": "miss"
+    },
+    {
+     "callee": "derive_key_into",
+     "line": "src/jwe.rs:530",
+     "may": [],
+     "must": [
+      "SP800_56C_OneStep-SHA-256"
+     ],
+     "reported": [],
+     "verdict": "miss"
+    },
+    {
+     "callee": "unwrap",
+     "line": "src/jwe.rs:582",
+     "may": [],
+     "must": [
+      "AES-256-KW"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "sign",
+     "line": "src/signer/bbs.rs:39",
+     "may": [],
+     "must": [
+      "BBS-BLS12-381-SHA-256"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "random",
+     "line": "src/signer/bbs.rs:92",
+     "may": [],
+     "must": [
+      "BBS-BLS12-381-SHA-256"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "proof_gen",
+     "line": "src/signer/bbs.rs:121",
+     "may": [],
+     "must": [
+      "BBS-BLS12-381-SHA-256"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "proof_verify",
+     "line": "src/signer/bbs.rs:140",
+     "may": [],
+     "must": [
+      "BBS-BLS12-381-SHA-256"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "sign",
+     "line": "src/signer/bbs.rs:216",
+     "may": [],
+     "must": [
+      "BBS-BLS12-381-SHA-256"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "verify",
+     "line": "src/signer/bbs.rs:235",
+     "may": [],
+     "must": [
+      "BBS-BLS12-381-SHA-256"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "generate",
+     "line": "src/signer/eddsa.rs:37",
+     "may": [],
+     "must": [
+      "Ed25519"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "dh",
+     "line": "src/signer/eddsa.rs:97",
+     "may": [],
+     "must": [
+      "x25519"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "sign",
+     "line": "src/signer/eddsa.rs:175",
+     "may": [],
+     "must": [
+      "Ed25519"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    },
+    {
+     "callee": "verify",
+     "line": "src/signer/eddsa.rs:186",
+     "may": [],
+     "must": [
+      "Ed25519"
+     ],
+     "reported": [
+      "unknown"
+     ],
+     "verdict": "honest-unknown"
+    }
+   ],
+   "sites": 50,
+   "verdicts": {
+    "correct": 36,
+    "function-mismatch": 0,
+    "honest-unknown": 11,
+    "less-specific": 0,
+    "miss": 3,
+    "wrong": 0
+   }
+  }
+ },
+ "fuel-relayer-0.15.3": {
+  "layer1": {
+   "crypto_found": 36,
+   "crypto_labelled": 44,
+   "crypto_missed": [
+    "coins-bip32 0.7.0",
+    "coins-bip39 0.7.0",
+    "coins-core 0.7.0",
+    "fuel-crypto 0.6.2",
+    "fuel-merkle 0.4.1",
+    "secp256k1-sys 0.6.1",
+    "webpki-roots 0.22.6",
+    "webpki-roots 0.25.4"
+   ],
+   "reported": 37,
+   "reported_correct": 36,
+   "reported_not_crypto": [
+    "rustls-pemfile 1.0.4"
+   ],
+   "support_agree": 16,
+   "support_labelled": 28,
+   "support_listed": 16
+  },
+  "layer2": {
+   "not_correct": [],
+   "sites": 0,
+   "verdicts": {
+    "correct": 0,
+    "function-mismatch": 0,
+    "honest-unknown": 0,
+    "less-specific": 0,
+    "miss": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "gencrypt-0.11.1": {
+  "layer1": {
+   "crypto_found": 22,
+   "crypto_labelled": 23,
+   "crypto_missed": [
+    "pqcrypto-internals 0.2.11"
+   ],
+   "reported": 22,
+   "reported_correct": 22,
+   "reported_not_crypto": [],
+   "support_agree": 4,
+   "support_labelled": 9,
+   "support_listed": 4
+  },
+  "layer2": {
+   "not_correct": [
+    {
+     "callee": "hash_password_into",
+     "line": "src/crypto.rs:23",
+     "may": [],
+     "must": [
+      "Argon2id"
+     ],
+     "reported": [
+      "Argon2id-19456-2-1"
+     ],
+     "verdict": "wrong"
+    }
+   ],
+   "sites": 12,
+   "verdicts": {
+    "correct": 11,
+    "function-mismatch": 0,
+    "honest-unknown": 0,
+    "less-specific": 0,
+    "miss": 0,
+    "wrong": 1
+   }
+  }
+ },
+ "openmls_basic_credential-0.6.0": {
+  "layer1": {
+   "crypto_found": 27,
+   "crypto_labelled": 29,
+   "crypto_missed": [
+    "module-lattice 0.2.3",
+    "openmls_traits 0.6.0"
+   ],
+   "reported": 28,
+   "reported_correct": 27,
+   "reported_not_crypto": [
+    "sponge-cursor 0.1.0"
+   ],
+   "support_agree": 18,
+   "support_labelled": 24,
+   "support_listed": 19
+  },
+  "layer2": {
+   "not_correct": [],
+   "sites": 12,
+   "verdicts": {
+    "correct": 12,
+    "function-mismatch": 0,
+    "honest-unknown": 0,
+    "less-specific": 0,
+    "miss": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "reallyme-crypto-x-wing-0.4.6": {
+  "layer1": {
+   "crypto_found": 11,
+   "crypto_labelled": 14,
+   "crypto_missed": [
+    "module-lattice 0.2.4",
+    "reallyme-crypto-sha3 0.4.6",
+    "reallyme-crypto-sha3-256 0.4.6"
+   ],
+   "reported": 12,
+   "reported_correct": 11,
+   "reported_not_crypto": [
+    "sponge-cursor 0.1.0"
+   ],
+   "support_agree": 5,
+   "support_labelled": 11,
+   "support_listed": 6
+  },
+  "layer2": {
+   "not_correct": [
+    {
+     "callee": "digest",
+     "line": "src/combine.rs:37",
+     "may": [],
+     "must": [
+      "SHA3-256"
+     ],
+     "reported": [],
+     "verdict": "miss"
+    },
+    {
+     "callee": "shake256_expand",
+     "line": "src/expand.rs:27",
+     "may": [],
+     "must": [
+      "SHAKE256"
+     ],
+     "reported": [],
+     "verdict": "miss"
+    }
+   ],
+   "sites": 7,
+   "verdicts": {
+    "correct": 5,
+    "function-mismatch": 0,
+    "honest-unknown": 0,
+    "less-specific": 0,
+    "miss": 2,
+    "wrong": 0
+   }
+  }
+ },
+ "rust-bls-bn254-0.2.1": {
+  "layer1": {
+   "crypto_found": 19,
+   "crypto_labelled": 19,
+   "crypto_missed": [],
+   "reported": 22,
+   "reported_correct": 19,
+   "reported_not_crypto": [
+    "ark-poly 0.5.0",
+    "ark-serialize 0.5.0",
+    "ark-std 0.5.0"
+   ],
+   "support_agree": 5,
+   "support_labelled": 14,
+   "support_listed": 5
+  },
+  "layer2": {
+   "not_correct": [],
+   "sites": 23,
+   "verdicts": {
+    "correct": 23,
+    "function-mismatch": 0,
+    "honest-unknown": 0,
+    "less-specific": 0,
+    "miss": 0,
+    "wrong": 0
+   }
+  }
+ },
+ "solana-lattice-hash-4.4.1": {
+  "layer1": {
+   "crypto_found": 1,
+   "crypto_labelled": 1,
+   "crypto_missed": [],
+   "reported": 1,
+   "reported_correct": 1,
+   "reported_not_crypto": [],
+   "support_agree": 1,
+   "support_labelled": 2,
+   "support_listed": 1
+  },
+  "layer2": {
+   "not_correct": [],
+   "sites": 2,
+   "verdicts": {
+    "correct": 2,
+    "function-mismatch": 0,
+    "honest-unknown": 0,
+    "less-specific": 0,
+    "miss": 0,
+    "wrong": 0
+   }
+  }
+ }
+}
