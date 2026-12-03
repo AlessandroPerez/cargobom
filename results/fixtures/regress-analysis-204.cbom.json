@@ -1,0 +1,554 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:cargo/getrandom@0.2.17",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[manifest] locked getrandom 0.2.17; reached via analysis-204 -> ring -> getrandom",
+            "line": 37,
+            "location": "Cargo.lock",
+            "offset": 0,
+            "symbol": "getrandom"
+          }
+        ]
+      },
+      "name": "getrandom",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        },
+        {
+          "name": "rcbom:crypto-role",
+          "value": "algorithm"
+        },
+        {
+          "name": "rcbom:usage",
+          "value": "present"
+        }
+      ],
+      "purl": "pkg:cargo/getrandom@0.2.17",
+      "type": "library",
+      "version": "0.2.17"
+    },
+    {
+      "bom-ref": "pkg:cargo/ring@0.17.14",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[manifest] declared by analysis-204 (dependencies)",
+            "line": 9,
+            "location": "Cargo.toml",
+            "offset": 0,
+            "symbol": "ring"
+          },
+          {
+            "additionalContext": "[manifest] locked ring 0.17.14; reached via analysis-204 -> ring",
+            "line": 54,
+            "location": "Cargo.lock",
+            "offset": 0,
+            "symbol": "ring"
+          },
+          {
+            "additionalContext": "[manifest] native library `ring_core_0_17_14_`; code behind the FFI boundary is not analysed",
+            "line": 18,
+            "location": "ring-0.17.14/Cargo.toml",
+            "offset": 0,
+            "symbol": "links"
+          }
+        ]
+      },
+      "name": "ring",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        },
+        {
+          "name": "rcbom:crypto-role",
+          "value": "algorithm"
+        },
+        {
+          "name": "rcbom:native-links",
+          "value": "ring_core_0_17_14_"
+        },
+        {
+          "name": "rcbom:ffi-boundary",
+          "value": "true"
+        },
+        {
+          "name": "rcbom:usage",
+          "value": "reachable"
+        }
+      ],
+      "purl": "pkg:cargo/ring@0.17.14",
+      "type": "library",
+      "version": "0.17.14"
+    },
+    {
+      "bom-ref": "crypto:algorithm:HMAC-SHA-256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "primitive": "mac"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0, wrap 2.0.0] in analysis_204::main; new: setup, not a use; algorithm from ring::hmac::HMAC_SHA256 in the arguments; key: computed (wrap::key); owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::Key::new`",
+            "line": 13,
+            "location": "src/main.rs",
+            "offset": 14,
+            "symbol": "ring::hmac::Key::new"
+          },
+          {
+            "additionalContext": "[reachable] [static] in analysis_204::main; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::HMAC_SHA256`",
+            "line": 13,
+            "location": "src/main.rs",
+            "offset": 29,
+            "symbol": "ring::hmac::HMAC_SHA256"
+          },
+          {
+            "additionalContext": "[reachable] [call] in analysis_204::main; use: tag; algorithm from ring::hmac::HMAC_SHA256 in the arguments; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `println!(\"{:?} {}\", hmac::sign(&key, data), env!(\"PROBE_KEY_BYTES\"));`; code: `hmac::sign`",
+            "line": 14,
+            "location": "src/main.rs",
+            "offset": 24,
+            "symbol": "ring::hmac::sign"
+          }
+        ]
+      },
+      "name": "HMAC-SHA-256",
+      "properties": [
+        {
+          "name": "rcbom:detection:method",
+          "value": "type-resolved"
+        },
+        {
+          "name": "rcbom:confidence",
+          "value": "high"
+        },
+        {
+          "name": "rcbom:reachability",
+          "value": "reachable"
+        },
+        {
+          "name": "rcbom:functions:source",
+          "value": "observed"
+        },
+        {
+          "name": "rcbom:kb:version",
+          "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:provenance:key",
+          "value": "computed"
+        },
+        {
+          "name": "rcbom:occurrences",
+          "value": "3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:algorithm:SHA-256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[reachable] [component] in analysis_204::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::HMAC_SHA256`",
+            "line": 13,
+            "location": "src/main.rs",
+            "offset": 29,
+            "symbol": "ring::hmac::HMAC_SHA256"
+          },
+          {
+            "additionalContext": "[present] [static] [crate wrap: wrap 1.0.0] in wrap::make; owner at wrap-1.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; line: `Cfg { alg: &digest::SHA256 }`; code: `digest::SHA256`",
+            "line": 8,
+            "location": "wrap-1.0.0/src/lib.rs",
+            "offset": 16,
+            "symbol": "ring::digest::SHA256"
+          },
+          {
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`",
+            "line": 14,
+            "location": "wrap-1.0.0/src/lib.rs",
+            "offset": 4,
+            "symbol": "ring::digest::digest"
+          },
+          {
+            "additionalContext": "[reachable] [via-static] [crate wrap: wrap 1.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA256; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `MADE`",
+            "line": 14,
+            "location": "wrap-1.0.0/src/lib.rs",
+            "offset": 19,
+            "symbol": "wrap::MADE"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "properties": [
+        {
+          "name": "rcbom:detection:method",
+          "value": "type-resolved"
+        },
+        {
+          "name": "rcbom:confidence",
+          "value": "high"
+        },
+        {
+          "name": "rcbom:reachability",
+          "value": "reachable"
+        },
+        {
+          "name": "rcbom:functions:source",
+          "value": "observed"
+        },
+        {
+          "name": "rcbom:kb:version",
+          "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:quantum-level:source",
+          "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
+        },
+        {
+          "name": "rcbom:occurrences",
+          "value": "4"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:algorithm:SHA-384",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 4,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in analysis_204::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `wrap::alg`; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `println!(\"{:?}\", digest::digest(old::alg(), data));`; code: `digest::digest`",
+            "line": 10,
+            "location": "src/main.rs",
+            "offset": 21,
+            "symbol": "ring::digest::digest"
+          },
+          {
+            "additionalContext": "[reachable] [static] [crate wrap: wrap 1.0.0] in wrap::alg; owner at wrap-1.0.0/src/lib.rs:17:7-17:10 within 17:0-19:1; line: `&digest::SHA384`; code: `digest::SHA384`",
+            "line": 18,
+            "location": "wrap-1.0.0/src/lib.rs",
+            "offset": 5,
+            "symbol": "ring::digest::SHA384"
+          }
+        ]
+      },
+      "name": "SHA-384",
+      "properties": [
+        {
+          "name": "rcbom:detection:method",
+          "value": "type-resolved"
+        },
+        {
+          "name": "rcbom:confidence",
+          "value": "high"
+        },
+        {
+          "name": "rcbom:reachability",
+          "value": "reachable"
+        },
+        {
+          "name": "rcbom:functions:source",
+          "value": "observed"
+        },
+        {
+          "name": "rcbom:kb:version",
+          "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:quantum-level:source",
+          "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
+        },
+        {
+          "name": "rcbom:occurrences",
+          "value": "2"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:algorithm:SHA-512/256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[reachable] [static] [crate wrap: wrap 1.0.0] in <wrap::LongMarkerTypeName as wrap::Marker>::alg; owner at wrap-1.0.0/src/lib.rs:28:7-28:10 within 28:4-30:5; line: `&digest::SHA512_256`; code: `digest::SHA512_256`",
+            "line": 29,
+            "location": "wrap-1.0.0/src/lib.rs",
+            "offset": 9,
+            "symbol": "ring::digest::SHA512_256"
+          },
+          {
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in wrap::digest_of_the_message::<wrap::LongMarkerTypeName>; use: digest; algorithm from ring::digest::SHA512_256, reaching the call from another function; member: object, from `<wrap::LongMarkerTypeName as wrap::Marker>::alg`; owner at wrap-1.0.0/src/lib.rs:33:7-33:28 within 33:0-35:1; instantiated by analysis_204::main at src/main.rs:9:21 as `old::digest_of_the_message::<old::LongMarkerTypeName>` (call, to 9:74 as `old::digest_of_the_message::<old::LongMarkerTypeName>` line #0fe56922, caller at src/main.rs:3:3-3:7 within 3:0-15:1); line: `digest::digest(M::alg(), data)`; code: `digest::digest`",
+            "line": 34,
+            "location": "wrap-1.0.0/src/lib.rs",
+            "offset": 4,
+            "symbol": "ring::digest::digest"
+          }
+        ]
+      },
+      "name": "SHA-512/256",
+      "properties": [
+        {
+          "name": "rcbom:detection:method",
+          "value": "type-resolved"
+        },
+        {
+          "name": "rcbom:confidence",
+          "value": "high"
+        },
+        {
+          "name": "rcbom:reachability",
+          "value": "reachable"
+        },
+        {
+          "name": "rcbom:functions:source",
+          "value": "observed"
+        },
+        {
+          "name": "rcbom:kb:version",
+          "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:quantum-level:source",
+          "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
+        },
+        {
+          "name": "rcbom:occurrences",
+          "value": "2"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto:algorithm:SHA-512",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[present] [static] [crate wrap: wrap 2.0.0] in wrap::make; owner at wrap-2.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; line: `Cfg { alg: &digest::SHA512 }`; code: `digest::SHA512`",
+            "line": 8,
+            "location": "wrap-2.0.0/src/lib.rs",
+            "offset": 16,
+            "symbol": "ring::digest::SHA512"
+          },
+          {
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 2.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`",
+            "line": 14,
+            "location": "wrap-2.0.0/src/lib.rs",
+            "offset": 4,
+            "symbol": "ring::digest::digest"
+          },
+          {
+            "additionalContext": "[reachable] [via-static] [crate wrap: wrap 2.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA512; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `MADE`",
+            "line": 14,
+            "location": "wrap-2.0.0/src/lib.rs",
+            "offset": 19,
+            "symbol": "wrap::MADE"
+          }
+        ]
+      },
+      "name": "SHA-512",
+      "properties": [
+        {
+          "name": "rcbom:detection:method",
+          "value": "type-resolved"
+        },
+        {
+          "name": "rcbom:confidence",
+          "value": "high"
+        },
+        {
+          "name": "rcbom:reachability",
+          "value": "reachable"
+        },
+        {
+          "name": "rcbom:functions:source",
+          "value": "observed"
+        },
+        {
+          "name": "rcbom:kb:version",
+          "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:quantum-level:source",
+          "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
+        },
+        {
+          "name": "rcbom:occurrences",
+          "value": "3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:cargo/ring@0.17.14"
+      ],
+      "ref": "pkg:cargo/analysis-204@0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/getrandom@0.2.17"
+    },
+    {
+      "dependsOn": [
+        "pkg:cargo/getrandom@0.2.17"
+      ],
+      "provides": [
+        "crypto:algorithm:HMAC-SHA-256",
+        "crypto:algorithm:SHA-256",
+        "crypto:algorithm:SHA-384",
+        "crypto:algorithm:SHA-512",
+        "crypto:algorithm:SHA-512/256"
+      ],
+      "ref": "pkg:cargo/ring@0.17.14"
+    },
+    {
+      "dependsOn": [
+        "crypto:algorithm:SHA-256"
+      ],
+      "ref": "crypto:algorithm:HMAC-SHA-256"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:algorithm:SHA-256"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:algorithm:SHA-384"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:algorithm:SHA-512/256"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto:algorithm:SHA-512"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:cargo/analysis-204@0.1.0",
+      "name": "analysis-204",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/analysis-204@0.1.0",
+      "type": "application",
+      "version": "0.1.0"
+    },
+    "properties": [
+      {
+        "name": "rcbom:run:toolchain",
+        "value": "nightly-2026-09-25"
+      },
+      {
+        "name": "rcbom:run:target",
+        "value": "x86_64-unknown-linux-gnu"
+      },
+      {
+        "name": "rcbom:run:features",
+        "value": ""
+      },
+      {
+        "name": "rcbom:run:profile",
+        "value": "release"
+      },
+      {
+        "name": "rcbom:run:packages",
+        "value": "11"
+      },
+      {
+        "name": "rcbom:run:sandbox",
+        "value": "none (draft: run only on trusted code)"
+      },
+      {
+        "name": "rcbom:kb:version",
+        "value": "0.2.0"
+      },
+      {
+        "name": "rcbom:run:reachable-instances",
+        "value": "69"
+      },
+      {
+        "name": "rcbom:run:artifact",
+        "value": "bin analysis-204"
+      },
+      {
+        "name": "rcbom:run:boundary-check",
+        "value": "11 calls into crypto packages: 6 cited, 0 cited by the check as unknown, 5 excused (format 5)"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "name": "cargo-cbom",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:9f42fa98-2135-8566-b31b-1efdc1010910",
+  "specVersion": "1.7",
+  "version": 1
+}

@@ -1,0 +1,16 @@
+[package]
+name = "analysis-204"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+old = { package = "wrap", path = "wrap1" }
+new = { package = "wrap", path = "wrap2" }
+ring = "0.17"
+
+# the first version is compiled a second time, for the build script
+[build-dependencies]
+old = { package = "wrap", path = "wrap1" }
+
+[workspace]
+exclude = ["wrap1", "wrap2"]

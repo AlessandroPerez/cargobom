@@ -1,0 +1,99 @@
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:13:14 | ring::hmac::Key::new | [reachable] [call] [crate wrap: wrap 1.0.0, wrap 2.0.0] in analysis_204::main; new: setup, not a use; algorithm from ring::hmac::HMAC_SHA256 in the arguments; key: computed (wrap::key); owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::Key::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:13:29 | ring::hmac::HMAC_SHA256 | [reachable] [static] in analysis_204::main; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::HMAC_SHA256`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:14:24 | ring::hmac::sign | [reachable] [call] in analysis_204::main; use: tag; algorithm from ring::hmac::HMAC_SHA256 in the arguments; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `println!("{:?} {}", hmac::sign(&key, data), env!("PROBE_KEY_BYTES"));`; code: `hmac::sign`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:13:29 | ring::hmac::HMAC_SHA256 | [reachable] [component] in analysis_204::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::HMAC_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | wrap-1.0.0/src/lib.rs:14:19 | wrap::MADE | [reachable] [via-static] [crate wrap: wrap 1.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA256; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `MADE`
+  occ SHA-256 | crypto:algorithm:SHA-256 | wrap-1.0.0/src/lib.rs:14:4 | ring::digest::digest | [reachable] [call] [crate wrap: wrap 1.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | wrap-1.0.0/src/lib.rs:8:16 | ring::digest::SHA256 | [present] [static] [crate wrap: wrap 1.0.0] in wrap::make; owner at wrap-1.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; line: `Cfg { alg: &digest::SHA256 }`; code: `digest::SHA256`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:10:21 | ring::digest::digest | [reachable] [call] [crate wrap: wrap 1.0.0] in analysis_204::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `wrap::alg`; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `println!("{:?}", digest::digest(old::alg(), data));`; code: `digest::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | wrap-1.0.0/src/lib.rs:18:5 | ring::digest::SHA384 | [reachable] [static] [crate wrap: wrap 1.0.0] in wrap::alg; owner at wrap-1.0.0/src/lib.rs:17:7-17:10 within 17:0-19:1; line: `&digest::SHA384`; code: `digest::SHA384`
+  occ SHA-512 | crypto:algorithm:SHA-512 | wrap-2.0.0/src/lib.rs:14:19 | wrap::MADE | [reachable] [via-static] [crate wrap: wrap 2.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA512; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `MADE`
+  occ SHA-512 | crypto:algorithm:SHA-512 | wrap-2.0.0/src/lib.rs:14:4 | ring::digest::digest | [reachable] [call] [crate wrap: wrap 2.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | wrap-2.0.0/src/lib.rs:8:16 | ring::digest::SHA512 | [present] [static] [crate wrap: wrap 2.0.0] in wrap::make; owner at wrap-2.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; line: `Cfg { alg: &digest::SHA512 }`; code: `digest::SHA512`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | wrap-1.0.0/src/lib.rs:29:9 | ring::digest::SHA512_256 | [reachable] [static] [crate wrap: wrap 1.0.0] in <wrap::LongMarkerTypeName as wrap::Marker>::alg; owner at wrap-1.0.0/src/lib.rs:28:7-28:10 within 28:4-30:5; line: `&digest::SHA512_256`; code: `digest::SHA512_256`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | wrap-1.0.0/src/lib.rs:34:4 | ring::digest::digest | [reachable] [call] [crate wrap: wrap 1.0.0] in wrap::digest_of_the_message::<wrap::LongMarkerTypeName>; use: digest; algorithm from ring::digest::SHA512_256, reaching the call from another function; member: object, from `<wrap::LongMarkerTypeName as wrap::Marker>::alg`; owner at wrap-1.0.0/src/lib.rs:33:7-33:28 within 33:0-35:1; instantiated by analysis_204::main at src/main.rs:9:21 as `old::digest_of_the_message::<old::LongMarkerTypeName>` (call, to 9:74 as `old::digest_of_the_message::<old::LongMarkerTypeName>` line #0fe56922, caller at src/main.rs:3:3-3:7 within 3:0-15:1); line: `digest::digest(M::alg(), data)`; code: `digest::digest`
+  occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:37:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via analysis-204 -> ring -> getrandom
+  occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:54:0 | ring | [manifest] locked ring 0.17.14; reached via analysis-204 -> ring
+  occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by analysis-204 (dependencies)
+  occ ring | pkg:cargo/ring@0.17.14 | ring-0.17.14/Cargo.toml:18:0 | links | [manifest] native library `ring_core_0_17_14_`; code behind the FFI boundary is not analysed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:functions:source=observed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=3
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=computed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=4
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:detection:method=type-resolved
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=2
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:detection:method=type-resolved
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=3
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:confidence=high
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:detection:method=type-resolved
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:functions:source=observed
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:kb:version=0.2.0
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:occurrences=2
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:reachability=reachable
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:usage=present
+  prop ring | pkg:cargo/ring@0.17.14 | rcbom:crypto-role=algorithm
+  prop ring | pkg:cargo/ring@0.17.14 | rcbom:ffi-boundary=true
+  prop ring | pkg:cargo/ring@0.17.14 | rcbom:native-links=ring_core_0_17_14_
+  prop ring | pkg:cargo/ring@0.17.14 | rcbom:scope=required
+  prop ring | pkg:cargo/ring@0.17.14 | rcbom:usage=reachable
+asset HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-384 | crypto:algorithm:SHA-384 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 4, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-512 | crypto:algorithm:SHA-512 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 5, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-512/256 | crypto:algorithm:SHA-512/256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+component library getrandom 0.2.17 | pkg:cargo/getrandom@0.2.17 | purl pkg:cargo/getrandom@0.2.17
+component library ring 0.17.14 | pkg:cargo/ring@0.17.14 | purl pkg:cargo/ring@0.17.14
+dep crypto:algorithm:HMAC-SHA-256 -> crypto:algorithm:SHA-256
+dep pkg:cargo/analysis-204@0.1.0 -> pkg:cargo/ring@0.17.14
+dep pkg:cargo/ring@0.17.14 -> pkg:cargo/getrandom@0.2.17
+dependency crypto:algorithm:HMAC-SHA-256
+dependency crypto:algorithm:SHA-256
+dependency crypto:algorithm:SHA-384
+dependency crypto:algorithm:SHA-512
+dependency crypto:algorithm:SHA-512/256
+dependency pkg:cargo/analysis-204@0.1.0
+dependency pkg:cargo/getrandom@0.2.17
+dependency pkg:cargo/ring@0.17.14
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/ring@0.17.14 -> crypto:algorithm:HMAC-SHA-256
+provides pkg:cargo/ring@0.17.14 -> crypto:algorithm:SHA-256
+provides pkg:cargo/ring@0.17.14 -> crypto:algorithm:SHA-384
+provides pkg:cargo/ring@0.17.14 -> crypto:algorithm:SHA-512
+provides pkg:cargo/ring@0.17.14 -> crypto:algorithm:SHA-512/256
+root {"bom-ref": "pkg:cargo/analysis-204@0.1.0", "name": "analysis-204", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/analysis-204@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin analysis-204
+run rcbom:run:boundary-check=11 calls into crypto packages: 6 cited, 0 cited by the check as unknown, 5 excused (format 5)
+run rcbom:run:features=
+run rcbom:run:packages=11
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=69
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}
