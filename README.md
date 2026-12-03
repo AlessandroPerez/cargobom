@@ -248,9 +248,9 @@ the build pushed on 26 November (6cff8ed), unchanged; `results/heldout2/` holds 
 its score.
 
 Layer 2, 106 sites. Eight are dead, and nothing is reported there: six of
-openmls_basic_credential behind its post-quantum feature, off by default, and both of solana-
-lattice-hash, whose whole library is behind a feature that is off. Of the 98 live: 81 correct,
-11 honest-unknown, 5 misses, 1 wrong.
+openmls_basic_credential behind its post-quantum feature, off by default, and both of
+solana-lattice-hash, whose whole library is behind a feature that is off. Of the 98 live: 81
+correct, 11 honest-unknown, 5 misses, 1 wrong.
 
 - *Post-quantum sites.* The eight that are live are correct: ML-DSA-65 in equs-one-core-crypto,
   ML-KEM-1024 in gencrypt, ML-KEM-768 in reallyme-crypto-x-wing. That is few: most of what
@@ -283,10 +283,10 @@ versions), webpki-roots (two versions), rand_xorshift, libraries that wrap or bu
 packages (equs-one-core-standardized-types, openmls_traits, reallyme-crypto-sha3 and -sha3-256,
 fuel-crypto, fuel-merkle, coins-core, coins-bip32, coins-bip39), cocoon, whose categories are a
 parser's, and module-lattice (three versions), which the knowledge base lists as support and
-the labellers as an algorithm. The six reported that the labels do not hold as crypto: sponge-
-cursor (in two packages; its category is cryptography and the labellers did not list it),
-arkworks' ark-poly, ark-serialize and ark-std (category cryptography; labelled support) and
-rustls-pemfile (labelled support, one of the four entries decided).
+the labellers as an algorithm. The six reported that the labels do not hold as crypto:
+sponge-cursor (in two packages; its category is cryptography and the labellers did not list
+it), arkworks' ark-poly, ark-serialize and ark-std (category cryptography; labelled support)
+and rustls-pemfile (labelled support, one of the four entries decided).
 
 The evidence on the seven: 1,567 positions verified, none rejected and none with a fact not
 shown; all 12,753 shifted positions and spans rejected; no walk gap in gencrypt's binary; 1,389
@@ -443,19 +443,19 @@ of one crate in a build: Limitations), and the packages are development material
   jsonwebtokens 1.2.0, boringauth 0.9.0, a2 0.10.0 (`ring`), min_jwt 0.10.0, office-crypto
   0.4.0, luks2 0.5.0, ms-offcrypto-writer 1.0.7, minreq 3.0.0 (`https-rustls`), suppaftp 13.0.0
   (`rustls-ring`), async-tls 0.13.0, machineid-rs 1.2.4 and sshcerts 0.15.4 (`encrypted-keys`,
-  `rsa-signing`), with the build that has the seventh batch's fixes (hubro-sdk 1.0.2's polars-
-  ops and osshkeys 0.7.0's locked proc-macro2 do not compile on the pinned nightly; libslug
-  0.13.0 needs the system's OpenSSL and rsasl 2.3.1 its GSSAPI library, which this machine has
-  not; cargo finds no `hmac ^0.4` for tiny-hderive 0.3.0). Thirty of the thirty-three passed,
-  and for the first time no finding is the verifier's reading of a correct position. QuantCrypt
-  did not run and hdwallet had two positions rejected for one cause: each pins a toolchain of
-  its own (`rust-toolchain`: 1.81, 1.63), the manifest layer ran the cargo the directory
-  selects and the build the pinned nightly, and the older cargo cannot read a dependency's
-  manifest, or keeps the registry's sources in another directory, so that a file the build
-  compiled was no file of a package the manifest layer knew. And the driver caught a compiler
-  panic on s3s: a closure in an `async fn` handing a crypto call a slice the coroutine around
-  it holds as a constant, read with the closure's generic arguments where the coroutine has its
-  own.
+  `rsa-signing`), with the build that has the seventh batch's fixes (hubro-sdk 1.0.2's
+  polars-ops and osshkeys 0.7.0's locked proc-macro2 do not compile on the pinned nightly;
+  libslug 0.13.0 needs the system's OpenSSL and rsasl 2.3.1 its GSSAPI library, which this
+  machine has not; cargo finds no `hmac ^0.4` for tiny-hderive 0.3.0). Thirty of the
+  thirty-three passed, and for the first time no finding is the verifier's reading of a correct
+  position. QuantCrypt did not run and hdwallet had two positions rejected for one cause: each
+  pins a toolchain of its own (`rust-toolchain`: 1.81, 1.63), the manifest layer ran the cargo
+  the directory selects and the build the pinned nightly, and the older cargo cannot read a
+  dependency's manifest, or keeps the registry's sources in another directory, so that a file
+  the build compiled was no file of a package the manifest layer knew. And the driver caught a
+  compiler panic on s3s: a closure in an `async fn` handing a crypto call a slice the coroutine
+  around it holds as a constant, read with the closure's generic arguments where the coroutine
+  has its own.
 - *Forty-two, 22 November:* bitwarden 2.1.0, ap-proxy-protocol 0.11.0
   (`experimental-post-quantum-crypto`), x0x 0.48.1, fips203-ffi 0.5.0, metamorphic-crypto 0.11.0,
   pq-msg 0.2.0, thruput-signing 0.47.0, shin 0.17.0, exochain-core 0.3.1, near-kit-primitives
@@ -1170,9 +1170,9 @@ and none of the builds holds less than its manifest declares (pock-core's CBOM n
 its build leaves out for a feature not enabled). Of 7,262 calls into crypto packages none is
 left out: 2,931 cited, 5 cited by the check by name, 80 as unknown, 4,246 excused. They name
 ML-KEM in thirteen packages, ML-DSA in twelve, X-Wing in four and SLH-DSA in two (the pre-hash
-variant in one). It is the second batch in a row to pass as first run, and the first of post-
-quantum dependents: seven of the ten packages that failed in the fifteenth to the eighteenth
-batch came from that half.
+variant in one). It is the second batch in a row to pass as first run, and the first of
+post-quantum dependents: seven of the ten packages that failed in the fifteenth to the
+eighteenth batch came from that half.
 
 After the third batch every earlier package that builds here was re-run, versions pinned, on
 the builds pushed on 11 November (64 of them; jj-cli on the build before, as clean): all
