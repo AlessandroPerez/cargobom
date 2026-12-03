@@ -720,6 +720,9 @@ pub struct Kb {
     /// makes into the crypto set are cited at the caller's call into them too, as the standard
     /// library's are. Layer 1 does not list them; the driver's (`RCBOM_SEMANTICS`).
     pub wrappers: Vec<String>,
+    /// Every word of the data's values, as a crate would be named (`crypto-bigint` is
+    /// `crypto_bigint`): `names_crate`.
+    words: std::collections::HashSet<String>,
     /// The crates of the build being analysed, by name: the package each one comes from. Set
     /// once per run (`bind_crates`); crate names alone are ambiguous (the package md-5's
     /// library is named `md5`, like the package md5's).
@@ -782,6 +785,24 @@ static FAMILY_ENUM: std::sync::LazyLock<Vec<String>> = std::sync::LazyLock::new(
         .filter_map(|f| f.as_str().map(str::to_string))
         .collect()
 });
+
+/// The keys whose values are not names of crates, packages or paths, nor patterns over them
+/// (`Kb::names_crate`): prose, method names, what a call does, version requirements.
+const NOT_NAMES: [&str; 13] = [
+    "why",
+    "note",
+    "because",
+    "unresolved",
+    "methods",
+    "functions",
+    "generic_methods",
+    "steps",
+    "algorithm_getters",
+    "output_steps",
+    "buffer_fills",
+    "generator_suffixes",
+    "versions",
+];
 
 /// Can `algorithmFamily` say this family? A registry family the 1.7 enum lacks (`TLS-PRF`)
 /// cannot: the field is optional, and the family goes in a property instead.
@@ -1047,6 +1068,37 @@ impl Kb {
             buffer_fills: raw.semantics.buffer_fills,
             generator_suffixes: raw.semantics.generator_suffixes,
             wrappers: raw.semantics.wrappers,
+            words: {
+                fn words(v: &toml::Value, out: &mut std::collections::HashSet<String>) {
+                    // (a pattern's escape is no part of the word after it: `\bwebpki::`)
+                    static WORD: std::sync::LazyLock<(Regex, Regex)> =
+                        std::sync::LazyLock::new(|| {
+                            (
+                                Regex::new(r"\\.").unwrap(),
+                                Regex::new(r"[A-Za-z_][A-Za-z0-9_-]*").unwrap(),
+                            )
+                        });
+                    match v {
+                        toml::Value::String(s) => out.extend(
+                            WORD.1
+                                .find_iter(&WORD.0.replace_all(s, " "))
+                                .map(|w| w.as_str().trim_matches('-').replace('-', "_")),
+                        ),
+                        toml::Value::Array(a) => a.iter().for_each(|x| words(x, out)),
+                        // (but what is said in prose, and the names of methods and of what a
+                        // call does, which no crate's name is compared with: a crate `wrap`
+                        // is not AES-KW's method)
+                        toml::Value::Table(t) => t
+                            .iter()
+                            .filter(|(k, _)| !NOT_NAMES.contains(&k.as_str()))
+                            .for_each(|(_, x)| words(x, out)),
+                        _ => {}
+                    }
+                }
+                let mut out = Default::default();
+                words(&toml::from_str::<toml::Value>(text)?, &mut out);
+                out
+            },
             crate_packages: Default::default(),
             crate_versions: Default::default(),
             unmodelled_crates: Default::default(),
@@ -1507,6 +1559,15 @@ impl Kb {
         )
     }
 
+    /// Whether the data may name this crate (by its rustc name, or its package's): whether
+    /// any of its values holds the name as a word, in an entry's crates, a list of packages, a
+    /// path or a pattern. A crate it cannot name is one nothing here is compared with: the
+    /// only crates whose names the facts may write with something more (`rcbom_facts::alias`,
+    /// where two packages of a build share one).
+    pub fn names_crate(&self, name: &str) -> bool {
+        self.words.contains(&name.replace('-', "_"))
+    }
+
     /// Is the crate (by its rustc name) one of the packages listed: `[semantics]`'s lists.
     pub fn lists(packages: &[String], krate: &str) -> bool {
         packages.iter().any(|p| p.replace('-', "_") == krate)
@@ -1559,6 +1620,26 @@ impl Kb {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn names_the_crates_its_data_holds() {
+        let kb = Kb::seed().unwrap();
+        // an entry's crate, a list's package by its crate's name, a word of a pattern
+        for n in [
+            "sha2",
+            "ring",
+            "hyper_rustls",
+            "hyper-rustls",
+            "uuid",
+            "crypto_bigint",
+        ] {
+            assert!(kb.names_crate(n), "{n}");
+        }
+        // crates nothing here is compared with
+        for n in ["webpki", "rcgen", "wrap", "bitcoin_hashes"] {
+            assert!(!kb.names_crate(n), "{n}");
+        }
+    }
+
     use super::*;
 
     #[test]
