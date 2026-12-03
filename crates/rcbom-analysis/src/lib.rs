@@ -491,5 +491,11 @@ mod tests {
             "a_crate::module::apply::<..>::run_it"
         );
         assert_eq!(short("a::b::<c>"), "a::b::<c>");
+        // a name is as long as the document shows it: without an identity of its crate
+        let long = format!(
+            "{}::pbes2::encryption::cbc_decrypt::<des::tdes::TdesEde3>",
+            rcbom_facts::alias("pkcs5", "0123456789abcdef")
+        );
+        assert_eq!(short(&long), long);
     }
 }

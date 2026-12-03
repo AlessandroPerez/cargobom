@@ -226,7 +226,9 @@ pub(super) fn instantiated_in_a_mode(assets: &mut BTreeMap<String, Asset>) {
 /// with_native_roots` -> `ConnectorBuilder::<..>::with_native_roots`), and so are the types of
 /// a qualified segment (`<impl Paseto<'_, V4, Public>>::try_sign`).
 pub(super) fn short(name: &str) -> String {
-    if name.len() <= 60 {
+    // (its length as the document names it: an identity in it, `rcbom_facts::alias`, is not
+    // shown)
+    if rcbom_facts::real(name).len() <= 60 {
         return name.to_string();
     }
     let mut out = String::new();
