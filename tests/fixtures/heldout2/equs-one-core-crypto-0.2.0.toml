@@ -1,0 +1,1145 @@
+# Ground truth for equs-one-core-crypto-0.2.0 (second held-out set): Layer 1 crypto packages with their kinds and
+# Layer 2 operation sites in the package's own source, written from source by two independent
+# labellers (agents, blind to each other and to any tool output), by docs/suite/RULES.md with its
+# section for this set (R16, L1), and compared before any tool run (27 November 2026). The
+# labellers agreed on every package and its kind and on every site (callee, function, must, may,
+# params): no adjudication was needed. This file is labeller a's, as written.
+
+# Ground-truth labels: equs-one-core-crypto 0.2.0 (/var/tmp/rcbom-nosnap/heldout2-src/equs-one-core-crypto-0.2.0),
+# labeller a, written from source only, blind to the other labeller and to any tool output
+# (27 November 2026).
+#
+# What it is. "Cryptographic primitives and signers for Procivis One Core": hashing, signers
+# (BBS, ECDSA P-256, Ed25519, ML-DSA-65), key agreement (ECDH P-256, X25519), JWE (ECDH-ES and
+# ECDH-ES+A256KW with A128GCM / A256GCM / A128CBC-HS256), password-based file encryption and
+# key-based data encryption (cocoon), HMAC and random helpers.
+#
+# Target and entry points. Library-only package (lib target `one_crypto`, src/lib.rs, no binary),
+# analysed as its public API (R14), default features, host x86_64-unknown-linux-gnu, release
+# profile. Entry points are the pub items of the pub modules:
+#   lib.rs       initialize_crypto_provider, CryptoProviderImpl::new / get_hasher (no site of
+#                their own; SHA256 is the only type the crate itself coerces to dyn Hasher)
+#   encryption   encrypt_file, decrypt_file, encrypt_string, encrypt_data, decrypt_string,
+#                decrypt_data
+#   hasher       SHA1 / SHA256 (hash_reader and the Hasher impl), SHA384 / SHA512 (Hasher impl)
+#   jwe          build_jwe, extract_jwe_header, decrypt_jwe_payload (async)
+#   signer       BBSSigner, ECDSASigner, EDDSASigner, MlDsaSigner: their pub associated functions
+#                and their impls of the pub trait Signer (sign / verify)
+#   utilities    generate_salt_base64_16, generate_numeric, generate_alphanumeric, create_hmac,
+#                build_hmac_sha256, generate_random_bytes, get_rng, deserialize_base64,
+#                ecdsa_sig_from_der
+# The private module password (derive_key, derive_key_with_salt) is reached from
+# encryption::encrypt_file / decrypt_file. Every private function of the crate is reached from an
+# entry point, so there is no dead site of the "never called" kind.
+#
+# Features. The package declares no `default`; its only feature, `mock` (optional dependency
+# mockall), is off. It gates nothing but the `#[cfg_attr(any(test, feature = "mock"),
+# mockall::automock)]` attributes on the traits Hasher, Signer, CryptoProvider (lib.rs) and
+# PrivateKeyAgreementHandle (jwe.rs): generated mock types, no cryptographic call, so no dead site
+# comes from a feature. Out of scope: src/test.rs (`#[cfg(test)] mod test`) and the
+# `#[cfg(test)] mod test` of src/jwe.rs (lines 648-1071).
+#
+# Result: 50 sites, all live (no dead site), `may` empty everywhere (every algorithm is fixed by a
+# type or by a library default; the one generic site, jwe.rs:133, has both instantiations in must).
+#
+# Cases I was unsure about, and what I decided:
+#  1. cocoon (encryption.rs:96 wrap, :119 unwrap). MiniCocoon::wrap / unwrap are documented as
+#     wrapping data to / from an encrypted container; the cipher is the library default
+#     (CocoonConfig::default: Chacha20Poly1305; with_cipher is never called) and from_key takes the
+#     key as is (no KDF). Labelled encrypt / decrypt, ChaCha20-Poly1305 (the container itself has
+#     no registry name). MiniCocoon::from_key (constructor, seeds the nonce generator) is no site.
+#  2. AES key unwrap (jwe.rs:582, aes_kw Kek::unwrap, RFC 3394). The rules list no key-wrap row and
+#     CycloneDX has no unwrap function; labelled decrypt, registry name AES-256-KW
+#     (pattern AES[-(128|192|256)][-(KW|KWP)]).
+#  3. Concat KDF (jwe.rs:530, concat_kdf::derive_key_into::<Sha256>, NIST SP 800-56A 5.8.1).
+#     Named SP800_56C_OneStep-SHA-256 after the registry pattern
+#     SP800_56C_OneStep[-{auxFunction}][-{dkmLength}] (the one-step KDF of SP 800-56C is this
+#     concatenation KDF; ANSI-KDF-X9.63 orders its inputs differently). No params: the output
+#     length is 16 or 32 by path, and R5/R11 give no length key for this KDF.
+#  4. BBS (signer/bbs.rs). The registry has BLS but no BBS; named BBS-BLS12-381-SHA-256 after the
+#     pairing_crypto ciphersuite module bls12_381_g1_sha_256 (BBS_BLS12381G1_XMD:SHA-256_SSWU_RO_),
+#     in the form scheme-curve-hash with the registry curve name BLS12-381. proof_gen (signature
+#     proof of knowledge, selective disclosure) is labelled sign and proof_verify verify: the
+#     function vocabulary has no "prove", and the package itself treats the proof as a derived
+#     signature. KeyPair::random (line 92) is keygen with the same name, although the KeyPair type
+#     is shared by the SHA-256 and SHAKE-256 suites: the package uses it only with SHA-256.
+#  5. RNG draws (R9). get_rng() returns rand_chacha 0.3 ChaCha20Rng::from_entropy(): named
+#     ChaCha20-RNG by analogy with R9.3's ChaCha12-RNG (ChaCha with 20 rounds; no registry name).
+#     Sites: gen_range (utilities.rs:20, in a closure run by collect), fill_bytes (:48) and
+#     Alphanumeric.sample_string (:26; rand's own DistString sampling, the distribution-side twin
+#     of Rng::sample, so R9.1 rather than R9.2). Not sites: ChaCha20Rng::from_entropy
+#     (utilities.rs:53) and rand 0.10 ChaCha20Rng::try_from_rng(&mut SysRng) (signer/ml_dsa.rs:24),
+#     which get a generator (R9.2, as StdRng::from_entropy); AeadCore::generate_nonce(get_rng())
+#     (encryption.rs:30, jwe.rs:130), a generator handed to a library call that builds a nonce,
+#     like SaltString::generate (R9.2, and R1.1 nonce constructors).
+#  6. p256 SigningKey::random (signer/ecdsa.rs:121) is keygen named ECDSA-P-256-SHA-256: the key
+#     type is ecdsa::SigningKey<NistP256>, whose Signer impl fixes SHA-256 (the curve's
+#     DigestPrimitive), as R2 names a key by the algorithm it is generated for.
+#  7. utilities.rs:42, Mac::finalize_reset inside the closure that pub build_hmac_sha256 returns:
+#     the public API hands the closure to the caller, who runs it (R12.3, R14): live.
+#  8. jwe.rs:443, private_key_handle.shared_secret(..) on dyn PrivateKeyAgreementHandle: a call of
+#     the package's own trait, implemented only by callers outside the crate (and by the mock,
+#     which is off): no library operation is written there, so no site.
+#  9. Key conversions are not sites (R1.1, R8.2, R16.1): ed25519_compact
+#     x25519::{PublicKey, SecretKey}::from_ed25519, KeyPair::from_seed / from_slice,
+#     SecretKey::public_key; p256 from_slice / from_bytes / from_encoded_point /
+#     from_public_key_der / VerifyingKey::from(&sk) / to_jwk; ml-dsa MlDsa65::from_seed,
+#     decode / encode / to_seed; pairing_crypto from_vec / to_bytes / to_octets; blstrs
+#     G2Affine::from_compressed / from_uncompressed.
+# 10. jwe.rs:252 (HMAC-SHA-256 finalize_reset in calculate_tag_aes_cbc_hs256) is one tag site,
+#     reached on both the encrypt and the decrypt path (the decrypt path compares the tag with
+#     `!=`, not through a library verify call). A128CBC-HS256 is composed by the package from two
+#     library calls, so it is two sites (AES-128-CBC and HMAC-SHA-256), as R16.2 says of hybrids.
+# 11. Entry points generic over I/O types (encrypt_file / decrypt_file over impl Read / Write+Seek,
+#     SHA1 / SHA256::hash_reader over impl Read) are never instantiated inside the crate; their
+#     sites, and the PBKDF2 sites they alone reach, are live by R14 (any call, any arguments).
+# 12. Layer 1 kinds not given by kinds.txt: cocoon = protocol (an encrypted container format, as
+#     age); blst = binding (bindings to the native blst C/assembly library); blstrs and
+#     equs-blstrs = algorithm (BLS12-381 curve arithmetic over blst); pairing = trait;
+#     module-lattice = algorithm (lattice arithmetic for ML-DSA, as primeorder for curves);
+#     crypto-mac = trait; rand_xorshift = rng (a rand-family generator, though not a
+#     cryptographic one); equs-one-core-standardized-types = protocol (serde types only, but the
+#     JOSE JWK / JWA formats are what this package takes from it; the most doubtful entry);
+#     chacha20 0.9.1 = algorithm (the cipher under ChaCha20-Poly1305) and chacha20 0.10.0 = rng
+#     (built with feature `rng` only, the generator core of rand 0.10), the two kinds kinds.txt
+#     gives that name. Left out as not cryptographic: uuid (v4 from getrandom), bitvec, zerocopy,
+#     threadpool, serde and the like; zeroize_derive and the other procedural macros and what only
+#     they reach.
+
+# ---------------------------------------------------------------- Layer 1
+
+[[package]]
+name = "aead"
+version = "0.5.2"
+kind = "trait"
+why = "RustCrypto AEAD traits (Aead, AeadInPlace, AeadCore::generate_nonce) behind aes-gcm and chacha20poly1305"
+
+[[package]]
+name = "aes"
+version = "0.8.4"
+kind = "algorithm"
+why = "AES block cipher (Aes128, Aes256): direct dependency, under AES-GCM, AES-CBC and AES key wrap"
+
+[[package]]
+name = "aes-gcm"
+version = "0.10.3"
+kind = "algorithm"
+why = "AES-GCM AEAD: JWE content encryption A128GCM / A256GCM (direct dependency; also under cocoon)"
+
+[[package]]
+name = "aes-kw"
+version = "0.2.1"
+kind = "algorithm"
+why = "AES Key Wrap (RFC 3394 / SP 800-38F): unwraps the JWE content key for ECDH-ES+A256KW"
+
+[[package]]
+name = "base16ct"
+version = "0.2.0"
+kind = "support"
+why = "constant-time hex codec under elliptic-curve, sec1 and serdect"
+
+[[package]]
+name = "base64ct"
+version = "1.8.1"
+kind = "support"
+why = "constant-time Base64 under elliptic-curve (JWK), pem-rfc7468 and password-hash"
+
+[[package]]
+name = "block-buffer"
+version = "0.9.0"
+kind = "support"
+why = "block buffering for the digest 0.9 line (sha2 0.9.9, sha3 0.9.1 under cocoon and equs-pairing-crypto)"
+
+[[package]]
+name = "block-buffer"
+version = "0.10.4"
+kind = "support"
+why = "block buffering for the digest 0.10 line (sha1, sha2, hmac)"
+
+[[package]]
+name = "block-buffer"
+version = "0.11.0"
+kind = "support"
+why = "block buffering for the digest 0.11 line (sha3 0.11 under ml-dsa)"
+
+[[package]]
+name = "block-padding"
+version = "0.2.1"
+kind = "support"
+why = "block padding under block-buffer 0.9.0"
+
+[[package]]
+name = "block-padding"
+version = "0.3.3"
+kind = "support"
+why = "block padding schemes (Pkcs7) for cipher 0.4 / cbc, used by the JWE A128CBC-HS256 code"
+
+[[package]]
+name = "blst"
+version = "0.3.10"
+kind = "binding"
+why = "bindings to the native blst BLS12-381 library (C and assembly), under blstrs and equs-blstrs"
+
+[[package]]
+name = "blstrs"
+version = "0.7.1"
+kind = "algorithm"
+why = "BLS12-381 curve arithmetic over blst (G2Affine decoding of BBS public keys; direct dependency)"
+
+[[package]]
+name = "cbc"
+version = "0.1.2"
+kind = "algorithm"
+why = "CBC block-cipher mode (cbc::Encryptor / Decryptor<Aes128>) for JWE A128CBC-HS256"
+
+[[package]]
+name = "chacha20"
+version = "0.9.1"
+kind = "algorithm"
+why = "ChaCha20 stream cipher under chacha20poly1305"
+
+[[package]]
+name = "chacha20"
+version = "0.10.0"
+kind = "rng"
+why = "built with feature rng only: the ChaCha generator core of rand 0.10"
+
+[[package]]
+name = "chacha20poly1305"
+version = "0.10.1"
+kind = "algorithm"
+why = "ChaCha20-Poly1305 AEAD: password-based file encryption (direct dependency) and cocoon's default cipher"
+
+[[package]]
+name = "cipher"
+version = "0.4.4"
+kind = "trait"
+why = "RustCrypto block and stream cipher traits (KeyInit, KeyIvInit, BlockEncryptMut, BlockDecryptMut)"
+
+[[package]]
+name = "cocoon"
+version = "0.4.3"
+kind = "protocol"
+why = "encrypted container format (MiniCocoon wrap / unwrap, ChaCha20-Poly1305 by default) used by encrypt_data / decrypt_data"
+
+[[package]]
+name = "concat-kdf"
+version = "0.1.0"
+kind = "algorithm"
+why = "Concat KDF (NIST SP 800-56A one-step KDF) deriving the JWE ECDH-ES content and key-wrap keys"
+
+[[package]]
+name = "const-oid"
+version = "0.9.6"
+kind = "support"
+why = "object identifier constants for digest 0.10 and der 0.7"
+
+[[package]]
+name = "const-oid"
+version = "0.10.2"
+kind = "support"
+why = "object identifier constants for ml-dsa and der 0.8"
+
+[[package]]
+name = "cpufeatures"
+version = "0.2.17"
+kind = "support"
+why = "run-time CPU feature detection for aes, sha1, sha2, polyval, poly1305, chacha20 0.9"
+
+[[package]]
+name = "cpufeatures"
+version = "0.3.0"
+kind = "support"
+why = "run-time CPU feature detection for chacha20 0.10"
+
+[[package]]
+name = "crypto-bigint"
+version = "0.5.5"
+kind = "support"
+why = "constant-time big integers under elliptic-curve / p256"
+
+[[package]]
+name = "crypto-common"
+version = "0.1.7"
+kind = "trait"
+why = "common RustCrypto traits (KeyInit, KeySizeUser, OutputSizeUser) of the digest 0.10 / cipher 0.4 / aead 0.5 line"
+
+[[package]]
+name = "crypto-common"
+version = "0.2.0-rc.15"
+kind = "trait"
+why = "common RustCrypto traits of the digest 0.11 line (sha3 0.11 under ml-dsa)"
+
+[[package]]
+name = "crypto-mac"
+version = "0.11.0"
+kind = "trait"
+why = "MAC traits (Mac, NewMac) of the old RustCrypto line, for hmac 0.11 / pbkdf2 0.9 under cocoon"
+
+[[package]]
+name = "ct-codecs"
+version = "1.1.6"
+kind = "support"
+why = "constant-time Base64 codecs (Base64, Base64UrlSafeNoPadding) for hashes, JWE parts and JWK coordinates"
+
+[[package]]
+name = "ctr"
+version = "0.9.2"
+kind = "algorithm"
+why = "CTR mode under aes-gcm"
+
+[[package]]
+name = "der"
+version = "0.7.10"
+kind = "support"
+why = "ASN.1 DER for ECDSA signatures and p256 keys (ecdsa, sec1, spki, pkcs8 0.10)"
+
+[[package]]
+name = "der"
+version = "0.8.0-rc.10"
+kind = "support"
+why = "ASN.1 DER for ml-dsa's pkcs8 / spki support"
+
+[[package]]
+name = "digest"
+version = "0.9.0"
+kind = "trait"
+why = "hash traits of the 0.9 line (sha2 0.9.9, sha3 0.9.1, hmac 0.11 under cocoon, equs-pairing-crypto, equs-blstrs)"
+
+[[package]]
+name = "digest"
+version = "0.10.7"
+kind = "trait"
+why = "hash and MAC traits (Digest, Mac) of the 0.10 line: sha1, sha2, hmac, concat-kdf, ecdsa"
+
+[[package]]
+name = "digest"
+version = "0.11.0-rc.11"
+kind = "trait"
+why = "hash traits of the 0.11 line (sha3 0.11, signature 3 under ml-dsa)"
+
+[[package]]
+name = "ecdsa"
+version = "0.16.9"
+kind = "algorithm"
+why = "ECDSA signing and verification (SigningKey, VerifyingKey, Signature) instantiated for P-256 by p256"
+
+[[package]]
+name = "ed25519-compact"
+version = "2.2.0"
+kind = "algorithm"
+why = "Ed25519 signatures and X25519 key exchange (self-contained, with its own SHA-512) for EDDSASigner"
+
+[[package]]
+name = "elliptic-curve"
+version = "0.13.8"
+kind = "trait"
+why = "elliptic-curve traits and types (SecretKey, PublicKey, ecdh::diffie_hellman, JwkEcKey, sec1 points)"
+
+[[package]]
+name = "equs-blstrs"
+version = "0.1.0"
+kind = "algorithm"
+why = "BLS12-381 curve arithmetic over blst with hash-to-curve (fork of blstrs) under equs-pairing-crypto"
+
+[[package]]
+name = "equs-one-core-standardized-types"
+version = "0.2.0"
+kind = "protocol"
+why = "JOSE data types: jwa::EncryptionAlgorithm (JWE enc) and jwk::PublicJwk / PublicJwkEc used by the JWE and key-agreement code"
+
+[[package]]
+name = "equs-pairing-crypto"
+version = "0.1.0"
+kind = "algorithm"
+why = "pairing-based schemes: BBS signatures and proofs over BLS12-381 (lib pairing_crypto) for BBSSigner"
+
+[[package]]
+name = "ff"
+version = "0.12.1"
+kind = "trait"
+why = "finite-field traits for equs-blstrs / equs-pairing-crypto"
+
+[[package]]
+name = "ff"
+version = "0.13.1"
+kind = "trait"
+why = "finite-field traits for blstrs and elliptic-curve"
+
+[[package]]
+name = "generic-array"
+version = "0.14.7"
+kind = "support"
+why = "fixed-size arrays for keys, nonces, tags and blocks (RustCrypto 0.10-era crates)"
+
+[[package]]
+name = "getrandom"
+version = "0.2.16"
+kind = "rng"
+why = "operating-system randomness for rand_core 0.6 (OsRng, from_entropy)"
+
+[[package]]
+name = "getrandom"
+version = "0.3.4"
+kind = "rng"
+why = "operating-system randomness for ed25519-compact (KeyPair::generate)"
+
+[[package]]
+name = "getrandom"
+version = "0.4.2"
+kind = "rng"
+why = "operating-system randomness for rand 0.10 (SysRng)"
+
+[[package]]
+name = "ghash"
+version = "0.5.1"
+kind = "algorithm"
+why = "GHASH universal hash of AES-GCM"
+
+[[package]]
+name = "group"
+version = "0.12.1"
+kind = "trait"
+why = "elliptic-curve group traits for equs-blstrs / equs-pairing-crypto"
+
+[[package]]
+name = "group"
+version = "0.13.0"
+kind = "trait"
+why = "elliptic-curve group traits for blstrs and elliptic-curve"
+
+[[package]]
+name = "hkdf"
+version = "0.12.4"
+kind = "algorithm"
+why = "HKDF, pulled in by elliptic-curve's ecdh feature (SharedSecret::extract)"
+
+[[package]]
+name = "hmac"
+version = "0.11.0"
+kind = "algorithm"
+why = "HMAC of the old RustCrypto line, under cocoon and pbkdf2 0.9"
+
+[[package]]
+name = "hmac"
+version = "0.12.1"
+kind = "algorithm"
+why = "HMAC (Hmac<Sha256>): create_hmac, build_hmac_sha256, the A128CBC-HS256 tag; also under pbkdf2, hkdf, rfc6979"
+
+[[package]]
+name = "hybrid-array"
+version = "0.4.7"
+kind = "support"
+why = "fixed-size arrays (B32, encoded keys and signatures) of ml-dsa and the digest 0.11 line"
+
+[[package]]
+name = "inout"
+version = "0.1.4"
+kind = "support"
+why = "in-place / buffer-to-buffer helper types for cipher 0.4"
+
+[[package]]
+name = "keccak"
+version = "0.1.6"
+kind = "algorithm"
+why = "Keccak-f permutation under sha3 0.9.1"
+
+[[package]]
+name = "keccak"
+version = "0.2.0-rc.1"
+kind = "algorithm"
+why = "Keccak-f permutation under sha3 0.11"
+
+[[package]]
+name = "ml-dsa"
+version = "0.1.0-rc.7"
+kind = "algorithm"
+why = "ML-DSA (FIPS 204) key generation, signing and verification, parameter set MlDsa65, for MlDsaSigner"
+
+[[package]]
+name = "module-lattice"
+version = "0.1.0"
+kind = "algorithm"
+why = "module-lattice arithmetic (polynomials, NTT, packing) shared by ml-kem and ml-dsa"
+
+[[package]]
+name = "opaque-debug"
+version = "0.3.1"
+kind = "support"
+why = "Debug impls that hide secret state (ghash, polyval, poly1305, sha2 0.9, sha3 0.9)"
+
+[[package]]
+name = "p256"
+version = "0.13.2"
+kind = "algorithm"
+why = "NIST P-256 curve arithmetic with ECDSA and ECDH (features ecdh, jwk) for ECDSASigner"
+
+[[package]]
+name = "pairing"
+version = "0.22.0"
+kind = "trait"
+why = "pairing-friendly curve traits for equs-blstrs / equs-pairing-crypto"
+
+[[package]]
+name = "pairing"
+version = "0.23.0"
+kind = "trait"
+why = "pairing-friendly curve traits for blstrs"
+
+[[package]]
+name = "password-hash"
+version = "0.5.0"
+kind = "trait"
+why = "password-hashing traits, enabled by pbkdf2's simple feature"
+
+[[package]]
+name = "pbkdf2"
+version = "0.9.0"
+kind = "algorithm"
+why = "PBKDF2 of the old RustCrypto line, under cocoon (from_password, not used by this package)"
+
+[[package]]
+name = "pbkdf2"
+version = "0.12.2"
+kind = "algorithm"
+why = "PBKDF2 (pbkdf2_hmac::<Sha256>, 600000 rounds) deriving the file-encryption key from the password"
+
+[[package]]
+name = "pem-rfc7468"
+version = "0.7.0"
+kind = "support"
+why = "PEM encoding for der 0.7 / elliptic-curve keys"
+
+[[package]]
+name = "pkcs8"
+version = "0.10.2"
+kind = "support"
+why = "PKCS#8 / SPKI key documents for p256 (DecodePublicKey::from_public_key_der)"
+
+[[package]]
+name = "pkcs8"
+version = "0.11.0-rc.10"
+kind = "support"
+why = "PKCS#8 key documents for ml-dsa"
+
+[[package]]
+name = "poly1305"
+version = "0.8.0"
+kind = "algorithm"
+why = "Poly1305 MAC of ChaCha20-Poly1305"
+
+[[package]]
+name = "polyval"
+version = "0.6.2"
+kind = "algorithm"
+why = "POLYVAL universal hash under ghash"
+
+[[package]]
+name = "ppv-lite86"
+version = "0.2.21"
+kind = "support"
+why = "SIMD helper of rand_chacha 0.3.1 and 0.10.0"
+
+[[package]]
+name = "primeorder"
+version = "0.13.6"
+kind = "algorithm"
+why = "prime-order curve arithmetic (addition formulas) under p256"
+
+[[package]]
+name = "rand"
+version = "0.8.5"
+kind = "rng"
+why = "random generation API (Rng::gen_range, Alphanumeric DistString, SeedableRng::from_entropy); also under cocoon and group"
+
+[[package]]
+name = "rand"
+version = "0.10.0"
+kind = "rng"
+why = "random generation API of the 0.10 line (SysRng, SeedableRng::try_from_rng) for ML-DSA key generation"
+
+[[package]]
+name = "rand_chacha"
+version = "0.3.1"
+kind = "rng"
+why = "ChaCha20Rng, the generator get_rng() returns; also StdRng of rand 0.8"
+
+[[package]]
+name = "rand_chacha"
+version = "0.10.0"
+kind = "rng"
+why = "ChaCha20Rng of the 0.10 line, the generator handed to MlDsa65::key_gen"
+
+[[package]]
+name = "rand_core"
+version = "0.6.4"
+kind = "rng"
+why = "generator traits (RngCore, CryptoRng, SeedableRng, OsRng) of the rand 0.8 line"
+
+[[package]]
+name = "rand_core"
+version = "0.10.0"
+kind = "rng"
+why = "generator traits of the rand 0.10 line (ml-dsa, signature 3)"
+
+[[package]]
+name = "rand_xorshift"
+version = "0.3.0"
+kind = "rng"
+why = "Xorshift generator, enabled by group's tests feature"
+
+[[package]]
+name = "rfc6979"
+version = "0.4.0"
+kind = "algorithm"
+why = "deterministic ECDSA nonce derivation (HMAC-DRBG) under ecdsa"
+
+[[package]]
+name = "sec1"
+version = "0.7.3"
+kind = "support"
+why = "SEC1 elliptic-curve point and private-key encodings (EncodedPoint) for p256"
+
+[[package]]
+name = "secrecy"
+version = "0.10.3"
+kind = "support"
+why = "secret wrappers (SecretSlice, SecretString) holding keys, passwords and shared secrets"
+
+[[package]]
+name = "serdect"
+version = "0.2.0"
+kind = "support"
+why = "constant-time serde helpers under elliptic-curve / sec1"
+
+[[package]]
+name = "sha1"
+version = "0.10.6"
+kind = "algorithm"
+why = "SHA-1 for the SHA1 hasher"
+
+[[package]]
+name = "sha2"
+version = "0.9.9"
+kind = "algorithm"
+why = "SHA-2 of the old RustCrypto line, under cocoon and equs-pairing-crypto"
+
+[[package]]
+name = "sha2"
+version = "0.10.9"
+kind = "algorithm"
+why = "SHA-256 / SHA-384 / SHA-512 hashers; SHA-256 in HMAC, PBKDF2, Concat KDF and ECDSA P-256"
+
+[[package]]
+name = "sha3"
+version = "0.9.1"
+kind = "algorithm"
+why = "SHA-3 / SHAKE under equs-pairing-crypto (SHAKE-256 ciphersuite)"
+
+[[package]]
+name = "sha3"
+version = "0.11.0-rc.7"
+kind = "algorithm"
+why = "SHAKE-128 / SHAKE-256 inside ML-DSA"
+
+[[package]]
+name = "signature"
+version = "2.2.0"
+kind = "trait"
+why = "Signer / Verifier traits for ecdsa / p256"
+
+[[package]]
+name = "signature"
+version = "3.0.0-rc.10"
+kind = "trait"
+why = "Signer / Verifier / Keypair traits for ml-dsa"
+
+[[package]]
+name = "spki"
+version = "0.7.3"
+kind = "support"
+why = "SubjectPublicKeyInfo documents for p256 (pkcs8 0.10)"
+
+[[package]]
+name = "spki"
+version = "0.8.0-rc.4"
+kind = "support"
+why = "SubjectPublicKeyInfo documents for ml-dsa (pkcs8 0.11)"
+
+[[package]]
+name = "subtle"
+version = "2.6.1"
+kind = "support"
+why = "constant-time comparison and selection (AEAD tags, MACs, curve and field arithmetic)"
+
+[[package]]
+name = "typenum"
+version = "1.19.0"
+kind = "support"
+why = "type-level integers for generic-array / hybrid-array sizes"
+
+[[package]]
+name = "universal-hash"
+version = "0.5.1"
+kind = "trait"
+why = "universal-hash trait implemented by polyval and poly1305"
+
+[[package]]
+name = "zeroize"
+version = "1.8.2"
+kind = "support"
+why = "wiping of keys and secrets from memory (aes-gcm, ml-dsa, secrecy, cocoon, blst, curves)"
+
+# ---------------------------------------------------------------- Layer 2
+
+[[site]]
+file = "src/encryption.rs"
+line = 36
+callee = "encrypt"
+function = "encrypt"
+must = ["ChaCha20-Poly1305"]
+may = []
+note = "Aead::encrypt on chacha20poly1305::ChaCha20Poly1305 (key from derive_key, random 96-bit nonce) in pub encrypt_file; new_from_slice (27) and generate_nonce (30) are not sites"
+
+[[site]]
+file = "src/encryption.rs"
+line = 68
+callee = "decrypt"
+function = "decrypt"
+must = ["ChaCha20-Poly1305"]
+may = []
+note = "Aead::decrypt on ChaCha20Poly1305 (key from derive_key_with_salt, nonce read from the file) in pub decrypt_file"
+
+[[site]]
+file = "src/encryption.rs"
+line = 96
+callee = "wrap"
+function = "encrypt"
+must = ["ChaCha20-Poly1305"]
+may = []
+note = "cocoon MiniCocoon::wrap (wraps data to an encrypted container) in pub encrypt_data, also reached from encrypt_string; MiniCocoon::from_key keeps the default config, cipher Chacha20Poly1305, and with_cipher is never called"
+
+[[site]]
+file = "src/encryption.rs"
+line = 119
+callee = "unwrap"
+function = "decrypt"
+must = ["ChaCha20-Poly1305"]
+may = []
+note = "cocoon MiniCocoon::unwrap (unwraps data from the encrypted container) in pub decrypt_data, also reached from decrypt_string; default cipher Chacha20Poly1305 as at line 96"
+
+[[site]]
+file = "src/hasher/sha1.rs"
+line = 14
+callee = "finalize"
+function = "digest"
+must = ["SHA-1"]
+may = []
+note = "Digest::finalize of sha1::Sha1 fed by std::io::copy in pub SHA1::hash_reader"
+
+[[site]]
+file = "src/hasher/sha1.rs"
+line = 22
+callee = "finalize"
+function = "digest"
+must = ["SHA-1"]
+may = []
+note = "Digest::finalize of sha1::Sha1 in Hasher::hash_base64 for pub SHA1"
+
+[[site]]
+file = "src/hasher/sha1.rs"
+line = 30
+callee = "finalize"
+function = "digest"
+must = ["SHA-1"]
+may = []
+note = "Digest::finalize of sha1::Sha1 in Hasher::hash_base64_url for pub SHA1"
+
+[[site]]
+file = "src/hasher/sha1.rs"
+line = 38
+callee = "finalize"
+function = "digest"
+must = ["SHA-1"]
+may = []
+note = "Digest::finalize of sha1::Sha1 in Hasher::hash for pub SHA1"
+
+[[site]]
+file = "src/hasher/sha256.rs"
+line = 14
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of sha2::Sha256 fed by std::io::copy in pub SHA256::hash_reader"
+
+[[site]]
+file = "src/hasher/sha256.rs"
+line = 22
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of sha2::Sha256 in Hasher::hash_base64 for pub SHA256 (also the hasher initialize_crypto_provider registers as sha-256)"
+
+[[site]]
+file = "src/hasher/sha256.rs"
+line = 30
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of sha2::Sha256 in Hasher::hash_base64_url for pub SHA256"
+
+[[site]]
+file = "src/hasher/sha256.rs"
+line = 38
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of sha2::Sha256 in Hasher::hash for pub SHA256"
+
+[[site]]
+file = "src/hasher/sha384.rs"
+line = 12
+callee = "finalize"
+function = "digest"
+must = ["SHA-384"]
+may = []
+note = "Digest::finalize of sha2::Sha384 in Hasher::hash_base64 for pub SHA384"
+
+[[site]]
+file = "src/hasher/sha384.rs"
+line = 20
+callee = "finalize"
+function = "digest"
+must = ["SHA-384"]
+may = []
+note = "Digest::finalize of sha2::Sha384 in Hasher::hash_base64_url for pub SHA384"
+
+[[site]]
+file = "src/hasher/sha384.rs"
+line = 28
+callee = "finalize"
+function = "digest"
+must = ["SHA-384"]
+may = []
+note = "Digest::finalize of sha2::Sha384 in Hasher::hash for pub SHA384"
+
+[[site]]
+file = "src/hasher/sha512.rs"
+line = 12
+callee = "finalize"
+function = "digest"
+must = ["SHA-512"]
+may = []
+note = "Digest::finalize of sha2::Sha512 in Hasher::hash_base64 for pub SHA512"
+
+[[site]]
+file = "src/hasher/sha512.rs"
+line = 20
+callee = "finalize"
+function = "digest"
+must = ["SHA-512"]
+may = []
+note = "Digest::finalize of sha2::Sha512 in Hasher::hash_base64_url for pub SHA512"
+
+[[site]]
+file = "src/hasher/sha512.rs"
+line = 28
+callee = "finalize"
+function = "digest"
+must = ["SHA-512"]
+may = []
+note = "Digest::finalize of sha2::Sha512 in Hasher::hash for pub SHA512"
+
+[[site]]
+file = "src/jwe.rs"
+line = 133
+callee = "encrypt_in_place_detached"
+function = "encrypt"
+must = ["AES-128-GCM", "AES-256-GCM"]
+may = []
+note = "AeadInPlace::encrypt_in_place_detached on AesGcm<Aes, U12> in generic encrypt_in_place_aes_gmc<Aes>, instantiated with Aes128 (line 88, A128GCM) and Aes256 (line 93, A256GCM) by pub build_jwe; generate_nonce (130) and new (131) are not sites"
+
+[[site]]
+file = "src/jwe.rs"
+line = 176
+callee = "encrypt_padded_mut"
+function = "encrypt"
+must = ["AES-128-CBC"]
+may = []
+note = "BlockEncryptMut::encrypt_padded_mut::<Pkcs7> on cbc::Encryptor<Aes128> in encrypt_in_place_aes_cbc_hs256, reached from pub build_jwe with A128CBC-HS256; KeyIvInit::new (171) is not a site"
+
+[[site]]
+file = "src/jwe.rs"
+line = 228
+callee = "decrypt_padded_mut"
+function = "decrypt"
+must = ["AES-128-CBC"]
+may = []
+note = "BlockDecryptMut::decrypt_padded_mut::<Pkcs7> on cbc::Decryptor<Aes128> in decrypt_in_place_aes_cbc_hs256, reached from pub async decrypt_jwe_payload (EncryptedJWE::decrypt, enc A128CBC-HS256)"
+
+[[site]]
+file = "src/jwe.rs"
+line = 252
+callee = "finalize_reset"
+function = "tag"
+must = ["HMAC-SHA-256"]
+may = []
+note = "Mac::finalize_reset of Hmac<Sha256> (truncated to 16 bytes) in calculate_tag_aes_cbc_hs256, reached from build_jwe (line 179) and from decrypt_jwe_payload (line 216, tag then compared with !=); new_from_slice and update are not sites"
+
+[[site]]
+file = "src/jwe.rs"
+line = 393
+callee = "decrypt_in_place_detached"
+function = "decrypt"
+must = ["AES-256-GCM"]
+may = []
+note = "AeadInPlace::decrypt_in_place_detached on aes_gcm::Aes256Gcm in EncryptedJWE::decrypt (enc A256GCM), reached from pub async decrypt_jwe_payload"
+
+[[site]]
+file = "src/jwe.rs"
+line = 419
+callee = "decrypt_in_place_detached"
+function = "decrypt"
+must = ["AES-128-GCM"]
+may = []
+note = "AeadInPlace::decrypt_in_place_detached on aes_gcm::Aes128Gcm in EncryptedJWE::decrypt (enc A128GCM), reached from pub async decrypt_jwe_payload"
+
+[[site]]
+file = "src/jwe.rs"
+line = 530
+callee = "derive_key_into"
+function = "keyderive"
+must = ["SP800_56C_OneStep-SHA-256"]
+may = []
+note = "concat_kdf::derive_key_into::<Sha256>, the Concat KDF of NIST SP 800-56A (one-step KDF, hash SHA-256), in concat_kdf_derive; reached from build_jwe and decrypt_jwe_payload through derive_encryption_key and derive_key_encryption_key; output 16 or 32 bytes by path, so no params"
+
+[[site]]
+file = "src/jwe.rs"
+line = 582
+callee = "unwrap"
+function = "decrypt"
+must = ["AES-256-KW"]
+may = []
+note = "aes_kw Kek<Aes256>::unwrap (AES Key Unwrap, RFC 3394) of the wrapped content key in unwrap_cek_aes256, reached from decrypt_jwe_payload when alg is ECDH-ES+A256KW; KekAes256::try_from (572) is a constructor"
+
+[[site]]
+file = "src/password.rs"
+line = 17
+callee = "pbkdf2_hmac"
+function = "keyderive"
+must = ["PBKDF2-SHA-256"]
+may = []
+params = { iterations = "600000", length = "32" }
+note = "pbkdf2::pbkdf2_hmac::<Sha256> with the literal 600_000 rounds into a 32-byte key (vec![0u8; 32]) in derive_key, reached from pub encryption::encrypt_file"
+
+[[site]]
+file = "src/password.rs"
+line = 28
+callee = "pbkdf2_hmac"
+function = "keyderive"
+must = ["PBKDF2-SHA-256"]
+may = []
+params = { iterations = "600000", length = "32" }
+note = "pbkdf2::pbkdf2_hmac::<Sha256> with the literal 600_000 rounds into a 32-byte key (vec![0u8; 32]) in derive_key_with_salt, reached from pub encryption::decrypt_file"
+
+[[site]]
+file = "src/signer/bbs.rs"
+line = 39
+callee = "sign"
+function = "sign"
+must = ["BBS-BLS12-381-SHA-256"]
+may = []
+note = "pairing_crypto bbs::ciphersuites::bls12_381_g1_sha_256::sign (creates a BLS12-381-G1-Sha-256 BBS signature) in Signer::sign for pub BBSSigner; from_vec / to_bytes / to_octets are not sites"
+
+[[site]]
+file = "src/signer/bbs.rs"
+line = 92
+callee = "random"
+function = "keygen"
+must = ["BBS-BLS12-381-SHA-256"]
+may = []
+note = "pairing_crypto bbs KeyPair::random (BBS BLS12-381 key pair from a CS-PRNG, here get_rng()) in pub BBSSigner::generate_key_pair; named after the suite the package uses the key with"
+
+[[site]]
+file = "src/signer/bbs.rs"
+line = 121
+callee = "proof_gen"
+function = "sign"
+must = ["BBS-BLS12-381-SHA-256"]
+may = []
+note = "pairing_crypto bls12_381_g1_sha_256::proof_gen (generates a BBS signature proof of knowledge, verify_signature true) in pub BBSSigner::derive_proof; labelled sign, the vocabulary has no prove"
+
+[[site]]
+file = "src/signer/bbs.rs"
+line = 140
+callee = "proof_verify"
+function = "verify"
+must = ["BBS-BLS12-381-SHA-256"]
+may = []
+note = "pairing_crypto bls12_381_g1_sha_256::proof_verify (verifies a BBS signature proof of knowledge) in pub BBSSigner::verify_proof"
+
+[[site]]
+file = "src/signer/bbs.rs"
+line = 216
+callee = "sign"
+function = "sign"
+must = ["BBS-BLS12-381-SHA-256"]
+may = []
+note = "pairing_crypto bls12_381_g1_sha_256::sign in pub BBSSigner::sign_bbs"
+
+[[site]]
+file = "src/signer/bbs.rs"
+line = 235
+callee = "verify"
+function = "verify"
+must = ["BBS-BLS12-381-SHA-256"]
+may = []
+note = "pairing_crypto bls12_381_g1_sha_256::verify (verifies a BBS signature) in pub BBSSigner::verify_bbs, also reached from Signer::verify for BBSSigner (line 51)"
+
+[[site]]
+file = "src/signer/ecdsa.rs"
+line = 121
+callee = "random"
+function = "keygen"
+must = ["ECDSA-P-256-SHA-256"]
+may = []
+note = "p256::ecdsa::SigningKey::random (cryptographically random ECDSA P-256 signing key, from get_rng()) in pub ECDSASigner::generate_key_pair; VerifyingKey::from (122) is a getter"
+
+[[site]]
+file = "src/signer/ecdsa.rs"
+line = 181
+callee = "diffie_hellman"
+function = "keyderive"
+must = ["ECDH-P-256"]
+may = []
+note = "p256::ecdh::diffie_hellman (low-level ECDH on NistP256: static scalar times the peer point) in pub ECDSASigner::shared_secret_p256; key agreement is keyderive (R8.1); raw_secret_bytes is not a site"
+
+[[site]]
+file = "src/signer/ecdsa.rs"
+line = 210
+callee = "sign"
+function = "sign"
+must = ["ECDSA-P-256-SHA-256"]
+may = []
+note = "signature::Signer::sign on p256::ecdsa::SigningKey (RFC 6979 deterministic ECDSA over P-256, digest SHA-256 from the curve's DigestPrimitive) in Signer::sign for pub ECDSASigner"
+
+[[site]]
+file = "src/signer/ecdsa.rs"
+line = 220
+callee = "verify"
+function = "verify"
+must = ["ECDSA-P-256-SHA-256"]
+may = []
+note = "signature::Verifier::verify on p256::ecdsa::VerifyingKey (ECDSA P-256, SHA-256) in Signer::verify for pub ECDSASigner"
+
+[[site]]
+file = "src/signer/eddsa.rs"
+line = 37
+callee = "generate"
+function = "keygen"
+must = ["Ed25519"]
+may = []
+note = "ed25519_compact::KeyPair::generate (new Ed25519 key pair from a getrandom seed) in pub EDDSASigner::generate_key_pair; KeyPair::from_seed (48) with caller bytes is not a site"
+
+[[site]]
+file = "src/signer/eddsa.rs"
+line = 97
+callee = "dh"
+function = "keyderive"
+must = ["x25519"]
+may = []
+note = "ed25519_compact::x25519::PublicKey::dh (X25519 scalar multiplication of the peer key by the clamped secret) in pub EDDSASigner::shared_secret_x25519; key agreement is keyderive (R8.1); the from_ed25519 conversions are not sites"
+
+[[site]]
+file = "src/signer/eddsa.rs"
+line = 175
+callee = "sign"
+function = "sign"
+must = ["Ed25519"]
+may = []
+note = "ed25519_compact::SecretKey::sign(message, None) (deterministic Ed25519 signature) in Signer::sign for pub EDDSASigner"
+
+[[site]]
+file = "src/signer/eddsa.rs"
+line = 186
+callee = "verify"
+function = "verify"
+must = ["Ed25519"]
+may = []
+note = "ed25519_compact::PublicKey::verify (Ed25519 signature check) in Signer::verify for pub EDDSASigner"
+
+[[site]]
+file = "src/signer/ml_dsa.rs"
+line = 26
+callee = "key_gen"
+function = "keygen"
+must = ["ML-DSA-65"]
+may = []
+note = "ml-dsa KeyGen::key_gen on MlDsa65 with a rand_chacha 0.10 ChaCha20Rng seeded from SysRng, in pub MlDsaSigner::generate_key_pair (R16); try_from_rng (24) gets the generator and from_seed (39, 60) rebuilds a pair from stored bytes: not sites"
+
+[[site]]
+file = "src/signer/ml_dsa.rs"
+line = 61
+callee = "sign"
+function = "sign"
+must = ["ML-DSA-65"]
+may = []
+note = "signature::Signer::sign on ml_dsa::SigningKey<MlDsa65> (deterministic ML-DSA, empty context, not the pre-hash variant) in Signer::sign for pub MlDsaSigner"
+
+[[site]]
+file = "src/signer/ml_dsa.rs"
+line = 76
+callee = "verify"
+function = "verify"
+must = ["ML-DSA-65"]
+may = []
+note = "signature::Verifier::verify on ml_dsa::VerifyingKey<MlDsa65> (empty context) in Signer::verify for pub MlDsaSigner; try_from / decode are not sites"
+
+[[site]]
+file = "src/utilities.rs"
+line = 20
+callee = "gen_range"
+function = "generate"
+must = ["ChaCha20-RNG"]
+may = []
+note = "rand 0.8 Rng::gen_range on the rand_chacha ChaCha20Rng of get_rng(), in the closure repeat_with hands to take / collect, in pub generate_numeric"
+
+[[site]]
+file = "src/utilities.rs"
+line = 26
+callee = "sample_string"
+function = "generate"
+must = ["ChaCha20-RNG"]
+may = []
+note = "rand 0.8 DistString::sample_string of Alphanumeric (a String of random chars) drawing from the ChaCha20Rng of get_rng(), in pub generate_alphanumeric"
+
+[[site]]
+file = "src/utilities.rs"
+line = 33
+callee = "finalize"
+function = "tag"
+must = ["HMAC-SHA-256"]
+may = []
+note = "Mac::finalize of Hmac<Sha256> (type HmacSha256, lib.rs:28) in pub create_hmac; new_from_slice (31) and update (32) are not sites"
+
+[[site]]
+file = "src/utilities.rs"
+line = 42
+callee = "finalize_reset"
+function = "tag"
+must = ["HMAC-SHA-256"]
+may = []
+note = "Mac::finalize_reset of Hmac<Sha256> in the closure pub build_hmac_sha256 returns to its caller, who runs it"
+
+[[site]]
+file = "src/utilities.rs"
+line = 48
+callee = "fill_bytes"
+function = "generate"
+must = ["ChaCha20-RNG"]
+may = []
+note = "RngCore::fill_bytes on the rand_chacha ChaCha20Rng of get_rng() in pub generate_random_bytes<N> (salts, IVs, cocoon seeds; N = 16 and 32 inside the crate); ChaCha20Rng::from_entropy (53) gets the generator and is not a site"

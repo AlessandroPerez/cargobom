@@ -1,0 +1,511 @@
+# Ground truth for rust-bls-bn254-0.2.1 (second held-out set): Layer 1 crypto packages with their kinds and
+# Layer 2 operation sites in the package's own source, written from source by two independent
+# labellers (agents, blind to each other and to any tool output), by docs/suite/RULES.md with its
+# section for this set (R16, L1), and compared before any tool run (27 November 2026). The
+# labellers agreed on every package and its kind and on every site (callee, function, must, may,
+# params): no adjudication was needed. This file is labeller a's, as written.
+
+# Ground-truth labels: rust-bls-bn254 0.2.1 (/var/tmp/rcbom-nosnap/heldout2-src/rust-bls-bn254-0.2.1),
+# labeller a, written from source only, blind to the other labeller and to any tool output
+# (27 November 2026).
+#
+# What it is: BLS signatures over the BN254 pairing curve, built by the package itself on the
+# arkworks arithmetic crates (hash to G1 by SHA-256 and try-and-increment, signature = sk * H(m),
+# verification by two pairings, aggregation by point addition), plus the Ethereum key tooling around
+# it: EIP-2333 key tree (HKDF-SHA-256, Lamport keys by SHA-256), BIP-39 mnemonics (SHA-256 checksum,
+# PBKDF2-HMAC-SHA-512 seed) and EIP-2335 keystores (scrypt or PBKDF2, AES-128-CTR, SHA-256 checksum).
+#
+# Target: library only (src/lib.rs; build = false, autobins = false, no binary), analysed as its
+# public API (R14), host x86_64-unknown-linux-gnu, release profile. Entry points: the pub functions
+# of the crate root (pairing, key_gen, sk_to_pk_g1, sk_to_pk_g2, sign, verify, aggregate_signatures,
+# aggregate_public_keys), of pub mod utils (flip_bits_256, sha256, scrypt_key, pbkdf2), of
+# keystores::base_keystore::Keystore (save, from_json, from_file, process_password, encrypt,
+# decrypt), of keystores::pbkdf2_keystore::Pbkdf2Keystore and keystores::scrypt_keystore::
+# ScryptKeystore (new, encrypt, decrypt, to_keystore), of mnemonics::Mnemonic (pub struct in
+# mnemonics/mod.rs, impl in the private module mnemonics/mnemonic.rs: get_seed, get_word_list,
+# get_mnemonic, get_mnemonic_without_word_path, reconstruct_mnemonic, index_to_word), of
+# mnemonics::path (path_to_nodes, mnemonic_and_path_to_key) and of mnemonics::tree
+# (ikm_to_lamport_sk, parent_sk_to_lamport_pk, hkdf_mod_r, derive_child_sk, derive_master_sk).
+#
+# Features: default = ["std"], the package's only feature, is on. It gates no item of the package
+# (only `#![cfg_attr(not(feature = "std"), no_std)]`) and turns on `std` in ark-ff, ark-bn254,
+# ark-std, ark-ec and sha2. No feature is off and no code is cfg-disabled, so there is no dead site
+# from features. Every function holding a site is reached from an entry point (the private
+# xmd_hash_function, hash_to_curve, Keystore::kdf and Mnemonic::get_checksum are all called from pub
+# functions), so there is no dead site at all. Out of scope: the #[cfg(test)] items of src/lib.rs
+# (lines 5-18 and mod test, lines 218-336); tests/ is not in the published package.
+#
+# Every site's algorithm is fixed by the type written at the call (Sha256, Sha512, Hkdf::<Sha256>,
+# Ctr128BE::<Aes128>, rand ThreadRng): no site has a run-time algorithm value, so `may` is empty
+# everywhere. The run-time choices (keystore kdf function "scrypt" / "pbkdf2", prf string
+# containing "sha256" / "sha512") select between different call expressions, each with its own
+# site.
+#
+# Cases I was unsure about, and what I decided:
+#  1. The BLS scheme itself (pub sign, verify, pairing, sk_to_pk_g1/g2, aggregate_*) is put together
+#     by the package from arkworks arithmetic: `q.mul_bigint(sk_int)` (lib.rs:150, ark-ec scalar
+#     multiplication), `Bn254::pairing(v, u)` (lib.rs:50, ark-ec pairing), `G2Projective::from(..) *
+#     _sk` (lib.rs:95, 103), `c1 == c2` (lib.rs:168). The registry has a name for the scheme
+#     (pattern `BLS(12-381|12-377|BN254)`), but no library call here has signing or verifying as its
+#     documented purpose: ark-ec documents mul_bigint as "Performs scalar multiplication of this
+#     element" and pairing as "Performs multiple pairing operations". By R1 (a site is a call whose
+#     documented purpose is the operation) and the brief (arithmetic the package implements itself is
+#     not a site) I list NO site for them. The two SHA-256 calls inside (lib.rs:114) are sites of
+#     their own. Deriving the public key from the secret (lib.rs:95, 103) is not a site either way
+#     (R8.2).
+#  2. `Uuid::new_v4()` (keystores/base_keystore.rs:206) draws 16 bytes from the OS generator inside
+#     uuid 0.8.2 (getrandom::getrandom in uuid's v4.rs). The draw happens inside the library (R1.1,
+#     R9.2, as `SaltString::generate`) and the call's purpose is to make an identifier: NOT a site,
+#     and uuid is not a Layer 1 package (getrandom is, as rng).
+#  3. HKDF: `Hkdf::<Sha256>::new(salt, ikm)` is the extract step by its documentation and `expand`
+#     is the expand step; R1 lists both as keyderive sites, so each HKDF use is two sites, both
+#     named HKDF-SHA-256.
+#  4. `length` of the HKDF-Expand at lib.rs:86: the buffer is `(1.5 * (curve_order.bits() / 8.0))
+#     .ceil()` bytes, with curve_order parsed at run time from the decimal string
+#     consts::BN254_CURVE_ORDER (a 255-bit number, so always 48). No literal carries the value to
+#     the site (R5: only when a literal fixes it through variables, fields, arguments or returns),
+#     so I give no params there. tree.rs:63 does have it (`let l = 48`), tree.rs:16 has 8160.
+#  5. PBKDF2 and scrypt in utils.rs (lines 49, 97, 99): rounds, costs and output length are
+#     arguments of pub functions (R14: any arguments) and, on the keystore path, JSON values held in
+#     a pub HashMap that from_json / from_file / the caller can fill, so no params. The values
+#     Pbkdf2Keystore::new and ScryptKeystore::new put there (dklen 32, c = 2^18, n = 2^18, r 8, p 1)
+#     are one case among others.
+#  6. utils.rs:99, PBKDF2-HMAC-SHA-512: no code of the package passes a prf string holding
+#     "sha512" (Pbkdf2Keystore::new sets "hmac-sha256"), but utils::pbkdf2 is pub and
+#     Keystore.crypto.kdf.params is pub and deserialised, so a caller reaches it: live,
+#     must = ["PBKDF2-SHA-512"].
+#  7. `cipher.apply_keystream` in Keystore::decrypt (base_keystore.rs:340) decrypts; R8 says to
+#     label the call `encrypt`.
+#  8. The keystore checksum check (base_keystore.rs:317) is the package's own `!=` on two hex
+#     strings, not a library verify call: not a site. The SHA-256 before it (line 316) is a digest
+#     site.
+#  9. Layer 1, arkworks: ark-bn254 (the curve), ark-ec (group law, scalar multiplication, pairing)
+#     and ark-ff (prime-field and extension-field arithmetic, hash-to-field) are `algorithm`: the
+#     three together are the curve arithmetic. ark-ec and ark-ff also define the traits the curve
+#     implements (as elliptic-curve / group / ff, which are `trait`), and ark-ff alone could be read
+#     as `support` (as crypto-bigint); I chose `algorithm` because the arithmetic is implemented in
+#     them, ark-bn254 holding little more than the parameters. ark-poly, ark-serialize and ark-std
+#     (crates.io category "cryptography", helpers of the above with no algorithm of their own) are
+#     `support`.
+# 10. Layer 1, hash-map helpers: hashbrown is in kinds.txt as `support` and is in this build (used
+#     by ark-ec and ark-poly), so I list it with that kind; ahash (the hasher ark-ec and ark-poly
+#     give those maps, "a non-cryptographic hash function using AES-NI") is not in kinds.txt, and I
+#     list it as `support` by analogy with rustc-hash there. Both are weak entries: neither does
+#     cryptography.
+# 11. Layer 1, left out: num-bigint, num-integer and num-traits (general big-integer arithmetic,
+#     though the package reduces secret keys with it), hex, uuid, unicode-normalization, serde,
+#     serde_json, libc, cfg-if, zerocopy and the like; and the procedural macros themselves
+#     (ark-ff-asm, ark-ff-macros, ark-serialize-derive, zeroize_derive, educe, paste, serde_derive,
+#     thiserror-impl) with everything reached only through them.
+
+# ---------------------------------------------------------------- Layer 1
+
+[[package]]
+name = "aes"
+version = "0.8.4"
+kind = "algorithm"
+why = "AES block cipher (Aes128), the cipher of the keystore's AES-128-CTR"
+
+[[package]]
+name = "ahash"
+version = "0.8.14"
+kind = "support"
+why = "non-cryptographic keyed hasher (AES-NI rounds or a multiply fallback) of the hash maps in ark-ec and ark-poly; listed by analogy with rustc-hash in kinds.txt"
+
+[[package]]
+name = "ark-bn254"
+version = "0.5.0"
+kind = "algorithm"
+why = "the BN254 pairing-friendly curve: fields Fq / Fr, groups G1 / G2 and the Bn254 pairing engine the BLS code computes on"
+
+[[package]]
+name = "ark-ec"
+version = "0.5.0"
+kind = "algorithm"
+why = "elliptic-curve and pairing arithmetic (short Weierstrass group law, scalar multiplication, BN Miller loop and final exponentiation) and its traits (AffineRepr, CurveGroup, Pairing)"
+
+[[package]]
+name = "ark-ff"
+version = "0.5.0"
+kind = "algorithm"
+why = "finite-field arithmetic under the curve (Montgomery prime fields, extension towers, square roots, hash-to-field) and its traits (Field, PrimeField)"
+
+[[package]]
+name = "ark-poly"
+version = "0.5.0"
+kind = "support"
+why = "arkworks polynomial and FFT arithmetic over finite fields, a dependency of ark-ec; no algorithm of its own"
+
+[[package]]
+name = "ark-serialize"
+version = "0.5.0"
+kind = "support"
+why = "arkworks canonical encoding of field and curve elements (CanonicalSerialize, used for the public key bytes)"
+
+[[package]]
+name = "ark-std"
+version = "0.5.0"
+kind = "support"
+why = "arkworks std / no_std shim with the rand re-export and UniformRand sampling helper for the ark crates"
+
+[[package]]
+name = "base64ct"
+version = "1.8.3"
+kind = "support"
+why = "constant-time Base64 for password-hash (PHC strings), pulled in by scrypt's default feature simple"
+
+[[package]]
+name = "block-buffer"
+version = "0.10.4"
+kind = "support"
+why = "RustCrypto block buffering for SHA-2 and HMAC (digest core-api)"
+
+[[package]]
+name = "cipher"
+version = "0.4.4"
+kind = "trait"
+why = "RustCrypto cipher traits (KeyIvInit, StreamCipher, BlockEncrypt) used for AES-128-CTR and by salsa20"
+
+[[package]]
+name = "cpufeatures"
+version = "0.2.17"
+kind = "support"
+why = "run-time CPU feature detection for aes (AES-NI) and sha2 (SHA-NI)"
+
+[[package]]
+name = "crypto-common"
+version = "0.1.7"
+kind = "trait"
+why = "common RustCrypto traits (KeyInit, KeyIvInit sizes, OutputSizeUser)"
+
+[[package]]
+name = "ctr"
+version = "0.9.2"
+kind = "algorithm"
+why = "CTR mode (Ctr128BE) over AES-128 for the keystore secret"
+
+[[package]]
+name = "digest"
+version = "0.10.7"
+kind = "trait"
+why = "RustCrypto hash and MAC traits (Digest, Mac, core-api) for sha2, hmac, hkdf, pbkdf2"
+
+[[package]]
+name = "generic-array"
+version = "0.14.7"
+kind = "support"
+why = "fixed-size arrays for RustCrypto keys, IVs, blocks and digests (GenericArray::from_slice for the AES key and IV)"
+
+[[package]]
+name = "getrandom"
+version = "0.2.17"
+kind = "rng"
+why = "operating-system random source: seeds rand's ThreadRng (through rand_core OsRng) and fills uuid's v4 bytes"
+
+[[package]]
+name = "hashbrown"
+version = "0.15.5"
+kind = "support"
+why = "hash map of ark-ec and ark-poly; kind kept from kinds.txt"
+
+[[package]]
+name = "hkdf"
+version = "0.12.4"
+kind = "algorithm"
+why = "HKDF (extract and expand) with SHA-256 for BLS key generation and the EIP-2333 key tree"
+
+[[package]]
+name = "hmac"
+version = "0.12.1"
+kind = "algorithm"
+why = "HMAC, the PRF inside hkdf and pbkdf2 (and scrypt's PBKDF2)"
+
+[[package]]
+name = "inout"
+version = "0.1.4"
+kind = "support"
+why = "in-place / buffer-to-buffer buffer types under the cipher traits"
+
+[[package]]
+name = "password-hash"
+version = "0.5.0"
+kind = "trait"
+why = "password-hashing traits and PHC string format, pulled in by scrypt's default feature simple"
+
+[[package]]
+name = "pbkdf2"
+version = "0.12.2"
+kind = "algorithm"
+why = "PBKDF2 (pbkdf2_hmac) for the BIP-39 seed and the pbkdf2 keystore, and inside scrypt"
+
+[[package]]
+name = "ppv-lite86"
+version = "0.2.21"
+kind = "support"
+why = "SIMD helper of rand_chacha's ChaCha implementation"
+
+[[package]]
+name = "rand"
+version = "0.8.8"
+kind = "rng"
+why = "random generators (thread_rng, Rng::gen) for the keystore salt and IV and the mnemonic entropy"
+
+[[package]]
+name = "rand_chacha"
+version = "0.3.1"
+kind = "rng"
+why = "ChaCha12 generator behind rand's ThreadRng / StdRng"
+
+[[package]]
+name = "rand_core"
+version = "0.6.4"
+kind = "rng"
+why = "random generator traits and OsRng (rand, rand_chacha, password-hash)"
+
+[[package]]
+name = "salsa20"
+version = "0.10.2"
+kind = "algorithm"
+why = "Salsa20/8 core used by scrypt's block mixing"
+
+[[package]]
+name = "scrypt"
+version = "0.11.0"
+kind = "algorithm"
+why = "scrypt key derivation for the scrypt keystore"
+
+[[package]]
+name = "sha2"
+version = "0.10.9"
+kind = "algorithm"
+why = "SHA-256 and SHA-512: direct hashing and the hashes inside HKDF, PBKDF2 and scrypt"
+
+[[package]]
+name = "subtle"
+version = "2.6.1"
+kind = "support"
+why = "constant-time comparison (digest feature mac, password-hash)"
+
+[[package]]
+name = "typenum"
+version = "1.20.1"
+kind = "support"
+why = "type-level integers for generic-array sizes"
+
+[[package]]
+name = "zeroize"
+version = "1.9.2"
+kind = "support"
+why = "zeroing of secret memory, used by ark-ff and ark-ec for field and curve elements"
+
+# ---------------------------------------------------------------- Layer 2
+
+[[site]]
+file = "src/lib.rs"
+line = 56
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of the Sha256 built at line 54 in private xmd_hash_function, called by pub key_gen (line 79) to rehash the salt; new (54) and update (55) are not sites"
+
+[[site]]
+file = "src/lib.rs"
+line = 82
+callee = "new"
+function = "keyderive"
+must = ["HKDF-SHA-256"]
+may = []
+note = "hkdf Hkdf::<Sha256>::new(salt, ikm), the HKDF-Extract step by its documentation (R1), in pub key_gen"
+
+[[site]]
+file = "src/lib.rs"
+line = 86
+callee = "expand"
+function = "keyderive"
+must = ["HKDF-SHA-256"]
+may = []
+note = "hkdf Hkdf::expand on the Hkdf<Sha256> of line 82 in pub key_gen; the output length is computed at run time from the parsed curve order (always 48), no literal fixes it, so no params"
+
+[[site]]
+file = "src/lib.rs"
+line = 114
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of the Sha256 built at line 112 in private hash_to_curve, called by pub sign (147) and pub verify (165) to hash the message before try-and-increment"
+
+[[site]]
+file = "src/utils.rs"
+line = 19
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of the Sha256 built at line 16 in pub utils::sha256; also reached from mnemonics::tree::parent_sk_to_lamport_pk (tree.rs:41, 44)"
+
+[[site]]
+file = "src/utils.rs"
+line = 49
+callee = "scrypt"
+function = "keyderive"
+must = ["scrypt"]
+may = []
+note = "scrypt::scrypt in pub utils::scrypt_key, also reached from Keystore::kdf (function 'scrypt') under pub Keystore::encrypt / decrypt; costs and length are caller arguments or JSON values, so no params; Params::new (45) is not a site"
+
+[[site]]
+file = "src/utils.rs"
+line = 97
+callee = "pbkdf2_hmac"
+function = "keyderive"
+must = ["PBKDF2-SHA-256"]
+may = []
+note = "pbkdf2::pbkdf2_hmac::<Sha256> in pub utils::pbkdf2 when prf contains 'sha256'; also reached from Keystore::kdf (function 'pbkdf2', prf 'hmac-sha256' as Pbkdf2Keystore::new sets it); rounds and length are caller arguments or JSON values, so no params"
+
+[[site]]
+file = "src/utils.rs"
+line = 99
+callee = "pbkdf2_hmac"
+function = "keyderive"
+must = ["PBKDF2-SHA-512"]
+may = []
+note = "pbkdf2::pbkdf2_hmac::<Sha512> in pub utils::pbkdf2 when prf contains 'sha512' and not 'sha256'; the prf string is the caller's (pub fn argument, or the pub / deserialised keystore params under Keystore::kdf), so the call is live; no params"
+
+[[site]]
+file = "src/keystores/base_keystore.rs"
+line = 198
+callee = "gen"
+function = "generate"
+must = ["ChaCha12-RNG"]
+may = []
+note = "rand 0.8 Rng::gen::<[u8; 32]> on rand::thread_rng() (ThreadRng, ChaCha12): the KDF salt in pub Keystore::encrypt when no salt is given"
+
+[[site]]
+file = "src/keystores/base_keystore.rs"
+line = 203
+callee = "gen"
+function = "generate"
+must = ["ChaCha12-RNG"]
+may = []
+note = "rand 0.8 Rng::gen::<[u8; 16]> on rand::thread_rng() (ThreadRng, ChaCha12): the AES IV in pub Keystore::encrypt when no IV is given"
+
+[[site]]
+file = "src/keystores/base_keystore.rs"
+line = 260
+callee = "apply_keystream"
+function = "encrypt"
+must = ["AES-128-CTR"]
+may = []
+note = "StreamCipher::apply_keystream on Ctr128BE::<Aes128> (constructed at line 258, not a site) encrypting the secret in pub Keystore::encrypt"
+
+[[site]]
+file = "src/keystores/base_keystore.rs"
+line = 268
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of the Sha256 built at line 264 over key[16..32] and the ciphertext: the EIP-2335 checksum in pub Keystore::encrypt"
+
+[[site]]
+file = "src/keystores/base_keystore.rs"
+line = 316
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of the Sha256 built at line 312: the checksum recomputed in pub Keystore::decrypt; the comparison at line 317 is the package's own string compare, not a site"
+
+[[site]]
+file = "src/keystores/base_keystore.rs"
+line = 340
+callee = "apply_keystream"
+function = "encrypt"
+must = ["AES-128-CTR"]
+may = []
+note = "StreamCipher::apply_keystream on Ctr128BE::<Aes128> (constructed at line 338) decrypting the stored secret in pub Keystore::decrypt; R8 labels the keystream call encrypt"
+
+[[site]]
+file = "src/mnemonics/mnemonic.rs"
+line = 26
+callee = "pbkdf2_hmac"
+function = "keyderive"
+must = ["PBKDF2-SHA-512"]
+may = []
+params = { iterations = "2048", length = "64" }
+note = "pbkdf2::pbkdf2_hmac::<Sha512> with the literal 2048 rounds into the [u8; 64] seed (line 25): the BIP-39 seed in pub Mnemonic::get_seed, also reached from path::mnemonic_and_path_to_key"
+
+[[site]]
+file = "src/mnemonics/mnemonic.rs"
+line = 145
+callee = "gen"
+function = "generate"
+must = ["ChaCha12-RNG"]
+may = []
+note = "rand 0.8 Rng::gen (u8) on the ThreadRng of line 144, in the closure of (0..32).map(..) consumed by collect (R12.3): the entropy of pub Mnemonic::get_mnemonic when none is given"
+
+[[site]]
+file = "src/mnemonics/mnemonic.rs"
+line = 177
+callee = "gen"
+function = "generate"
+must = ["ChaCha12-RNG"]
+may = []
+note = "rand 0.8 Rng::gen (u8) on the ThreadRng of line 176, in the closure of (0..32).map(..) consumed by collect (R12.3): the entropy of pub Mnemonic::get_mnemonic_without_word_path when none is given"
+
+[[site]]
+file = "src/mnemonics/mnemonic.rs"
+line = 214
+callee = "digest"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "one-shot Digest::digest of Sha256 over the entropy: the BIP-39 checksum in private Mnemonic::get_checksum, called by pub get_mnemonic (151), get_mnemonic_without_word_path (183) and reconstruct_mnemonic (279)"
+
+[[site]]
+file = "src/mnemonics/tree.rs"
+line = 14
+callee = "new"
+function = "keyderive"
+must = ["HKDF-SHA-256"]
+may = []
+note = "hkdf Hkdf::<Sha256>::new(salt, ikm), the HKDF-Extract step, in pub ikm_to_lamport_sk (EIP-2333), also reached from parent_sk_to_lamport_pk / derive_child_sk"
+
+[[site]]
+file = "src/mnemonics/tree.rs"
+line = 16
+callee = "expand"
+function = "keyderive"
+must = ["HKDF-SHA-256"]
+may = []
+params = { length = "8160" }
+note = "hkdf Hkdf::expand on the Hkdf<Sha256> of line 14 into the 8160-byte buffer of line 15 (255 Lamport chunks of 32 bytes) in pub ikm_to_lamport_sk"
+
+[[site]]
+file = "src/mnemonics/tree.rs"
+line = 59
+callee = "finalize"
+function = "digest"
+must = ["SHA-256"]
+may = []
+note = "Digest::finalize of the Sha256 built at line 57 rehashing the salt in pub hkdf_mod_r, also reached from derive_master_sk and derive_child_sk"
+
+[[site]]
+file = "src/mnemonics/tree.rs"
+line = 61
+callee = "new"
+function = "keyderive"
+must = ["HKDF-SHA-256"]
+may = []
+note = "hkdf Hkdf::<Sha256>::new(salt, ikm || 0x00), the HKDF-Extract step, in pub hkdf_mod_r"
+
+[[site]]
+file = "src/mnemonics/tree.rs"
+line = 63
+callee = "expand"
+function = "keyderive"
+must = ["HKDF-SHA-256"]
+may = []
+params = { length = "48" }
+note = "hkdf Hkdf::expand on the Hkdf<Sha256> of line 61 into vec![0u8; l] with the literal l = 48 (line 50) in pub hkdf_mod_r"

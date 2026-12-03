@@ -303,3 +303,52 @@ Argon2 costs taken from library defaults are not literals in the program and are
 - **R15.3 Mixed functions.** If a site's `must` mixes MAC algorithms (`tag`) with signature
   algorithms (`sign`), as `jsonwebtoken::encode` does with a run-time algorithm, the site's
   `function` is `sign`.
+
+## Second held-out set (rules added 27 November 2026, before any of its packages was labelled or run)
+
+### R16. Post-quantum schemes (extends R1, R8, R10)
+
+| function | calls that are sites |
+|---|---|
+| keygen | generating a new key pair from randomness for ML-KEM, ML-DSA, SLH-DSA or X-Wing: ml-kem `KemCore::generate` (R8), ml-dsa `KeyGen::key_gen`, slh-dsa `SigningKey::new`, x-wing `generate_key_pair`, pqcrypto `keypair`, fips203 / fips204 / fips205 `KeyGen::try_keygen` and the like |
+| encapsulate / decapsulate | ML-KEM and X-Wing encapsulation and decapsulation, whatever the crate: `Encapsulate::encapsulate`, `Decapsulate::decapsulate`, pqcrypto `encapsulate` / `decapsulate`, fips203 `Encaps::try_encaps` / `Decaps::try_decaps` |
+| sign / verify | ML-DSA and SLH-DSA signing and verification: `Signer::sign` (`try_sign`, `sign_with_rng`, `sign_deterministic`, ...), `Verifier::verify`, pqcrypto `sign` / `detached_sign` / `open` / `verify_detached_signature`, fips204 `Signer::try_sign` / `Verifier::verify` |
+
+- **R16.1 Not sites** (as R1.1 and R8.2). Decoding or re-encoding a key, ciphertext or signature
+  (`from_bytes`, `decode`, `encode`, `to_bytes`, `try_from`, `as_bytes`); building a key pair from a
+  seed or from stored bytes the program supplies (`from_seed`, `KeyGen::from_seed`,
+  `generate_deterministic` with caller bytes), as R1.1 lists `Ed25519KeyPair::from_seed_unchecked`;
+  getting the verifying or encapsulation key of a key pair.
+- **R16.2 Names.** `ML-KEM-512` / `ML-KEM-768` / `ML-KEM-1024`; `ML-DSA-44` / `ML-DSA-65` /
+  `ML-DSA-87`; `SLH-DSA-SHA2-128s` and the other registry forms
+  `SLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f)`; the pre-hash variants `HashML-DSA-..` and
+  `HashSLH-DSA-..` where the call is the pre-hash one. `X-Wing` for the X-Wing hybrid KEM (the
+  registry has no name for it). A hybrid the package composes itself from two library calls is
+  two sites, one for each call, each with its own name (R2: the outermost scheme *a call*
+  performs).
+- **R16.3 Generic code.** A call written with a type parameter (`P::key_gen(rng)`, `sign::<P>(..)`)
+  is one site; its `must` holds every parameter set the package's reachable code instantiates it
+  with (R4.7), by R14 for a library: every instantiation an entry point of the public API can
+  make. Where the public API is itself generic over the parameter set and the package fixes none,
+  `must` holds every parameter set the trait bound admits among those the dependency implements.
+
+### L1. Layer 1 packages
+
+One `[[package]]` per package of the build that has to do with cryptography, among the normal
+(non-dev, non-build) dependencies of the package, direct and transitive, for the host target and
+the default features: `cargo tree -e normal --target x86_64-unknown-linux-gnu` in the package
+directory (its `Cargo.lock` is there and must not be changed), leaving out packages reached only
+through a procedural macro. `name`, `version` as locked, `kind`, `why` (one line).
+
+| kind | what |
+|---|---|
+| algorithm | implements a cryptographic algorithm (cipher, hash, MAC, KDF, signature, KEM, key agreement, curve arithmetic) |
+| trait | defines the interfaces algorithms implement (aead, cipher, digest, signature, kem, elliptic-curve, password-hash, universal-hash, crypto-common, ff, group, ed25519) |
+| protocol | a protocol or format built on cryptography (TLS, JOSE/JWT, HPKE, SSH, age, TOTP) |
+| pki | certificates and trust (rustls-webpki, rustls-pki-types, rustls-native-certs) |
+| rng | random generators and the operating system's source (rand, rand_core, rand_chacha, getrandom) |
+| binding | a binding to a native crypto library (aws-lc-sys) |
+| support | helpers of the above with no algorithm of their own (subtle, zeroize, cpufeatures, generic-array, typenum, block-buffer, inout, const-oid, der, spki, pkcs8, sec1, base64ct, opaque-debug, crypto-bigint, hybrid-array, ...) |
+
+The kinds earlier label sets gave are in `kinds.txt`; a package listed there keeps its kind. The
+package under analysis itself is not listed.

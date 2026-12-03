@@ -1,0 +1,300 @@
+# Ground truth for reallyme-crypto-x-wing-0.4.6 (second held-out set): Layer 1 crypto packages with their kinds and
+# Layer 2 operation sites in the package's own source, written from source by two independent
+# labellers (agents, blind to each other and to any tool output), by docs/suite/RULES.md with its
+# section for this set (R16, L1), and compared before any tool run (27 November 2026). The
+# labellers agreed on every package and its kind and on every site (callee, function, must, may,
+# params): no adjudication was needed. This file is labeller a's, as written.
+
+# Ground-truth labels: reallyme-crypto-x-wing 0.4.6
+# (/var/tmp/rcbom-nosnap/heldout2-src/reallyme-crypto-x-wing-0.4.6), labeller a, written from source
+# only, blind to the other labeller and to any tool output (27 November 2026).
+#
+# What it is. The X-Wing hybrid KEM (draft-connolly-cfrg-xwing-kem) over X25519 and ML-KEM-768,
+# composed by the package itself from library calls: the 32-byte private seed is expanded with
+# SHAKE256 to 96 bytes (64-byte ML-KEM seed + 32-byte X25519 secret), the ML-KEM-768 part comes from
+# ml-kem 0.3.4, the X25519 part from x25519-dalek 3.0.0, and the shared secret is
+# SHA3-256(ss_M || ss_X || ct_X || pk_X || label). SHAKE256 and SHA3-256 are reached through the
+# sibling wrapper crates reallyme-crypto-sha3 (shake256_expand) and reallyme-crypto-sha3-256 (digest).
+#
+# Target and entry points. Library-only package (lib name crypto_x_wing, src/lib.rs, no binary),
+# analysed as its public API (R14), host x86_64-unknown-linux-gnu, release profile. All modules are
+# private; the entry points are the five re-exported functions generate_x_wing_768_keypair,
+# generate_x_wing_768_keypair_derand (src/generate.rs), x_wing_768_encapsulate,
+# x_wing_768_encapsulate_derand (src/encapsulate.rs) and x_wing_768_decapsulate (src/decapsulate.rs),
+# plus five length constants.
+#
+# Features. `default` is empty. The two other features, `native` and `wasm`, only forward to the
+# features of the same name of reallyme-crypto-sha3 and reallyme-crypto-sha3-256; the package's own
+# source has no #[cfg] attribute at all (no feature gate, no cfg(test) module, no tests/, benches/ or
+# examples/ directory), so every line of src/ is compiled with the default features and no site is
+# dead because of a feature. Every private function is reached from an entry point (the three fn
+# pointers ml_kem_public_key_fn, ml_kem_encapsulate_fn and ml_kem_decapsulate_fn each have a single
+# target, passed by the entry points), so there is no dead site at all: 7 live sites, 0 dead.
+#
+# Cases I was unsure about and what I decided.
+#  1. Calls through fn pointers (src/generate.rs:35 ml_kem_public_key_fn, src/encapsulate.rs:91
+#     ml_kem_encapsulate_fn, src/decapsulate.rs:60 ml_kem_decapsulate_fn). R12.2 makes a pointer call
+#     a site when its target is a site kind; here the targets are the package's own functions
+#     (ml_kem_768_public_key, ml_kem_encapsulate_derand, ml_kem_768_decapsulate), not library
+#     operations. Decided: the pointer calls are not sites; the sites are the library calls written
+#     inside the targets (encapsulate.rs:57, decapsulate.rs:45), which would otherwise be counted twice.
+#  2. ml-kem DecapsulationKey::from_seed (src/expand.rs:52, src/decapsulate.rs:42). It runs ML-KEM
+#     key generation from a 64-byte seed. On the generate_x_wing_768_keypair path that seed descends
+#     from a fresh OS-RNG draw (through SHAKE256), so it is "a new key pair from randomness" in effect.
+#     Decided: not a site, R16.1 names from_seed as building a key pair from bytes the program
+#     supplies (the same call rebuilds the key from the stored seed on the derand and decapsulation
+#     paths). Consequence: the package has no keygen site; its key generation shows as the RNG draw
+#     (random.rs:10) and the SHAKE256 expansion (expand.rs:27).
+#  3. x25519-dalek StaticSecret::from(bytes) (expand.rs:34, encapsulate.rs:81, decapsulate.rs:61) and
+#     PublicKey::from(&secret) (expand.rs:35, encapsulate.rs:82). Decided: not sites, a constructor
+#     from bytes the program supplies (R1.1) and public-key derivation (R8.2), also on the randomized
+#     encapsulation path where the ephemeral secret bytes come from the OS-RNG draw.
+#  4. ml-kem EncapsulationKey::encapsulate_deterministic (encapsulate.rs:57): encapsulation with
+#     caller-supplied randomness (hazmat). Decided: an encapsulate site, ML-KEM-768 (R16: ML-KEM
+#     encapsulation "whatever the crate"); R16.1's deterministic non-sites are about building key
+#     pairs, not about encapsulating.
+#  5. crypto_sha3::shake256_expand (expand.rs:27): digest or keyderive? Its documented purpose is
+#     "Expand input with SHAKE256 into the caller-provided output buffer", an XOF, that is hashing.
+#     Decided: function digest, name SHAKE256 (registry pattern SHAKE(128|256), primitive xof). No
+#     params: R5/R11 define `length` for PBKDF2, HKDF-Expand, scrypt, bcrypt-pbkdf and Argon2 only
+#     (the output here is the 96-byte constant X_WING_EXPANDED_SECRET_LEN).
+#  6. The two hashing calls go to wrapper crates of the same workspace, not to sha3 / shake
+#     directly. Decided: the calls written in the package (shake256_expand, digest) are the sites;
+#     the Digest / XOF calls inside the wrappers are library internals (R1.1).
+#  7. The name X-Wing. R16.2: a hybrid the package composes itself is one site per library call,
+#     each with its own name. Decided: no site carries X-Wing; the sites carry ML-KEM-768, x25519,
+#     SHA3-256 and SHAKE256.
+#  8. getrandom 0.4 SysRng (random.rs:9-10) is the operating system's generator ("the system's
+#     preferred random number source"). Decided: OS-RNG (R9.3), site at the try_fill_bytes line.
+#  9. Layer 1 kinds of packages kinds.txt does not list:
+#     - reallyme-crypto-sha3 and reallyme-crypto-sha3-256 are thin wrappers that expose SHAKE256 and
+#       SHA3-256 and delegate to shake / sha3. Decided: algorithm (their API is the algorithm; the
+#       precedent is aws-lc-rs, an algorithm although the code is in aws-lc-sys). Could be read as
+#       support.
+#     - reallyme-crypto-core ("no cryptographic implementations": algorithm identifiers, CryptoError,
+#       contract constants) and reallyme-crypto-proto (schema constants and error types of the crypto
+#       contract). Decided: listed, as support.
+#     - module-lattice (polynomial / NTT arithmetic shared by ml-kem and ml-dsa). Decided: algorithm,
+#       the lattice counterpart of "curve arithmetic" in the L1 table (as primeorder), not support.
+#     - shake: algorithm. sponge-cursor (absorb / squeeze position helper): support.
+#     - Procedural-macro crates of the build, zeroize_derive 1.5.0 and curve25519-dalek-derive 0.1.1,
+#       are left out with their dependencies (compile-time code generation; no earlier label set
+#       lists them, kinds.txt has neither). thiserror-impl likewise.
+#     - cfg-if, libc, num-traits and thiserror are not cryptography packages: left out.
+
+# ---------------------------------------------------------------- Layer 1
+
+[[package]]
+name = "cmov"
+version = "0.5.4"
+kind = "support"
+why = "constant-time conditional-move intrinsics under ctutils"
+
+[[package]]
+name = "const-oid"
+version = "0.10.3"
+kind = "support"
+why = "object identifiers of the hash algorithms (digest feature oid, enabled by sha3)"
+
+[[package]]
+name = "cpufeatures"
+version = "0.3.1"
+kind = "support"
+why = "run-time CPU feature detection choosing curve25519-dalek's backend on x86_64"
+
+[[package]]
+name = "crypto-common"
+version = "0.2.2"
+kind = "trait"
+why = "common RustCrypto traits (KeyInit, KeyExport, KeySizeUser, Generate) under kem and digest, features getrandom and rand_core"
+
+[[package]]
+name = "ctutils"
+version = "0.4.8"
+kind = "support"
+why = "constant-time selection and equality (CtEq, CtSelect) used by hybrid-array, module-lattice and ML-KEM's implicit rejection"
+
+[[package]]
+name = "curve25519-dalek"
+version = "5.0.0"
+kind = "algorithm"
+why = "Curve25519 group arithmetic (Montgomery ladder) under x25519-dalek"
+
+[[package]]
+name = "digest"
+version = "0.11.3"
+kind = "trait"
+why = "RustCrypto hash and XOF traits (Digest, ExtendableOutput, XofReader) implemented by sha3 and shake"
+
+[[package]]
+name = "getrandom"
+version = "0.4.3"
+kind = "rng"
+why = "the operating system's random source; SysRng (feature sys_rng) draws the X-Wing key seed and the encapsulation seed"
+
+[[package]]
+name = "hybrid-array"
+version = "0.4.15"
+kind = "support"
+why = "typenum-sized arrays holding ML-KEM keys, seeds and ciphertexts and hash outputs"
+
+[[package]]
+name = "keccak"
+version = "0.2.2"
+kind = "algorithm"
+why = "the Keccak-f[1600] permutation under sha3 and shake"
+
+[[package]]
+name = "kem"
+version = "0.3.0"
+kind = "trait"
+why = "KEM traits (Kem, Encapsulate, Decapsulate, Ciphertext, SharedKey) implemented by ml-kem; feature getrandom"
+
+[[package]]
+name = "ml-kem"
+version = "0.3.4"
+kind = "algorithm"
+why = "ML-KEM (FIPS 203); ML-KEM-768 key from seed, encapsulation and decapsulation for the post-quantum half of X-Wing"
+
+[[package]]
+name = "module-lattice"
+version = "0.2.4"
+kind = "algorithm"
+why = "module-lattice arithmetic (polynomials over the prime field, NTT vectors and matrices, coefficient packing) under ml-kem"
+
+[[package]]
+name = "rand_core"
+version = "0.10.1"
+kind = "rng"
+why = "random generator traits (TryRng, CryptoRng); SysRng's try_fill_bytes is TryRng's"
+
+[[package]]
+name = "reallyme-crypto-core"
+version = "0.4.6"
+kind = "support"
+why = "shared CryptoError, algorithm identifiers and contract constants (X-Wing lengths) of the ReallyMe crypto crates; no algorithm of its own"
+
+[[package]]
+name = "reallyme-crypto-proto"
+version = "0.4.6"
+kind = "support"
+why = "schema-generated contract constants and error types of the ReallyMe crypto contract (features contract-types, error-types); no algorithm of its own"
+
+[[package]]
+name = "reallyme-crypto-sha3"
+version = "0.4.6"
+kind = "algorithm"
+why = "SHA-3 wrapper over sha3 and shake; its shake256_expand (SHAKE256) expands the X-Wing private seed"
+
+[[package]]
+name = "reallyme-crypto-sha3-256"
+version = "0.4.6"
+kind = "algorithm"
+why = "SHA3-256 wrapper over sha3; its digest is the X-Wing combiner"
+
+[[package]]
+name = "sha3"
+version = "0.12.0"
+kind = "algorithm"
+why = "SHA-3 hashes: SHA3-256 for the X-Wing combiner, SHA3-256 / SHA3-512 inside ML-KEM (H, G)"
+
+[[package]]
+name = "shake"
+version = "0.1.0"
+kind = "algorithm"
+why = "SHAKE128 / SHAKE256 extendable-output functions: SHAKE256 for the seed expansion and inside ML-KEM (PRF, J), SHAKE128 for ML-KEM's matrix sampling"
+
+[[package]]
+name = "sponge-cursor"
+version = "0.1.0"
+kind = "support"
+why = "absorb / squeeze position cursor of the sponge under sha3 and shake"
+
+[[package]]
+name = "subtle"
+version = "2.6.1"
+kind = "support"
+why = "constant-time primitives used by curve25519-dalek"
+
+[[package]]
+name = "typenum"
+version = "1.20.1"
+kind = "support"
+why = "type-level integers for hybrid-array sizes"
+
+[[package]]
+name = "x25519-dalek"
+version = "3.0.0"
+kind = "algorithm"
+why = "X25519 Diffie-Hellman (StaticSecret, PublicKey, SharedSecret), the classical half of X-Wing"
+
+[[package]]
+name = "zeroize"
+version = "1.9.2"
+kind = "support"
+why = "zeroing of seeds, secrets and shared keys (Zeroizing, Zeroize)"
+
+# ---------------------------------------------------------------- Layer 2
+
+[[site]]
+file = "src/combine.rs"
+line = 37
+callee = "digest"
+function = "digest"
+must = ["SHA3-256"]
+may = []
+note = "crypto_sha3_256::digest, the one-shot SHA3-256 of the wrapper crate, over ss_M || ss_X || ct_X || pk_X || label in combine_shared_secret (the X-Wing combiner); reached from x_wing_768_encapsulate / _encapsulate_derand (encapsulate.rs:94) and x_wing_768_decapsulate (decapsulate.rs:66)"
+
+[[site]]
+file = "src/decapsulate.rs"
+line = 45
+callee = "decapsulate"
+function = "decapsulate"
+must = ["ML-KEM-768"]
+may = []
+note = "kem Decapsulate::decapsulate on ml_kem_768::DecapsulationKey (DecapsulationKey<MlKem768>) in ml_kem_768_decapsulate, the only target of the fn pointer called at line 60; reached from pub x_wing_768_decapsulate; from_seed (42) and Ciphertext::try_from (43) are not sites (R16.1)"
+
+[[site]]
+file = "src/decapsulate.rs"
+line = 63
+callee = "diffie_hellman"
+function = "keyderive"
+must = ["x25519"]
+may = []
+note = "x25519-dalek StaticSecret::diffie_hellman of the expanded X25519 secret with the ciphertext's X25519 share in decapsulate; key agreement is keyderive (R8.1); reached from pub x_wing_768_decapsulate; StaticSecret::from (61) and PublicKey::from (62) are constructors from bytes, not sites (R1.1, R8.2)"
+
+[[site]]
+file = "src/encapsulate.rs"
+line = 57
+callee = "encapsulate_deterministic"
+function = "encapsulate"
+must = ["ML-KEM-768"]
+may = []
+note = "ml-kem EncapsulationKey<MlKem768>::encapsulate_deterministic (ML-KEM encapsulation with the given 32 bytes of randomness) in ml_kem_encapsulate_derand, the only target of the fn pointer called at line 91; reached from pub x_wing_768_encapsulate and x_wing_768_encapsulate_derand; Key::try_from (47), EncapsulationKey::new (49) and B32::try_from (54) are decoding (R16.1)"
+
+[[site]]
+file = "src/encapsulate.rs"
+line = 84
+callee = "diffie_hellman"
+function = "keyderive"
+must = ["x25519"]
+may = []
+note = "x25519-dalek StaticSecret::diffie_hellman of the ephemeral X25519 secret (second half of the encapsulation seed) with the recipient's X25519 public key in encapsulate_derand; reached from pub x_wing_768_encapsulate and x_wing_768_encapsulate_derand; key agreement is keyderive (R8.1); StaticSecret::from (81), PublicKey::from (82, 83) and was_contributory (85) are not sites (R1.1, R8.2)"
+
+[[site]]
+file = "src/expand.rs"
+line = 27
+callee = "shake256_expand"
+function = "digest"
+must = ["SHAKE256"]
+may = []
+note = "crypto_sha3::shake256_expand, SHAKE256 of the 32-byte X-Wing private seed into 96 bytes (ML-KEM seed + X25519 secret) in expand_decapsulation_key; reached from pub generate_x_wing_768_keypair / _keypair_derand (generate.rs:34) and x_wing_768_decapsulate (decapsulate.rs:58); StaticSecret::from (34), PublicKey::from (35) and from_seed (52) are not sites (R8.2, R16.1)"
+
+[[site]]
+file = "src/random.rs"
+line = 10
+callee = "try_fill_bytes"
+function = "generate"
+must = ["OS-RNG"]
+may = []
+note = "rand_core TryRng::try_fill_bytes on getrandom 0.4 SysRng (the operating system's source) in fill_random; draws the 32-byte key seed for pub generate_x_wing_768_keypair (generate.rs:44) and the 64-byte encapsulation seed for pub x_wing_768_encapsulate (encapsulate.rs:115)"

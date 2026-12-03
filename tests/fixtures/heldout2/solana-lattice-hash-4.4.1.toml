@@ -1,0 +1,110 @@
+# Ground truth for solana-lattice-hash-4.4.1 (second held-out set): Layer 1 crypto packages with their kinds and
+# Layer 2 operation sites in the package's own source, written from source by two independent
+# labellers (agents, blind to each other and to any tool output), by docs/suite/RULES.md with its
+# section for this set (R16, L1), and compared before any tool run (27 November 2026). The
+# labellers agreed on every package and its kind and on every site (callee, function, must, may,
+# params): no adjudication was needed. This file is labeller a's, as written.
+
+# Ground-truth labels: solana-lattice-hash 4.4.1
+# (/var/tmp/rcbom-nosnap/heldout2-src/solana-lattice-hash-4.4.1), labeller a, written from source
+# only, blind to the other labeller and to any tool output (27 November 2026).
+#
+# What the package is: Agave's (Solana) lattice hash. LtHash is 1024 u16 elements filled with 2048
+# bytes of BLAKE3 XOF output (src/lt_hash.rs), mixed in and out by wrapping add / sub, with a
+# 32-byte BLAKE3 checksum of it. src/batch.rs adds a batching Accumulator, and src/batch/arch.rs a
+# BLAKE3 compression written by hand over core::arch AVX2 / AVX-512 intrinsics.
+#
+# Target kind and entry points: one library target (src/lib.rs), no binary; two benches. Analysed
+# as its public API (R14), default features, host x86_64-unknown-linux-gnu, release profile.
+#
+# Features: [features] declares only `agave-unstable-api = []` and no `default`, so the default
+# feature set is empty and `agave-unstable-api` is OFF. src/lib.rs:1 is the crate-level attribute
+# `#![cfg(feature = "agave-unstable-api")]`: with the feature off the whole crate is stripped,
+# `pub mod batch;` and `pub mod lt_hash;` included. The library built under default features has
+# no item at all, hence no public function and no entry point. Checked once by expanding the
+# library under default features (cargo rustc --lib -- -Zunpretty=expanded, target dir outside the
+# package): the output is the prelude import and nothing else. So the feature gates ALL the code
+# under src/: src/lt_hash.rs, src/batch.rs and src/batch/arch.rs.
+# Consequence: every site of the package is in #[cfg]-disabled code, a dead site (R1.5), listed
+# with must = [] and may = []. No site is live. Each note says what the site would be with the
+# feature on, for whoever adjudicates.
+# The dependencies are not optional (base64, blake3, bs58, bytemuck), so they are built all the
+# same and Layer 1 is not empty (L1 goes by `cargo tree -e normal`, not by what the code calls).
+# Other cfg: `#[cfg(target_arch = "x86_64")] mod arch;` (src/batch.rs:19-20) would be on for the
+# host. #[cfg(test)] modules (src/lt_hash.rs:104-407, src/batch.rs:414-652,
+# src/batch/arch.rs:563-668, with their rand draws) and benches/ are out of scope.
+#
+# Cases where I was unsure, and what I decided:
+# 1. The whole crate behind a feature that is off. I label by the stated configuration (default
+#    features): both sites dead, must = [] and may = []. With `--features agave-unstable-api` both
+#    would be live digest sites with must = ["BLAKE3"], may = [] (see the notes).
+# 2. Layer 1 of a crate whose own code is compiled out. blake3, constant_time_eq and cpufeatures
+#    are still packages of the build (unconditional normal dependencies), so they are listed.
+# 3. BLAKE3 XOF, two steps: `hasher.finalize_xof()` (src/lt_hash.rs:28) returns an OutputReader,
+#    and `reader.fill(buf)` (src/lt_hash.rs:30) writes the 2048 output bytes. I label ONE site, at
+#    `fill` (line 30), by R1.2 (the call that produces the output) and R1.3 (lazy two-step: ring
+#    `Prk::expand` -> `Okm::fill` is one site at `fill`). In blake3 1.8.7 `finalize_xof` only
+#    captures the root node (for an input of one chunk it runs no compression; for longer input it
+#    merges the subtree chaining values), and every output byte comes from the root compressions
+#    run by `OutputReader::fill`. The other reading would put the site at `finalize_xof`, line 28,
+#    as the `finalize` of the streaming API (its doc: "Finalize the hash state and return an
+#    OutputReader"). Not listed as a second site (R1.3: the first step is not a separate site).
+# 4. BLAKE3 written by hand. src/batch/arch.rs (compress_pre, round, g, compress_batch; reached
+#    through the fn pointer call `simd(batch, &mut self.acc)` at src/batch.rs:337, whose targets
+#    are the package's own `arch::mix_in_avx512` / `arch::mix_in_avx2`) computes the same BLAKE3
+#    XOF with core::arch intrinsics and calls no cryptographic library. I list NO site for it: R1
+#    sites are calls whose documented purpose is the operation, the rules' tables name library
+#    calls, the intrinsics (`_mm256_add_epi32`, ...) are not cryptographic operations, and R12.2
+#    makes a fn-pointer call a site only when its target is a site kind of R1 / R8. It is dead
+#    under default features in any case.
+# 5. Not sites (R1.1, R1.2, R8.2), also dead: `blake3::Hasher::new` (src/batch.rs:250),
+#    `Hasher::update` (src/lt_hash.rs:75, src/batch.rs:276, 281, 319, 344), `Hasher::reset`
+#    (src/batch.rs:318, 343); the package's own `LtHash::with` called at src/batch.rs:289 and 345
+#    (the site is inside `with`); `Base64Display::new` and `bs58::encode` (encodings).
+# 6. Layer 1, left out as not cryptographic: base64 0.23.1 (general base64 codec; not in
+#    kinds.txt, and the jwt example labels leave it out), bs58 0.5.1 (base58 codec; its sha2
+#    `check` feature is off), bytemuck 1.25.2, arrayvec 0.7.8, cfg-if 1.0.4. blake3's build
+#    dependency cc (with shlex, find-msvc-tools) is a build dependency, out of L1.
+# 7. Name: the registry pattern is `BLAKE3[-{outputLength}]`; the optional output length is left
+#    out (R2), so the name would be `BLAKE3` for both the 2048-byte XOF output and the 32-byte
+#    hash. It appears only in the notes, since no site is live.
+
+# ---------------------------------------------------------------- Layer 1
+
+[[package]]
+name = "blake3"
+version = "1.8.7"
+kind = "algorithm"
+why = "BLAKE3 hash and extendable output (default feature std); the hash the lattice hash and its checksum are built on"
+
+[[package]]
+name = "constant_time_eq"
+version = "0.4.2"
+kind = "support"
+why = "constant-time byte comparison; blake3 uses it for the equality of Hash values"
+
+[[package]]
+name = "cpufeatures"
+version = "0.3.0"
+kind = "support"
+why = "run-time CPU feature detection (AVX-512, AVX2, SSE4.1, SSE2) by which blake3 picks its SIMD backend on x86_64"
+
+# ---------------------------------------------------------------- Layer 2
+
+[[site]]
+file = "src/lt_hash.rs"
+line = 30
+callee = "fill"
+function = "digest"
+must = []
+may = []
+note = "blake3 OutputReader::fill writing 2048 bytes of BLAKE3 XOF output into the new LtHash, in pub LtHash::with; the reader comes from Hasher::finalize_xof at line 28 (one site for the two steps, R1.3); dead: the whole crate is behind #![cfg(feature = \"agave-unstable-api\")] (src/lib.rs:1), off by default (R1.5); with the feature on: must = [\"BLAKE3\"], reached from LtHash::with and from Accumulator::commit_message / flush (src/batch.rs:289, 345)"
+
+[[site]]
+file = "src/lt_hash.rs"
+line = 54
+callee = "hash"
+function = "digest"
+must = []
+may = []
+note = "one-shot blake3::hash of the 2048 LtHash bytes giving the 32-byte Checksum, in pub LtHash::checksum; dead: the whole crate is behind #![cfg(feature = \"agave-unstable-api\")] (src/lib.rs:1), off by default (R1.5); with the feature on: must = [\"BLAKE3\"]"
