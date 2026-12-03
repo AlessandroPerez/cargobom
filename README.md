@@ -184,7 +184,7 @@ it, so all four sets are development sets now. Before it (the build of 26 Octobe
 row was 38 correct, 4 less-specific, 40 honest-unknown, 4 miss, the review row 28, 1, 3, 1, and
 the suite had 3 less-specific sites; no algorithm was reported wrongly then or now. Since
 then the tool was run on 730 crates.io packages it had never been run on, in twenty batches
-(Unseen packages, below): what those runs found is fixed in this build, but for one finding
+(Unseen packages, below): what those runs found is fixed in this build, one finding in part
 (two versions of one crate in a build: Limitations), and changed
 three labelled sites' verdicts, all to correct: rustic_core's private `apply_with_rng`, an
 honest unknown, and jwt's `Hmac<D>` signing and verification, less specific (`HMAC`).
@@ -197,9 +197,9 @@ honest unknown, and jwt's `Hmac<D>` signing and verification, less specific (`HM
 | held-out 2, as first run | openmls_basic_credential, equs-one-core-crypto, reallyme-crypto-x-wing, gencrypt (four post-quantum adopters), solana-lattice-hash, rust-bls-bn254, fuel-relayer; on the build of 26 November, before any change for them | Layer 1: 175/196 crypto packages found, 175 of the 181 reported are; Layer 2: 98 live sites: 81 correct, 0 less-specific, 11 honest-unknown, 5 miss, 1 wrong (a name more specific than its label); 8 dead sites, nothing reported there |
 | review | rbw 1.15.0, biscuit-auth 6.0.0 (the reviewer's labels) | Layer 1: 67/68 found, none reported that is not (the one not found, quinn-proto, is in rbw's lockfile but not in its build); Layer 2: 33 sites: 29 correct, 1 less-specific, 3 honest-unknown, 0 miss, 0 wrong |
 | rusi fixtures | three labelled cdxgen fixtures, against rusi 4.1.1 | cargo-cbom: 14/14 core sites found, 19/19 reported correct, 14/14 fully named, key provenance 10/10; rusi: 12/14, 12/15, 7/14, 0/10 |
-| evidence | every cited position, `verify --self-test` | fixtures (399 outputs, the suite's included): 22,798 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 212,027 positions and spans of the compiler's record shifted by a line or a column rejected |
-| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 12,614 calls (4,335 cited, 19 cited by the check by name, 29 cited by the check as unknown, 8,231 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
-| walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 387 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
+| evidence | every cited position, `verify --self-test` | fixtures (401 outputs, the suite's included): 22,829 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 212,251 positions and spans of the compiler's record shifted by a line or a column rejected |
+| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 12,632 calls (4,344 cited, 19 cited by the check by name, 29 cited by the check as unknown, 8,240 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
+| walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 389 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
 | cost | one cold run per project on 4 cores: compilation, analysis, walk check | 4 s (totp-rs) to 206 s (dufs) for the corpus and held-out projects, 347 s for rbw; peak memory of the process tree 0.3 to 3.5 GB (4.8 GB for rbw), measured on the build of 26 October; reruns reproduce each CBOM exactly |
 
 Where it is not exact, the CBOM says so instead of guessing:
@@ -307,8 +307,9 @@ The nineteenth batch did, all thirty-one of its packages that build (26 November
 twentieth, all twenty, of packages that depend on a post-quantum one (3 December), after
 eighteen that did not (0 of 15, 15 of 30, 14 of 19, 17 of 22, 24 of 32, 27 of 34, 27 of 35, 30
 of 33, 27 of 32, 32 of 36, 31 of 35, 39 of 41, 34 of 35, 35 of 37, 29 of 32, 35 of 36, 30 of
-35, 34 of 35). Each finding is fixed in this build and has a fixture, but for one (two versions
-of one crate in a build: Limitations), and the packages are development material from then on
+35, 34 of 35). Each finding is fixed in this build and has a fixture, one of them in part (two
+versions of one crate in a build: Limitations), and the packages are development material from
+then on
 (`in-too-deep.md` 8 says what such a run can and cannot show).
 - *Fifteen, 10 November:* rsign2 0.6.7, cocoon 0.5.0, magic-crypt 6.0.0, djangohashers 1.8.4,
   nkeys 0.4.5, cookie 0.18.2 (`secure`), htpasswd-verify 0.3.0, passwords 3.1.19, sha256 1.6.0,
@@ -1397,16 +1398,27 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
   called down a chain on results of calls of the same name is verified within that range.
   Three fixture positions it cannot confirm are listed in `verify-known` files, each checked
   by hand.
-- *Two versions of one crate.* Values are followed across functions by their paths, and a path
-  names a crate by its name: where a build holds two versions of a crate (apple-codesign 0.29.0
-  holds rustls-webpki 0.101.7 and 0.102.8, both `webpki`; raddy-http 0.8.0 holds rcgen 0.13.2
-  and 0.14.10; pq-objectstore 0.2.0 holds two of rustls and two of rustls-webpki), what one
-  version's functions pass and return is attributed to the other's too. The members found are
-  then too many, never too few, and a witness function can be named in the wrong version: the
-  verifier rejects those positions (9 in raddy-http, 1 in pq-objectstore), and where it looks
-  for a function only one version declares in the text of the other, it finds none and counts
-  the fact as not shown (22 in apple-codesign, 4 in raddy-http, 25 in pq-objectstore). The
-  driver records which crates each unit is compiled against; the analysis does not use it yet.
+- *Two versions of one crate.* Values are followed across functions by their paths, and the
+  compiler prints two crates of one name alike: two versions of a package in one build
+  (apple-codesign 0.29.0 holds rustls-webpki 0.101.7 and 0.102.8, both `webpki`; raddy-http
+  0.8.0 holds rcgen 0.13.2 and 0.14.10), or two packages that name their library alike. The
+  driver writes each crate of such a name with its identity, so that one's functions are not
+  the other's, and an occurrence whose text names such a crate says which package it is of in a
+  tag (`[crate rcgen: rcgen 0.14.10]`; `in-too-deep.md` 5.7). In three cases the name is one
+  crate still, and what one version's functions pass and return is attributed to the other's
+  too; the members found are then too many, never too few:
+  - a crate the knowledge base may name keeps its name, its entries being matched by it:
+    pq-objectstore 0.2.0 holds rustls 0.21.12 and 0.23.45, and a position in the first's key
+    schedule is named with an AES-256 of the second's provider, which the verifier rejects;
+  - a path that names two crates of the name at once cannot be given one identity
+    (`http::HeaderValue::from_maybe_shared::<http::HeaderValue>` in apple-codesign: a function
+    of one version of http made for a type of the other), and the name is then read as one
+    crate in the whole build;
+  - so is a name the facts hold without its identity for any other reason: what the driver
+    wrote is read back for it.
+  Before this (3 December) the three packages named here had ten positions rejected and
+  fifty-one facts not shown for it (Unseen packages); they have one rejected, the rustls one,
+  and none not shown.
 - *What the walk check rests on.* The linker keeps what code that runs refers to, a section at
   a time. Each function has a section of its own as the compiler emits it, and the check then
   shows every function the walk missed. Where the source names the section of several functions
