@@ -139,8 +139,8 @@ pub fn bare_strings(
 pub const CLOSURE_INPUT: &str = "<input>";
 
 /// What follows a crate's name where a build holds two packages whose libraries have that
-/// name (rustls-webpki 0.101 and 0.103, both `webpki`): the crate's stable id, sixteen
-/// hexadecimal digits, after this mark.
+/// name (rustls-webpki 0.101 and 0.103, both `webpki`): the identity of the crate's package
+/// (`identity`), sixteen hexadecimal digits, after this mark.
 ///
 /// Functions are followed across crates by their paths, and a path starts with its crate's
 /// name: with two crates of one name, what one's functions pass and return was the other's
@@ -152,13 +152,41 @@ pub const CLOSURE_INPUT: &str = "<input>";
 /// entries are matched by.
 pub const ALIAS_MARK: &str = "__rcbomv";
 
-/// The environment variable naming, to the driver, the crate names two packages of the build
-/// share, separated by commas.
+/// The environment variable naming, to the driver, the crates whose name two packages of the
+/// build share: a line for each such package, `name<TAB>identity<TAB>directory` (the crate's
+/// name, `identity` of the package, the directory of its `Cargo.toml`). The driver finds the
+/// package of a crate it sees by the directory its root file is in.
 pub const DUP_CRATES_ENV: &str = "RCBOM_DUP_CRATES";
 
-/// The name of the crate `name` with the stable id `stable_id`, among several of that name.
-pub fn alias(name: &str, stable_id: &str) -> String {
-    format!("{name}{ALIAS_MARK}{stable_id}")
+/// The identity of a package among those whose crates share a name: sixteen hexadecimal
+/// digits made of its name and version. A package's, not a compilation's: cargo compiles one
+/// package twice where a build script or a procedural macro uses it too, and the two are one
+/// crate to the analysis as two compilations of any other crate are; and the same on every
+/// machine, so that no order the analysis sorts names in depends on where it runs.
+pub fn identity(package: &str, version: &str) -> String {
+    // (FNV-1a, 64 bits)
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in package
+        .bytes()
+        .chain(std::iter::once(b' '))
+        .chain(version.bytes())
+    {
+        h ^= u64::from(b);
+        h = h.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    format!("{h:016x}")
+}
+
+/// The name of the crate `name` of the package with the identity `id` (`identity`), among
+/// several of that name.
+pub fn alias(name: &str, id: &str) -> String {
+    format!("{name}{ALIAS_MARK}{id}")
+}
+
+/// The identity a crate's name was written with (`alias`), if it was.
+pub fn identity_of(name: &str) -> Option<&str> {
+    let (_, id) = name.rsplit_once(ALIAS_MARK)?;
+    (id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit())).then_some(id)
 }
 
 /// A text with every crate named as the source names it: the identities `alias` adds, taken
@@ -224,7 +252,7 @@ pub fn real_of<'a>(s: &'a str, names: &[String]) -> std::borrow::Cow<'a, str> {
 }
 
 /// Bumped whenever the shape below changes; the analysis refuses mismatched facts.
-pub const FACTS_VERSION: u32 = 55;
+pub const FACTS_VERSION: u32 = 56;
 
 /// How the links name a static's initializer as the owner of what it stores and calls
 /// (`FieldStore::func`, `LocalCall::caller`): `static <path> <id>`, so that a value stored there
@@ -2001,6 +2029,21 @@ mod alias_tests {
             format!("{a}::f(rcgen::G)")
         );
         assert_eq!(real_of(&both, &["gen".into()]), both);
+    }
+
+    #[test]
+    fn an_identity_is_a_package_versions() {
+        // the same for the same package and version, whatever compiled it; another for another
+        let v1 = identity("rustls-webpki", "0.101.7");
+        assert_eq!(v1, identity("rustls-webpki", "0.101.7"));
+        assert_ne!(v1, identity("rustls-webpki", "0.103.1"));
+        assert_ne!(identity("ab", "c"), identity("a", "bc"));
+        assert_eq!(v1.len(), 16);
+        assert_eq!(identity_of(&alias("webpki", &v1)), Some(v1.as_str()));
+        assert_eq!(identity_of("webpki"), None);
+        assert_eq!(identity_of("x__rcbomv_y"), None);
+        // (and what `real` takes out)
+        assert_eq!(real(&format!("{}::f", alias("webpki", &v1))), "webpki::f");
     }
 
     #[test]

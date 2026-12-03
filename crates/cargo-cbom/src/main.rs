@@ -446,7 +446,9 @@ fn run_driver(
     // (`rcbom_facts::alias`), so that their functions are not one function to what joins by
     // path. Not a crate the knowledge base may name, by its library or its package: its
     // entries are compared with the names the facts write, and two versions of one of those
-    // are one crate still.
+    // are one crate still. A line for each package of such a name: the name, the package's
+    // identity (of its name and version: two compilations of one are one crate), and its
+    // directory, by which the driver knows the package of a crate it sees.
     let dup_crates = {
         let mut by_name: std::collections::BTreeMap<&str, Vec<&rcbom_manifest::Pkg>> =
             Default::default();
@@ -464,9 +466,17 @@ fn run_driver(
                         .iter()
                         .all(|p| p.role.is_none() && !kb.names_crate(&p.name))
             })
-            .map(|(n, _)| n)
+            .flat_map(|(n, ps)| {
+                ps.into_iter().map(move |p| {
+                    format!(
+                        "{n}\t{}\t{}",
+                        rcbom_facts::identity(&p.name, &p.version.to_string()),
+                        p.manifest_dir.display()
+                    )
+                })
+            })
             .collect::<Vec<_>>()
-            .join(",")
+            .join("\n")
     };
 
     // The standard library built from source with every body's MIR (`RCBOM_BUILD_STD`), as

@@ -1304,12 +1304,11 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
     let coverage = coverage::check(&ctx, man, facts, &mut assets, &protocols, &mut usage);
     let crate_versions = facts
         .iter()
-        .filter(|f| f.krate.name.contains(rcbom_facts::ALIAS_MARK))
-        .map(|f| {
-            (
-                f.krate.stable_id.clone(),
+        .filter_map(|f| {
+            Some((
+                rcbom_facts::identity_of(&f.krate.name)?.to_string(),
                 (f.krate.package.clone(), f.krate.version.clone()),
-            )
+            ))
         })
         .collect();
     Analysis {

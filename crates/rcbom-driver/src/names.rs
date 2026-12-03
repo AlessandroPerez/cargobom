@@ -48,18 +48,51 @@ thread_local! {
     static UNALIASED: std::cell::RefCell<std::collections::BTreeSet<String>> =
         const { std::cell::RefCell::new(std::collections::BTreeSet::new()) };
 }
+/// The identity of the package a crate is of, among `packages` (each its directory and its
+/// identity): the one whose directory the crate's root file `root` is in, the innermost; or,
+/// the root being a remapped name (`--remap-path-prefix`), the one whose directory's own name
+/// is a part of it. None where no package, or packages of two identities, are found so.
+fn package_identity<'p>(
+    root: &std::path::Path,
+    packages: &'p [(std::path::PathBuf, String)],
+) -> Option<&'p str> {
+    if let Some((_, id)) = packages
+        .iter()
+        .filter(|(d, _)| root.starts_with(d))
+        .max_by_key(|(d, _)| d.components().count())
+    {
+        return Some(id);
+    }
+    let mut by_name = packages.iter().filter(|(d, _)| {
+        d.file_name()
+            .is_some_and(|n| root.components().any(|c| c.as_os_str() == n))
+    });
+    let (_, id) = by_name.next()?;
+    by_name.all(|(_, other)| other == id).then_some(id.as_str())
+}
 fn with_dups<R>(tcx: TyCtxt<'_>, f: impl FnOnce(&[Dup]) -> R) -> R {
     DUPS.with(|d| {
         f(d.get_or_init(|| {
-            let names: Vec<String> = std::env::var(rcbom_facts::DUP_CRATES_ENV)
+            // (each name with its packages: the directory, the identity)
+            let mut packages: HashMap<String, Vec<(std::path::PathBuf, String)>> = HashMap::new();
+            for l in std::env::var(rcbom_facts::DUP_CRATES_ENV)
                 .unwrap_or_default()
-                .split(',')
-                .filter(|n| !n.is_empty())
-                .map(str::to_string)
-                .collect();
-            if names.is_empty() {
+                .lines()
+            {
+                let mut parts = l.split('\t');
+                if let (Some(name), Some(id), Some(dir)) =
+                    (parts.next(), parts.next(), parts.next())
+                {
+                    packages
+                        .entry(name.to_string())
+                        .or_default()
+                        .push((std::path::PathBuf::from(dir), id.to_string()));
+                }
+            }
+            if packages.is_empty() {
                 return Vec::new();
             }
+            let cwd = std::env::current_dir().unwrap_or_default();
             let mut out: Vec<Dup> = Vec::new();
             for &c in tcx
                 .crates(())
@@ -67,11 +100,26 @@ fn with_dups<R>(tcx: TyCtxt<'_>, f: impl FnOnce(&[Dup]) -> R) -> R {
                 .chain(std::iter::once(&rustc_span::def_id::LOCAL_CRATE))
             {
                 let name = tcx.crate_name(c).to_string();
-                if !names.contains(&name) {
+                let Some(of) = packages.get(&name) else {
                     continue;
-                }
-                let id = format!("{:016x}", tcx.stable_crate_id(c).as_u64());
-                let a = rcbom_facts::alias(&name, &id);
+                };
+                // the package the crate is of, by where its root file is (as `Cx::crate_root`):
+                // a compilation of that package, whichever. A crate whose package is not found
+                // is written by its name alone, which the reading back of the facts finds
+                // (`CrateInfo::unaliased`): the name is then one crate to the analysis
+                let root = match tcx
+                    .sess
+                    .source_map()
+                    .span_to_filename(tcx.def_span(c.as_def_id()))
+                {
+                    n @ rustc_span::FileName::Real(_) => {
+                        Some(cwd.join(n.prefer_local_unconditionally().to_string()))
+                    }
+                    _ => None,
+                };
+                let a = root
+                    .and_then(|r| package_identity(&r, of))
+                    .map_or_else(|| name.clone(), |id| rcbom_facts::alias(&name, id));
                 match out.iter_mut().find(|(n, _)| *n == name) {
                     Some((_, v)) => v.push((c, a)),
                     None => out.push((name, vec![(c, a)])),
@@ -397,14 +445,24 @@ fn identities(
                 .iter()
                 .filter(|(c, _)| local_named || *c != local)
                 .collect();
-            let alias = match of.as_slice() {
-                [one] => &one.1,
-                several => {
+            // (the one name they are all written with: one crate, or compilations of one
+            // package)
+            fn one<'a>(of: &[&'a (rustc_span::def_id::CrateNum, String)]) -> Option<&'a String> {
+                let first = &of.first()?.1;
+                of.iter().all(|(_, a)| a == first).then_some(first)
+            }
+            let alias = match one(&of) {
+                Some(a) => a,
+                None => {
                     let named = named.get_or_insert_with(seen);
-                    let of: Vec<_> = several.iter().filter(|(c, _)| named.contains(c)).collect();
-                    match of.as_slice() {
-                        [one] => &one.1,
-                        _ => {
+                    let of: Vec<_> = of
+                        .iter()
+                        .copied()
+                        .filter(|(c, _)| named.contains(c))
+                        .collect();
+                    match one(&of) {
+                        Some(a) => a,
+                        None => {
                             let first = UNALIASED.with(|u| u.borrow_mut().insert(name.clone()));
                             if first && std::env::var_os("RCBOM_DEBUG_BARE").is_some() {
                                 eprintln!(
