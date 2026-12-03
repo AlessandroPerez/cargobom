@@ -158,6 +158,7 @@ cargo xtask corpus-run <work> <out> tests/fixtures/corpus/*.toml     # the real 
                                                      # likewise
 cargo xtask corpus-score <out> tests/fixtures/corpus/*.toml          # six real projects
 cargo xtask corpus-score <out> tests/fixtures/heldout/*.toml         # seven held-out crates
+cargo xtask corpus-score <out> tests/fixtures/heldout2/*.toml        # the second held-out set
 cargo xtask corpus-score <out> tests/fixtures/review/*.toml          # the reviewer's two crates
 cargo xtask score tests/fixtures/rusi/<fixture>/labels.toml <cbom>   # any tool's CBOM
 cargo xtask rusi-to-cbom <rusi report>               # a rusi report as a CBOM, for `score`
@@ -193,6 +194,7 @@ honest unknown, and jwt's `Hmac<D>` signing and verification, less specific (`HM
 | ground-truth suite | 53 programs, 107 call sites | 107 correct, 0 wrong, 0 miss |
 | corpus | realapp, minisign, rcgen, jwt-cli, rage, xh | Layer 1: 106/106 crypto packages found, none reported that is not; Layer 2: 28 live sites: 18 correct, 10 honest-unknown, 0 miss, 0 wrong; 10 dead sites (features off), nothing reported there |
 | held-out | boringtun, dufs, totp-rs, gcp_auth, rustic_core, ssh-key, jwt | Layer 1: 112/112 found, none reported that is not; Layer 2: 86 live sites: 72 correct, 0 less-specific, 13 honest-unknown, 1 miss, 0 wrong; 10 dead sites, nothing reported there |
+| held-out 2, as first run | openmls_basic_credential, equs-one-core-crypto, reallyme-crypto-x-wing, gencrypt (four post-quantum adopters), solana-lattice-hash, rust-bls-bn254, fuel-relayer; on the build of 26 November, before any change for them | Layer 1: 175/196 crypto packages found, 175 of the 181 reported are; Layer 2: 98 live sites: 81 correct, 0 less-specific, 11 honest-unknown, 5 miss, 1 wrong (a name more specific than its label); 8 dead sites, nothing reported there |
 | review | rbw 1.15.0, biscuit-auth 6.0.0 (the reviewer's labels) | Layer 1: 67/68 found, none reported that is not (the one not found, quinn-proto, is in rbw's lockfile but not in its build); Layer 2: 33 sites: 29 correct, 1 less-specific, 3 honest-unknown, 0 miss, 0 wrong |
 | rusi fixtures | three labelled cdxgen fixtures, against rusi 4.1.1 | cargo-cbom: 14/14 core sites found, 19/19 reported correct, 14/14 fully named, key provenance 10/10; rusi: 12/14, 12/15, 7/14, 0/10 |
 | evidence | every cited position, `verify --self-test` | fixtures (399 outputs, the suite's included): 22,798 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 212,027 positions and spans of the compiler's record shifted by a line or a column rejected |
@@ -226,6 +228,76 @@ Where it is not exact, the CBOM says so instead of guessing:
   The boundary check cites two calls itself as unknown: ssh-key's `Signer::try_sign` on the
   type parameter of its generic `SshSig::sign` (a signature), and rbw's `parse` of an ssh-key
   public key, which the standard library runs; and four by name, the `Uuid::new_v4` draws.
+
+**A second held-out set, as first run.** The four sets above have all been used to fix code, so
+what they say of code the tool has not seen is inferred. On 27 November a fifth was drawn by a
+rule fixed before any run. Of the thirty-five packages that newly depend on a post-quantum
+package and had never been run: the first four by downloads that have a released version, build
+with the pinned toolchain alone, hold at most 4,000 lines under `src/` and are not themselves
+described by the knowledge base (openmls_basic_credential 0.6.0, equs-one-core-crypto 0.2.0,
+reallyme-crypto-x-wing 0.4.6, gencrypt 0.11.1). Of the packages that depend on a classical
+crypto package alone and had never been run: those at ranks 100, 300 and 500, or the next rank
+where one fails the same rule (solana-lattice-hash 4.4.1, rust-bls-bn254 0.2.1, fuel-relayer
+0.15.3). Two agents labelled each from source, blind to each other and to any tool output, by
+the rules with a section written for the set before it was labelled (`docs/suite/RULES.md`:
+R16, post-quantum sites; L1, the kinds of Layer 1 packages). They agreed on every site of the
+seven and on every package but four entries of fuel-relayer, which a third agent, as blind,
+decided by the rules. The labels are agents' work: no person labelled these packages. Each
+package's labels were committed and pushed before its run (303c088, 4050a21), and the run is of
+the build pushed on 26 November (6cff8ed), unchanged; `results/heldout2/` holds its CBOMs and
+its score.
+
+Layer 2, 106 sites. Eight are dead, and nothing is reported there: six of
+openmls_basic_credential behind its post-quantum feature, off by default, and both of solana-
+lattice-hash, whose whole library is behind a feature that is off. Of the 98 live: 81 correct,
+11 honest-unknown, 5 misses, 1 wrong.
+
+- *Post-quantum sites.* The eight that are live are correct: ML-DSA-65 in equs-one-core-crypto,
+  ML-KEM-1024 in gencrypt, ML-KEM-768 in reallyme-crypto-x-wing. That is few: most of what
+  post-quantum adopters of this size call is classical, and the set says little of post-quantum
+  code itself.
+- *The five misses* are calls the labels place in the package's source into a library that
+  wraps a crypto library: cocoon's `wrap` and `unwrap` and concat-kdf's
+  `derive_key_into::<Sha256>` in equs-one-core-crypto, and reallyme-crypto-x-wing's calls into
+  two sibling packages of its workspace (`crypto_sha3_256::digest`, `shake256_expand`). The
+  CBOM holds each operation, cited inside the wrapper, where the crypto library is called:
+  ChaCha20-Poly1305 and AES-256-GCM in cocoon's `MiniCocoon::encrypt`, which chooses between
+  them at run time; SHA-256 in concat-kdf's function, instantiated by the call; SHA3-256 in the
+  sibling's `digest`; an unknown of the shake package in `shake256_expand`. It cites nothing at
+  the package's own call: cocoon's manifest reads as a parser's and the tool takes it for a
+  support package, the siblings' manifests say nothing of cryptography, and concat-kdf's
+  generic function is entered, the hash it is given cited at the call as an instantiation. No
+  operation is left out of the CBOM; where the package calls it is.
+- *The wrong one* is a name. gencrypt's `hash_password_into` on `Argon2::default()` is reported
+  as `Argon2id-19456-2-1`, the registry's name with the costs the library's default sets, where
+  the label, by R11, is `Argon2id`.
+- *The eleven unknowns* are operations of packages the knowledge base does not model, each
+  reported so: pairing_crypto's BBS signatures (six), ed25519-compact's key generation,
+  signing, verification and X25519, and aes-kw's `unwrap`.
+
+Layer 1: 175 of the 196 labelled crypto packages are found, and 175 of the 181 the CBOMs give a
+crypto role are labelled so. The twenty-one not found have no entry in the knowledge base, and
+manifests that say nothing of cryptography, or say it in words the rule for such packages does
+not read: bindings (blst, secp256k1-sys, pqcrypto-internals), the pairing traits (two
+versions), webpki-roots (two versions), rand_xorshift, libraries that wrap or build on crypto
+packages (equs-one-core-standardized-types, openmls_traits, reallyme-crypto-sha3 and -sha3-256,
+fuel-crypto, fuel-merkle, coins-core, coins-bip32, coins-bip39), cocoon, whose categories are a
+parser's, and module-lattice (three versions), which the knowledge base lists as support and
+the labellers as an algorithm. The six reported that the labels do not hold as crypto: sponge-
+cursor (in two packages; its category is cryptography and the labellers did not list it),
+arkworks' ark-poly, ark-serialize and ark-std (category cryptography; labelled support) and
+rustls-pemfile (labelled support, one of the four entries decided).
+
+The evidence on the seven: 1,567 positions verified, none rejected and none with a fact not
+shown; all 12,753 shifted positions and spans rejected; no walk gap in gencrypt's binary; 1,389
+calls into crypto packages, none left out (395 cited, 1 cited by the check by name, 24 as
+unknown, 969 excused).
+
+What this first run says: on seven packages the tool had never seen, no site was given another
+algorithm than its label's (the one name that differs is more specific, and true), eleven in a
+hundred were honest unknowns of packages the knowledge base does not model, and five in a
+hundred were cited inside a wrapper library and not at the package's call. The set is
+development material from here on.
 
 **Unseen packages.** The tool is also run on crates.io packages it has never been run on, as
 published. They have no labels: what a run shows is whether it completes, whether the verifier
@@ -1347,7 +1419,7 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
 | `crates/rcbom-kb` | knowledge base loader and data (`data/`: the seed, and the Cryptography Registry, Apache-2.0) |
 | `crates/rcbom-analysis` | matching, values across functions, boundary models, provenance, the boundary check, CycloneDX assembly |
 | `xtask` | the project's tasks: checks, e2e, scorers, summaries |
-| `tests/fixtures/` | designed cases (`micro`, `libonly`, `threads`), the `realapp` corpus program, labelled `rusi` fixtures, `suite/` (the ground-truth suite), `regress/` (probes from every audit round), `corpus/` (labels for six real projects), `heldout/` (labels for seven crates.io crates chosen after development, frozen before any run), `review/` (an independent reviewer's blind labels for two crates), `projects.toml` (the package behind each corpus, held-out and review label); each fixture with its golden `expected.txt` |
+| `tests/fixtures/` | designed cases (`micro`, `libonly`, `threads`), the `realapp` corpus program, labelled `rusi` fixtures, `suite/` (the ground-truth suite), `regress/` (probes from every audit round), `corpus/` (labels for six real projects), `heldout/` (labels for seven crates.io crates chosen after development, frozen before any run), `heldout2/` (the second held-out set: seven more, drawn by a rule and frozen before their first run), `review/` (an independent reviewer's blind labels for two crates), `projects.toml` (the package behind each corpus, held-out and review label); each fixture with its golden `expected.txt` |
 | `results/` | committed outputs behind the reported numbers |
 | `docs/` | `poc_workflow.md` (the tool, its five layers, related tools), `in-too-deep.md` (how each stage works), `suite/RULES.md` (the labelling rules every label file follows) |
 
