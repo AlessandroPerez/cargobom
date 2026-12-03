@@ -89,25 +89,30 @@ fn chain_step(d: &str) -> Option<(&str, &str, &str)> {
 static TAGS: std::sync::LazyLock<regex::Regex> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"^(?:\[[^\[\]]*\] ?)*").unwrap());
 
+/// A crate's name with the identities it is written with: one (`rcbom_facts::alias`), or
+/// several one after the other (`said_once`).
+static ALIAS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+    regex::Regex::new(&format!(
+        r"\b([A-Za-z_]\w*?)((?:{}[0-9a-f]{{16}})+)",
+        rcbom_facts::ALIAS_MARK
+    ))
+    .unwrap()
+});
+
 /// ` [crate name: package version]` for each crate `text` names with its identity
 /// (`rcbom_facts::alias`), by name; with each package where it names several of one name.
 fn crate_tags(text: &str, versions: &BTreeMap<String, (String, String)>) -> String {
-    static ALIAS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-        regex::Regex::new(&format!(
-            r"\b([A-Za-z_]\w*?){}([0-9a-f]{{16}})",
-            rcbom_facts::ALIAS_MARK
-        ))
-        .unwrap()
-    });
     let mut said: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
     for m in ALIAS.captures_iter(text) {
-        let (Some(name), Some(id)) = (m.get(1), m.get(2)) else {
+        let (Some(name), Some(ids)) = (m.get(1), m.get(2)) else {
             continue;
         };
-        if let Some((package, version)) = versions.get(id.as_str()) {
-            said.entry(name.as_str())
-                .or_default()
-                .insert(format!("{package} {version}"));
+        for id in ids.as_str().split(rcbom_facts::ALIAS_MARK) {
+            if let Some((package, version)) = versions.get(id) {
+                said.entry(name.as_str())
+                    .or_default()
+                    .insert(format!("{package} {version}"));
+            }
         }
     }
     said.iter()
@@ -116,6 +121,60 @@ fn crate_tags(text: &str, versions: &BTreeMap<String, (String, String)>) -> Stri
                 " [crate {name}: {}]",
                 of.iter().map(String::as_str).collect::<Vec<_>>().join(", ")
             )
+        })
+        .collect()
+}
+
+/// `texts` with those that read alike said once: two that differ only in the identity of a
+/// crate (`secp256k1_sys::Keypair::new` of two versions of the package, each a place a value
+/// may come from) are one text to a reader, and would be said twice. The one kept names the
+/// crate with each identity, one after the other, so that the occurrence's tag still says
+/// every package (`crate_tags`).
+pub(super) fn said_once(texts: Vec<String>) -> Vec<String> {
+    // a text as it reads, and the identities at each place of it
+    fn parts(t: &str) -> (String, BTreeMap<usize, BTreeSet<String>>) {
+        let (mut real, mut ids, mut last) = (String::new(), BTreeMap::new(), 0);
+        for m in ALIAS.captures_iter(t) {
+            let (Some(name), Some(run)) = (m.get(1), m.get(2)) else {
+                continue;
+            };
+            real.push_str(&t[last..name.end()]);
+            ids.entry(real.len()).or_insert_with(BTreeSet::new).extend(
+                run.as_str()
+                    .split(rcbom_facts::ALIAS_MARK)
+                    .filter(|i| !i.is_empty())
+                    .map(str::to_string),
+            );
+            last = run.end();
+        }
+        real.push_str(&t[last..]);
+        (real, ids)
+    }
+    let mut out: Vec<(String, BTreeMap<usize, BTreeSet<String>>)> = Vec::new();
+    for t in texts {
+        let (real, ids) = parts(&t);
+        match out.iter_mut().find(|(r, _)| *r == real) {
+            Some((_, all)) => {
+                for (at, i) in ids {
+                    all.entry(at).or_default().extend(i);
+                }
+            }
+            None => out.push((real, ids)),
+        }
+    }
+    out.into_iter()
+        .map(|(real, ids)| {
+            let (mut s, mut last) = (String::new(), 0);
+            for (at, i) in ids {
+                s.push_str(&real[last..at]);
+                for id in i {
+                    s.push_str(rcbom_facts::ALIAS_MARK);
+                    s.push_str(&id);
+                }
+                last = at;
+            }
+            s.push_str(&real[last..]);
+            s
         })
         .collect()
 }
@@ -870,6 +929,52 @@ fn fnv128(data: &[u8]) -> u128 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn texts_alike_but_for_an_identity_are_said_once() {
+        let id = |n: u8| format!("{:016x}", n);
+        let (a, b) = (
+            rcbom_facts::alias("secp256k1_sys", &id(1)),
+            rcbom_facts::alias("secp256k1_sys", &id(2)),
+        );
+        let texts = vec![
+            format!("computed ({a}::Keypair::new)"),
+            format!("computed ({a}::create)"),
+            format!("computed ({b}::Keypair::new)"),
+            "hard-coded (all zero)".to_string(),
+            format!("computed ({b}::only_new)"),
+        ];
+        let said = said_once(texts);
+        // one text for the two `Keypair::new`, in the first's place, of both identities
+        assert_eq!(said.len(), 4);
+        assert_eq!(
+            said.iter()
+                .map(|s| rcbom_facts::real(s).into_owned())
+                .collect::<Vec<_>>(),
+            [
+                "computed (secp256k1_sys::Keypair::new)",
+                "computed (secp256k1_sys::create)",
+                "hard-coded (all zero)",
+                "computed (secp256k1_sys::only_new)",
+            ]
+        );
+        let versions: BTreeMap<String, (String, String)> = [
+            (id(1), ("secp256k1-sys".to_string(), "0.9.2".to_string())),
+            (id(2), ("secp256k1-sys".to_string(), "0.10.1".to_string())),
+        ]
+        .into();
+        assert_eq!(
+            crate_tags(&said[0], &versions),
+            " [crate secp256k1_sys: secp256k1-sys 0.10.1, secp256k1-sys 0.9.2]"
+        );
+        assert_eq!(
+            crate_tags(&said[1], &versions),
+            " [crate secp256k1_sys: secp256k1-sys 0.9.2]"
+        );
+        // texts that differ otherwise stay two; one without an identity stays as it is
+        let two = said_once(vec![format!("{a}::f"), format!("{a}::g"), "x".into()]);
+        assert_eq!(two, [format!("{a}::f"), format!("{a}::g"), "x".to_string()]);
+    }
 
     #[test]
     fn a_shared_crate_is_said_with_its_package() {

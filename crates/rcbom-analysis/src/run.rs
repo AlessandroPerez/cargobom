@@ -861,6 +861,8 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
                             }
                         })
                         .collect();
+                    // (a function of two crates of one name, two versions of a package: once)
+                    let text = cbom::said_once(text);
                     if !text.is_empty() {
                         detail.push(format!("{role}: {}", text.join(" or ")));
                     }
