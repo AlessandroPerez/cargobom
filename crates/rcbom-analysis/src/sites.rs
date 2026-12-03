@@ -1026,6 +1026,36 @@ pub(super) fn site_matches(
                             }) && !(owners.is_empty() && reachable(&def.id))
                         }
                     };
+                    // One descriptor of a package cargo compiled twice (for the program, and for
+                    // a build script or a procedural macro) is one member, not two: the facts
+                    // of both compilations name it, each by its own compilation's id. The one
+                    // kept is the one named here, else one that reaches the call.
+                    {
+                        let of = |d: &rcbom_facts::DefRef| {
+                            ctx.package_of_crate(&d.krate.name, &d.krate.stable_id)
+                        };
+                        let rank = |d: &rcbom_facts::DefRef| {
+                            (named_here.contains(&d.id), !unreached_by(d))
+                        };
+                        let mut kept: Vec<rcbom_facts::DefRef> = Vec::new();
+                        for d in std::mem::take(&mut descriptors) {
+                            let package = of(&d);
+                            match kept.iter_mut().find(|k| {
+                                k.id != d.id
+                                    && k.path == d.path
+                                    && package.is_some()
+                                    && of(k) == package
+                            }) {
+                                Some(k) => {
+                                    if rank(&d) > rank(k) {
+                                        *k = d;
+                                    }
+                                }
+                                None => kept.push(d),
+                            }
+                        }
+                        descriptors = kept;
+                    }
                     // the members counted are those that reach the call
                     let n = descriptors.iter().filter(|d| !unreached_by(d)).count();
                     // all of them read from one static's initializer (`TABLE[i].h`)
