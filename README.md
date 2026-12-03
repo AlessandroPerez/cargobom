@@ -183,7 +183,7 @@ RustCrypto generation after 0.10, blake2, p521, uuid's random draw): the rows be
 it, so all four sets are development sets now. Before it (the build of 26 October) the held-out
 row was 38 correct, 4 less-specific, 40 honest-unknown, 4 miss, the review row 28, 1, 3, 1, and
 the suite had 3 less-specific sites; no algorithm was reported wrongly then or now. Since
-then the tool was run on 705 crates.io packages it had never been run on, in nineteen batches
+then the tool was run on 730 crates.io packages it had never been run on, in twenty batches
 (Unseen packages, below): what those runs found is fixed in this build, but for one finding
 (two versions of one crate in a build: Limitations), and changed
 three labelled sites' verdicts, all to correct: rustic_core's private `apply_with_rng`, an
@@ -303,7 +303,8 @@ development material from here on.
 published. They have no labels: what a run shows is whether it completes, whether the verifier
 confirms every position and rejects every shifted one, whether the walk check finds a gap and
 the boundary check leaves a call out. A batch passes when every package does on its first run.
-The nineteenth batch did, all thirty-one of its packages that build (26 November), after
+The nineteenth batch did, all thirty-one of its packages that build (26 November), and the
+twentieth, all twenty, of packages that depend on a post-quantum one (3 December), after
 eighteen that did not (0 of 15, 15 of 30, 14 of 19, 17 of 22, 24 of 32, 27 of 34, 27 of 35, 30
 of 33, 27 of 32, 32 of 36, 31 of 35, 39 of 41, 34 of 35, 35 of 37, 29 of 32, 35 of 36, 30 of
 35, 34 of 35). Each finding is fixed in this build and has a fixture, but for one (two versions
@@ -1147,6 +1148,31 @@ shown, all in devolutions-crypto and each checked by hand: its `online_ciphertex
 `self.cipher.[<$func _next>](..)` inside `paste!`, which makes `encrypt_next` of the `encrypt`
 the macro is handed, a name no text spells. They name ML-DSA in three packages and ML-KEM in
 four. It is the first batch in which every package that builds passed as first run.
+
+A twentieth batch ran on 3 December, on the same build: the packages that newly depend on a
+post-quantum package and had never been run, thirty-five by the list drawn on 27 November, less
+the four taken for the second held-out set. Six of the thirty-one have no released version
+(pake-kem, kemeleon, ratify-protocol, certval-cms, neotales-ssh, tsaur-core). Five do not build
+here, with or without the tool: ggen-dod 5.0.2, qdum-vault 1.8.0 and pqcoin 1.8.0 need OpenSSL;
+the build script of ggen-core 26.7.3's oxrocksdb-sys looks for a libclang that is not here; and
+deno_crypto 0.274.0's deno_v8 wants one of two engine features, which only a package that
+depends on it chooses. All twenty that build passed on the first run: soroban-env-host 30.0.1,
+x-wing 0.1.1, revault_lockbox_api 0.0.66, activeledger 2.5.0, MKT_KSA_Geolocation_Security
+2.0.1, pinc-crypto 0.1.0, chameleon-pq 0.10.1, litvc 1.6.0, aion-context 4.0.0, asymcrypt
+0.2.0, thirtyssh 0.2.0, pkcs11-client 0.1.1, fgtw 0.0.2, uvb-crypto-pqc 0.2.1, frost-zec 0.2.1,
+lepton-lib 0.1.0, foid 0.1.0, pock-core 0.3.0, tendril-core 0.1.0 and fips205-ffi 0.5.0.
+(MKT_KSA_Geolocation_Security ran after the others: the script that fetches the packages asked
+for its name in lower case, and the registry serves a package's file under the name as
+published.) Their CBOMs hold 7,138 verified positions, none within a range, none rejected and
+none with a fact not shown; all 70,185 shifted positions and spans were rejected (4 more land
+on the same column of a line that reads the same, as true), the ten binaries have no walk gap,
+and none of the builds holds less than its manifest declares (pock-core's CBOM notes a binary
+its build leaves out for a feature not enabled). Of 7,262 calls into crypto packages none is
+left out: 2,931 cited, 5 cited by the check by name, 80 as unknown, 4,246 excused. They name
+ML-KEM in thirteen packages, ML-DSA in twelve, X-Wing in four and SLH-DSA in two (the pre-hash
+variant in one). It is the second batch in a row to pass as first run, and the first of post-
+quantum dependents: seven of the ten packages that failed in the fifteenth to the eighteenth
+batch came from that half.
 
 After the third batch every earlier package that builds here was re-run, versions pinned, on
 the builds pushed on 11 November (64 of them; jj-cli on the build before, as clean): all
