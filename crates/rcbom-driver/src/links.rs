@@ -919,8 +919,10 @@ pub(crate) fn body_links(
             // or another static or constant, or a reference to one (`static REF: &Cfg =
             // &FIX`, `const ALIAS: Cfg = BASE`), or what a `const fn` of the crate returns
             // (`static MADE: Cfg = make()`): a field read of it is that one's
+            // (the crate as the facts name it, `names::crate_name`: with its identity where
+            // another package of the build has a crate of the name)
             let local_call = matches!(&value, Origin::Call { krate, .. }
-                if *krate == tcx.crate_name(rustc_span::def_id::LOCAL_CRATE).as_str());
+                if *krate == crate::names::crate_name(tcx, rustc_span::def_id::LOCAL_CRATE));
             // (or a table of references to statics or constants, `[&S1, &S2]`, `&[&C1, &C2]`: a
             // field read of an element is that field of any of them)
             let ref_table = matches!(&value, Origin::All(v) | Origin::Any(v)

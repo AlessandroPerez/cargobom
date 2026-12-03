@@ -483,7 +483,8 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                 used: Vec::new(),
                 calls: Vec::new(),
                 std_calls: Vec::new(),
-                own: crate::names::crate_name(tcx, did.krate),
+                // (the name alone: compared with a called crate's, `visit_terminator`)
+                own: tcx.crate_name(did.krate).to_string(),
                 sysroot,
             };
             edges.visit_body(body);
@@ -833,7 +834,8 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             used: Vec::new(),
             calls: Vec::new(),
             std_calls: Vec::new(),
-            own: crate::names::crate_name(self.cx.tcx, did.krate),
+            // (the name alone: compared with a called crate's, `visit_terminator`)
+            own: self.cx.tcx.crate_name(did.krate).to_string(),
             sysroot: self.cx.sysroot().clone(),
         };
         edges.visit_body(&body);
