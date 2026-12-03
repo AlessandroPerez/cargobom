@@ -269,7 +269,12 @@ impl Pointees<'_> {
                             .ok()
                             .map(|t| t.kind_of())
                         {
-                            Some(TyKind::RigidTy(RigidTy::FnDef(def, _))) => def.name(),
+                            // (as the facts write it: `names::printed`)
+                            Some(TyKind::RigidTy(RigidTy::FnDef(def, _))) => {
+                                rustc_middle::ty::tls::with(|tcx| {
+                                    crate::names::printed_fn(tcx, def, def.name())
+                                })
+                            }
                             _ => String::new(),
                         });
                     // the argument and part its body borrows (`&mut self.alg`, `&mut s.other`

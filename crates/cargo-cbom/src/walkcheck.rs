@@ -661,14 +661,15 @@ impl Crates {
                 .iter()
                 .any(|p| p.local && p.name == f.krate.package)
             {
-                watched.insert(f.krate.name.clone());
+                // (by its own name, as the linker's symbols have it: `rcbom_facts::real`)
+                watched.insert(rcbom_facts::real(&f.krate.name).into_owned());
             }
             watched.extend(
                 f.sites
                     .iter()
                     // (not a call through a pointer, which the analysis follows)
                     .filter(|s| !matches!(s.target, rcbom_facts::Target::Pointer { .. }))
-                    .map(|s| s.owner.krate.name.clone()),
+                    .map(|s| rcbom_facts::real(&s.owner.krate.name).into_owned()),
             );
         }
         let sysroot = crate::sysroot()?;

@@ -1377,6 +1377,7 @@ mod tests {
                     cwd: "/".into(),
                     unit: String::new(),
                     externs: Vec::new(),
+                    unaliased: Vec::new(),
                 },
                 sites: Vec::new(),
                 data_edges: Vec::new(),

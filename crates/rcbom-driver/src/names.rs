@@ -30,9 +30,227 @@ impl KindOf for Ty {
 }
 pub(crate) fn crate_ref(tcx: TyCtxt<'_>, did: rustc_span::def_id::DefId) -> CrateRef {
     CrateRef {
-        name: tcx.crate_name(did.krate).to_string(),
+        name: crate_name(tcx, did.krate),
         stable_id: format!("{:016x}", tcx.stable_crate_id(did.krate).as_u64()),
     }
+}
+/// A crate name two packages of the build share, with the crates of that name this compilation
+/// sees and the name each is written with (`rcbom_facts::alias`).
+type Dup = (String, Vec<(rustc_span::def_id::CrateNum, String)>);
+thread_local! {
+    /// The crate names two packages of the build share (`rcbom_facts::DUP_CRATES_ENV`) that
+    /// this compilation sees, each with the crates of that name and the name each is written
+    /// with (`rcbom_facts::alias`).
+    static DUPS: std::cell::OnceCell<Vec<Dup>> =
+        const { std::cell::OnceCell::new() };
+    /// The names of `DUPS` a path was written with and no identity (`named`): the facts say so
+    /// (`CrateInfo::unaliased`).
+    static UNALIASED: std::cell::RefCell<std::collections::BTreeSet<String>> =
+        const { std::cell::RefCell::new(std::collections::BTreeSet::new()) };
+}
+fn with_dups<R>(tcx: TyCtxt<'_>, f: impl FnOnce(&[Dup]) -> R) -> R {
+    DUPS.with(|d| {
+        f(d.get_or_init(|| {
+            let names: Vec<String> = std::env::var(rcbom_facts::DUP_CRATES_ENV)
+                .unwrap_or_default()
+                .split(',')
+                .filter(|n| !n.is_empty())
+                .map(str::to_string)
+                .collect();
+            if names.is_empty() {
+                return Vec::new();
+            }
+            let mut out: Vec<Dup> = Vec::new();
+            for &c in tcx
+                .crates(())
+                .iter()
+                .chain(std::iter::once(&rustc_span::def_id::LOCAL_CRATE))
+            {
+                let name = tcx.crate_name(c).to_string();
+                if !names.contains(&name) {
+                    continue;
+                }
+                let id = format!("{:016x}", tcx.stable_crate_id(c).as_u64());
+                let a = rcbom_facts::alias(&name, &id);
+                match out.iter_mut().find(|(n, _)| *n == name) {
+                    Some((_, v)) => v.push((c, a)),
+                    None => out.push((name, vec![(c, a)])),
+                }
+            }
+            out
+        }))
+    })
+}
+/// The crate names of `rcbom_facts::DUP_CRATES_ENV` this compilation sees a crate of.
+pub(crate) fn dup_names(tcx: TyCtxt<'_>) -> Vec<String> {
+    with_dups(tcx, |d| d.iter().map(|(n, _)| n.clone()).collect())
+}
+/// The names a path was written with and no identity, so far (`named`).
+pub(crate) fn unaliased() -> Vec<String> {
+    UNALIASED.with(|u| u.borrow().iter().cloned().collect())
+}
+/// A crate's name as the facts write it: its own, or with its identity where two packages of
+/// the build share the name (`rcbom_facts::alias`).
+pub(crate) fn crate_name(tcx: TyCtxt<'_>, c: rustc_span::def_id::CrateNum) -> String {
+    with_dups(tcx, |d| {
+        d.iter()
+            .flat_map(|(_, v)| v)
+            .find(|(k, _)| *k == c)
+            .map(|(_, a)| a.clone())
+    })
+    .unwrap_or_else(|| tcx.crate_name(c).to_string())
+}
+/// The crates a type, or generic arguments, may be printed with the names of. Every crate the
+/// compiler names printing them is among these: each item's by its defining path
+/// (`crates_of_def`: a closure of `<a::T as b::Tr>::f` names `a` and `b`), a function item's
+/// also by its signature, which is printed with it (`fn(&a::T) -> b::U {c::f}`), an opaque
+/// type's by its bounds (`impl a::Tr<b::T>`); a closure's not by what it captures, which is
+/// not printed.
+pub(crate) fn crates_in<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    v: impl rustc_middle::ty::TypeVisitable<TyCtxt<'tcx>>,
+) -> Vec<rustc_span::def_id::CrateNum> {
+    let mut c = CratesIn {
+        tcx,
+        out: Vec::new(),
+        defs: Vec::new(),
+    };
+    v.visit_with(&mut c);
+    c.out
+}
+struct CratesIn<'tcx> {
+    tcx: TyCtxt<'tcx>,
+    out: Vec<rustc_span::def_id::CrateNum>,
+    /// (the items whose paths were read: each once)
+    defs: Vec<rustc_span::def_id::DefId>,
+}
+impl<'tcx> CratesIn<'tcx> {
+    /// The crates the defining path of `did` names: its own, and those of the type and the
+    /// trait of each impl it is in.
+    fn def(&mut self, did: rustc_span::def_id::DefId) -> bool {
+        use rustc_middle::ty::TypeVisitable;
+        if self.defs.contains(&did) {
+            return false;
+        }
+        self.defs.push(did);
+        self.out.push(did.krate);
+        let tcx = self.tcx;
+        let mut at = tcx.opt_parent(did);
+        while let Some(d) = at {
+            if matches!(tcx.def_kind(d), rustc_hir::def::DefKind::Impl { .. })
+                && !self.defs.contains(&d)
+            {
+                self.defs.push(d);
+                tcx.type_of(d).skip_binder().visit_with(self);
+                if let Some(t) = tcx.impl_opt_trait_ref(d) {
+                    self.out.push(t.skip_binder().def_id.krate);
+                    t.skip_binder().args.visit_with(self);
+                }
+            }
+            at = tcx.opt_parent(d);
+        }
+        true
+    }
+}
+impl<'tcx> rustc_middle::ty::TypeVisitor<TyCtxt<'tcx>> for CratesIn<'tcx> {
+    fn visit_ty(&mut self, t: rustc_middle::ty::Ty<'tcx>) {
+        use rustc_middle::ty::{self, TypeSuperVisitable, TypeVisitable};
+        match t.kind() {
+            ty::Adt(d, _) => {
+                self.def(d.did());
+            }
+            ty::Foreign(d) => {
+                self.def(*d);
+            }
+            ty::FnDef(d, args) => {
+                self.def(*d);
+                self.tcx
+                    .fn_sig(*d)
+                    .instantiate(self.tcx, args.skip_binder())
+                    .skip_normalization()
+                    .visit_with(self);
+            }
+            ty::Closure(d, args) => {
+                self.def(*d);
+                args.as_closure().parent_args().visit_with(self);
+                return;
+            }
+            ty::Coroutine(d, args) => {
+                self.def(*d);
+                args.as_coroutine().parent_args().visit_with(self);
+                return;
+            }
+            ty::CoroutineClosure(d, args) => {
+                self.def(*d);
+                args.as_coroutine_closure().parent_args().visit_with(self);
+                return;
+            }
+            ty::CoroutineWitness(d, _) => {
+                self.def(*d);
+            }
+            ty::Alias(_, a) => match a.kind {
+                ty::AliasTyKind::Projection { def_id } => {
+                    self.def(def_id);
+                }
+                ty::AliasTyKind::Inherent { def_id } => {
+                    self.def(def_id);
+                }
+                ty::AliasTyKind::Free { def_id } => {
+                    self.def(def_id);
+                }
+                ty::AliasTyKind::Opaque { def_id } => {
+                    if self.def(def_id) {
+                        for (clause, _) in self.tcx.explicit_item_bounds(def_id).skip_binder() {
+                            // (the bound's trait, then the types it is written with)
+                            if let Some(t) = clause.as_trait_clause() {
+                                self.def(t.def_id());
+                            }
+                            clause.visit_with(self);
+                        }
+                    }
+                }
+            },
+            ty::Dynamic(preds, ..) => {
+                for p in preds.iter() {
+                    match p.skip_binder() {
+                        ty::ExistentialPredicate::Trait(t) => self.def(t.def_id),
+                        ty::ExistentialPredicate::Projection(p) => self.def(p.def_id),
+                        ty::ExistentialPredicate::AutoTrait(d) => self.def(d),
+                    };
+                }
+            }
+            _ => {}
+        }
+        t.super_visit_with(self)
+    }
+    fn visit_const(&mut self, c: rustc_middle::ty::Const<'tcx>) {
+        use rustc_middle::ty::{self, TypeSuperVisitable};
+        // (a constant not evaluated is printed by its path)
+        if let ty::ConstKind::Alias(_, a) = c.kind() {
+            match a.kind {
+                ty::AliasConstKind::Projection { def_id } => self.def(def_id),
+                ty::AliasConstKind::InherentSelf { def_id } => self.def(def_id),
+                ty::AliasConstKind::InherentImpl { def_id } => self.def(def_id),
+                ty::AliasConstKind::Free { def_id } => self.def(def_id),
+                ty::AliasConstKind::Anon { def_id } => self.def(def_id),
+            };
+        }
+        c.super_visit_with(self)
+    }
+}
+/// The crates the defining path of an item names: its own, and those of the type and the trait
+/// of each impl it is in (`<a::T as b::Tr>::f`).
+pub(crate) fn crates_of_def(
+    tcx: TyCtxt<'_>,
+    did: rustc_span::def_id::DefId,
+) -> Vec<rustc_span::def_id::CrateNum> {
+    let mut c = CratesIn {
+        tcx,
+        out: Vec::new(),
+        defs: Vec::new(),
+    };
+    c.def(did);
+    c.out
 }
 pub(crate) fn def_ref_internal(tcx: TyCtxt<'_>, did: rustc_span::def_id::DefId) -> DefRef {
     DefRef {
@@ -52,7 +270,7 @@ pub(crate) fn path_of(tcx: TyCtxt<'_>, did: rustc_span::def_id::DefId) -> String
     let p = with_crate_prefix!(with_no_visible_paths!(with_no_trimmed_paths!(
         tcx.def_path_str(did)
     )));
-    local_crate_name(tcx, p)
+    local_crate_name(tcx, p, &|| crates_of_def(tcx, did))
 }
 /// The crate's own structs, enums and unions that implement one of `traits` (defining paths),
 /// by path, with those traits: read from the crate's impls (`impl Error for PError`).
@@ -94,7 +312,11 @@ pub(crate) fn instance_name(tcx: TyCtxt<'_>, inst: &Instance) -> String {
     let p = with_crate_prefix!(with_no_visible_paths!(with_no_trimmed_paths!(
         tcx.def_path_str_with_args(i.def_id(), i.args)
     )));
-    local_crate_name(tcx, p)
+    local_crate_name(tcx, p, &|| {
+        let mut c = crates_of_def(tcx, i.def_id());
+        c.extend(crates_in(tcx, i.args));
+        c
+    })
 }
 /// A struct's type arguments, printed as `path_of` prints paths, regions erased: `None` when it
 /// has none, or when they are not known yet (a generic function's own parameters).
@@ -119,12 +341,26 @@ pub(crate) fn adt_args<'tcx>(
         })
         .collect::<Vec<_>>()
         .join(", ");
-    Some(local_crate_name(tcx, p))
+    Some(local_crate_name(tcx, p, &|| crates_in(tcx, args)))
 }
 /// `crate::` (how rustc prints the local crate under `with_crate_prefix!`) as the crate's name:
 /// `<crate::AesSealer as crate::Sealer>::seal` is `<micro::AesSealer as micro::Sealer>::seal`.
-pub(crate) fn local_crate_name(tcx: TyCtxt<'_>, p: String) -> String {
-    let name = tcx.crate_name(rustc_span::def_id::LOCAL_CRATE);
+///
+/// And each crate two packages of the build share the name of, with its identity
+/// (`rcbom_facts::alias`): the compiler prints two crates of one name alike. Where this
+/// compilation sees one crate of the name, every `name::` at the start of a path is that one.
+/// Where it sees several, the one is told by the crates the path names, which `seen` gives
+/// (the item's, its impl's type and trait, its generic arguments): the only one of the name
+/// among them. A path that names two of them is left as the compiler printed it, and the facts
+/// say so (`unaliased`).
+pub(crate) fn local_crate_name(
+    tcx: TyCtxt<'_>,
+    p: String,
+    seen: &dyn Fn() -> Vec<rustc_span::def_id::CrateNum>,
+) -> String {
+    let local = rustc_span::def_id::LOCAL_CRATE;
+    let p = identities(tcx, p, seen, false);
+    let name = crate_name(tcx, local);
     let mut out = String::with_capacity(p.len());
     let mut rest = p.as_str();
     while let Some(i) = rest.find("crate::") {
@@ -139,6 +375,98 @@ pub(crate) fn local_crate_name(tcx: TyCtxt<'_>, p: String) -> String {
     }
     out.push_str(rest);
     unraw(&out)
+}
+/// `p` with the identity of each crate two packages of the build share the name of
+/// (`local_crate_name`). `local_named`: the crate being compiled is printed by its name in `p`
+/// too, not `crate::`.
+fn identities(
+    tcx: TyCtxt<'_>,
+    p: String,
+    seen: &dyn Fn() -> Vec<rustc_span::def_id::CrateNum>,
+    local_named: bool,
+) -> String {
+    let local = rustc_span::def_id::LOCAL_CRATE;
+    with_dups(tcx, |dups| {
+        let mut p = p;
+        let mut named: Option<Vec<rustc_span::def_id::CrateNum>> = None;
+        for (name, crates) in dups {
+            if !rcbom_facts::names_bare(&p, name) {
+                continue;
+            }
+            let of: Vec<&(rustc_span::def_id::CrateNum, String)> = crates
+                .iter()
+                .filter(|(c, _)| local_named || *c != local)
+                .collect();
+            let alias = match of.as_slice() {
+                [one] => &one.1,
+                several => {
+                    let named = named.get_or_insert_with(seen);
+                    let of: Vec<_> = several.iter().filter(|(c, _)| named.contains(c)).collect();
+                    match of.as_slice() {
+                        [one] => &one.1,
+                        _ => {
+                            let first = UNALIASED.with(|u| u.borrow_mut().insert(name.clone()));
+                            if first && std::env::var_os("RCBOM_DEBUG_BARE").is_some() {
+                                eprintln!(
+                                    "rcbom-driver: `{name}` is {} crates of this path: {p}",
+                                    of.len()
+                                );
+                            }
+                            continue;
+                        }
+                    }
+                }
+            };
+            p = with_identity(&p, name, alias);
+        }
+        p
+    })
+}
+/// A name as the compiler's public interface prints it (`CrateDef::name`, `Instance::name`:
+/// every crate by its name, the one being compiled too), with the identity of each crate two
+/// packages of the build share the name of (`local_crate_name`).
+pub(crate) fn printed(
+    tcx: TyCtxt<'_>,
+    p: String,
+    seen: &dyn Fn() -> Vec<rustc_span::def_id::CrateNum>,
+) -> String {
+    identities(tcx, p, seen, true)
+}
+/// A type as the compiler prints it, where the facts have no path for it (a reference, a
+/// closure, a function item: `&a::T`, `{closure@a::f::{closure#0}}`), with the identity of
+/// each crate two packages of the build share the name of that the type names: the one of
+/// that name among the crates in it (`crates_in`).
+pub(crate) fn shown<'tcx>(tcx: TyCtxt<'tcx>, ty: rustc_middle::ty::Ty<'tcx>) -> String {
+    printed(tcx, ty.to_string(), &|| crates_in(tcx, ty))
+}
+/// `printed`, of a function's name: the crates its path names are its definition's and its
+/// arguments'.
+pub(crate) fn printed_fn(tcx: TyCtxt<'_>, def: rustc_public::ty::FnDef, name: String) -> String {
+    use rustc_public::CrateDef;
+    let did = rustc_public::rustc_internal::internal(tcx, def.def_id());
+    printed(tcx, name, &|| crates_of_def(tcx, did))
+}
+/// `p` with `alias` for the crate `name` wherever a path starts with it
+/// (`rcbom_facts::names_bare`).
+fn with_identity(p: &str, name: &str, alias: &str) -> String {
+    let mut out = String::with_capacity(p.len() + 32);
+    let mut from = 0;
+    while let Some(i) = p[from..].find(name) {
+        let at = from + i;
+        let before = p[..at].chars().next_back();
+        let after = &p[at + name.len()..];
+        out.push_str(&p[from..at]);
+        if !before.is_some_and(|c| c.is_alphanumeric() || c == '_' || c == ':')
+            && (after.starts_with("::") || (after.is_empty() && at == 0))
+        {
+            out.push_str(alias);
+        } else {
+            out.push_str(name);
+        }
+        from = at + name.len();
+    }
+    out.push_str(&p[from..]);
+    out
 }
 /// A path without raw-identifier prefixes: rustc prints rand's `gen` as `r#gen` when compiling
 /// a crate of edition 2024, where it is a keyword, and as `gen` from rand's own crate; one

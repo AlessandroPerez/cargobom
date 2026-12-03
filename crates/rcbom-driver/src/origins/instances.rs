@@ -9,6 +9,16 @@ pub(super) fn callee_name(body: &Body, func: &Operand) -> Option<String> {
         _ => None,
     }
 }
+/// `callee_name`, as the facts write it: each crate two packages of the build share the name
+/// of with its identity (`names::printed`).
+pub(super) fn callee_written(tcx: TyCtxt<'_>, body: &Body, func: &Operand) -> Option<String> {
+    match func.ty(body.locals()).ok()?.kind_of() {
+        TyKind::RigidTy(RigidTy::FnDef(def, _)) => {
+            Some(crate::names::printed_fn(tcx, def, def.name()))
+        }
+        _ => None,
+    }
+}
 /// Sets the crates whose generic items' instances are summarised (`SUMMARISED`).
 pub(crate) fn set_summarised(crates: HashSet<rustc_span::def_id::CrateNum>) {
     SUMMARISED.with(|s| *s.borrow_mut() = crates);
@@ -56,7 +66,11 @@ pub(crate) fn body_name<'tcx>(
     let p = with_crate_prefix!(with_no_visible_paths!(with_no_trimmed_paths!(
         tcx.def_path_str_with_args(def, args)
     )));
-    let name = crate::local_crate_name(tcx, p);
+    let name = crate::local_crate_name(tcx, p, &|| {
+        let mut c = crate::names::crates_of_def(tcx, def);
+        c.extend(crate::names::crates_in(tcx, args));
+        c
+    });
     let inst = rustc_middle::ty::Instance::new_raw(def, args);
     INSTANCES.with(|v| {
         let mut v = v.borrow_mut();

@@ -51,6 +51,9 @@ pub struct LinkIndex {
     /// about, and kept (`arg_read`).
     arg_refs: HashMap<String, Vec<(usize, u64, u32)>>,
     arg_files: Vec<std::path::PathBuf>,
+    /// The crate names the facts were read as one crate for (`Links::one_crate`): the records
+    /// of `arg_files` are read so too.
+    one_crate: Vec<String>,
     arg_read: RefCell<HashMap<String, std::rc::Rc<Callers>>>,
     /// By def id: (contents change at run time, values put there).
     statics: HashMap<String, (bool, Vec<Origin>)>,
@@ -502,6 +505,9 @@ impl LinkIndex {
             for c in std::mem::take(&mut f.links.arg_calls) {
                 let (v, seen) = arg_calls.entry(c.callee).or_default();
                 seen.add(v, (c.caller, c.args));
+            }
+            if ix.one_crate.is_empty() {
+                ix.one_crate = f.links.one_crate.clone();
             }
             if let Some(file) = &f.links.arg_calls_file {
                 let i = ix.arg_files.len();
@@ -1182,7 +1188,13 @@ impl LinkIndex {
                     f.read_exact(&mut bytes)
                 })
                 .map_err(|e| e.to_string())
-                .and_then(|()| serde_json::from_slice(&bytes).map_err(|e| e.to_string()))
+                .and_then(|()| {
+                    String::from_utf8(std::mem::take(&mut bytes)).map_err(|e| e.to_string())
+                })
+                .and_then(|text| {
+                    serde_json::from_str(&rcbom_facts::real_of(&text, &self.one_crate))
+                        .map_err(|e| e.to_string())
+                })
                 .unwrap_or_else(|e| panic!("{}: the record at byte {at}: {e}", path.display()));
             let call = (record.caller, record.args);
             if !calls.contains(&call)

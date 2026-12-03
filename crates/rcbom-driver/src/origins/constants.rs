@@ -24,7 +24,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
                 let gargs = rustc_internal::internal(self.tcx, gargs);
                 return Origin::Unit {
                     path: path_of(self.tcx, did),
-                    krate: self.tcx.crate_name(did.krate).to_string(),
+                    krate: crate::names::crate_name(self.tcx, did.krate),
                     value: None,
                     span: Some(self.loc(c.span)),
                     runs: item_runs(self.tcx, did, gargs),
@@ -517,7 +517,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
             let (idx, d) = adt.discriminants(tcx).find(|(_, d)| d.val == raw)?;
             out.push(Origin::Unit {
                 path: path_of(tcx, adt.variant(idx).def_id),
-                krate: tcx.crate_name(adt.did().krate).to_string(),
+                krate: crate::names::crate_name(tcx, adt.did().krate),
                 value: i128::try_from(d.val).ok(),
                 span: None,
                 runs: None,
@@ -536,7 +536,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
         let adt = self.tcx.adt_def(did);
         (adt.is_struct() && adt.all_fields().next().is_none()).then(|| Origin::Unit {
             path: path_of(self.tcx, did),
-            krate: self.tcx.crate_name(did.krate).to_string(),
+            krate: crate::names::crate_name(self.tcx, did.krate),
             value: None,
             span: None,
             runs: None,
@@ -594,7 +594,7 @@ impl Origins<'_, '_> {
         let v = found?;
         Some(Origin::Unit {
             path: path_of(tcx, adt.variant(v).def_id),
-            krate: tcx.crate_name(adt.did().krate).to_string(),
+            krate: crate::names::crate_name(tcx, adt.did().krate),
             value: discriminant(tcx, *adt, v),
             span: None,
             runs: None,

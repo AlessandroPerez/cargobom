@@ -28,6 +28,8 @@
 //!                      and each site dropped for having no source position
 //!   RCBOM_DEBUG_WALK   a substring of instance names: print the walk's edges out of the
 //!                      matching instances
+//!   RCBOM_DEBUG_BARE   print each crate name the facts hold without its identity, where two
+//!                      packages of the build share it, with the string and its key
 //!   RCBOM_DEBUG_CELLS  print each body's open cells (locals whose cells may change through an
 //!                      alias the definitions do not follow)
 
@@ -304,7 +306,9 @@ fn analyze(tcx: TyCtxt<'_>) {
     let local = rustc_public::local_crate();
     let env = |k: &str| std::env::var(k).unwrap_or_default();
     let krate = CrateInfo {
-        name: local.name.clone(),
+        // (with its identity where another package of the build has a crate of the name:
+        // `rcbom_facts::alias`)
+        name: names::crate_name(tcx, rustc_span::def_id::LOCAL_CRATE),
         stable_id: format!(
             "{:016x}",
             tcx.stable_crate_id(rustc_span::def_id::LOCAL_CRATE)
@@ -320,22 +324,24 @@ fn analyze(tcx: TyCtxt<'_>) {
                 .crates(())
                 .iter()
                 .map(|&c| CrateRef {
-                    name: tcx.crate_name(c).to_string(),
+                    name: names::crate_name(tcx, c),
                     stable_id: format!("{:016x}", tcx.stable_crate_id(c).as_u64()),
                 })
                 .collect();
             e.sort();
             e
         },
+        unaliased: Vec::new(),
     };
 
     // (the facts are named after cargo's unit, so `cargo cbom` can keep only this build's)
     let out = PathBuf::from(std::env::var("RCBOM_OUT").unwrap());
     std::fs::create_dir_all(&out).unwrap();
+    // (by the crate's own name, as cargo names the unit)
     let path = out.join(if krate.unit.is_empty() {
-        format!("{}-{}.json", krate.name, krate.stable_id)
+        format!("{}-{}.json", local.name, krate.stable_id)
     } else {
-        format!("{}{}.json", krate.name, krate.unit)
+        format!("{}{}.json", local.name, krate.unit)
     });
     let mut arg_calls = links::ArgCalls::new(path.with_extension(rcbom_facts::ARG_CALLS_EXT));
 
@@ -540,7 +546,7 @@ fn analyze(tcx: TyCtxt<'_>) {
             // library by its package's
             r.artifact = match std::env::var("CARGO_BIN_NAME") {
                 Ok(b) if rustc_public::entry_fn().is_some() => format!("bin {b}"),
-                _ if rustc_public::entry_fn().is_some() => format!("bin {}", krate.name),
+                _ if rustc_public::entry_fn().is_some() => format!("bin {}", local.name),
                 _ => format!("lib {}", krate.package),
             };
             // a panic in the points-to analysis is counted as an item not analysed, like the
@@ -679,7 +685,7 @@ fn analyze(tcx: TyCtxt<'_>) {
             e.input_of = held(&e.span, &e.expansion);
         }
     }
-    let facts = CrateFacts {
+    let mut facts = CrateFacts {
         facts_version: FACTS_VERSION,
         krate,
         sites,
@@ -690,11 +696,40 @@ fn analyze(tcx: TyCtxt<'_>) {
         variants,
         implementors,
     };
-    {
+    let write = |facts: &CrateFacts| {
         use std::io::Write;
         let mut w = std::io::BufWriter::new(std::fs::File::create(&path).unwrap());
-        serde_json::to_writer(&mut w, &facts).unwrap();
+        serde_json::to_writer(&mut w, facts).unwrap();
         w.flush().unwrap();
+    };
+    write(&facts);
+    // Where two packages of the build share a crate's name, every path of the facts names
+    // such a crate with its identity (`names::local_crate_name`), or the facts say that one
+    // does not: a path written as the compiler prints it would join with neither. What was
+    // written is read back for it, whatever wrote it.
+    let dups = names::dup_names(tcx);
+    if !dups.is_empty() {
+        let mut bare: std::collections::BTreeSet<String> = names::unaliased().into_iter().collect();
+        for p in [
+            path.clone(),
+            path.with_extension(rcbom_facts::ARG_CALLS_EXT),
+        ] {
+            if let Ok(f) = std::fs::File::open(&p) {
+                for (name, key, string) in rcbom_facts::bare_strings(f, &dups) {
+                    if std::env::var_os("RCBOM_DEBUG_BARE").is_some() {
+                        eprintln!(
+                            "rcbom-driver: {}: `{name}` without its identity under {key:?}: {string}",
+                            local.name
+                        );
+                    }
+                    bare.insert(name);
+                }
+            }
+        }
+        if !bare.is_empty() {
+            facts.krate.unaliased = bare.into_iter().collect();
+            write(&facts);
+        }
     }
     cx.errors += statics::CTFE_PANICS.swap(0, std::sync::atomic::Ordering::Relaxed);
     if cx.errors > 0 {

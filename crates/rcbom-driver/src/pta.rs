@@ -2075,7 +2075,12 @@ impl<'tcx> Tr<'_, 'tcx> {
                                 .collect();
                             self.t.queries.push(Query {
                                 at,
-                                callee: inst.name(),
+                                callee: crate::names::printed(self.tcx, inst.name(), &|| {
+                                    let i = rustc_internal::internal(self.tcx, inst);
+                                    let mut c = crate::names::crates_of_def(self.tcx, i.def_id());
+                                    c.extend(crate::names::crates_in(self.tcx, i.args));
+                                    c
+                                }),
                                 callee_path: crate::path_of(
                                     self.tcx,
                                     rustc_internal::internal(self.tcx, def.def_id()),

@@ -291,7 +291,7 @@ impl<'a, 'tcx> Scanner<'a, 'tcx> {
         // is the standard library's constructor or conversion of a crypto type whose
         // arguments are the caller's (`SigningKey::<P>::try_from(bytes)`), as it is in an
         // instance
-        let krate = tcx.crate_name(did.krate).to_string();
+        let krate = crate::names::crate_name(tcx, did.krate);
         if iargs.has_non_region_param() || iargs.has_aliases() {
             return self.lib_generic
                 && (self.cx.kb_crate(did.krate)
@@ -1245,7 +1245,10 @@ pub(crate) fn closed_calls(tcx: TyCtxt<'_>) -> Vec<rcbom_facts::ClosedCall> {
                 // (whole, or a parameter of the caller's whole: what that one is)
                 let tree = (!t.has_non_region_param() || matches!(t.kind(), ty::Param(_)))
                     .then(|| ty_tree(tcx, &rustc_internal::stable(t), 0));
-                args.push((p.name.to_string(), tree));
+                args.push(rcbom_facts::ClosedArg {
+                    param: p.name.to_string(),
+                    ty: tree,
+                });
             }
             let call = rcbom_facts::ClosedCall {
                 callee: path_of(tcx, did),

@@ -483,7 +483,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                 used: Vec::new(),
                 calls: Vec::new(),
                 std_calls: Vec::new(),
-                own: tcx.crate_name(did.krate).to_string(),
+                own: crate::names::crate_name(tcx, did.krate),
                 sysroot,
             };
             edges.visit_body(body);
@@ -833,7 +833,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             used: Vec::new(),
             calls: Vec::new(),
             std_calls: Vec::new(),
-            own: self.cx.tcx.crate_name(did.krate).to_string(),
+            own: crate::names::crate_name(self.cx.tcx, did.krate),
             sysroot: self.cx.sysroot().clone(),
         };
         edges.visit_body(&body);
@@ -1886,7 +1886,7 @@ pub(super) fn coercion<'tcx>(
             }
             format!("dyn {sub}")
         }
-        _ => concrete.to_string(),
+        _ => crate::names::shown(tcx, concrete),
     };
     // each method of the vtable: the trait's item it is, and the body it runs
     let methods = if concrete.is_trait() {
@@ -1993,7 +1993,11 @@ pub(super) fn dyn_key<'tcx>(
 ) -> Option<String> {
     let p = preds.principal()?;
     let p = tcx.instantiate_bound_regions_with_erased(p);
-    let args: Vec<String> = p.args.types().map(|t| t.to_string()).collect();
+    let args: Vec<String> = p
+        .args
+        .types()
+        .map(|t| crate::names::shown(tcx, t))
+        .collect();
     Some(format!("{}<{}>", path_of(tcx, p.def_id), args.join(", ")))
 }
 

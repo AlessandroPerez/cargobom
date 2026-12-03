@@ -167,6 +167,10 @@ pub struct Analysis {
     /// The boundary check: the walked code's calls into crypto packages, and whether each is
     /// cited (`coverage`).
     pub coverage: Coverage,
+    /// The crates the driver wrote with their identity, two packages of the build sharing
+    /// their name (`rcbom_facts::alias`): identity -> package and version. An occurrence whose
+    /// text names one says which (`[crate webpki: rustls-webpki 0.103.1]`).
+    pub crate_versions: BTreeMap<String, (String, String)>,
 }
 
 /// The facts files in `dir` of the cargo units `units` (file stems `<crate><unit>`), sorted by
@@ -182,6 +186,7 @@ pub fn load_facts(
         .collect::<std::io::Result<_>>()?;
     paths.sort();
     let mut out = Vec::new();
+    let mut read: Vec<PathBuf> = Vec::new();
     for p in paths {
         let stem = p.file_stem().map(|s| s.to_string_lossy().to_string());
         if !stem.as_ref().is_some_and(|s| units.contains(s)) {
@@ -202,6 +207,31 @@ pub fn load_facts(
                 );
             }
             out.push(f);
+            read.push(p);
+        }
+    }
+    // Two packages of the build may share a crate's name, and the driver then writes each of
+    // those crates with its identity in every path (`rcbom_facts::alias`), so that what is
+    // joined by path is joined within one crate. A path it could not say the crate of
+    // (`CrateInfo::unaliased`) names both, and would join with neither: for such a name every
+    // unit's facts are read with the identities taken out, as one crate, which is what all of
+    // them were before.
+    let one_crate: Vec<String> = out
+        .iter()
+        .flat_map(|f| f.krate.unaliased.iter().cloned())
+        .collect::<std::collections::BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    if !one_crate.is_empty() {
+        for (f, p) in out.iter_mut().zip(&read) {
+            let text = String::from_utf8(std::fs::read(p)?)
+                .map_err(|e| anyhow::anyhow!("{}: {e}", p.display()))?;
+            let mut again: CrateFacts =
+                serde_json::from_str(&rcbom_facts::real_of(&text, &one_crate))
+                    .map_err(|e| anyhow::anyhow!("{}: {e}", p.display()))?;
+            again.links.arg_calls_file = f.links.arg_calls_file.take();
+            again.links.one_crate = one_crate.clone();
+            *f = again;
         }
     }
     out.sort_by(|a, b| {

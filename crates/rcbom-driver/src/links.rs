@@ -540,7 +540,7 @@ pub(crate) fn body_links(
         let idx = block.statements.len();
         let method = tcx.item_name(cdid);
         let method = method.as_str();
-        let krate = tcx.crate_name(cdid.krate).to_string();
+        let krate = crate::names::crate_name(tcx, cdid.krate);
         // what a static holds at run time: `OnceLock::set(&S, v)`, `S.get_or_init(|| v)`,
         // `LazyLock::new(|| v)` in `S`'s initializer
         if matches!(
@@ -1805,7 +1805,7 @@ pub(crate) fn mutable_statics(cx: &Cx<'_>, out: &mut Links) {
                         def.clone(),
                         Origin::Call {
                             callee: path_of(tcx, f),
-                            krate: tcx.crate_name(f.krate).to_string(),
+                            krate: crate::names::crate_name(tcx, f.krate),
                             self_ty: None,
                             args: Vec::new(),
                             span: None,
@@ -2138,6 +2138,11 @@ pub(crate) fn sig_key<'tcx>(
             inputs.iter().map(|t| e(*t)).collect::<Vec<_>>().join(", "),
             e(output)
         ),
+        &|| {
+            all()
+                .flat_map(|t| crate::names::crates_in(tcx, t))
+                .collect()
+        },
     )
 }
 

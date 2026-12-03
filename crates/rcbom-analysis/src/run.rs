@@ -1302,6 +1302,16 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
         eprintln!("analysis: sites in {:.1?}", main_pass.elapsed());
     }
     let coverage = coverage::check(&ctx, man, facts, &mut assets, &protocols, &mut usage);
+    let crate_versions = facts
+        .iter()
+        .filter(|f| f.krate.name.contains(rcbom_facts::ALIAS_MARK))
+        .map(|f| {
+            (
+                f.krate.stable_id.clone(),
+                (f.krate.package.clone(), f.krate.version.clone()),
+            )
+        })
+        .collect();
     Analysis {
         assets,
         protocols,
@@ -1311,6 +1321,7 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
         artifacts,
         layer2: true,
         coverage,
+        crate_versions,
     }
 }
 
@@ -1337,11 +1348,11 @@ fn closed_params(
     type Key<'a> = (&'a str, &'a str);
     let mut given: HashMap<Key<'_>, Vec<Option<(&str, &TyTree)>>> = HashMap::new();
     for c in facts.iter().flat_map(|f| &f.links.closed_calls) {
-        for (p, t) in &c.args {
+        for a in &c.args {
             given
-                .entry((c.callee.as_str(), p.as_str()))
+                .entry((c.callee.as_str(), a.param.as_str()))
                 .or_default()
-                .push(t.as_ref().map(|t| (c.caller.as_str(), t)));
+                .push(a.ty.as_ref().map(|t| (c.caller.as_str(), t)));
         }
     }
     let bounds: HashMap<Key<'_>, (&Vec<TyTree>, bool)> = facts

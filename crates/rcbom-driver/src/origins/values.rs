@@ -110,7 +110,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
             let did = rustc_internal::internal(self.tcx, def.def_id());
             return Origin::Call {
                 callee: path_of(self.tcx, did),
-                krate: self.tcx.crate_name(did.krate).to_string(),
+                krate: crate::names::crate_name(self.tcx, did.krate),
                 self_ty: None,
                 args: Vec::new(),
                 span: None,
@@ -865,7 +865,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
                 .written(d, depth, seen)
                 .unwrap_or_else(|| self.call(func, args, d.at, depth, seen)),
             DefKind::Through { func } => Origin::Through {
-                callee: callee_name(self.body, func).unwrap_or_default(),
+                callee: callee_written(self.tcx, self.body, func).unwrap_or_default(),
             },
             DefKind::Cut => Origin::Truncated,
             DefKind::Lost => Origin::Unknown,
@@ -901,7 +901,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
                 runs = runs_of(self.tcx, did, gargs);
                 (
                     path_of(self.tcx, did),
-                    self.tcx.crate_name(did.krate).to_string(),
+                    crate::names::crate_name(self.tcx, did.krate),
                     self_adt_path(self.tcx, did, gargs).or_else(|| dyn_self(self.tcx, did, gargs)),
                 )
             }
@@ -915,7 +915,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
                     runs = item_runs(self.tcx, did, gargs);
                     (
                         path_of(self.tcx, did),
-                        self.tcx.crate_name(did.krate).to_string(),
+                        crate::names::crate_name(self.tcx, did.krate),
                         self_adt_path(self.tcx, did, gargs),
                     )
                 }
@@ -1184,7 +1184,7 @@ impl<'a, 'tcx> Origins<'a, 'tcx> {
                 };
                 Origin::Unit {
                     path: path_of(self.tcx, did),
-                    krate: self.tcx.crate_name(did.krate).to_string(),
+                    krate: crate::names::crate_name(self.tcx, did.krate),
                     value,
                     span: None,
                     runs: None,

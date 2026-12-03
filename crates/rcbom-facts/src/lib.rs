@@ -6,11 +6,225 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The keys of the facts whose strings are the source's own text, or name no item: a crate
+/// named there is named as the source names it.
+const TEXT_KEYS: [&str; 16] = [
+    // (a type the facts have no tree for, as the compiler prints it for a reader: its paths
+    // are as seen from the code, a module's without its crate; `TyTree::Other`, `::Param`)
+    "Other",
+    "Param",
+    // (a type parameter's name: of an `impl Trait` argument, the source's text of it)
+    "param",
+    "text",
+    "line_text",
+    "head",
+    "mark",
+    "file",
+    "cwd",
+    "macro_name",
+    "package",
+    "version",
+    "unit",
+    "artifact",
+    "kind",
+    "tier",
+];
+
+/// The keys of the facts whose strings are a crate's name alone (`CrateRef::name`,
+/// `CrateInfo::name`, `Origin::Call::krate`, a walk's `own`).
+const CRATE_KEYS: [&str; 3] = ["name", "krate", "own"];
+
+/// Whether `s` names the crate `name` at the start of a path (`name::..` not after `::` or
+/// inside another name), without an identity.
+pub fn names_bare(s: &str, name: &str) -> bool {
+    let mut from = 0;
+    while let Some(i) = s[from..].find(name) {
+        let at = from + i;
+        let before = s[..at].chars().next_back();
+        let after = &s[at + name.len()..];
+        if !before.is_some_and(|c| c.is_alphanumeric() || c == '_' || c == ':')
+            && (after.starts_with("::") || (after.is_empty() && at == 0))
+        {
+            return true;
+        }
+        from = at + name.len();
+    }
+    false
+}
+
+/// The names of `names` that a string of the facts read from `json` (one value, or several
+/// one after the other) names without an identity (`names_bare`), the source's text apart
+/// (`TEXT_KEYS`): read as it is written, a string at a time, whatever the facts' shape.
+pub fn bare_in_facts(json: impl std::io::Read, names: &[String]) -> Vec<String> {
+    bare_strings(json, names).into_iter().map(|b| b.0).collect()
+}
+
+/// `bare_in_facts`, with the first string found for each name and the key it is under.
+pub fn bare_strings(
+    json: impl std::io::Read,
+    names: &[String],
+) -> Vec<(String, Option<String>, String)> {
+    use std::io::Read;
+    let mut found: std::collections::BTreeMap<String, (Option<String>, String)> =
+        Default::default();
+    // (the key the values being read are under, for each object and array being read)
+    let mut keys: Vec<Option<String>> = vec![None];
+    let (mut text, mut escaped, mut in_string) = (Vec::<u8>::new(), false, false);
+    let mut last: Option<String> = None;
+    for b in std::io::BufReader::new(json).bytes().map_while(Result::ok) {
+        if in_string {
+            match b {
+                _ if escaped => {
+                    escaped = false;
+                    text.push(b);
+                }
+                b'\\' => escaped = true,
+                b'"' => {
+                    in_string = false;
+                    last = Some(String::from_utf8_lossy(&text).into_owned());
+                    text.clear();
+                }
+                _ => text.push(b),
+            }
+            continue;
+        }
+        if b.is_ascii_whitespace() {
+            continue;
+        }
+        // a string just read: a key where a colon follows, a value otherwise
+        if let Some(s) = last.take() {
+            if b == b':' {
+                // (a map's key may be a path too: a type's, in the fields by type)
+                for n in names {
+                    if !found.contains_key(n) && names_bare(&s, n) {
+                        found.insert(n.clone(), (None, s.clone()));
+                    }
+                }
+                if let Some(k) = keys.last_mut() {
+                    *k = Some(s);
+                }
+                continue;
+            }
+            let key = keys.last().and_then(|k| k.as_deref());
+            if !key.is_some_and(|k| TEXT_KEYS.contains(&k)) {
+                for n in names {
+                    // (the name alone is the crate's where a crate is named, a field's or a
+                    // variable's elsewhere: `HttpsConnector`'s field `http`)
+                    if s == *n && !key.is_some_and(|k| CRATE_KEYS.contains(&k)) {
+                        continue;
+                    }
+                    if !found.contains_key(n) && names_bare(&s, n) {
+                        found.insert(n.clone(), (key.map(str::to_string), s.clone()));
+                    }
+                }
+            }
+        }
+        match b {
+            b'"' => in_string = true,
+            // (an array's values are under the key the array is under)
+            b'{' | b'[' => {
+                let k = keys.last().cloned().flatten();
+                keys.push(if b == b'[' { k } else { None });
+            }
+            b'}' | b']' if keys.len() > 1 => {
+                keys.pop();
+            }
+            _ => {}
+        }
+    }
+    found.into_iter().map(|(n, (k, s))| (n, k, s)).collect()
+}
+
 /// The owner of a followed closure's own parameters in `Origin::Call::fed`.
 pub const CLOSURE_INPUT: &str = "<input>";
 
+/// What follows a crate's name where a build holds two packages whose libraries have that
+/// name (rustls-webpki 0.101 and 0.103, both `webpki`): the crate's stable id, sixteen
+/// hexadecimal digits, after this mark.
+///
+/// Functions are followed across crates by their paths, and a path starts with its crate's
+/// name: with two crates of one name, what one's functions pass and return was the other's
+/// too. The driver, which knows the crate of every item it names, writes such a crate's name
+/// with its identity wherever it writes it (`webpki__rcbomv0123456789abcdef::verify::..`), so
+/// the two are two names to everything that joins by path; a CBOM names them as the source
+/// does (`real`). `cargo cbom` tells the driver which names are of two packages
+/// (`DUP_CRATES_ENV`): none of the crates the knowledge base describes, whose names its
+/// entries are matched by.
+pub const ALIAS_MARK: &str = "__rcbomv";
+
+/// The environment variable naming, to the driver, the crate names two packages of the build
+/// share, separated by commas.
+pub const DUP_CRATES_ENV: &str = "RCBOM_DUP_CRATES";
+
+/// The name of the crate `name` with the stable id `stable_id`, among several of that name.
+pub fn alias(name: &str, stable_id: &str) -> String {
+    format!("{name}{ALIAS_MARK}{stable_id}")
+}
+
+/// A text with every crate named as the source names it: the identities `alias` adds, taken
+/// out.
+pub fn real(s: &str) -> std::borrow::Cow<'_, str> {
+    if !s.contains(ALIAS_MARK) {
+        return std::borrow::Cow::Borrowed(s);
+    }
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(i) = rest.find(ALIAS_MARK) {
+        out.push_str(&rest[..i]);
+        let after = &rest[i + ALIAS_MARK.len()..];
+        let id = after
+            .bytes()
+            .take(16)
+            .take_while(u8::is_ascii_hexdigit)
+            .count();
+        // (the mark alone, in a name the source writes so, is no identity)
+        if id == 16 {
+            rest = &after[16..];
+        } else {
+            out.push_str(ALIAS_MARK);
+            rest = after;
+        }
+    }
+    out.push_str(rest);
+    std::borrow::Cow::Owned(out)
+}
+
+/// `real`, for the names in `names` alone: a text in which each of them is one crate again,
+/// whatever identity the driver gave it.
+pub fn real_of<'a>(s: &'a str, names: &[String]) -> std::borrow::Cow<'a, str> {
+    if names.is_empty() || !s.contains(ALIAS_MARK) {
+        return std::borrow::Cow::Borrowed(s);
+    }
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(i) = rest.find(ALIAS_MARK) {
+        let after = &rest[i + ALIAS_MARK.len()..];
+        let id = after
+            .bytes()
+            .take(16)
+            .take_while(u8::is_ascii_hexdigit)
+            .count();
+        let named = names.iter().any(|n| {
+            rest[..i].ends_with(n.as_str())
+                && !rest[..i - n.len()]
+                    .chars()
+                    .next_back()
+                    .is_some_and(|c| c.is_alphanumeric() || c == '_')
+        });
+        out.push_str(&rest[..i]);
+        if id == 16 && named {
+            rest = &after[16..];
+        } else {
+            out.push_str(ALIAS_MARK);
+            rest = after;
+        }
+    }
+    out.push_str(rest);
+    std::borrow::Cow::Owned(out)
+}
+
 /// Bumped whenever the shape below changes; the analysis refuses mismatched facts.
-pub const FACTS_VERSION: u32 = 54;
+pub const FACTS_VERSION: u32 = 55;
 
 /// How the links name a static's initializer as the owner of what it stores and calls
 /// (`FieldStore::func`, `LocalCall::caller`): `static <path> <id>`, so that a value stored there
@@ -162,6 +376,11 @@ pub struct Links {
     /// The file `arg_call_refs` point into, as the reader of this file found it.
     #[serde(skip)]
     pub arg_calls_file: Option<std::path::PathBuf>,
+    /// The crate names the reader of this file made one crate again (`CrateInfo::unaliased`,
+    /// of any unit of the build): the records of `arg_calls_file` are read the same way
+    /// (`real_of`).
+    #[serde(skip)]
+    pub one_crate: Vec<String>,
     /// The functions (and instances) taking a `&mut` (or a value holding one) whose summaries
     /// record no write through it: the value left as it was (`fn up(&mut self) {}`), not a
     /// function the driver did not see.
@@ -341,7 +560,15 @@ pub struct ClosedCall {
     /// is one of its parameters whole (`TyTree::Param`) is whatever that parameter is.
     #[serde(default)]
     pub caller: String,
-    pub args: Vec<(String, Option<TyTree>)>,
+    pub args: Vec<ClosedArg>,
+}
+
+/// A type parameter of a `ClosedCall`'s callee, by its name as the compiler has it (`T`; for
+/// an `impl Trait` argument, the source's text of it), and the type the call gives it.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct ClosedArg {
+    pub param: String,
+    pub ty: Option<TyTree>,
 }
 
 /// Type parameter `param` of the generic function `item` is bounded by `trait_path`, a trait of
@@ -586,6 +813,12 @@ pub struct CrateInfo {
     /// the one it sees.
     #[serde(default)]
     pub externs: Vec<CrateRef>,
+    /// The crate names of `DUP_CRATES_ENV` that some path of these facts names without the
+    /// driver being able to say which of the crates it sees is meant (a path naming both): one
+    /// such path is enough for the name to be one crate again to the whole analysis, as
+    /// before, since a path that says less than the others joins with none of them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unaliased: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -1168,6 +1401,7 @@ pub struct Expansion {
 pub struct ExpansionStep {
     pub kind: StepKind,
     /// The macro's name (`hash_all`, `Clone`); empty for a rewrite.
+    #[serde(rename = "macro_name")]
     pub name: String,
     /// Where it is invoked: `m!(..)`, the name in `#[derive(..)]`, the attribute; for a
     /// rewrite, the code rewritten. Inside the definition or the invocation of the next step's
@@ -1741,5 +1975,57 @@ mod tests {
             ..Default::default()
         };
         assert_eq!(all, plain);
+    }
+}
+
+#[cfg(test)]
+mod alias_tests {
+    use super::*;
+
+    #[test]
+    fn an_identity_is_taken_out_where_it_was_put() {
+        let a = alias("webpki", "0123456789abcdef");
+        assert_eq!(a, "webpki__rcbomv0123456789abcdef");
+        let p = format!("<{a}::A as {a}::B>::f::<core::option::Option<{a}::C>>");
+        assert_eq!(
+            real(&p),
+            "<webpki::A as webpki::B>::f::<core::option::Option<webpki::C>>"
+        );
+        assert_eq!(real("webpki::A"), "webpki::A");
+        // (a name the source writes with the mark and no identity stays)
+        assert_eq!(real("x__rcbomv_y::f"), "x__rcbomv_y::f");
+        let other = alias("rcgen", "fedcba9876543210");
+        let both = format!("{a}::f({other}::G)");
+        assert_eq!(
+            real_of(&both, &["rcgen".into()]),
+            format!("{a}::f(rcgen::G)")
+        );
+        assert_eq!(real_of(&both, &["gen".into()]), both);
+    }
+
+    #[test]
+    fn a_bare_name_is_found_in_paths_and_not_in_the_source_text() {
+        let names = vec!["webpki".to_string()];
+        assert!(names_bare("<webpki::A as b::C>::f", "webpki"));
+        assert!(names_bare("fn(&webpki::A) -> ()", "webpki"));
+        assert!(!names_bare("rustls::webpki::f", "webpki"));
+        assert!(!names_bare("mywebpki::f", "webpki"));
+        assert!(!names_bare("webpki__rcbomv0123456789abcdef::f", "webpki"));
+        let aliased = r#"{"sites":[{"path":"webpki__rcbomv0123456789abcdef::f","text":"webpki::f(x)","paths":["a::b"]}]}"#;
+        assert!(bare_in_facts(aliased.as_bytes(), &names).is_empty());
+        let bare = r#"{"links":{"calls":[{"caller":"a::b","callee":"c::d::<webpki::T>"}]}}{"x":1}"#;
+        assert_eq!(bare_in_facts(bare.as_bytes(), &names), names);
+        let in_list = r#"{"reach":{"paths":["a::b","webpki::g"],"text":"q"}}"#;
+        assert_eq!(bare_in_facts(in_list.as_bytes(), &names), names);
+        let escaped = r#"{"text":"say \"webpki::f\"","file":"webpki::x"}"#;
+        assert!(bare_in_facts(escaped.as_bytes(), &names).is_empty());
+        // (a map keyed by a path)
+        let key = r#"{"fields":{"webpki::T":[{"name":"alg"}]}}"#;
+        assert_eq!(bare_in_facts(key.as_bytes(), &names), names);
+        // (the name alone: a crate's where a crate is named, a field's elsewhere)
+        let field = r#"{"fields":{"a::T":["webpki","alg"]}}"#;
+        assert!(bare_in_facts(field.as_bytes(), &names).is_empty());
+        let krate = r#"{"callee":{"path":"a::f","krate":{"name":"webpki","stable_id":"0"}}}"#;
+        assert_eq!(bare_in_facts(krate.as_bytes(), &names), names);
     }
 }

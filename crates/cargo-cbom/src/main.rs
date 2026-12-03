@@ -163,7 +163,7 @@ fn generate(a: &GenArgs) -> Result<()> {
         Vec::new()
     } else {
         let facts_dir = dir.join("facts");
-        let units = run_driver(a, &sel, &man, &dir, &facts_dir, &kb.driver_semantics())?;
+        let units = run_driver(a, &sel, &man, &dir, &facts_dir, &kb)?;
         if a.check_walk && rcbom_analysis::walked_binary(&facts_dir, &units)? {
             bins = Some(walkcheck::binaries(a, &sel, &dir).map_err(|e| format!("{e:#}")));
         }
@@ -227,12 +227,16 @@ fn generate(a: &GenArgs) -> Result<()> {
         // (a call into a crypto package the CBOM cites nowhere, for no reason it states)
         eprintln!("cbom: boundary check: {}", an.coverage.summary());
         for (loc, line, col, callee, owner) in &an.coverage.uncited {
-            eprintln!("  not cited: {loc}:{line}:{col} {callee} (in {owner})");
+            eprintln!(
+                "  not cited: {loc}:{line}:{col} {} (in {})",
+                rcbom_facts::real(callee),
+                rcbom_facts::real(owner)
+            );
         }
     }
     if let Some(p) = &a.boundary_list {
         let lines: String = an.coverage.calls.iter().map(|c| c.line() + "\n").collect();
-        std::fs::write(p, lines)?;
+        std::fs::write(p, rcbom_facts::real(&lines).as_ref())?;
     }
     if let Some(e) = walk_failed {
         bail!("the walk check was not run ({e}): the CBOM is written without it");
@@ -287,7 +291,7 @@ fn summary(kb: &rcbom_kb::Kb, an: &rcbom_analysis::Analysis) {
         );
     }
     for n in &an.notes {
-        eprintln!("cbom: note: {n}");
+        eprintln!("cbom: note: {}", rcbom_facts::real(n));
     }
 }
 
@@ -367,8 +371,9 @@ fn run_driver(
     man: &rcbom_manifest::Manifest,
     dir: &Path,
     facts_dir: &Path,
-    semantics: &str,
+    kb: &rcbom_kb::Kb,
 ) -> Result<std::collections::BTreeSet<String>> {
+    let semantics = kb.driver_semantics();
     // the program's own packages: their crates are never knowledge-base or stop crates, even
     // when named like one
     let mut local_dirs: Vec<String> = man
@@ -436,6 +441,34 @@ fn run_driver(
         entries(&mut seen.into_iter().filter_map(|id| man.by_id(id)))
     };
 
+    // The library names two packages of the build share (rustls-webpki 0.101 and 0.102 are both
+    // `webpki`): the driver writes each such crate with its identity wherever it names it
+    // (`rcbom_facts::alias`), so that their functions are not one function to what joins by
+    // path. Not a crate the knowledge base may name, by its library or its package: its
+    // entries are compared with the names the facts write, and two versions of one of those
+    // are one crate still.
+    let dup_crates = {
+        let mut by_name: std::collections::BTreeMap<&str, Vec<&rcbom_manifest::Pkg>> =
+            Default::default();
+        for p in &man.packages {
+            if let Some(n) = &p.lib_name {
+                by_name.entry(n.as_str()).or_default().push(p);
+            }
+        }
+        by_name
+            .into_iter()
+            .filter(|(n, ps)| {
+                ps.len() > 1
+                    && !kb.names_crate(n)
+                    && ps
+                        .iter()
+                        .all(|p| p.role.is_none() && !kb.names_crate(&p.name))
+            })
+            .map(|(n, _)| n)
+            .collect::<Vec<_>>()
+            .join(",")
+    };
+
     // The standard library built from source with every body's MIR (`RCBOM_BUILD_STD`), as
     // Rupta's `PTA_BUILD_STD` does: the shipped one has MIR only for generic and inline
     // functions, and the points-to engine havocs calls into the others.
@@ -445,7 +478,7 @@ fn run_driver(
     // lists, features, profile, whether the points-to analysis runs) invalidates both.
     let stamp = format!(
         "{}\n{}\n{}\nkb={}\nstop={}\nimpl={}\n{:?}\nprofile={}\nlocal={:?}\nmax-instances={:?}\n\
-         build-std={}\npta={:?}\n{semantics}",
+         build-std={}\npta={:?}\ndup={dup_crates}\n{semantics}",
         driver.display(),
         std::fs::metadata(&driver)?
             .modified()
@@ -493,7 +526,8 @@ fn run_driver(
         .env("RCBOM_KB_CRATES", &kb_crates)
         .env("RCBOM_STOP_CRATES", &stop_crates)
         .env("RCBOM_IMPL_CRATES", &impl_crates)
-        .env("RCBOM_SEMANTICS", semantics)
+        .env(rcbom_facts::DUP_CRATES_ENV, &dup_crates)
+        .env("RCBOM_SEMANTICS", &semantics)
         .env("RCBOM_LOCAL_DIRS", local_dirs.join("\n"))
         .env("RCBOM_SYSROOT", &sysroot)
         .env("LD_LIBRARY_PATH", ld);

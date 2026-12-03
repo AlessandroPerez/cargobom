@@ -85,6 +85,41 @@ fn chain_step(d: &str) -> Option<(&str, &str, &str)> {
     Some((m.get(1)?.as_str(), m.get(3)?.as_str(), m.get(2)?.as_str()))
 }
 
+/// The tags a context starts with.
+static TAGS: std::sync::LazyLock<regex::Regex> =
+    std::sync::LazyLock::new(|| regex::Regex::new(r"^(?:\[[^\[\]]*\] ?)*").unwrap());
+
+/// ` [crate name: package version]` for each crate `text` names with its identity
+/// (`rcbom_facts::alias`), by name; with each package where it names several of one name.
+fn crate_tags(text: &str, versions: &BTreeMap<String, (String, String)>) -> String {
+    static ALIAS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(&format!(
+            r"\b([A-Za-z_]\w*?){}([0-9a-f]{{16}})",
+            rcbom_facts::ALIAS_MARK
+        ))
+        .unwrap()
+    });
+    let mut said: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
+    for m in ALIAS.captures_iter(text) {
+        let (Some(name), Some(id)) = (m.get(1), m.get(2)) else {
+            continue;
+        };
+        if let Some((package, version)) = versions.get(id.as_str()) {
+            said.entry(name.as_str())
+                .or_default()
+                .insert(format!("{package} {version}"));
+        }
+    }
+    said.iter()
+        .map(|(name, of)| {
+            format!(
+                " [crate {name}: {}]",
+                of.iter().map(String::as_str).collect::<Vec<_>>().join(", ")
+            )
+        })
+        .collect()
+}
+
 /// The text after an occurrence's position: its tags (tier, kind, the artifacts reaching it
 /// where the run has several, the macro), where it is, its details, and last its source line
 /// and text.
@@ -781,6 +816,35 @@ pub fn to_cyclonedx(kb: &Kb, man: &Manifest, an: &Analysis, run: &RunInfo) -> Va
     if let Some(c) = root_component {
         bom["metadata"]["component"] = c;
     }
+    // A crate is named as the source names it (`rcbom_facts::real`). Where two packages of the
+    // build share the name, the text of an occurrence that names one says which, in a tag
+    // after its others: `[crate webpki: rustls-webpki 0.103.1]`, so that a path in it
+    // (`webpki::verify`) is one function to a reader and to the check.
+    fn real(v: &mut Value, versions: &BTreeMap<String, (String, String)>) {
+        match v {
+            Value::String(s) => {
+                if let std::borrow::Cow::Owned(r) = rcbom_facts::real(s) {
+                    *s = r;
+                }
+            }
+            Value::Array(a) => a.iter_mut().for_each(|x| real(x, versions)),
+            Value::Object(o) => {
+                if let Some(Value::String(c)) = o.get_mut("additionalContext") {
+                    let said = crate_tags(c, versions);
+                    if !said.is_empty() {
+                        let tags = TAGS.find(c).map_or(0, |m| m.end());
+                        let (head, rest) = c.split_at(tags);
+                        *c = format!("{}{} {}", head.trim_end(), said, rest.trim_start())
+                            .trim_start()
+                            .to_string();
+                    }
+                }
+                o.values_mut().for_each(|x| real(x, versions))
+            }
+            _ => {}
+        }
+    }
+    real(&mut bom, &an.crate_versions);
     // Same inputs, same CBOM: the serial number is derived from the content.
     let digest = fnv128(serde_json::to_string(&bom).unwrap().as_bytes());
     bom["serialNumber"] = json!(format!(
@@ -801,4 +865,38 @@ fn fnv128(data: &[u8]) -> u128 {
         h = h.wrapping_mul(0x0000000001000000000000000000013B);
     }
     h
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_shared_crate_is_said_with_its_package() {
+        let id = |n: u8| format!("{:016x}", n);
+        let versions: BTreeMap<String, (String, String)> = [
+            (id(1), ("rustls-webpki".to_string(), "0.101.7".to_string())),
+            (id(2), ("rustls-webpki".to_string(), "0.102.8".to_string())),
+        ]
+        .into();
+        let one = format!(
+            "[reachable] [call] in {}::verify; use: verify",
+            rcbom_facts::alias("webpki", &id(2))
+        );
+        assert_eq!(
+            crate_tags(&one, &versions),
+            " [crate webpki: rustls-webpki 0.102.8]"
+        );
+        // both named: both said, in order; a crate without an identity: nothing said
+        let both = format!(
+            "in {}::a; from `{}::b`",
+            rcbom_facts::alias("webpki", &id(2)),
+            rcbom_facts::alias("webpki", &id(1))
+        );
+        assert_eq!(
+            crate_tags(&both, &versions),
+            " [crate webpki: rustls-webpki 0.101.7, rustls-webpki 0.102.8]"
+        );
+        assert_eq!(crate_tags("in webpki::a; from `ring::b`", &versions), "");
+    }
 }
