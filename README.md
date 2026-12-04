@@ -299,6 +299,13 @@ hundred were honest unknowns of packages the knowledge base does not model, and 
 hundred were cited inside a wrapper library and not at the package's call. The set is
 development material from here on.
 
+On the build of 4 December the seven score the same, site for site. Five CBOMs are the first
+run's byte for byte. That of equs-one-core-crypto says which of its two `blstrs` crates a name
+is of (blstrs 0.7.1 and equs-blstrs 0.1.0) and counts three calls more, theirs apart; that of
+fuel-relayer says the same of webpki 0.22.4 and rustls-webpki 0.101.7, no longer gives one's
+members to the other's calls, and says once a package its build compiles twice. The results
+kept in `results/heldout2/` are the first run's.
+
 **Unseen packages.** The tool is also run on crates.io packages it has never been run on, as
 published. They have no labels: what a run shows is whether it completes, whether the verifier
 confirms every position and rejects every shifted one, whether the walk check finds a gap and
@@ -1203,6 +1210,38 @@ pq-objectstore, and fifty-two are verified with a fact not shown: fifty-one in t
 apple-codesign, the three packages that hold two versions of one crate (Limitations), and the
 `fill_bytes` on a boxed `dyn CryptoRng` in justssh. No package does worse than when it last
 ran: the re-run called for no fix.
+
+The change for two crates of one name (3 December; Limitations) was checked the same way, on
+all 338 packages that build: the 287, the nineteenth batch's 31 and the twentieth's 20. The
+re-run found four defects in the change as first pushed, which no fixture had shown. The
+identity written with a crate's name was its compilation's, and cargo compiles a package twice
+where a build script or a procedural macro uses it too: each position of such a package's code
+was reported twice, and the verifier rejected 154 positions in mockforge-ui. A comparison in
+the driver set a name written with its identity against one without, and a static whose value a
+function of its own crate makes lost that record. A name of sixty characters or fewer was cut
+to `<..>` for the length the identity gave it, in ten packages. One function of both versions
+was listed twice among the places a key may come from, in l402_middleware. The review of the
+differences found a fifth, older than the change: a descriptor of a package compiled twice was
+counted as two members of a call's algorithms (`one of 4` where two reach the call, in
+mockforge-ui and mostro-cli, which compile rustls and ring a second time for the macros of
+sqlx). The five are fixed, the identity being the package's now (its name and version), and one
+fixture holds them (`regress/analysis-204`). On the build of 4 December the 338 complete:
+105,877 positions verified and 23 within a range; all 1,099,642 shifted positions and spans
+rejected (6 more as true); no walk gap in their 107 binaries; 89,209 calls into crypto
+packages, 29,635 cited, 313 cited by the check by name, 2,253 as unknown, 57,008 excused. One
+position is rejected, pq-objectstore's (Limitations), and nine are verified with a fact not
+shown, as before the change: justssh's and the eight of devolutions-crypto. Against the CBOMs
+of the build before the change, 312 are the same byte for byte and 17 differ by the tags alone
+(`[crate name: package version]`). Eight differ as meant: in raddy-http, apple-codesign,
+pq-objectstore, mcvm_auth, librespot-core and async-tls one version's members are no longer
+given to the other's calls, which takes out 22 positions (ten in raddy-http's rcgen 0.13.2 and
+0.14.10, nine of them of ECDSA on P-521 in the older; twelve of RSA in async-tls's webpki
+0.22.4, built without the feature that has them); in mockforge-ui and mostro-cli a package
+compiled twice is said once. The boundary check counts 67 calls more, all excused, in
+pq-objectstore, librespot-core, apple-codesign and libsumatracrypt-rs (the last's CBOM differs
+by that count alone; it holds two versions of curve25519-dalek): the calls that two versions'
+functions of one path make are two calls, and two rows of the list (`--boundary-list`), each
+said with its package.
 
 ## Limitations
 
