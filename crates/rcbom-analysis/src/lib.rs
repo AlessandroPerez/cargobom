@@ -173,6 +173,21 @@ pub struct Analysis {
     pub crate_versions: BTreeMap<String, (String, String)>,
 }
 
+impl Analysis {
+    /// `text` as it is written out beside the CBOM (a row of the boundary list, a line of the
+    /// log): each crate named as the source names it, and after the text the package of each
+    /// crate it names with an identity (` [crate webpki: rustls-webpki 0.103.1]`, as an
+    /// occurrence says it), so that two functions of one path in two versions of a package do
+    /// not read as one said twice.
+    pub fn written(&self, text: &str) -> String {
+        format!(
+            "{}{}",
+            rcbom_facts::real(text),
+            cbom::crate_tags(text, &self.crate_versions)
+        )
+    }
+}
+
 /// The facts files in `dir` of the cargo units `units` (file stems `<crate><unit>`), sorted by
 /// crate, so that the result never depends on the order the file system lists them in: a crate
 /// compiled by an earlier build, with other dependencies or features, leaves a file under

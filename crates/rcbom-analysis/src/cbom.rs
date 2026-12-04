@@ -101,7 +101,7 @@ static ALIAS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
 
 /// ` [crate name: package version]` for each crate `text` names with its identity
 /// (`rcbom_facts::alias`), by name; with each package where it names several of one name.
-fn crate_tags(text: &str, versions: &BTreeMap<String, (String, String)>) -> String {
+pub(super) fn crate_tags(text: &str, versions: &BTreeMap<String, (String, String)>) -> String {
     let mut said: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
     for m in ALIAS.captures_iter(text) {
         let (Some(name), Some(ids)) = (m.get(1), m.get(2)) else {

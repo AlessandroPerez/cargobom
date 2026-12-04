@@ -53,17 +53,20 @@ pub struct Checked {
 }
 
 impl Checked {
-    /// One tab-separated line: position, verdict, callee, trait, caller, on behalf of.
-    pub fn line(&self) -> String {
+    /// One tab-separated line: position, verdict, callee, trait, caller, on behalf of. Each
+    /// name as `written` gives it (`Analysis::written`: a crate two packages of the build
+    /// share a name for is said with its package, so that the calls of two versions' functions
+    /// of one path are two rows that read apart).
+    pub fn line(&self, written: impl Fn(&str) -> String) -> String {
         format!(
             "{}:{}:{}\t{}\t{}\t{}\t{}\t{}",
             self.location,
             self.line,
             self.offset,
             self.verdict,
-            self.callee,
-            self.trait_path.as_deref().unwrap_or("-"),
-            self.owner,
+            written(&self.callee),
+            self.trait_path.as_deref().map_or("-".to_string(), &written),
+            written(&self.owner),
             match self.on_behalf {
                 Some(rcbom_facts::Behalf::Algorithm) => "algorithm",
                 Some(rcbom_facts::Behalf::Package) => "package",
@@ -640,6 +643,48 @@ fn without_lifetimes(path: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::by_type;
+
+    #[test]
+    fn a_row_says_the_package_of_a_crate_that_shares_its_name() {
+        // two calls alike but for the version of the callee's package: two rows that read apart
+        let id = |n: u8| format!("{:016x}", n);
+        let versions: std::collections::BTreeMap<String, (String, String)> = [
+            (id(1), ("rustls-webpki".to_string(), "0.101.7".to_string())),
+            (id(2), ("rustls-webpki".to_string(), "0.103.1".to_string())),
+        ]
+        .into();
+        // (as `Analysis::written`)
+        let written = |s: &str| {
+            format!(
+                "{}{}",
+                rcbom_facts::real(s),
+                crate::cbom::crate_tags(s, &versions)
+            )
+        };
+        let row = |n: u8| super::Checked {
+            location: "untrusted-0.9.0/src/input.rs".to_string(),
+            line: 69,
+            offset: 21,
+            verdict: "internal".to_string(),
+            callee: format!(
+                "{}::cert::version3::{{closure#0}}",
+                rcbom_facts::alias("webpki", &id(n))
+            ),
+            trait_path: None,
+            owner: "untrusted::input::Input::<'a>::read_all".to_string(),
+            on_behalf: Some(rcbom_facts::Behalf::Algorithm),
+        };
+        assert_eq!(
+            row(1).line(written),
+            "untrusted-0.9.0/src/input.rs:69:21\tinternal\twebpki::cert::version3::{closure#0} \
+             [crate webpki: rustls-webpki 0.101.7]\t-\tuntrusted::input::Input::<'a>::read_all\t\
+             algorithm"
+        );
+        assert_eq!(
+            row(2).line(written).split('\t').nth(2),
+            Some("webpki::cert::version3::{closure#0} [crate webpki: rustls-webpki 0.103.1]")
+        );
+    }
 
     #[test]
     fn paths_without_lifetimes() {

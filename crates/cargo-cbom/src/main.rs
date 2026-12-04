@@ -229,14 +229,20 @@ fn generate(a: &GenArgs) -> Result<()> {
         for (loc, line, col, callee, owner) in &an.coverage.uncited {
             eprintln!(
                 "  not cited: {loc}:{line}:{col} {} (in {})",
-                rcbom_facts::real(callee),
-                rcbom_facts::real(owner)
+                an.written(callee),
+                an.written(owner)
             );
         }
     }
     if let Some(p) = &a.boundary_list {
-        let lines: String = an.coverage.calls.iter().map(|c| c.line() + "\n").collect();
-        std::fs::write(p, rcbom_facts::real(&lines).as_ref())?;
+        // (a crate two packages share a name for: said with its package, `Analysis::written`)
+        let lines: String = an
+            .coverage
+            .calls
+            .iter()
+            .map(|c| c.line(|s| an.written(s)) + "\n")
+            .collect();
+        std::fs::write(p, lines)?;
     }
     if let Some(e) = walk_failed {
         bail!("the walk check was not run ({e}): the CBOM is written without it");
