@@ -1,7 +1,8 @@
 //! A CBOM as sorted text lines, for golden files (`tests/fixtures/**/expected.txt`): the
 //! document's format fields, the tools, the root component and the run properties; every
 //! component with its type, name, version, purl, crypto properties and rcbom properties; every
-//! occurrence with its full context; and the dependency graph. Each line of a component names it
+//! occurrence with its full context; every advisory with its verdict and what is said for it;
+//! and the dependency graph. Each line of a component names it
 //! by bom-ref (and by name, for reading), so two components of one name (the HMAC algorithm and
 //! the HMAC key material, two versions of a crate) are told apart. A field this does not know is
 //! printed as JSON. Anything a reader of the CBOM sees is here, so any change shows in a diff;
@@ -58,7 +59,15 @@ pub fn summary(doc: &Value) -> String {
     let doc = doc.as_object().unwrap_or(&empty);
     let mut rows: Vec<String> = Vec::new();
     for (k, v) in doc {
-        if !["components", "dependencies", "metadata", "serialNumber"].contains(&k.as_str()) {
+        if ![
+            "components",
+            "dependencies",
+            "metadata",
+            "serialNumber",
+            "vulnerabilities",
+        ]
+        .contains(&k.as_str())
+        {
             rows.push(format!("doc {k}={}", js(v)));
         }
     }
@@ -130,6 +139,20 @@ pub fn summary(doc: &Value) -> String {
         }
         for f in others(d, &["ref", "dependsOn", "provides"]) {
             rows.push(format!("depfield {r} | {f}={}", js(&d[f])));
+        }
+    }
+    for v in list(doc.get("vulnerabilities")) {
+        let v = v.as_object().unwrap_or(&empty);
+        let key = pystr(v.get("bom-ref"));
+        rows.push(format!(
+            "advisory {key} | {}",
+            js(v.get("analysis").unwrap_or(&Value::Null))
+        ));
+        for f in others(v, &["bom-ref", "analysis", "properties"]) {
+            rows.push(format!("  field {key} | {f}={}", js(&v[f])));
+        }
+        for p in list(v.get("properties")) {
+            rows.push(format!("  prop {key} | {}", prop(p)));
         }
     }
     let meta = doc

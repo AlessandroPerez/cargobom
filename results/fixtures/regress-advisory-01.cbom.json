@@ -1,0 +1,1309 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:cargo/builds@1.0.0",
+      "name": "builds",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "build-only"
+        }
+      ],
+      "purl": "pkg:cargo/builds@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/idle@1.0.0",
+      "name": "idle",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/idle@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/linked@1.0.0",
+      "name": "linked",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/linked@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/native@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "[manifest] native library `native`; code behind the FFI boundary is not analysed",
+            "line": 5,
+            "location": "native-1.0.0/Cargo.toml",
+            "offset": 0,
+            "symbol": "links"
+          }
+        ]
+      },
+      "name": "native",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        },
+        {
+          "name": "rcbom:native-links",
+          "value": "native"
+        },
+        {
+          "name": "rcbom:ffi-boundary",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:cargo/native@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/quiet@1.0.0",
+      "name": "quiet",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        },
+        {
+          "name": "rcbom:advisory:unmaintained",
+          "value": "RUSTSEC-2000-0023"
+        }
+      ],
+      "purl": "pkg:cargo/quiet@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/shared@1.0.0",
+      "name": "shared",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/shared@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/useslib@0.1.0",
+      "name": "useslib",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/useslib@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/vuln@1.0.0",
+      "name": "vuln",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/vuln@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/tested@1.0.0",
+      "name": "tested",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "not-built"
+        }
+      ],
+      "purl": "pkg:cargo/tested@1.0.0",
+      "scope": "excluded",
+      "type": "library",
+      "version": "1.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:cargo/builds@1.0.0",
+        "pkg:cargo/idle@1.0.0",
+        "pkg:cargo/linked@1.0.0",
+        "pkg:cargo/native@1.0.0",
+        "pkg:cargo/quiet@1.0.0",
+        "pkg:cargo/useslib@0.1.0",
+        "pkg:cargo/vuln@1.0.0"
+      ],
+      "ref": "pkg:cargo/app@0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/builds@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/idle@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/linked@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/native@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/quiet@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/shared@1.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:cargo/shared@1.0.0",
+        "pkg:cargo/vuln@1.0.0"
+      ],
+      "ref": "pkg:cargo/useslib@0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/vuln@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/tested@1.0.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:cargo/app@0.1.0",
+      "name": "app",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/app@0.1.0",
+      "type": "application",
+      "version": "0.1.0"
+    },
+    "properties": [
+      {
+        "name": "rcbom:run:toolchain",
+        "value": "nightly-2026-09-25"
+      },
+      {
+        "name": "rcbom:run:target",
+        "value": "x86_64-unknown-linux-gnu"
+      },
+      {
+        "name": "rcbom:run:features",
+        "value": ""
+      },
+      {
+        "name": "rcbom:run:profile",
+        "value": "release"
+      },
+      {
+        "name": "rcbom:run:packages",
+        "value": "12"
+      },
+      {
+        "name": "rcbom:run:sandbox",
+        "value": "none (draft: run only on trusted code)"
+      },
+      {
+        "name": "rcbom:kb:version",
+        "value": "0.2.0"
+      },
+      {
+        "name": "rcbom:run:reachable-instances",
+        "value": "277"
+      },
+      {
+        "name": "rcbom:run:artifact",
+        "value": "bin app"
+      },
+      {
+        "name": "rcbom:run:artifact",
+        "value": "lib useslib"
+      },
+      {
+        "name": "rcbom:run:boundary-check",
+        "value": "0 calls into crypto packages: 0 cited, 0 cited by the check as unknown, 0 excused ()"
+      },
+      {
+        "name": "rcbom:run:advisories",
+        "value": "RustSec advisory-db (no commit), 31 advisories"
+      },
+      {
+        "name": "rcbom:run:note",
+        "value": "advisories exist for copied 1.0.0, by name and version, but the package here does not come from crates.io: not matched"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "name": "cargo-cbom",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:57e8878e-5990-82a1-89c2-cc8b1d705034",
+  "specVersion": "1.7",
+  "version": 1,
+  "vulnerabilities": [
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::reexported",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0001:vuln@1.0.0",
+      "description": "A function called through a re-export",
+      "id": "RUSTSEC-2000-0001",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::reexported: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::inner::reexported` reached from app::main at app/src/main.rs:16:26 as `vuln::reexported` (call, to 16:42 as `vuln::reexported` line #d0fdcca2, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 5.9,
+          "severity": "medium",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "recommendation": "fixed in >=2.0.0",
+      "references": [
+        {
+          "id": "CVE-2000-0001",
+          "source": {
+            "name": "CVE",
+            "url": "https://www.cve.org/CVERecord?id=CVE-2000-0001"
+          }
+        },
+        {
+          "id": "GHSA-aaaa-bbbb-cccc",
+          "source": {
+            "name": "GitHub",
+            "url": "https://github.com/advisories/GHSA-aaaa-bbbb-cccc"
+          }
+        }
+      ],
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0001.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::inner::deep",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0002:vuln@1.0.0",
+      "description": "A private function called by one that is called",
+      "id": "RUSTSEC-2000-0002",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::inner::deep: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::inner::deep` reached from vuln::inner::behind at vuln-1.0.0/src/lib.rs:7:8 as `deep` (call, to 7:12 as `deep` line #1c06b1a0, caller at vuln-1.0.0/src/lib.rs:6:11-6:17 within 6:4-8:5); `vuln::inner::behind` reached from app::run at app/src/main.rs:7:10 as `vuln::behind` (call, to 7:22 as `vuln::behind` line #88bd80be, caller at app/src/main.rs:6:3-6:6 within 6:0-8:1); `app::run` reached from app::main at app/src/main.rs:17:4 as `run` (call, to 17:7 as `run` line #5c47887e, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0002.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::Alias::add",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0003:vuln@1.0.0",
+      "description": "A method, by the name of an alias of its type",
+      "id": "RUSTSEC-2000-0003",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::Alias::add: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::inner::Jar::add` reached from app::run at app/src/main.rs:7:6 as `add` (call, to 7:9 as `add` line #b3f6c6a0, caller at app/src/main.rs:6:3-6:6 within 6:0-8:1); `app::run` reached from app::main at app/src/main.rs:17:4 as `run` (call, to 17:7 as `run` line #5c47887e, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0003.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "vuln::Jar::never: not decided in lib useslib: the library's public interface gives its users the package's items",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0004:vuln@1.0.0",
+      "description": "A method no code here calls, of a type a library gives its users",
+      "id": "RUSTSEC-2000-0004",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::Jar::never: not decided in lib useslib: the library's public interface gives its users the package's items"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0004.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::Jar",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0005:vuln@1.0.0",
+      "description": "All the methods of a type",
+      "id": "RUSTSEC-2000-0005",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::Jar: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::inner::Jar::add` reached from app::run at app/src/main.rs:7:6 as `add` (call, to 7:9 as `add` line #b3f6c6a0, caller at app/src/main.rs:6:3-6:6 within 6:0-8:1); `app::run` reached from app::main at app/src/main.rs:17:4 as `run` (call, to 17:7 as `run` line #5c47887e, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0005.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code does not reach vuln::unused",
+        "justification": "code_not_reachable",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0006:vuln@1.0.0",
+      "description": "A function nothing calls",
+      "id": "RUSTSEC-2000-0006",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::unused: not reached"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0006.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::Codec::decode",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0007:vuln@1.0.0",
+      "description": "A method of a trait, for any type",
+      "id": "RUSTSEC-2000-0007",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::Codec::decode: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`<vuln::Own as vuln::Codec>::decode` reached from app::main at app/src/main.rs:18:22 as `decode` (call, to 18:28 as `decode` line #dc2eacea, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0007.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "vuln::Default2::decode: not decided in lib useslib: generic code of the library calls the method on a type its users choose",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0008:vuln@1.0.0",
+      "description": "A default body for a type no code here uses, which a library may be given",
+      "id": "RUSTSEC-2000-0008",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::Default2::decode: not decided in lib useslib: generic code of the library calls the method on a type its users choose"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0008.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::ShaA::digest",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0009:vuln@1.0.0",
+      "description": "A blanket impl, for a type that is used and for one that is not",
+      "id": "RUSTSEC-2000-0009",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::ShaA::digest: reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::ShaB::digest: not reached"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`<vuln::ShaA as vuln::Digest>::digest` reached from app::main at app/src/main.rs:18:70 as `digest` (call, to 18:76 as `digest` line #9a832a8c, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0009.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code does not reach vuln::ShaB::digest",
+        "justification": "code_not_reachable",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0010:vuln@1.0.0",
+      "description": "A blanket impl, for a type that is not used",
+      "id": "RUSTSEC-2000-0010",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::ShaB::digest: not reached"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0010.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "vuln::table: not decided in bin app: the compiler runs it for a constant: its result is in the artifact",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0011:vuln@1.0.0",
+      "description": "A function the compiler runs for a constant",
+      "id": "RUSTSEC-2000-0011",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::table: not decided in bin app: the compiler runs it for a constant: its result is in the artifact"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0011.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "vuln::for_a_static: not decided in bin app: the compiler may run it for a static of holds, whose value is in the artifact",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0012:vuln@1.0.0",
+      "description": "A function the compiler ran for a static of another crate",
+      "id": "RUSTSEC-2000-0012",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::for_a_static: not decided in bin app: the compiler may run it for a static of holds, whose value is in the artifact"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0012.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "vuln::held: not decided in bin app: a trait object the program makes has it, and no call of the object's was found",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0013:vuln@1.0.0",
+      "description": "A function only a trait object holds, which is never called",
+      "id": "RUSTSEC-2000-0013",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::held: not decided in bin app: a trait object the program makes has it, and no call of the object's was found"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0013.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code does not reach vuln::dead",
+        "justification": "code_not_reachable",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0014:vuln@1.0.0",
+      "description": "A function behind a condition that is false when compiled",
+      "id": "RUSTSEC-2000-0014",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::dead: not reached"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0014.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::as_value",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0015:vuln@1.0.0",
+      "description": "A function handed to an iterator",
+      "id": "RUSTSEC-2000-0015",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::as_value: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::as_value` reached from app::main at app/src/main.rs:22:59 as `collect` (call of `core::iter::traits::iterator::Iterator::collect`, to 22:66 as `collect` line #3ce6183b, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0015.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::in_thread",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0016:vuln@1.0.0",
+      "description": "A function called in a thread",
+      "id": "RUSTSEC-2000-0016",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::in_thread: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::in_thread` reached from app::main::{closure#0} at app/src/main.rs:23:34 as `vuln::in_thread` (call, to 23:49 as `vuln::in_thread` line #80bb10b9, caller at app/src/main.rs:23:31-23:33 as `||` line #13263e59 within 23:31-23:52); `app::main::{closure#0}` reached from app::main at app/src/main.rs:23:31 (built, to 23:52 as `|| vuln::in_thread(3)` line #13263e59, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0016.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "vuln::nothing::here: no such item in version 1.0.0",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0017:vuln@1.0.0",
+      "description": "A name the version built does not have",
+      "id": "RUSTSEC-2000-0017",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::nothing::here: no such item in version 1.0.0"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0017.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the advisory names no function; the package's code: reached in bin app, lib useslib",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0018:vuln@1.0.0",
+      "description": "A function named for other versions only",
+      "id": "RUSTSEC-2000-0018",
+      "properties": [
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::inner::reexported` reached from app::main at app/src/main.rs:16:26 as `vuln::reexported` (call, to 16:42 as `vuln::reexported` line #d0fdcca2, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0018.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "only on windows; built for linux",
+        "justification": "requires_environment",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0019:vuln@1.0.0",
+      "description": "Another system only",
+      "id": "RUSTSEC-2000-0019",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::reexported: reached in bin app"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in bin app, lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::inner::reexported` reached from app::main at app/src/main.rs:16:26 as `vuln::reexported` (call, to 16:42 as `vuln::reexported` line #d0fdcca2, caller at app/src/main.rs:15:3-15:7 within 15:0-30:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0019.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/quiet@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the advisory names no function; the package's code: not decided in bin app: a macro of the package writes code the artifact runs",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0022:quiet@1.0.0",
+      "description": "No function named; only a macro of the package is used",
+      "id": "RUSTSEC-2000-0022",
+      "properties": [
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "not decided in bin app: a macro of the package writes code the artifact runs"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0022.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/idle@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "no code of the package is in an artifact",
+        "justification": "code_not_present",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0024:idle@1.0.0",
+      "description": "A dependency no code names",
+      "id": "RUSTSEC-2000-0024",
+      "properties": [
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "not in any artifact"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0024.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/linked@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code does not reach any of the package's",
+        "justification": "code_not_reachable",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0025:linked@1.0.0",
+      "description": "A dependency only code that never runs names",
+      "id": "RUSTSEC-2000-0025",
+      "properties": [
+        {
+          "name": "rcbom:advisory:kind",
+          "value": "unsound"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "not reached"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0025.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/native@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "no code of the package is in an artifact",
+        "justification": "code_not_present",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0026:native@1.0.0",
+      "description": "Native code",
+      "id": "RUSTSEC-2000-0026",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "native::other: not in any artifact"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "not in any artifact"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0026.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/builds@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "only build scripts and procedural macros use the package: it runs when the program is built, which is not analysed, and what it makes may be in the program",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0027:builds@1.0.0",
+      "description": "Runs when the program is built",
+      "id": "RUSTSEC-2000-0027",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "builds::value: not in any artifact"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "not in any artifact"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0027.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/tested@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "in Cargo.lock only: no package of this build depends on it",
+        "justification": "code_not_present",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0028:tested@1.0.0",
+      "description": "Of the tests only",
+      "id": "RUSTSEC-2000-0028",
+      "properties": [],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0028.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/shared@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches shared::value",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0029:shared@1.0.0",
+      "description": "Version 1, which the library uses",
+      "id": "RUSTSEC-2000-0029",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "shared::value: reached in lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in lib useslib"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`shared::value` reached from useslib::helper at useslib/src/lib.rs:11:4 as `shared::value` (call, to 11:17 as `shared::value` line #b7f0da99, caller at useslib/src/lib.rs:10:3-10:9 within 10:0-12:1); `useslib::helper` reached from useslib::generic at useslib/src/lib.rs:7:30 (call, to 7:36 as `helper` line #fab527af, caller at useslib/src/lib.rs:6:7-6:14 within 6:0-8:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0029.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/native@1.0.0",
+          "versions": [
+            {
+              "status": "unknown",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the package brings native code (`native`), which is not analysed",
+        "state": "in_triage"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0031:native@1.0.0",
+      "description": "In the native code",
+      "id": "RUSTSEC-2000-0031",
+      "properties": [
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "not in any artifact"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0031.html"
+      }
+    }
+  ]
+}
