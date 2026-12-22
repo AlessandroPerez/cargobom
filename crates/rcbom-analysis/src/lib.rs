@@ -2,6 +2,7 @@
 //! tiers (reachable from a workspace entry point, or only present in a compiled crate), recover
 //! parameters and composition from generic arguments, classify uses by the method called, and
 //! assemble a CycloneDX 1.7 CBOM together with Layer 1.
+mod advisories;
 mod assets;
 mod boundary;
 mod cbom;
@@ -25,6 +26,7 @@ use rcbom_facts::{CrateFacts, FACTS_VERSION, OwnerKind, Site, Target, Tier};
 use rcbom_kb::{Algo, Kb, Role};
 use rcbom_manifest::Manifest;
 
+pub use advisories::{Advisories, Chain, assets_of, chain};
 pub use cbom::{RunInfo, to_cyclonedx};
 pub use coverage::{Checked, Coverage};
 use matcher::{

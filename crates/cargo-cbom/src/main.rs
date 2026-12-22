@@ -89,6 +89,12 @@ struct GenArgs {
     /// occurrence (or `not cited`), callee, its trait, the calling function, on whose behalf.
     #[arg(long)]
     boundary_list: Option<PathBuf>,
+    /// Also report the known vulnerabilities of the build's packages, and whether its code
+    /// reaches what they name (`vulnerabilities`): the directory of a RustSec advisory database
+    /// (a clone of https://github.com/rustsec/advisory-db; without a value, the one `cargo audit`
+    /// keeps, `$CARGO_HOME/advisory-db`). Nothing is fetched.
+    #[arg(long, value_name = "DIR", num_args = 0..=1, default_missing_value = "")]
+    advisories: Option<PathBuf>,
 }
 
 #[derive(Subcommand)]
@@ -153,6 +159,20 @@ fn generate(a: &GenArgs) -> Result<()> {
     eprintln!("cbom: layer 1 (cargo metadata)");
     let man = rcbom_manifest::load(&a.manifest_path, &sel, &kb)?;
 
+    // Layer 4: the advisories that match, before the walks, which are asked of the functions
+    // they name
+    let db = match &a.advisories {
+        Some(d) if d.as_os_str().is_empty() => Some(cargo_home()?.join("advisory-db")),
+        d => d.clone(),
+    }
+    .map(|d| rcbom_vuln::Db::open(&d))
+    .transpose()?;
+    let matched = db
+        .as_ref()
+        .map(|db| db.matched(&man, &sel.target))
+        .transpose()?;
+    let questions = matched.as_ref().map(rcbom_vuln::Matched::questions);
+
     let dir = man.target_directory.join("rcbom");
     // (the walk check builds the binaries once more, unoptimised, before the facts are read:
     // the two are not held at once. Where that build fails, for want of memory or at the
@@ -163,7 +183,15 @@ fn generate(a: &GenArgs) -> Result<()> {
         Vec::new()
     } else {
         let facts_dir = dir.join("facts");
-        let units = run_driver(a, &sel, &man, &dir, &facts_dir, &kb)?;
+        let units = run_driver(
+            a,
+            &sel,
+            &man,
+            &dir,
+            &facts_dir,
+            &kb,
+            questions.as_deref().unwrap_or_default(),
+        )?;
         if a.check_walk && rcbom_analysis::walked_binary(&facts_dir, &units)? {
             bins = Some(walkcheck::binaries(a, &sel, &dir).map_err(|e| format!("{e:#}")));
         }
@@ -183,6 +211,7 @@ fn generate(a: &GenArgs) -> Result<()> {
         Some(Err(e)) => (Vec::new(), Some(e)),
         None => (Vec::new(), None),
     };
+    let advisories = matched.map(|m| m.verdicts(&man, &facts, &an));
     drop(facts);
     let run = RunInfo {
         tool_version: env!("CARGO_PKG_VERSION").into(),
@@ -205,7 +234,7 @@ fn generate(a: &GenArgs) -> Result<()> {
             .chain(walk_failed.iter().map(|e| format!("not run: {e}")))
             .collect(),
     };
-    let bom = to_cyclonedx(&kb, &man, &an, &run);
+    let bom = to_cyclonedx(&kb, &man, &an, &run, advisories.as_ref());
     let errors = validate::validate(&bom)?;
     if !errors.is_empty() {
         for e in &errors {
@@ -222,6 +251,24 @@ fn generate(a: &GenArgs) -> Result<()> {
         None => print!("{text}"),
     }
     summary(&kb, &an);
+    if let Some(v) = &advisories {
+        eprintln!("cbom: advisories: {}", v.summary);
+        for e in &v.entries {
+            eprintln!(
+                "  {:<18} {:<30} {:<12} {}",
+                e["id"].as_str().unwrap_or_default(),
+                e["affects"][0]["ref"]
+                    .as_str()
+                    .and_then(|r| r.strip_prefix("pkg:cargo/"))
+                    .unwrap_or_default(),
+                e["analysis"]["state"].as_str().unwrap_or_default(),
+                e["analysis"]["detail"].as_str().unwrap_or_default(),
+            );
+        }
+        for n in &v.notes {
+            eprintln!("cbom: note: {n}");
+        }
+    }
     walkcheck::print(&walk_check);
     if an.layer2 {
         // (a call into a crypto package the CBOM cites nowhere, for no reason it states)
@@ -298,6 +345,16 @@ fn summary(kb: &rcbom_kb::Kb, an: &rcbom_analysis::Analysis) {
     }
     for n in &an.notes {
         eprintln!("cbom: note: {}", rcbom_facts::real(n));
+    }
+}
+
+/// Where cargo keeps what it downloads.
+fn cargo_home() -> Result<PathBuf> {
+    match std::env::var_os("CARGO_HOME") {
+        Some(d) => Ok(PathBuf::from(d)),
+        None => std::env::home_dir()
+            .map(|h| h.join(".cargo"))
+            .context("no home directory: give --advisories its value"),
     }
 }
 
@@ -378,6 +435,7 @@ fn run_driver(
     dir: &Path,
     facts_dir: &Path,
     kb: &rcbom_kb::Kb,
+    questions: &str,
 ) -> Result<std::collections::BTreeSet<String>> {
     let semantics = kb.driver_semantics();
     // the program's own packages: their crates are never knowledge-base or stop crates, even
@@ -546,6 +604,9 @@ fn run_driver(
         .env("RCBOM_SEMANTICS", &semantics)
         .env("RCBOM_LOCAL_DIRS", local_dirs.join("\n"))
         .env("RCBOM_SYSROOT", &sysroot)
+        // (not among what the facts are of: the compiler checks the walked crates again where
+        // it changes, and no other)
+        .env(rcbom_facts::ADVISORIES_ENV, questions)
         .env("LD_LIBRARY_PATH", ld);
     if build_std {
         cmd.arg("-Zbuild-std");

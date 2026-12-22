@@ -7,7 +7,7 @@ use rcbom_kb::{Kb, Role};
 use rcbom_manifest::{Manifest, Pkg, Scope};
 use serde_json::{Value, json};
 
-use crate::{Analysis, Asset, Kind, Occurrence, Usage};
+use crate::{Advisories, Analysis, Asset, Kind, Occurrence, Usage};
 
 /// What a run used, recorded in the CBOM so it can be reproduced.
 pub struct RunInfo {
@@ -242,7 +242,7 @@ fn context(o: &Occurrence, several_artifacts: bool) -> String {
 /// bom-refs of the assets, by key: `crypto:algorithm:<name>`, `crypto:material:<type>:<name>`
 /// for key material, and `:<primitive>` added when two algorithms share a name (BLAKE3 the hash
 /// and BLAKE3 keyed, a MAC).
-fn asset_refs(an: &Analysis) -> BTreeMap<String, String> {
+pub(super) fn asset_refs(an: &Analysis) -> BTreeMap<String, String> {
     let mut by_name: BTreeMap<&str, usize> = BTreeMap::new();
     for a in an.assets.values().filter(|a| a.algo.material.is_none()) {
         *by_name.entry(&a.name).or_default() += 1;
@@ -697,12 +697,26 @@ fn candidate_assets(kb: &Kb, man: &Manifest, an: &Analysis) -> Vec<Value> {
     out
 }
 
-pub fn to_cyclonedx(kb: &Kb, man: &Manifest, an: &Analysis, run: &RunInfo) -> Value {
-    // Components: workspace members, crypto crates, native libraries.
+/// The CBOM. `advisories`: what Layer 4 adds to it, where it ran.
+pub fn to_cyclonedx(
+    kb: &Kb,
+    man: &Manifest,
+    an: &Analysis,
+    run: &RunInfo,
+    advisories: Option<&Advisories>,
+) -> Value {
+    // Components: workspace members, crypto crates, native libraries, packages an advisory is
+    // of.
     let included: Vec<&Pkg> = man
         .packages
         .iter()
-        .filter(|p| p.member || p.role.is_some() || p.unmodelled.is_some() || p.links.is_some())
+        .filter(|p| {
+            p.member
+                || p.role.is_some()
+                || p.unmodelled.is_some()
+                || p.links.is_some()
+                || advisories.is_some_and(|a| a.packages.contains_key(&p.id))
+        })
         .collect();
     let included_ids: HashSet<_> = included.iter().map(|p| p.id.clone()).collect();
     let providers: HashSet<&(String, String)> =
@@ -711,15 +725,32 @@ pub fn to_cyclonedx(kb: &Kb, man: &Manifest, an: &Analysis, run: &RunInfo) -> Va
         .iter()
         .map(|p| {
             let key = (p.name.clone(), p.version.to_string());
-            library_component(
+            let mut c = library_component(
                 man,
                 p,
                 an.usage.get(&key).copied(),
                 an.layer2,
                 providers.contains(&key),
-            )
+            );
+            let said = advisories.and_then(|a| a.packages.get(&p.id));
+            if let Some(props) = c["properties"].as_array_mut() {
+                props.extend(said.into_iter().flatten().map(|(n, v)| prop(n, v)));
+            }
+            c
         })
         .collect();
+    // (in `Cargo.lock` and in no artifact: what an advisory on them says is of no code here)
+    components.extend(advisories.iter().flat_map(|a| &a.not_built).map(|(n, v)| {
+        json!({
+            "type": "library",
+            "bom-ref": pkg_ref(n, v),
+            "name": n,
+            "version": v,
+            "purl": pkg_ref(n, v),
+            "scope": "excluded",
+            "properties": [prop("rcbom:scope", "not-built")],
+        })
+    }));
     let refs = asset_refs(an);
     components.extend(
         an.assets
@@ -852,6 +883,10 @@ pub fn to_cyclonedx(kb: &Kb, man: &Manifest, an: &Analysis, run: &RunInfo) -> Va
     if an.layer2 {
         run_props.push(prop("rcbom:run:boundary-check", an.coverage.summary()));
     }
+    if let Some(a) = advisories {
+        run_props.extend(a.run.iter().map(|(n, v)| prop(n, v)));
+        run_props.extend(a.notes.iter().map(|n| prop("rcbom:run:note", n)));
+    }
     // the root package is the BOM's subject: `metadata.component`, the same bom-ref the
     // dependency graph starts from, and not also among the components
     let root_component = root.and_then(|r| {
@@ -874,6 +909,9 @@ pub fn to_cyclonedx(kb: &Kb, man: &Manifest, an: &Analysis, run: &RunInfo) -> Va
     });
     if let Some(c) = root_component {
         bom["metadata"]["component"] = c;
+    }
+    if let Some(a) = advisories {
+        bom["vulnerabilities"] = json!(a.entries);
     }
     // A crate is named as the source names it (`rcbom_facts::real`). Where two packages of the
     // build share the name, the text of an occurrence that names one says which, in a tag
