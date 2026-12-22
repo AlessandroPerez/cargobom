@@ -250,6 +250,36 @@ fn termination_report(tcx: TyCtxt<'_>, main: rustc_span::def_id::DefId) -> Optio
     let i = ty::Instance::try_resolve(tcx, env, report, args).ok()??;
     Some(rustc_internal::stable(i))
 }
+/// The edge by which code of `inst`, at `span`, leads to `callee`, as the facts say it.
+pub(super) fn step_of(
+    tcx: TyCtxt<'_>,
+    callee: &Instance,
+    inst: Instance,
+    span: Span,
+    edge: Edge,
+) -> From {
+    let internal = crate::names::named_span(
+        tcx,
+        rustc_internal::internal(tcx, span),
+        rustc_internal::internal(tcx, callee.def.def_id()),
+    );
+    let (loc, expansion) = locate(tcx, internal);
+    // the text of the function named at the call (`decrypt::aes_ctr::<Aes128Ctr>`: the span is
+    // the callee's); none for a call through a value (the span is the call's)
+    let text = callee_span(tcx, internal)
+        .is_none()
+        .then(|| span_text(tcx, internal))
+        .flatten();
+    From {
+        inst,
+        loc,
+        text,
+        edge,
+        expansion,
+        head: cited_head(tcx, internal),
+        mark: cited_mark(tcx, internal),
+    }
+}
 impl<'a, 'tcx> Walker<'a, 'tcx> {
     pub(super) fn new(cx: &'a mut Cx<'tcx>) -> Self {
         let limit = std::env::var("RCBOM_MAX_INSTANCES")
@@ -287,6 +317,10 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             dyn_cache: HashMap::new(),
             std_anchors: HashMap::new(),
             limit,
+            asked: std::env::var_os(rcbom_facts::ADVISORIES_ENV).is_some(),
+            usage_parent: HashMap::new(),
+            vtable_only: HashSet::new(),
+            static_defs: HashSet::new(),
         }
     }
 
@@ -385,6 +419,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             crates_complete: !truncated && usage_complete,
             points_to: None,
             boundary,
+            advisories: Vec::new(),
         }
     }
 
@@ -399,7 +434,9 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             .flatten()
             .map(|(callee, ..)| *callee)
             .collect();
-        self.beside(starts, &HashSet::new(), false)
+        let (names, defs) = self.beside(starts, &HashSet::new(), false);
+        self.vtable_only = defs;
+        names
     }
 
     /// What only code behind a branch on a constant reaches, from the walked bodies' own such
@@ -408,13 +445,19 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
     fn folded(&mut self, uncalled: &[String]) -> Vec<String> {
         let starts = std::mem::take(&mut self.folded);
         let known: HashSet<&str> = uncalled.iter().map(String::as_str).collect();
-        self.beside(starts, &known, true)
+        self.beside(starts, &known, true).0
     }
 
     /// The symbols of the instances `starts` reach that the walk did not, nor `known` holds:
     /// followed as code that is not the program's (every coercion's methods at once), in
-    /// their live blocks, or in all of them (`whole`).
-    fn beside(&mut self, starts: Vec<Instance>, known: &HashSet<&str>, whole: bool) -> Vec<String> {
+    /// their live blocks, or in all of them (`whole`). With them, the functions they are
+    /// instances of, for `advisories`.
+    fn beside(
+        &mut self,
+        starts: Vec<Instance>,
+        known: &HashSet<&str>,
+        whole: bool,
+    ) -> (Vec<String>, HashSet<Instance>) {
         let mut stack = starts;
         let mut seen: HashSet<Instance> = HashSet::new();
         let mut out = Vec::new();
@@ -457,7 +500,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             stack.extend(found);
         }
         out.sort();
-        out
+        (out, seen)
     }
 
     /// The instances the code of `body`, a body of `inst`, calls, builds or names, read as code
@@ -689,6 +732,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
         if !self.usage_statics.insert(did) || tcx.is_foreign_item(did) {
             return;
         }
+        self.static_defs.insert(did);
         self.crates.insert(did.krate);
         let Ok(s) = rustc_public::mir::mono::StaticDef::try_from(rustc_public::CrateItem(
             rustc_internal::stable(did),
@@ -720,26 +764,31 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             if cur.args().0.is_empty() || out.len() >= 4 {
                 break;
             }
-            let p = &from.inst;
-            out.push(ViaStep {
-                caller: instance_name(self.cx.tcx, p),
-                span: from.loc.clone(),
-                text: from.text.clone(),
-                edge: Some(from.edge.clone()),
-                expansion: from.expansion.clone(),
-                caller_at: crate::names::item_at(
-                    self.cx.tcx,
-                    rustc_internal::internal(self.cx.tcx, p.def.def_id()),
-                    self.body_spans
-                        .get(p)
-                        .map(|s| rustc_internal::internal(self.cx.tcx, *s)),
-                ),
-                head: from.head.clone(),
-                mark: from.mark.clone(),
-            });
-            cur = *p;
+            out.push(self.via_step(from));
+            cur = from.inst;
         }
         out
+    }
+
+    /// An edge as the facts write it.
+    pub(super) fn via_step(&self, from: &From) -> ViaStep {
+        let p = &from.inst;
+        ViaStep {
+            caller: instance_name(self.cx.tcx, p),
+            span: from.loc.clone(),
+            text: from.text.clone(),
+            edge: Some(from.edge.clone()),
+            expansion: from.expansion.clone(),
+            caller_at: crate::names::item_at(
+                self.cx.tcx,
+                rustc_internal::internal(self.cx.tcx, p.def.def_id()),
+                self.body_spans
+                    .get(p)
+                    .map(|s| rustc_internal::internal(self.cx.tcx, *s)),
+            ),
+            head: from.head.clone(),
+            mark: from.mark.clone(),
+        }
     }
 
     /// Code outside the stop crates and the standard library, or standard-library code
@@ -802,6 +851,9 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                     Instance::try_from(rustc_public::CrateItem(rustc_internal::stable(def)))
             {
                 if usage {
+                    if let Some(p) = self.usage_parent.get(&inst).cloned() {
+                        self.usage_parent.entry(i).or_insert(p);
+                    }
                     self.enqueue_usage(i);
                 } else {
                     let from = self.parent.get(&inst).cloned();
@@ -1070,28 +1122,8 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
         }
         for k in newly {
             for (callee, from, span, edge) in self.pending.remove(&k).unwrap_or_default() {
-                let internal = crate::names::named_span(
-                    tcx,
-                    rustc_internal::internal(tcx, span),
-                    rustc_internal::internal(tcx, callee.def.def_id()),
-                );
-                let (loc, expansion) = locate(tcx, internal);
-                let text = callee_span(tcx, internal)
-                    .is_none()
-                    .then(|| span_text(tcx, internal))
-                    .flatten();
-                self.enqueue(
-                    callee,
-                    Some(From {
-                        inst: from,
-                        loc,
-                        text,
-                        edge,
-                        expansion,
-                        head: cited_head(tcx, internal),
-                        mark: cited_mark(tcx, internal),
-                    }),
-                );
+                let step = step_of(tcx, &callee, from, span, edge);
+                self.enqueue(callee, Some(step));
             }
         }
         for (callee, span, edge) in found {
@@ -1101,33 +1133,16 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             // inside an algorithm implementation, only what it calls back into is walked; the
             // rest for usage only
             if (usage || stop) && !(stop && self.calls_back(&callee)) {
+                if self.asked {
+                    self.usage_parent
+                        .entry(callee)
+                        .or_insert_with(|| (inst, span, edge));
+                }
                 self.enqueue_usage(callee);
                 continue;
             }
-            let internal = crate::names::named_span(
-                self.cx.tcx,
-                rustc_internal::internal(self.cx.tcx, span),
-                rustc_internal::internal(self.cx.tcx, callee.def.def_id()),
-            );
-            let (loc, expansion) = locate(self.cx.tcx, internal);
-            // the text of the function named at the call (`decrypt::aes_ctr::<Aes128Ctr>`: the
-            // span is the callee's); none for a call through a value (the span is the call's)
-            let text = callee_span(self.cx.tcx, internal)
-                .is_none()
-                .then(|| span_text(self.cx.tcx, internal))
-                .flatten();
-            self.enqueue(
-                callee,
-                Some(From {
-                    inst,
-                    loc,
-                    text,
-                    edge,
-                    expansion,
-                    head: cited_head(self.cx.tcx, internal),
-                    mark: cited_mark(self.cx.tcx, internal),
-                }),
-            );
+            let step = step_of(self.cx.tcx, &callee, inst, span, edge);
+            self.enqueue(callee, Some(step));
         }
     }
 
@@ -1364,6 +1379,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             return;
         }
         self.statics.insert(r.id.clone());
+        self.static_defs.insert(did);
         if self.cx.static_interesting(did) {
             self.static_refs.push(r);
         }

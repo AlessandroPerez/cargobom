@@ -252,7 +252,7 @@ pub fn real_of<'a>(s: &'a str, names: &[String]) -> std::borrow::Cow<'a, str> {
 }
 
 /// Bumped whenever the shape below changes; the analysis refuses mismatched facts.
-pub const FACTS_VERSION: u32 = 56;
+pub const FACTS_VERSION: u32 = 57;
 
 /// How the links name a static's initializer as the owner of what it stores and calls
 /// (`FieldStore::func`, `LocalCall::caller`): `static <path> <id>`, so that a value stored there
@@ -1744,6 +1744,55 @@ pub struct Reach {
     /// edges a CBOM accounts for (`rcbom:run:boundary-check`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub boundary: Vec<BoundaryEdge>,
+    /// What the walk says of the functions the advisories name (`ADVISORIES_ENV`), one answer
+    /// for each asked.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub advisories: Vec<AdvisoryAnswer>,
+}
+
+/// The variable by which `cargo cbom` asks the walks about the security advisories that match a
+/// package of the build: a line for each function an advisory names, `lib<TAB>dir<TAB>path`, the
+/// crate name of the package's library, the package's directory, and the function's path as the
+/// advisory writes it; an empty path asks whether any code of the package is reached. Only the
+/// crates that are walked read it, and the compiler tracks it for them alone: a new advisory
+/// database has them checked again, and nothing else of the build.
+pub const ADVISORIES_ENV: &str = "RCBOM_ADVISORIES";
+
+/// The answer of one artifact's walk to one question of `ADVISORIES_ENV`.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct AdvisoryAnswer {
+    /// The package's directory and the path, as asked.
+    pub dir: String,
+    pub path: String,
+    pub found: Found,
+}
+
+/// Whether an artifact's code reaches what an advisory names. `NotReached` is said only where
+/// nothing is left open: the name is one the compiler resolves in the version built, the walk
+/// was complete, and no way to the function was met that the walk does not follow.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Found {
+    /// No crate of the package is linked into the artifact: nothing in it refers to one.
+    NotLinked,
+    /// The path names nothing in the version built.
+    Unresolved,
+    /// Nothing leads to it, but for one thing the artifact's walk cannot read: which functions
+    /// the compiler ran for the initial values of other crates' statics. `statics`: the root
+    /// files of the crates whose statics the artifact has, where a function asked about is one
+    /// the compiler can run: where one of those crates depends on the package, it is open.
+    NotReached {
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        statics: Vec<String>,
+    },
+    /// The function may be reached in a way the walk does not decide, which this says.
+    Open(String),
+    /// The function (its instance's name), and the calls that lead to it: its caller first,
+    /// the entry point last.
+    Reached {
+        function: DefRef,
+        name: String,
+        chain: Vec<ViaStep>,
+    },
 }
 
 /// A call of walked code into a crate of the crypto set (`RCBOM_KB_CRATES`: the knowledge

@@ -3,6 +3,14 @@
 use super::*;
 
 impl CrateSet {
+    /// The set of one package's library: its crate name, the package's directory.
+    pub(super) fn one(name: &str, dir: &str) -> CrateSet {
+        CrateSet(HashMap::from([(
+            name.to_string(),
+            vec![std::path::PathBuf::from(dir)],
+        )]))
+    }
+
     pub(super) fn from_env(name: &str) -> CrateSet {
         let mut m: HashMap<String, Vec<std::path::PathBuf>> = HashMap::new();
         for e in std::env::var(name).unwrap_or_default().split('\n') {

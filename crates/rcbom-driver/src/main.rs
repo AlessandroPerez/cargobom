@@ -39,12 +39,14 @@ extern crate rustc_abi;
 extern crate rustc_data_structures;
 extern crate rustc_driver;
 extern crate rustc_hir;
+extern crate rustc_infer;
 extern crate rustc_interface;
 extern crate rustc_middle;
-#[macro_use]
 extern crate rustc_public;
 extern crate rustc_span;
+extern crate rustc_trait_selection;
 
+mod advisories;
 mod cx;
 mod held;
 mod links;
@@ -144,45 +146,74 @@ fn main() {
     // closures print by their path (`{closure@micro::seal::{closure#0}}`), not by their file
     // and position, which would put local paths (`OUT_DIR`) into owner names
     args.push("-Zspan-free-formats".into());
-    let result = run_with_tcx!(&args, |tcx| {
-        // A panic inside the analysis is caught per item and counted; rustc's ICE hook would
-        // otherwise turn it into a compilation error of the user's crate. The guard puts the
-        // hook back however `analyze` ends.
-        type Hook = Box<dyn Fn(&std::panic::PanicHookInfo<'_>) + Sync + Send>;
-        struct Restore(Option<Hook>);
-        impl Drop for Restore {
-            fn drop(&mut self) {
-                // (not while a panic unwinds out of `analyze`: setting the hook then panics
-                // again, and the process aborts without a message)
-                if std::thread::panicking() {
-                    return;
-                }
-                if let Some(h) = self.0.take() {
-                    std::panic::set_hook(h);
-                }
+    let result = rustc_driver::catch_fatal_errors(|| rustc_driver::run_compiler(&args, &mut Run));
+    exit(if result.is_ok() { 0 } else { 1 });
+}
+
+/// The compiler's callbacks: the analysis after its own (as `rustc_public`'s `run_with_tcx!`),
+/// and before it, the variables a walked crate's facts depend on that cargo does not know of.
+struct Run;
+impl rustc_driver::Callbacks for Run {
+    fn config(&mut self, config: &mut rustc_interface::interface::Config) {
+        // (`ADVISORIES_ENV` is read by the walks: those of the packages asked for)
+        if std::env::var_os("CARGO_PRIMARY_PACKAGE").is_some() {
+            config.track_state = Some(Box::new(|sess| {
+                let name = rcbom_facts::ADVISORIES_ENV;
+                let value = std::env::var(name).ok();
+                sess.env_depinfo.borrow_mut().insert((
+                    rustc_span::Symbol::intern(name),
+                    value.as_deref().map(rustc_span::Symbol::intern),
+                ));
+            }));
+        }
+    }
+
+    fn after_analysis<'tcx>(
+        &mut self,
+        _: &rustc_interface::interface::Compiler,
+        tcx: TyCtxt<'tcx>,
+    ) -> rustc_driver::Compilation {
+        rustc_internal::run(tcx, || analyze_caught(tcx)).unwrap();
+        rustc_driver::Compilation::Continue
+    }
+}
+
+/// `analyze`, its panics caught: a panic inside the analysis is caught per item and counted;
+/// rustc's ICE hook would otherwise turn it into a compilation error of the user's crate. The
+/// guard puts the hook back however `analyze` ends.
+fn analyze_caught(tcx: TyCtxt<'_>) {
+    type Hook = Box<dyn Fn(&std::panic::PanicHookInfo<'_>) + Sync + Send>;
+    struct Restore(Option<Hook>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            // (not while a panic unwinds out of `analyze`: setting the hook then panics
+            // again, and the process aborts without a message)
+            if std::thread::panicking() {
+                return;
+            }
+            if let Some(h) = self.0.take() {
+                std::panic::set_hook(h);
             }
         }
-        let _restore = Restore(Some(std::panic::take_hook()));
-        if std::env::var_os("RCBOM_DEBUG").is_some() {
-            std::panic::set_hook(Box::new(|info| {
-                let bt = std::backtrace::Backtrace::force_capture().to_string();
-                let ours: Vec<&str> = bt
-                    .lines()
-                    .filter(|l| l.contains("rcbom_driver::"))
-                    .map(str::trim)
-                    .collect();
-                eprintln!(
-                    "rcbom-driver: caught panic: {info}\n  in {}",
-                    ours.join("\n  in ")
-                );
-            }));
-        } else {
-            std::panic::set_hook(Box::new(|_| {}));
-        }
-        analyze(tcx);
-        ControlFlow::<(), ()>::Continue(())
-    });
-    exit(if result.is_ok() { 0 } else { 1 });
+    }
+    let _restore = Restore(Some(std::panic::take_hook()));
+    if std::env::var_os("RCBOM_DEBUG").is_some() {
+        std::panic::set_hook(Box::new(|info| {
+            let bt = std::backtrace::Backtrace::force_capture().to_string();
+            let ours: Vec<&str> = bt
+                .lines()
+                .filter(|l| l.contains("rcbom_driver::"))
+                .map(str::trim)
+                .collect();
+            eprintln!(
+                "rcbom-driver: caught panic: {info}\n  in {}",
+                ours.join("\n  in ")
+            );
+        }));
+    } else {
+        std::panic::set_hook(Box::new(|_| {}));
+    }
+    analyze(tcx);
 }
 
 fn is_rustc_path(s: &str) -> bool {
@@ -519,14 +550,19 @@ fn analyze(tcx: TyCtxt<'_>) {
     // arguments (`PrivateJar<J>::add` sealing with AES-256-GCM), and those whose types are the
     // parameters (`v.shuffle::<R>(rng)`), unknown where no instance shows them
     let generic_paths: Vec<String> = generic.iter().map(|d| path_of(cx.tcx, *d)).collect();
-    let generic: Vec<String> = generic.iter().map(|d| def_hash(cx.tcx, *d)).collect();
+    let generic_defs = generic;
+    let generic: Vec<String> = generic_defs.iter().map(|d| def_hash(cx.tcx, *d)).collect();
     let mut reach =
         (!roots.is_empty() || !static_roots.is_empty() || !generic.is_empty()).then(|| {
             if let Some(p) = cx.pta.as_mut() {
                 p.set_roots(&roots);
             }
+            let errors = cx.errors;
             let mut w = Walker::new(&mut cx);
             let mut r = w.run(roots, static_roots);
+            // (an item that could not be analysed may have led anywhere)
+            let complete = r.crates_complete && w.cx.errors == errors;
+            r.advisories = advisories::answers(&w, complete, &generic_defs);
             // a library's generic functions' calls, where no walked instance makes the same call
             let walked: HashSet<(Loc, Option<rcbom_facts::CallId>)> = r
                 .boundary
@@ -968,6 +1004,15 @@ struct Walker<'a, 'tcx> {
     /// standard-library instance.
     std_anchors: HashMap<Instance, Vec<Anchor>>,
     limit: usize,
+    /// The run asks about advisories (`ADVISORIES_ENV`): the walk keeps how it reached what it
+    /// walks for usage only, too.
+    asked: bool,
+    /// The edge by which each instance walked for usage only was first reached.
+    usage_parent: HashMap<Instance, (Instance, Span, Edge)>,
+    /// The instances only the methods of trait objects nothing uses reach (`Reach::uncalled`).
+    vtable_only: HashSet<Instance>,
+    /// The statics the walked code refers to.
+    static_defs: HashSet<rustc_span::def_id::DefId>,
 }
 
 /// The edge the walk first reached an instance by: from which instance, where, the callee's
