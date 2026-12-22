@@ -1291,9 +1291,10 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
 - Layer 4 reads RustSec alone: what a native library (OpenSSL, AWS-LC) has against it in other
   databases is not looked for, and an advisory on a package that brings native code is
   `not_affected` only for the Rust functions it names. An advisory that names no function, as
-  three in four do, is `not_affected` only where none of the package's code is reached.
-  `exploitable` means that the code is reached, by a walk that is an upper bound, not that the
-  conditions the advisory describes hold.
+  three in four do, is `not_affected` only where none of the package's code is reached; the
+  knowledge base names the functions for eight such advisories on curve25519-dalek, rsa, rustls
+  and rustls-webpki. `exploitable` means that the code is reached, by a walk that is an upper
+  bound, not that the conditions the advisory describes hold.
 
 **Conventions: where the CBOM differs from a label written by the rules**
 - A call into a crypto package the knowledge base does not model, made from the program or a

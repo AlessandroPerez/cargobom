@@ -129,6 +129,7 @@ The main sections:
 | `[[static]]` | descriptors: statics and constants that stand for an algorithm (`ring::aead::AES_256_GCM`, aws-lc-rs's constants) |
 | `[[fn]]` | functions that are an algorithm by themselves (`pbkdf2::pbkdf2_hmac::<Sha256>`), and constructors whose arguments name parameters (`Params::new(m, t, p, len)`) |
 | `[[operation]]` | calls that *perform* an operation, and which argument carries the algorithm (`ring::digest::digest` takes it as argument 0) |
+| `[[advisory]]` | the functions at fault in advisories that name none, by version (chapter 9) |
 | `[[use]]` | which method names are which function (`seal_in_place_append_tag` encrypts) |
 | `[[role]]`, `[[source]]` | which argument is a key, nonce, salt or password; where key material may come from (environment, files, an RNG, a derivation) |
 | `[[part]]` | algorithms a family computes inside itself (Argon2's BLAKE2b) |
@@ -650,6 +651,8 @@ What the verifier cannot check is listed at the top of `verify/mod.rs`. Where it
 
 An advisory is a TOML header (the package, the versions that are fixed or were never affected) and a text. About one in five also names the functions at fault, `"cookie::PrivateJar::add" = [">= 0.14.0, < 0.18.3"]`. The `rustsec` crate reads them and says which versions each is of. `rcbom-vuln` matches them against the packages of `Cargo.lock` that come from crates.io. A fork or a local copy of the same name and version is other code: a note names it, and no verdict is given.
 
+The other four in five leave no question to ask but whether any code of the package is reached, and for a package that is used the answer is yes. For eight of them, on curve25519-dalek, rsa, rustls and rustls-webpki, the text or the fix says where the fault is, and the knowledge base names it (`[[advisory]]`): the functions, as an advisory would write them; the versions whose published source was read, any other being left as it was; and why these. An entry is used only where the advisory names no function itself, and the CBOM says where the names came from (`rcbom:advisory:functions-from`). Two marks cover code that not every build has. `optional` is for code every one of the versions has and not every build compiles, a backend or a feature: a name that is not found is then a build without it, not an unresolved path. `nightly` is for versions that compile the code for a nightly compiler alone. The analysis runs one and the program's own build may not, so such code, when reached, leaves the advisory in triage.
+
 For each package that is in the build, the driver is asked about the package as a whole and about each function named for that version. The questions travel in one variable, `RCBOM_ADVISORIES`, a line each: the library's crate name, the package's directory, the path. Only the crates that are walked read it, and the driver tells the compiler so. A new database has those crates checked again and leaves the rest of the build cache alone, which is why the variable is not part of what the facts are stamped with (5.7).
 
 ### 9.2 What a path names
@@ -686,7 +689,7 @@ The walk's instances are what is reached, those inside the algorithm crates incl
 | no function named is reached, or none of the package's code | `not_affected` | `code_not_reachable` |
 | anything else | `in_triage` | |
 
-"Anything else" always says what: the advisory names no function and the package's code is reached; a path is unresolved or open; only build scripts and procedural macros use the package, whose code runs when the program is built and may write or compile what is in it (`openssl-src`); the package brings native code and the advisory names no Rust function.
+"Anything else" always says what: neither the advisory nor the knowledge base names a function and the package's code is reached; a path is unresolved or open; only build scripts and procedural macros use the package, whose code runs when the program is built and may write or compile what is in it (`openssl-src`); the package brings native code and the advisory names no Rust function.
 
 An advisory about the package rather than its code (`unmaintained`, `notice`) is a property of the library's component. An `unsound` one is treated as a vulnerability. A withdrawn one is left out.
 

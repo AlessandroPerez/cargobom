@@ -96,12 +96,12 @@ The rules run on the same backward value search as Layer 2. Layer 2 already prov
 - **What:** with `--advisories`, the known advisories against the packages of the build, each linked to the library and to the crypto assets it bears on (those the package provides or uses, and those whose use leads to the code at fault). Each gets a VEX state saying whether the vulnerable code can run.
 - **How:**
   1. Match a local copy of the RustSec database against `Cargo.lock`, the packages of crates.io only.
-  2. Before the build, hand the driver the functions the advisories name (`affected.functions`, about 22% of the advisories), or the package itself where one names none.
+  2. Before the build, hand the driver the functions the advisories name (`affected.functions`, about 22% of the advisories), those the knowledge base names for eight crypto advisories that name none, or else the package itself.
   3. Each artifact's walk answers. The compiler resolves the names in the version built, because advisories write the path a user would, seldom the defining one.
   4. Set the state, in CycloneDX's words:
      - `exploitable` when a function named is reached, with the calls that lead there, each a position the verifier checks;
      - `not_affected` when nothing named is reached (`code_not_reachable`), when no code of the package is in an artifact or it is in the lockfile only (`code_not_present`), or when the advisory is for another platform (`requires_environment`);
-     - `in_triage`, with the reason, for the rest: no function named and the package's code reached, a name the version does not have, a way to the function the walk does not decide, native code, code that runs at build time.
+     - `in_triage`, with the reason, for the rest: no function known and the package's code reached, a name the version does not have, a way to the function the walk does not decide, native code, code that runs at build time.
   5. An advisory about the package and not its code (`unmaintained`, `notice`) is a property of the library's component.
 - **The state that must not be wrong is `not_affected`.** The walk over-approximates (trait objects reach every coerced type), so it errs towards `exploitable`. What it does not follow is looked for apart, and makes the state `in_triage`: a function the compiler ran for a constant or a static, one only an unused trait object holds, a macro's code, what a library's generic functions or public interface give its users.
 - **Existing tools:**
