@@ -321,6 +321,7 @@ fn compiled(pattern: &str) -> Result<Rc<Regex>, regex::Error> {
     })
 }
 
+mod advisories;
 mod check;
 mod files;
 mod lex;
@@ -740,7 +741,41 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
     for l in &levels {
         println!("{l}");
     }
-    let bad = bad + without_line + levels.len();
+    let mut bad = bad + without_line + levels.len();
+    // the advisories: each verdict, and the calls that lead to what is reached
+    let advisories = advisories::entries(&doc);
+    let refs: HashSet<String> = doc["components"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .chain(std::iter::once(&root))
+        .filter_map(|c| c["bom-ref"].as_str().map(str::to_string))
+        .collect();
+    let mut chains: Vec<(&str, &str)> = Vec::new();
+    for e in &advisories {
+        if let Err(why) = e.check(&refs) {
+            bad += 1;
+            println!("MISMATCH {}: {why}", e.of);
+        }
+        for c in &e.chains {
+            take_unshown();
+            match files.check_chain(c) {
+                Ok(()) => chains.push((&e.of, c)),
+                Err(why) => {
+                    bad += 1;
+                    println!("MISMATCH {}: {why}", e.of);
+                }
+            }
+        }
+    }
+    if !advisories.is_empty() {
+        println!(
+            "{}: {} advisories, {} chains of calls verified",
+            cbom.display(),
+            advisories.len(),
+            chains.len()
+        );
+    }
     if self_test {
         for (dl, dc, what) in [
             (1i64, 0i64, "line +1"),
@@ -808,75 +843,13 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
         ] {
             let (mut caught, mut total, mut also_true, mut unread) = (0, 0, 0, 0);
             for (i, o) in occs.iter().enumerate().filter(|&(i, _)| verified[i]) {
-                // one shift per function, position and text cited: the instances of a generic
-                // function cite the same lines (thousands, in a chain of macro-made types)
-                let mut tried = HashSet::new();
-                // (with whether the position has a fingerprint of its own: a step's is after
-                // where its span ends, a span's after its text)
-                // (a naming's is its own: `named at F:L:C as `..` line #..`)
-                let steps = re!(
-                    r"(?:instantiated by .*? at|named at) [^\s;]+?:(\d+)(?::(\d+))?(?: as `[^`]*`)?( line #[0-9a-f]{8})?(?: \(|;|$)"
-                )
-                .captures_iter(&o.context)
-                .map(|m| {
-                    let marked = m.get(3).is_some()
-                        || re!(r"^[a-z ]+(?: of `[^`]*`)?, to \d+:\d+(?: as `[^`]*`)? line #")
-                            .is_match(&o.context[m.get(0).map_or(0, |g| g.end())..]);
-                    (m, marked)
-                });
-                let spans = re!(
-                    r"(?:expanded (?:`[^`]*` )?from|owner(?: `[^`]*`)? at|caller at|, from|by (?:macro|derive|attribute|rewrite) \S+ at|coerced to `[^`]+` (?:in a static )?at) [^\s;]+?:(\d+):(\d+)-\d+:\d+(?: as `[^`]*`)?( line #[0-9a-f]{8})?"
-                )
-                .captures_iter(&o.context)
-                .map(|m| {
-                    let marked = m.get(3).is_some();
-                    (m, marked)
-                });
-                let details = steps.chain(spans);
-                for (m, marked) in details {
-                    let (Some(lg), cg) = (m.get(1), m.get(2)) else {
-                        continue;
-                    };
-                    let l: i64 = lg.as_str().parse().unwrap_or(0);
-                    let shifted = match (dc, cg) {
-                        (0, _) if l + dl >= 1 => format!(
-                            "{}{}{}",
-                            &o.context[..lg.start()],
-                            l + dl,
-                            &o.context[lg.end()..]
-                        ),
-                        (0, _) => continue,
-                        (_, Some(cg)) => {
-                            let c: i64 = cg.as_str().parse().unwrap_or(0);
-                            if c + dc < 0 {
-                                continue;
-                            }
-                            format!(
-                                "{}{}{}",
-                                &o.context[..cg.start()],
-                                c + dc,
-                                &o.context[cg.end()..]
-                            )
-                        }
-                        (_, None) => continue,
-                    };
-                    // landing on another detail the occurrence itself gives (a pointer named in
-                    // both arms of a `match`): a copy of a correct detail, not a wrong one
-                    let start = m.get(0).map_or(0, |g| g.start());
-                    let part_end = shifted[start..]
-                        .find(';')
-                        .map_or(shifted.len(), |e| start + e);
-                    let part = &shifted[start..part_end];
-                    if o.context.split("; ").any(|p| p.ends_with(part)) {
-                        continue;
-                    }
-                    if !tried.insert(
-                        re!(r"::<[^<>;]*(?:<[^<>;]*>[^<>;]*)*>")
-                            .replace_all(part, "")
-                            .into_owned(),
-                    ) {
-                        continue;
-                    }
+                for Moved {
+                    context: shifted,
+                    part,
+                    marked,
+                    cited,
+                } in moved(&o.context, dl, dc)
+                {
                     total += 1;
                     RANGED.with(|r| r.set(false));
                     take_unshown();
@@ -899,20 +872,12 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
                         also_true += 1;
                         println!(
                             "AS TRUE {what}: {} {}:{}:{} cites {}",
-                            o.component,
-                            o.location,
-                            o.line,
-                            o.offset,
-                            &shifted[start..part_end]
+                            o.component, o.location, o.line, o.offset, part
                         );
                     } else {
                         println!(
                             "ACCEPTED {what}: {} {}:{}:{} cites {}",
-                            o.component,
-                            o.location,
-                            o.line,
-                            o.offset,
-                            m[0].trim_end_matches(';')
+                            o.component, o.location, o.line, o.offset, cited
                         );
                     }
                 }
@@ -932,6 +897,42 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
             }
         }
     }
+    if self_test && !chains.is_empty() {
+        for (dl, dc, what) in [
+            (1i64, 0i64, "line +1"),
+            (-1, 0, "line -1"),
+            (0, 1, "column +1"),
+            (0, -1, "column -1"),
+        ] {
+            let (mut caught, mut total, mut also_true) = (0, 0, 0);
+            for (of, chain) in &chains {
+                for m in moved(chain, dl, dc) {
+                    total += 1;
+                    take_unshown();
+                    if files.check_chain(&m.context).is_err() {
+                        caught += 1;
+                    } else if m.marked {
+                        total -= 1;
+                        also_true += 1;
+                        println!("AS TRUE chain {what}: {of} cites {}", m.part);
+                    } else {
+                        println!("ACCEPTED chain {what}: {of} cites {}", m.cited);
+                    }
+                }
+            }
+            println!(
+                "self-test chain {what}: {caught}/{total} shifted positions rejected{}",
+                if also_true > 0 {
+                    format!(
+                        " ({also_true} more landed on the same column of a line that reads the \
+                         same, as true)"
+                    )
+                } else {
+                    String::new()
+                }
+            );
+        }
+    }
     if bad > 0 {
         if levels.is_empty() {
             anyhow::bail!("{bad} positions do not match the source");
@@ -944,6 +945,85 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
         );
     }
     Ok(())
+}
+
+/// A context with one of the positions its details cite moved by a line or a column.
+struct Moved {
+    context: String,
+    /// The detail, from the position on.
+    part: String,
+    /// The position has a fingerprint of its line.
+    marked: bool,
+    /// As the detail cites it, unmoved.
+    cited: String,
+}
+
+/// The contexts the self-test tries: each position the details give, moved by `dl` lines or
+/// `dc` columns. One for each function, position and text cited: the instances of a generic
+/// function cite the same lines (thousands, in a chain of macro-made types).
+fn moved(context: &str, dl: i64, dc: i64) -> Vec<Moved> {
+    let mut out = Vec::new();
+    let mut tried = HashSet::new();
+    // (with whether the position has a fingerprint of its own: a step's is after where its span
+    // ends, a span's after its text; a naming's is its own: `named at F:L:C as `..` line #..`)
+    let steps = re!(
+        r"(?:(?:instantiated by|reached from) .*? at|named at) [^\s;]+?:(\d+)(?::(\d+))?(?: as `[^`]*`)?( line #[0-9a-f]{8})?(?: \(|;|$)"
+    )
+    .captures_iter(context)
+    .map(|m| {
+        let marked = m.get(3).is_some()
+            || re!(r"^[a-z ]+(?: of `[^`]*`)?, to \d+:\d+(?: as `[^`]*`)? line #")
+                .is_match(&context[m.get(0).map_or(0, |g| g.end())..]);
+        (m, marked)
+    });
+    let spans = re!(
+        r"(?:expanded (?:`[^`]*` )?from|owner(?: `[^`]*`)? at|caller at|, from|by (?:macro|derive|attribute|rewrite) \S+ at|coerced to `[^`]+` (?:in a static )?at) [^\s;]+?:(\d+):(\d+)-\d+:\d+(?: as `[^`]*`)?( line #[0-9a-f]{8})?"
+    )
+    .captures_iter(context)
+    .map(|m| {
+        let marked = m.get(3).is_some();
+        (m, marked)
+    });
+    for (m, marked) in steps.chain(spans) {
+        // the line, or the column where one is given
+        let (by, at) = if dc == 0 {
+            (dl, m.get(1))
+        } else {
+            (dc, m.get(2))
+        };
+        let Some(at) = at else {
+            continue;
+        };
+        let n = at.as_str().parse::<i64>().unwrap_or(0) + by;
+        if n < i64::from(dc == 0) {
+            continue;
+        }
+        let shifted = format!("{}{n}{}", &context[..at.start()], &context[at.end()..]);
+        // landing on another detail the occurrence itself gives (a pointer named in both arms
+        // of a `match`): a copy of a correct detail, not a wrong one
+        let start = m.get(0).map_or(0, |g| g.start());
+        let part_end = shifted[start..]
+            .find(';')
+            .map_or(shifted.len(), |e| start + e);
+        let part = shifted[start..part_end].to_string();
+        if context.split("; ").any(|p| p.ends_with(&part)) {
+            continue;
+        }
+        if !tried.insert(
+            re!(r"::<[^<>;]*(?:<[^<>;]*>[^<>;]*)*>")
+                .replace_all(&part, "")
+                .into_owned(),
+        ) {
+            continue;
+        }
+        out.push(Moved {
+            context: shifted,
+            part,
+            marked,
+            cited: m[0].trim_end_matches(';').to_string(),
+        });
+    }
+    out
 }
 
 /// What a character of a Rust source is.

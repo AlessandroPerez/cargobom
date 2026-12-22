@@ -313,7 +313,7 @@ pub(super) fn split_via(part: &str) -> Result<(&str, Option<Via>), String> {
     .captures(part) else {
         return Ok((part, None));
     };
-    if !part.contains("instantiated by ") {
+    if !part.contains("instantiated by ") && !part.contains("` reached from ") {
         return Ok((part, None));
     }
     let open = m.get(1).map_or(0, |g| g.start());
