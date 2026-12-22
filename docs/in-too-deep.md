@@ -60,6 +60,9 @@ cargo cbom
  |- Layer 2b: rcbom-analysis     stable Rust; reads the facts and the knowledge base
  |     matches sites, follows values, labels sets, finds provenance, builds assets
  |
+ |- Layer 4: rcbom-vuln         with --advisories: the RustSec advisories of the build's packages,
+ |     asked of the walk of 2a, each with a verdict
+ |
  |- assembly                     CycloneDX 1.7 JSON, validated against the schema on every run
  |
 cargo cbom verify               an independent check of every position the CBOM cites
@@ -639,6 +642,62 @@ What the verifier cannot check is listed at the top of `verify/mod.rs`. Where it
 
 ---
 
+## 9. The Advisories
+
+`cargo cbom --advisories <dir>` adds Layer 4: the vulnerabilities known of the build's packages, each with a verdict on whether the program's code reaches them. `<dir>` is a clone of the RustSec database; without a value it is the copy `cargo audit` keeps. Nothing is fetched, and the CBOM says which commit was read (`rcbom:run:advisories`).
+
+### 9.1 From an advisory to a question
+
+An advisory is a TOML header (the package, the versions that are fixed or were never affected) and a text. About one in five also names the functions at fault, `"cookie::PrivateJar::add" = [">= 0.14.0, < 0.18.3"]`. The `rustsec` crate reads them and says which versions each is of. `rcbom-vuln` matches them against the packages of `Cargo.lock` that come from crates.io. A fork or a local copy of the same name and version is other code: a note names it, and no verdict is given.
+
+For each package that is in the build, the driver is asked about the package as a whole and about each function named for that version. The questions travel in one variable, `RCBOM_ADVISORIES`, a line each: the library's crate name, the package's directory, the path. Only the crates that are walked read it, and the driver tells the compiler so. A new database has those crates checked again and leaves the rest of the build cache alone, which is why the variable is not part of what the facts are stamped with (5.7).
+
+### 9.2 What a path names
+
+An advisory writes a path as a user of the crate would. `cookie::PrivateJar::add` is defined in `cookie::secure::private`; `aes_gcm::AeadInPlace::decrypt_in_place_detached` is a method of a trait of another crate, `aead`, that aes-gcm implements. A comparison of texts would find neither among the functions reached, and would call both unreached. So `driver/advisories.rs` looks each path up as the compiler does, segment by segment from the crate's root, through re-exports and type aliases, private items included. What it finds may be:
+- a function: every instance of it;
+- a method of a type: the type's own, one of a trait it implements, the trait's default body run for that type, or a blanket implementation that may hold for it (`sha2::Sha256::digest`). A default body is one function for all the types that use it, so it counts only when it runs for the type named, or for a type that is not known;
+- a method of a trait: every implementation the package writes, and the default body if the trait is the package's own;
+- a type or a trait: all its methods. A module: all its functions.
+
+A path that leads to nothing is `Unresolved`. The advisory may name something the version built no longer has, or have a name wrong, and neither says that the code at fault is not there.
+
+### 9.3 The answer, and what leaves it open
+
+The walk's instances are what is reached, those inside the algorithm crates included: there the walk records no operation (4.1), but it goes through them for the usage tier, and most advisories on cryptography point there. A function found among them is `Reached`, with the calls from it back to the entry point. A library's generic functions have no instance, so a second pass reads their code by definition and follows what it calls.
+
+`NotReached` is the answer that must not be wrong, since it becomes `not_affected`. The walk not having met a function is not enough. Each of these is looked for first, and makes the answer `Open`, with the reason:
+- the walk met its size limit, or an item it could not read;
+- a trait object the program makes holds the function, and no call of the object's is seen: the function is in the binary;
+- the compiler ran it for a constant (`const TABLE: u32 = table(4);`): the function is not in the artifact, and its result is. For the static of another crate the compiler keeps no code to read, so the driver names the crates with such statics. Where one of them depends on the package, and the function is one the compiler can run (`const fn`), the answer is open;
+- a macro of the package wrote code that runs, for a question on the package as a whole;
+- in a library: generic code calls the trait's method on a type its users choose, or hands a value of the type to the standard library, or the public interface gives users the package's own items.
+
+### 9.4 The verdict
+
+`rcbom-vuln` joins the answers of all the artifacts. One that reaches a function is enough for `exploitable`; `not_affected` needs all of them to exclude it.
+
+| what is known | state | justification |
+|---|---|---|
+| a function named is reached | `exploitable` | |
+| the package is in `Cargo.lock` only | `not_affected` | `code_not_present` |
+| the advisory is for another processor or system | `not_affected` | `requires_environment` |
+| no crate of the package is in an artifact | `not_affected` | `code_not_present` |
+| no function named is reached, or none of the package's code | `not_affected` | `code_not_reachable` |
+| anything else | `in_triage` | |
+
+"Anything else" always says what: the advisory names no function and the package's code is reached; a path is unresolved or open; only build scripts and procedural macros use the package, whose code runs when the program is built and may write or compile what is in it (`openssl-src`); the package brings native code and the advisory names no Rust function.
+
+An advisory about the package rather than its code (`unmaintained`, `notice`) is a property of the library's component. An `unsound` one is treated as a vulnerability. A withdrawn one is left out.
+
+### 9.5 In the document, and its check
+
+Each match is an entry of CycloneDX's `vulnerabilities`, with the state, the reason in words, the library it affects, the answer for each function (`rcbom:advisory:function`) and the crypto assets it bears on (`rcbom:advisory:asset`): those the package provides, those its code uses, and those whose use is one of the calls that lead to the function. The calls are in `rcbom:advisory:reached-by`, written as the steps of an instantiation chain are (chapter 8). The calls inside the standard library are left out: a function given to `Iterator::map` is reached from the program's call of `collect`, which names what runs it.
+
+`cargo cbom verify` holds each step to the source as it does a chain's: the span reads as recorded, on the line recorded, in the function the next step calls, and the last is in the program's own code. It also holds the state to the answers beside it: `exploitable` has a function reached and the calls that lead there, `not_affected` has none reached and none open. `--self-test` shifts these positions too. What it cannot check is that a function is *not* reached, which is a statement about the whole program. For a binary, the walk check (5.6) is the evidence for that: what the linker keeps and the walk did not reach is a gap.
+
+---
+
 ## Appendix A: Where Things Are
 
 | path | content |
@@ -649,6 +708,7 @@ What the verifier cannot check is listed at the top of `verify/mod.rs`. Where it
 | `crates/rcbom-facts` | the facts format shared by driver and analysis |
 | `crates/rcbom-kb` | the knowledge base loader; `data/seed.toml` (entries) and the CycloneDX Cryptography Registry |
 | `crates/rcbom-analysis` | `run.rs` (the run), `sites.rs` (a site's occurrences), `search.rs` (the value search), `links.rs` (values across functions), `boundary.rs` (boundary models), `pointers.rs` (pointer and trait-object calls), `engine.rs` (the engine's answers), `unknowns.rs`, `coverage.rs` (the boundary check), `matcher.rs` (knowledge-base matching), `provenance.rs`, `assets.rs`, `witness.rs` (the compiler's record, as the details give it), `cbom.rs` (CycloneDX assembly) |
+| `crates/rcbom-vuln` | Layer 4 (chapter 9); the driver's part is `advisories.rs` |
 | `xtask/` | checks, e2e, scorers, summaries |
 | `tests/fixtures/` | test programs, goldens, labels |
 | `results/` | committed outputs behind the reported numbers |
@@ -679,6 +739,7 @@ Passed by the CLI to the driver:
 | `RCBOM_LOCAL_DIRS` | the workspace's own packages: never stop crates |
 | `RCBOM_SEMANTICS` | what the knowledge base's `[semantics]` says the driver needs: the random fills that write a whole buffer, how generators' type names end |
 | `RCBOM_SYSROOT` | the pinned toolchain's sysroot |
+| `RCBOM_ADVISORIES` | what the walks are asked of the advisories, a line each: the library's crate name, the package's directory, the function's path, empty for the package as a whole (chapter 9) |
 
 Set by you:
 

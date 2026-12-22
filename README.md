@@ -22,7 +22,11 @@ reports:
   starts;
 - what it cannot tell: an operation whose algorithm is not determined is reported as `unknown`,
   with the reason, never dropped; when several algorithms may reach one call, each says how
-  (`one of N`, `possible`, `selector: configuration` for a run-time choice).
+  (`one of N`, `possible`, `selector: configuration` for a run-time choice);
+- with `--advisories`, which known vulnerabilities (RustSec) the build's packages have, and
+  whether the program's code reaches the functions each names, with the calls that lead there:
+  `exploitable`, `not_affected` or `in_triage` in the CBOM's `vulnerabilities`, a verdict that
+  is not certain being `in_triage` with the reason.
 
 `cargo cbom verify` checks every position a CBOM cites against the source, independently of the
 analysis that chose it; where code is (its item, the macros that write it, the calls of a
@@ -41,6 +45,8 @@ cargo cbom
  |- Layer 2b (rcbom-analysis)  stable: matches the facts against the knowledge base
  |                             (rcbom-kb), follows values across functions, applies boundary
  |                             models (jsonwebtoken), classifies key provenance, labels sets
+ |- Layer 4  (rcbom-vuln)      with --advisories: the RustSec advisories that match Cargo.lock,
+ |                             each with a verdict from the walk of Layer 2a
  |- CycloneDX 1.7 JSON, validated against the vendored schemas on every run
 ```
 
@@ -81,6 +87,15 @@ cargo cbom
   program's call, by name when the knowledge base names the function called or the type it is
   a function of. The CBOM states the counts (`rcbom:run:boundary-check`; `in-too-deep.md`
   6.10).
+- **The advisories** (`crates/rcbom-vuln`, with `--advisories`) are read from a local copy of
+  the RustSec database and matched against the packages of `Cargo.lock` that come from
+  crates.io. The walk of each artifact is asked whether it reaches the functions an advisory
+  names, looked up in the version built as the compiler looks up a path (a re-export, an alias,
+  a trait's method), or any code of the package where it names none. `not_affected` is said
+  only where nothing is left open: a constant the compiler computed with the function, a trait
+  object that holds it, a library's generic code or public interface that gives it to its
+  users, a name the version does not have, native code and code that runs at build time are
+  each `in_triage`, with that reason (`in-too-deep.md` 9).
 - **The verifier** reopens every cited file and checks each position. With each one the CBOM
   gives what the compiler records of where the code is: the item it is in, the macros that
   write it (each invocation and definition, innermost first), for every step of an
@@ -120,6 +135,9 @@ cd <cargo project>
 <repo>/target/debug/cargo-cbom cbom --boundary-list calls.tsv ...  # every call into a crypto
                                                     # package and how the boundary check
                                                     # accounts for it
+<repo>/target/debug/cargo-cbom cbom --advisories <dir> ...  # also the known vulnerabilities, from
+                                                    # a clone of rustsec/advisory-db (without
+                                                    # a value, the copy `cargo audit` keeps)
 RCBOM_DEBUG=1 <repo>/target/debug/cargo-cbom cbom -o ...    # also print the driver's caught panics
 ```
 
@@ -1268,8 +1286,14 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
   0.1, and the ML-KEM and ML-DSA descriptors of aws-lc-rs. A pre-release counts as the
   release it leads to (rsa 0.10.0-rc.18 is rsa 0.10). Other versions and unmodelled crypto
   packages are reported, with their operations as unknown and the reason.
-- Layers 3 to 5 (purpose, vulnerabilities, policy) are designed, not built: no occurrence says
-  whether it protects anything (`rcbom:usage` is a package's usage tier, from the walk).
+- Layers 3 and 5 (purpose, policy) are designed, not built: no occurrence says whether it
+  protects anything (`rcbom:usage` is a package's usage tier, from the walk).
+- Layer 4 reads RustSec alone: what a native library (OpenSSL, AWS-LC) has against it in other
+  databases is not looked for, and an advisory on a package that brings native code is
+  `not_affected` only for the Rust functions it names. An advisory that names no function, as
+  three in four do, is `not_affected` only where none of the package's code is reached.
+  `exploitable` means that the code is reached, by a walk that is an upper bound, not that the
+  conditions the advisory describes hold.
 
 **Conventions: where the CBOM differs from a label written by the rules**
 - A call into a crypto package the knowledge base does not model, made from the program or a
@@ -1495,6 +1519,7 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
 | `crates/rcbom-facts` | the facts exchanged between driver and analysis |
 | `crates/rcbom-kb` | knowledge base loader and data (`data/`: the seed, and the Cryptography Registry, Apache-2.0) |
 | `crates/rcbom-analysis` | matching, values across functions, boundary models, provenance, the boundary check, CycloneDX assembly |
+| `crates/rcbom-vuln` | Layer 4: the advisories, their match with the build, the verdicts |
 | `xtask` | the project's tasks: checks, e2e, scorers, summaries |
 | `tests/fixtures/` | designed cases (`micro`, `libonly`, `threads`), the `realapp` corpus program, labelled `rusi` fixtures, `suite/` (the ground-truth suite), `regress/` (probes from every audit round), `corpus/` (labels for six real projects), `heldout/` (labels for seven crates.io crates chosen after development, frozen before any run), `heldout2/` (the second held-out set: seven more, drawn by a rule and frozen before their first run), `review/` (an independent reviewer's blind labels for two crates), `projects.toml` (the package behind each corpus, held-out and review label); each fixture with its golden `expected.txt` |
 | `results/` | committed outputs behind the reported numbers |

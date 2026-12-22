@@ -19,11 +19,11 @@ The rules every layer keeps:
            CBOM (CycloneDX 1.7, schema-validated) → cargo cbom verify   built
                   │
   Layer 3  usage purpose     rules on the Layer 2 values, then a model  designed
-  Layer 4  vulnerabilities   RustSec + reachability on the Layer 2 walk designed
+  Layer 4  vulnerabilities   RustSec + reachability on the Layer 2 walk built
   Layer 5  policy            rules over the finished CBOM               designed
 ```
 
-Layers 1 and 2 decide *what is there*. Layers 3 to 5 add *what it means*: what each use is for, whether a known vulnerability is reachable, and whether a policy allows it. Each later layer reads what the earlier ones wrote. None needs the compiler again.
+Layers 1 and 2 decide *what is there*. Layers 3 to 5 add *what it means*: what each use is for, whether a known vulnerability is reachable, and whether a policy allows it. Each later layer reads what the earlier ones wrote. None needs a second compilation: Layer 4 puts its questions to the walk of Layer 2 before it runs.
 
 ### Where the tool stands among existing ones
 
@@ -91,29 +91,27 @@ The rules run on the same backward value search as Layer 2. Layer 2 already prov
   - llama.cpp, Ollama and vLLM provide schema-constrained output.
 - **Left to this and the later layers:** what Layers 1 and 2 leave out by decision (tests, build scripts, SipHash). Tests and build scripts would get their own scope.
 
-## Layer 4: vulnerabilities (designed)
+## Layer 4: vulnerabilities (built)
 
-- **What:** the known advisories against the shipped packages, each linked to the library and to the crypto assets it affects. Each gets a VEX state saying whether the vulnerable code can
-  run.
+- **What:** with `--advisories`, the known advisories against the packages of the build, each linked to the library and to the crypto assets it bears on (those the package provides or uses, and those whose use leads to the code at fault). Each gets a VEX state saying whether the vulnerable code can run.
 - **How:**
-  1. Match the RustSec database against `Cargo.lock`, kept to the Layer 1 build graph.
-  2. Link advisories in the `crypto-failure` category, or on knowledge-base packages, to their assets.
-  3. For advisories that name functions (`affected.functions`, about 22% of them), intersect those functions with the functions Layer 2's walk reached.
-  4. Set the VEX state:
-     - `affected` when reached;
-     - `not_affected` (`code_not_reachable`) when built but never called;
-     - `not_affected` (`component_not_present`) when in the lockfile but not built;
-     - `under_investigation` when the advisory names no functions.
-  5. Native libraries (aws-lc, OpenSSL) map to OSV and NVD.
-
-The walk over-approximates (trait objects reach every coerced type), so it errs towards `affected`.
+  1. Match a local copy of the RustSec database against `Cargo.lock`, the packages of crates.io only.
+  2. Before the build, hand the driver the functions the advisories name (`affected.functions`, about 22% of the advisories), or the package itself where one names none.
+  3. Each artifact's walk answers. The compiler resolves the names in the version built, because advisories write the path a user would, seldom the defining one.
+  4. Set the state, in CycloneDX's words:
+     - `exploitable` when a function named is reached, with the calls that lead there, each a position the verifier checks;
+     - `not_affected` when nothing named is reached (`code_not_reachable`), when no code of the package is in an artifact or it is in the lockfile only (`code_not_present`), or when the advisory is for another platform (`requires_environment`);
+     - `in_triage`, with the reason, for the rest: no function named and the package's code reached, a name the version does not have, a way to the function the walk does not decide, native code, code that runs at build time.
+  5. An advisory about the package and not its code (`unmaintained`, `notice`) is a property of the library's component.
+- **The state that must not be wrong is `not_affected`.** The walk over-approximates (trait objects reach every coerced type), so it errs towards `exploitable`. What it does not follow is looked for apart, and makes the state `in_triage`: a function the compiler ran for a constant or a static, one only an unused trait object holds, a macro's code, what a library's generic functions or public interface give its users.
 - **Existing tools:**
-  - The `rustsec` crate (behind cargo-audit) does the matching; it is to be used as is.
-  - OSV-Scanner's Rust call analysis answers the reachability question from the binary independently. It is the cross-check: disagreements are reported, not hidden.
-  - Semgrep Supply Chain added Rust reachability in April 2026.
+  - The `rustsec` crate (behind cargo-audit) reads the advisories and decides which versions they are of.
+  - OSV-Scanner's Rust call analysis answers the reachability question from the binary's debug information; Semgrep Supply Chain added Rust reachability in April 2026.
   - lens3329 correlates lockfiles with RustSec and OSV, without reachability.
-  - What is new here: reachability comes from the same walk the CBOM's tiers come from, so the VEX and the CBOM agree.
+  - What is new here: reachability comes from the same walk the CBOM's tiers come from, so the VEX and the CBOM agree, and each state carries its reason or its evidence.
+- **Not done:** native libraries (aws-lc, OpenSSL) against OSV and NVD.
 - **Output:** CycloneDX `vulnerabilities` with their analysis (VDR/VEX).
+- Details: `in-too-deep.md` 9.
 
 ## Layer 5: policy (designed)
 
@@ -142,4 +140,4 @@ Layers 1 and 2 and the verifier are built, and evaluated on:
 - external reference cases by BOM Fidelity: the rusi fixture `cbom-real-crates-app` with five controlled variants, and jwt-cli 6.1.1 and hkdf 0.12.4 labelled blind; published as a citable reference package;
 - four independent reviews of the whole project, each reproducing every number. The first labelled two more crates blind (the review set); each later one attacked the analysis with new programs and blind crates, and the fourth broke the boundary check in ways since fixed in the check.
 
-The numbers are in the README's Results. Its Limitations lists what the CBOM covers, where it deliberately differs from a label written by the rules, and what it does not do yet. Layers 3 to 5 are designed, not built.
+The numbers are in the README's Results. Its Limitations lists what the CBOM covers, where it deliberately differs from a label written by the rules, and what it does not do yet. Layer 4 is built. Layers 3 and 5 are designed, not built.
