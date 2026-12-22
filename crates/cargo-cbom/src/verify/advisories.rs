@@ -75,7 +75,11 @@ impl Entry {
             }
             "not_affected" if reached => Err("not affected, and a function is reached".into()),
             "not_affected" => {
-                let out = |s: &str| is(s, "not reached") || is(s, "not in any artifact");
+                let out = |s: &str| {
+                    is(s, "not reached")
+                        || is(s, "not in any artifact")
+                        || is(s, "not compiled in this build")
+                };
                 let whole = format!(": {}", self.whole.as_deref().unwrap_or_default());
                 if out(&whole)
                     || !self.functions.is_empty() && self.functions.iter().all(|f| out(f))

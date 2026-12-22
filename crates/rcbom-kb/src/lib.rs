@@ -55,6 +55,8 @@ struct Raw {
     asides: Vec<AsideRaw>,
     #[serde(rename = "quantum", default)]
     quantum: Vec<QuantumRaw>,
+    #[serde(rename = "advisory", default)]
+    advisories: Vec<AdvisoryEntry>,
     #[serde(default)]
     unmodelled: UnmodelledRaw,
     #[serde(default)]
@@ -162,6 +164,26 @@ pub struct QuantumEntry {
     pub families: Vec<String>,
     pub pattern: Option<Regex>,
     pub category: u8,
+    pub because: String,
+}
+
+/// The functions at fault in an advisory that names none itself (`[[advisory]]`), for the
+/// `versions` of its package whose published source was read for them.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AdvisoryEntry {
+    pub id: String,
+    #[serde(deserialize_with = "de_req")]
+    pub versions: semver::VersionReq,
+    pub functions: Vec<String>,
+    /// The source of every version has them and not every build compiles them (a feature, a
+    /// `cfg`, a pointer width): a build without one has not compiled it.
+    #[serde(default)]
+    pub optional: bool,
+    /// The versions that compile them for a nightly compiler alone, as the analysis's is:
+    /// reached here, they are not in what a stable compiler builds.
+    #[serde(default, deserialize_with = "de_opt_req")]
+    pub nightly: Option<semver::VersionReq>,
     pub because: String,
 }
 
@@ -679,6 +701,8 @@ pub struct Kb {
     pub asides: Vec<AsideEntry>,
     /// The NIST security strength categories the knowledge base states (`[[quantum]]`).
     pub quantum: Vec<QuantumEntry>,
+    /// The functions at fault in advisories that name none (`[[advisory]]`).
+    pub advisories: Vec<AdvisoryEntry>,
     /// Packages without `[[crate]]` entries that are cryptographic although their metadata does
     /// not say so (age-core), and crypto-adjacent helpers whose metadata says cryptography.
     pub unmodelled_crypto: Vec<String>,
@@ -1052,6 +1076,7 @@ impl Kb {
                     })
                 })
                 .collect::<Result<_>>()?,
+            advisories: raw.advisories,
             unmodelled_crypto: raw.unmodelled.crypto,
             unmodelled_support: raw.unmodelled.support,
             not_crypto: raw.unmodelled.not_crypto,
@@ -1502,6 +1527,13 @@ impl Kb {
     /// `step_traits`: reading from or writing into it)?
     pub fn step_trait(&self, trait_path: Option<&str>) -> bool {
         trait_path.is_some_and(|t| self.step_traits.iter().any(|x| x == t))
+    }
+
+    /// The functions at fault in an advisory that names none, for a version of its package.
+    pub fn advisory(&self, id: &str, version: &semver::Version) -> Option<&AdvisoryEntry> {
+        self.advisories
+            .iter()
+            .find(|a| a.id == id && covers(&a.versions, version))
     }
 
     /// The NIST security strength category the knowledge base states for an algorithm of

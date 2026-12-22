@@ -13,6 +13,9 @@
 //!   function and the package's code is reached, a name the version built does not have, a way to
 //!   the function that is not followed, native code, code that runs when the program is built.
 //!
+//! Where an advisory names no function and the knowledge base says which are at fault
+//! (`[[advisory]]`), those are asked.
+//!
 //! `not_affected` is the verdict that must not be wrong, and is given only where every artifact's
 //! walk says so.
 
@@ -23,6 +26,7 @@ use anyhow::{Context, Result, bail};
 use platforms::Platform;
 use rcbom_analysis::{Advisories, Analysis};
 use rcbom_facts::{CrateFacts, Found};
+use rcbom_kb::{AdvisoryEntry, Kb};
 use rcbom_manifest::{Manifest, Pkg, Scope};
 use rustsec::advisory::Informational;
 use rustsec::{Advisory, Lockfile, Version};
@@ -84,7 +88,12 @@ impl Db {
 
     /// The advisories that match a package of the lock file, those of packages in the build
     /// first asked of the walk (`Matched::questions`).
-    pub fn matched<'a>(&'a self, man: &'a Manifest, target: &str) -> Result<Matched<'a>> {
+    pub fn matched<'a>(
+        &'a self,
+        kb: &'a Kb,
+        man: &'a Manifest,
+        target: &str,
+    ) -> Result<Matched<'a>> {
         let mut by_package: BTreeMap<&str, Vec<&Advisory>> = BTreeMap::new();
         for a in &self.advisories {
             let m = &a.metadata;
@@ -132,13 +141,23 @@ impl Db {
                         out.informational.push((a, b));
                     }
                     (Some(Informational::Unmaintained | Informational::Notice), None) => {}
-                    _ => out.entries.push(Entry {
-                        advisory: a,
-                        name: p.name.as_str().to_string(),
-                        version: p.version.clone(),
-                        built,
-                        functions: functions(a, &p.version),
-                    }),
+                    _ => {
+                        let mut functions = functions(a, &p.version);
+                        let stated = kb
+                            .advisory(a.id().as_str(), &p.version)
+                            .filter(|_| functions.is_empty());
+                        if let Some(s) = stated {
+                            functions.clone_from(&s.functions);
+                        }
+                        out.entries.push(Entry {
+                            advisory: a,
+                            name: p.name.as_str().to_string(),
+                            version: p.version.clone(),
+                            built,
+                            functions,
+                            stated,
+                        });
+                    }
                 }
             }
         }
@@ -188,6 +207,8 @@ struct Entry<'a> {
     /// The package in the build, if it is.
     built: Option<&'a Pkg>,
     functions: Vec<String>,
+    /// Where the functions are the knowledge base's.
+    stated: Option<&'a AdvisoryEntry>,
 }
 
 pub struct Matched<'a> {
@@ -211,6 +232,8 @@ struct Answer {
     /// Why it is open, by artifact.
     open: BTreeMap<String, Vec<String>>,
     unresolved: Vec<String>,
+    /// The build has not compiled it (`AdvisoryEntry::optional`).
+    not_compiled: Vec<String>,
     not_reached: Vec<String>,
     not_linked: Vec<String>,
 }
@@ -228,6 +251,9 @@ impl Answer {
         }
         if !self.not_reached.is_empty() {
             return "not reached".into();
+        }
+        if !self.not_compiled.is_empty() {
+            return "not compiled in this build".into();
         }
         "not in any artifact".into()
     }
@@ -288,6 +314,7 @@ impl Matched<'_> {
         an: &Analysis,
         dir: &str,
         path: &str,
+        optional: bool,
     ) -> Answer {
         let mut out = Answer::default();
         for (f, r) in facts.iter().filter_map(|f| Some((f, f.reach.as_ref()?))) {
@@ -310,6 +337,7 @@ impl Matched<'_> {
                         .or_default()
                         .push(artifact),
                 },
+                Some(Found::Unresolved) if optional => out.not_compiled.push(artifact),
                 Some(Found::Unresolved) => out.unresolved.push(artifact),
                 Some(Found::Open(why)) => {
                     out.open.entry(why.clone()).or_default().push(artifact);
@@ -330,6 +358,7 @@ impl Matched<'_> {
         for v in [
             &mut out.reached,
             &mut out.unresolved,
+            &mut out.not_compiled,
             &mut out.not_reached,
             &mut out.not_linked,
         ]
@@ -397,6 +426,16 @@ impl Matched<'_> {
             .filter(|(_, a)| !a.reached.is_empty())
             .map(|(f, _)| f.as_str())
             .collect();
+        let nightly = e.stated.and_then(|s| s.nightly.as_ref());
+        if !reached.is_empty() && nightly.is_some_and(|n| rcbom_kb::covers(n, &e.version)) {
+            return Verdict::triage(format!(
+                "version {} compiles {} with a nightly compiler only, as the analysis's is: the \
+                 program's code reaches it here, and does not have it when a stable compiler \
+                 builds it",
+                e.version,
+                list(&reached)
+            ));
+        }
         if !reached.is_empty() {
             return Verdict {
                 state: "exploitable",
@@ -415,9 +454,15 @@ impl Matched<'_> {
         }
         if !e.functions.is_empty() && named.iter().all(Answer::excluded) {
             return if named.iter().all(|a| a.not_reached.is_empty()) {
+                let compiled = named.iter().all(|a| a.not_compiled.is_empty());
                 Verdict::not_affected(
                     "code_not_present",
-                    "no code of the package is in an artifact".into(),
+                    if compiled {
+                        "no code of the package is in an artifact".into()
+                    } else {
+                        let of: Vec<&str> = e.functions.iter().map(String::as_str).collect();
+                        format!("the build does not compile {}", list(&of))
+                    },
                 )
             } else {
                 Verdict::not_affected(
@@ -474,8 +519,12 @@ impl Matched<'_> {
             let (whole, named) = match e.built {
                 Some(b) if b.lib_name.is_some() => {
                     let dir = b.manifest_dir.display().to_string();
-                    let ask = |path: &str| self.answer(man, facts, an, &dir, path);
-                    (ask(""), e.functions.iter().map(|f| ask(f)).collect())
+                    let optional = e.stated.is_some_and(|s| s.optional);
+                    let ask = |path: &str, optional: bool| {
+                        self.answer(man, facts, an, &dir, path, optional)
+                    };
+                    let named = e.functions.iter().map(|f| ask(f, optional)).collect();
+                    (ask("", false), named)
                 }
                 _ => (
                     Answer::default(),
@@ -566,6 +615,15 @@ impl Matched<'_> {
         if walked && e.built.is_some() {
             for (f, a) in e.functions.iter().zip(named) {
                 prop("function", format!("{f}: {}", a.said(&e.version)));
+            }
+            if let Some(s) = e.stated {
+                prop(
+                    "functions-from",
+                    format!(
+                        "the knowledge base, the advisory naming none: {}",
+                        s.because
+                    ),
+                );
             }
             prop("package-code", whole.said(&e.version));
             let of = if e.functions.is_empty() {

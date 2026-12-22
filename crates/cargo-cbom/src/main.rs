@@ -169,7 +169,7 @@ fn generate(a: &GenArgs) -> Result<()> {
     .transpose()?;
     let matched = db
         .as_ref()
-        .map(|db| db.matched(&man, &sel.target))
+        .map(|db| db.matched(&kb, &man, &sel.target))
         .transpose()?;
     let questions = matched.as_ref().map(rcbom_vuln::Matched::questions);
 

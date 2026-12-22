@@ -3486,6 +3486,80 @@ steps = ["write", "write_all", "copy", "update", "chain_update", "consume", "new
 step_traits = ["core::io::write::Write", "alloc::io::read::Read", "std::io::Write", "std::io::Read"]
 relays = ["tokio-rustls", "hyper-rustls", "actix-tls", "rustls-pki-types", "rustls-pemfile", "rustls-native-certs", "tokio-native-tls", "hyper-tls"]
 
+# --- The functions at fault in advisories that name none -----------------------------------------
+# A RustSec advisory may name the functions at fault (`affected.functions`); most do not, and
+# then only a build with none of the package's code is not affected. For these, on cryptography,
+# the text or the fix says where the fault is: `functions`, as RustSec writes them, for the
+# `versions` whose published source was read (another version: the advisory is left as it is).
+# They are used only where the advisory names no function itself.
+# `optional`: every one of these versions has the code and not every build compiles it, so that a
+# build where the name is not found is one without it. `nightly`: the versions that compile it for
+# a nightly compiler alone, which is what the analysis runs: reached, it is left in triage.
+
+[[advisory]]
+id = "RUSTSEC-2026-0620"
+versions = ">=1.2.6, <5.1.0"
+functions = ["curve25519_dalek::backend::vector::ifma"]
+optional = true
+nightly = ">=4.0.0, <4.2.0"
+because = "the fault is in the AVX-512 backend, no other is affected; 4.0 to 4.1 compile it with a nightly compiler, the others where the build asks for it"
+
+[[advisory]]
+id = "RUSTSEC-2024-0344"
+versions = ">=2.0.0, <4.1.3"
+functions = [
+    "curve25519_dalek::backend::serial::u32::scalar::Scalar29::sub",
+    "curve25519_dalek::backend::serial::u64::scalar::Scalar52::sub",
+]
+optional = true
+because = "the two functions the advisory's text names, of which a build compiles the one of its word size"
+
+[[advisory]]
+id = "RUSTSEC-2023-0071"
+versions = ">=0.6.0, <0.9.0"
+functions = ["rsa::internals::decrypt"]
+because = "the operation with the private key, which decryption and signing both run: verifying and encrypting use the public key alone"
+
+[[advisory]]
+id = "RUSTSEC-2023-0071"
+versions = ">=0.9.0, <0.10.0"
+functions = ["rsa::algorithms::rsa::rsa_decrypt"]
+because = "the operation with the private key, which decryption and signing both run: verifying and encrypting use the public key alone"
+
+[[advisory]]
+id = "RUSTSEC-2026-0349"
+versions = ">=0.21.0, <0.23.46"
+functions = ["rustls::client::tls13::handle_server_hello"]
+because = "where a client remembers the group of a server not yet authenticated (the call of set_kx_hint the fix moves); a server does not run it"
+
+[[advisory]]
+id = "RUSTSEC-2026-0346"
+versions = ">=0.21.0, <0.23.46"
+functions = [
+    "rustls::msgs::persist::Tls12ClientSessionValue::fmt",
+    "rustls::msgs::persist::Tls13ClientSessionValue::fmt",
+]
+because = "the two Debug implementations that print the secrets"
+
+[[advisory]]
+id = "RUSTSEC-2026-0347"
+versions = ">=0.23.44, <0.23.46"
+functions = ["rustls::client::ech::EchConfig::new"]
+because = "only a client with EchMode::Enable is affected, and nothing else makes the EchConfig it holds"
+
+[[advisory]]
+id = "RUSTSEC-2026-0348"
+versions = ">=0.23.9, <0.23.46"
+functions = ["rustls::compress::feat_brotli"]
+optional = true
+because = "the Brotli decompressor, compiled with the feature brotli"
+
+[[advisory]]
+id = "RUSTSEC-2026-0382"
+versions = ">=0.101.7, <0.103.16"
+functions = ["webpki::end_entity::EndEntityCert::verify_for_usage"]
+because = "where a certificate path is built, and where the fix adds the distrusted keys"
+
 # --- NIST security strength categories --------------------------------------------------------
 # What CycloneDX's `nistQuantumSecurityLevel` of an algorithm is: the security category that
 # NIST IR 8547 (Transition to Post-Quantum Cryptography Standards, October 2026) gives it, by
