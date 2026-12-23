@@ -1,0 +1,117 @@
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:13:18 | digest::mac::Mac::new_from_slice | [reachable] [call] in purpose_07::keyed; new_from_slice: setup, not a use; key: computed (boxed::Box::new_uninit) or environment (std::env::args) or parameter (argument 0 of the enclosing function) or partly hard-coded (all zero, literal at line 12); owner at src/main.rs:9:3-9:8 within 9:0-16:1; line: `let mut mac = Hmac::<sha2::Sha256>::new_from_slice(&keys[0]).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:14:8 | digest::mac::Mac::update | [reachable] [call] in purpose_07::keyed; use: tag; owner at src/main.rs:9:3-9:8 within 9:0-16:1; line: `mac.update(text.as_bytes());`; code: `update`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:15:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in purpose_07::keyed; into_bytes: setup, not a use; owner at src/main.rs:9:3-9:8 within 9:0-16:1; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:15:8 | digest::mac::Mac::finalize | [reachable] [call] in purpose_07::keyed; use: tag; owner at src/main.rs:9:3-9:8 within 9:0-16:1; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:10:27 | digest::digest::Digest::digest | [reachable] [call] in purpose_07::keyed; use: digest; owner at src/main.rs:9:3-9:8 within 9:0-16:1; purpose: undetermined; used: may be given to HMAC-SHA-256 as its key at src/main.rs:13:18-13:54 as `Hmac::<sha2::Sha256>::new_from_slice` line #17c6e96e; used: may be given to HMAC-SHA-256 at src/main.rs:14:8-14:14 as `update` line #9ac32c4b; used: may be given to HMAC-SHA-256 at src/main.rs:15:8-15:16 as `finalize` line #fa7557e3; used: may be given to HMAC-SHA-256 at src/main.rs:15:19-15:29 as `into_bytes` line #621ca121; used 1 times more; line: `let digest: [u8; 20] = Sha1::digest(text).into();`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:20:27 | digest::digest::Digest::digest | [reachable] [call] in purpose_07::printed; use: digest; owner at src/main.rs:19:3-19:10 within 19:0-25:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:23:8-23:27 as `println!("{one:?}")` line #40b66536; line: `let digest: [u8; 20] = Sha1::digest(text).into();`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:29:27 | digest::digest::Digest::digest | [reachable] [call] in purpose_07::named; use: digest; owner at src/main.rs:28:3-28:8 within 28:0-33:1; purpose: non-security; used: may be a file's name, given to `std::fs::write` at src/main.rs:31:8-31:22 as `std::fs::write` line #7e111485; line: `let digest: [u8; 20] = Sha1::digest(text).into();`; code: `Sha1::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:13:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in purpose_07::keyed; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:8 within 9:0-16:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut mac = Hmac::<sha2::Sha256>::new_from_slice(&keys[0]).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:14:8 | digest::mac::Mac::update | [reachable] [component] in purpose_07::keyed; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:8 within 9:0-16:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.update(text.as_bytes());`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in purpose_07::keyed; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:8 within 9:0-16:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:8 | digest::mac::Mac::finalize | [reachable] [component] in purpose_07::keyed; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:8 within 9:0-16:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via purpose-07 -> hmac -> digest -> block-buffer
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via purpose-07 -> hmac -> digest -> crypto-common
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via purpose-07 -> hmac -> digest
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.lock:61:0 | hmac | [manifest] locked hmac 0.12.1; reached via purpose-07 -> hmac
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.toml:9:0 | hmac | [manifest] declared by purpose-07 (dependencies)
+  occ sha1 | pkg:cargo/sha1@0.10.7 | Cargo.lock:85:0 | sha1 | [manifest] locked sha1 0.10.7; reached via purpose-07 -> sha1
+  occ sha1 | pkg:cargo/sha1@0.10.7 | Cargo.toml:10:0 | sha1 | [manifest] declared by purpose-07 (dependencies)
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.lock:96:0 | sha2 | [manifest] locked sha2 0.10.9; reached via purpose-07 -> sha2
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.toml:11:0 | sha2 | [manifest] declared by purpose-07 (dependencies)
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:107:0 | subtle | [manifest] locked subtle 2.6.1; reached via purpose-07 -> hmac -> digest -> subtle
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:functions:source=observed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=4
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=computed,environment,parameter,partly hard-coded
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:detection:method=type-resolved
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:functions:source=observed
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=3
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=undetermined
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=knowledge-base
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=4
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:crypto-role=algorithm
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:usage=reachable
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:crypto-role=algorithm
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:scope=required
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:usage=reachable
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:usage=reachable
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=present
+asset HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
+asset SHA-1 | crypto:algorithm:SHA-1 | {"algorithmProperties": {"algorithmFamily": "SHA-1", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 0, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library hmac 0.12.1 | pkg:cargo/hmac@0.12.1 | purl pkg:cargo/hmac@0.12.1
+component library sha1 0.10.7 | pkg:cargo/sha1@0.10.7 | purl pkg:cargo/sha1@0.10.7
+component library sha2 0.10.9 | pkg:cargo/sha2@0.10.9 | purl pkg:cargo/sha2@0.10.9
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+dep crypto:algorithm:HMAC-SHA-256 -> crypto:algorithm:SHA-256
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/hmac@0.12.1 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/purpose-07@0.1.0 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/purpose-07@0.1.0 -> pkg:cargo/sha1@0.10.7
+dep pkg:cargo/purpose-07@0.1.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/sha1@0.10.7 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha2@0.10.9 -> pkg:cargo/digest@0.10.7
+dependency crypto:algorithm:HMAC-SHA-256
+dependency crypto:algorithm:SHA-1
+dependency crypto:algorithm:SHA-256
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/hmac@0.12.1
+dependency pkg:cargo/purpose-07@0.1.0
+dependency pkg:cargo/sha1@0.10.7
+dependency pkg:cargo/sha2@0.10.9
+dependency pkg:cargo/subtle@2.6.1
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/hmac@0.12.1 -> crypto:algorithm:HMAC-SHA-256
+provides pkg:cargo/sha1@0.10.7 -> crypto:algorithm:SHA-1
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-256
+root {"bom-ref": "pkg:cargo/purpose-07@0.1.0", "name": "purpose-07", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/purpose-07@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin purpose-07
+run rcbom:run:boundary-check=8 calls into crypto packages: 7 cited, 0 cited by the check as unknown, 1 excused (format 1)
+run rcbom:run:features=
+run rcbom:run:packages=13
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=188
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

@@ -1252,6 +1252,11 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
                         let since = v.since.filter(|_| plain);
                         self.put(v.inst, l, q, true, v.from, since);
                     }
+                    // (the pointer a `Box` is made of, which `vec![..]` writes through: what
+                    // the box owns has it)
+                    Some((l, q)) if self.points_at(body, dst) => {
+                        self.put(v.inst, l, q, true, v.from, None);
+                    }
                     Some(_) => {}
                     None => self.kept_static(o),
                 },
@@ -1262,6 +1267,14 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
                     Some(_) => {}
                     None => self.kept_static(o),
                 },
+                // (a pointer moved along: what it pointed into)
+                Rvalue::BinaryOp(_, a, b) if self.points_at(body, dst) => {
+                    for o in [a, b] {
+                        if let Some((l, q)) = self.read(body, o).filter(|_| self.points(body, o)) {
+                            self.put(v.inst, l, q, true, v.from, None);
+                        }
+                    }
+                }
                 Rvalue::Aggregate(kind, ops) => {
                     for (k, o) in ops.iter().enumerate() {
                         let rest = part(&rest, &self.field(kind, k));
