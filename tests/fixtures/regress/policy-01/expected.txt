@@ -1,0 +1,587 @@
+  occ AES-128-GCM | crypto:algorithm:AES-128-GCM | src/main.rs:67:17 | crypto_common::KeyInit::new | [reachable] [call] in policy_01::sealed_either; new: setup, not a use; key: parameter (argument 0 of the enclosing function) or rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:66:3-66:16 within 66:0-70:1; line: `let cipher = Aes128Gcm::new(key.into());`; code: `Aes128Gcm::new`
+  occ AES-128-GCM | crypto:algorithm:AES-128-GCM | src/main.rs:69:11 | aead::Aead::encrypt | [reachable] [call] in policy_01::sealed_either; use: encrypt; nonce: hard-coded (12 bytes, literal at line 68) or rng (rand::random); owner at src/main.rs:66:3-66:16 within 66:0-70:1; line: `cipher.encrypt(&nonce.into(), message).unwrap()`; code: `encrypt`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:55:17 | crypto_common::KeyInit::new | [reachable] [call] in policy_01::sealed; new: setup, not a use; key: parameter (argument 0 of the enclosing function) or rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:54:3-54:9 within 54:0-57:1; line: `let cipher = Aes256Gcm::new(key.into());`; code: `Aes256Gcm::new`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:56:11 | aead::Aead::encrypt | [reachable] [call] in policy_01::sealed; use: encrypt; nonce: hard-coded (12 bytes, literal at line 56); owner at src/main.rs:54:3-54:9 within 54:0-57:1; line: `cipher.encrypt(&[7u8; 12].into(), message).unwrap()`; code: `encrypt`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:60:17 | crypto_common::KeyInit::new | [reachable] [call] in policy_01::sealed_fresh; new: setup, not a use; key: parameter (argument 0 of the enclosing function) or rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:59:3-59:15 within 59:0-64:1; line: `let cipher = Aes256Gcm::new(key.into());`; code: `Aes256Gcm::new`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:63:11 | aead::Aead::encrypt | [reachable] [call] in policy_01::sealed_fresh; use: encrypt; nonce: rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:59:3-59:15 within 59:0-64:1; line: `cipher.encrypt(&nonce.into(), message).unwrap()`; code: `encrypt`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:68:27 | rand::random | [reachable] [call] in policy_01::sealed_either; use: generate; owner at src/main.rs:66:3-66:16 within 66:0-70:1; purpose: security; used: given to AES-128-GCM as its nonce at src/main.rs:69:11-69:18 as `encrypt` line #eb63c0db; line: `let nonce = if fresh { rand::random() } else { [9u8; 12] };`; code: `rand::random`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:40:18 | digest::mac::Mac::new_from_slice | [reachable] [call] in policy_01::tagged; new_from_slice: setup, not a use; key: parameter (argument 0 of the enclosing function) or rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:39:3-39:9 within 39:0-43:1; line: `let mut mac = <Hmac<Sha1> as Mac>::new_from_slice(key).unwrap();`; code: `<Hmac<Sha1> as Mac>::new_from_slice`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:41:8 | digest::mac::Mac::update | [reachable] [call] in policy_01::tagged; use: tag; owner at src/main.rs:39:3-39:9 within 39:0-43:1; line: `mac.update(message);`; code: `update`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:42:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in policy_01::tagged; into_bytes: setup, not a use; owner at src/main.rs:39:3-39:9 within 39:0-43:1; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:42:8 | digest::mac::Mac::finalize | [reachable] [call] in policy_01::tagged; use: tag; owner at src/main.rs:39:3-39:9 within 39:0-43:1; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:33:18 | digest::mac::Mac::new_from_slice | [reachable] [call] in policy_01::keyed; new_from_slice: setup, not a use; key: environment (std::env::args) or parameter (argument 0 of the enclosing function); owner at src/main.rs:31:3-31:8 within 31:0-36:1; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&key).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:34:8 | digest::mac::Mac::update | [reachable] [call] in policy_01::keyed; use: tag; owner at src/main.rs:31:3-31:8 within 31:0-36:1; line: `mac.update(message);`; code: `update`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:35:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in policy_01::keyed; into_bytes: setup, not a use; owner at src/main.rs:31:3-31:8 within 31:0-36:1; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:35:8 | digest::mac::Mac::finalize | [reachable] [call] in policy_01::keyed; use: tag; owner at src/main.rs:31:3-31:8 within 31:0-36:1; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | src/main.rs:80:21 | ml_kem::KemCore::generate | [reachable] [call] in policy_01::encapsulated; use: keygen; owner at src/main.rs:78:3-78:15 within 78:0-84:1; line: `let (_, large) = MlKem1024::generate(&mut OsRng);`; code: `MlKem1024::generate`
+  occ ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | src/main.rs:82:23 | kem::Encapsulate::encapsulate | [reachable] [call] in policy_01::encapsulated; use: encapsulate; owner at src/main.rs:78:3-78:15 within 78:0-84:1; line: `let (_, b) = large.encapsulate(&mut OsRng).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:79:21 | ml_kem::KemCore::generate | [reachable] [call] in policy_01::encapsulated; use: keygen; owner at src/main.rs:78:3-78:15 within 78:0-84:1; line: `let (_, small) = MlKem768::generate(&mut OsRng);`; code: `MlKem768::generate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:81:23 | kem::Encapsulate::encapsulate | [reachable] [call] in policy_01::encapsulated; use: encapsulate; owner at src/main.rs:78:3-78:15 within 78:0-84:1; line: `let (_, a) = small.encapsulate(&mut OsRng).unwrap();`; code: `encapsulate`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:109:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in policy_01::main; use: generate; owner at src/main.rs:105:3-105:7 within 105:0-125:1; purpose: security; used: given to HMAC-SHA-1 as its key at src/main.rs:40:18-40:53 as `<Hmac<Sha1> as Mac>::new_from_slice` line #1b4487f0; used: given to HMAC-SHA-1 at src/main.rs:41:8-41:14 as `update` line #a2b29c44; used: given to HMAC-SHA-1 at src/main.rs:42:8-42:16 as `finalize` line #fa7557e3; used: given to HMAC-SHA-1 at src/main.rs:42:19-42:29 as `into_bytes` line #621ca121; used 9 times more; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:62:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in policy_01::sealed_fresh; use: generate; owner at src/main.rs:59:3-59:15 within 59:0-64:1; purpose: security; used: given to AES-256-GCM as its nonce at src/main.rs:63:11-63:18 as `encrypt` line #eb63c0db; line: `OsRng.fill_bytes(&mut nonce);`; code: `fill_bytes`
+  occ PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | src/main.rs:46:4 | pbkdf2::pbkdf2_hmac_array | [reachable] [call] in policy_01::stretched; use: keyderive; password: environment (std::env::args) or parameter (argument 0 of the enclosing function); salt: parameter (argument 1 of the enclosing function) or rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:45:3-45:12 within 45:0-47:1; line: `pbkdf2::pbkdf2_hmac_array::<Sha1, 32>(password, salt, 1000)`; code: `pbkdf2::pbkdf2_hmac_array::<Sha1, 32>`
+  occ RSA | crypto:material:private-key:RSA | src/main.rs:88:14 | rsa::key::RsaPrivateKey::new | [reachable] [call] in policy_01::encrypted; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:87:3-87:12 within 87:0-91:1; line: `let key = RsaPrivateKey::new(&mut OsRng, bits).unwrap();`; code: `RsaPrivateKey::new`
+  occ RSA-1024 | crypto:material:private-key:RSA-1024 | src/main.rs:94:14 | rsa::key::RsaPrivateKey::new | [reachable] [call] in policy_01::encrypted_short; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:93:3-93:18 within 93:0-97:1; line: `let key = RsaPrivateKey::new(&mut OsRng, 1024).unwrap();`; code: `RsaPrivateKey::new`
+  occ RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | src/main.rs:90:11 | rsa::key::RsaPublicKey::encrypt | [reachable] [call] in policy_01::encrypted; use: encrypt; rng: rng (rand_core::os::OsRng); owner at src/main.rs:87:3-87:12 within 87:0-91:1; line: `public.encrypt(&mut OsRng, Oaep::new::<Sha256>(), message).unwrap()`; code: `encrypt`
+  occ RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | src/main.rs:90:31 | rsa::oaep::Oaep::new | [reachable] [call] in policy_01::encrypted; new: setup, not a use; owner at src/main.rs:87:3-87:12 within 87:0-91:1; line: `public.encrypt(&mut OsRng, Oaep::new::<Sha256>(), message).unwrap()`; code: `Oaep::new::<Sha256>`
+  occ RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | src/main.rs:96:11 | rsa::key::RsaPublicKey::encrypt | [reachable] [call] in policy_01::encrypted_short; use: encrypt; rng: rng (rand_core::os::OsRng); owner at src/main.rs:93:3-93:18 within 93:0-97:1; line: `public.encrypt(&mut OsRng, Oaep::new::<Sha256>(), message).unwrap()`; code: `encrypt`
+  occ RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | src/main.rs:96:31 | rsa::oaep::Oaep::new | [reachable] [call] in policy_01::encrypted_short; new: setup, not a use; owner at src/main.rs:93:3-93:18 within 93:0-97:1; line: `public.encrypt(&mut OsRng, Oaep::new::<Sha256>(), message).unwrap()`; code: `Oaep::new::<Sha256>`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:102:4 | digest::digest::Digest::digest | [present] [call] in policy_01::unused; use: digest; owner at src/main.rs:101:3-101:9 within 101:0-103:1; purpose: undetermined; because it is not reached from the entry points; line: `Sha1::digest(data).to_vec()`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:20:23 | digest::digest::Digest::digest | [reachable] [call] in policy_01::cached; use: digest; owner at src/main.rs:19:3-19:9 within 19:0-23:1; purpose: non-security; used: what a container finds an element by at src/main.rs:21:10-21:15 as `entry` line #e739f16c; line: `let id: [u8; 20] = Sha1::digest(data).into();`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:27:4 | digest::digest::Digest::digest | [reachable] [call] in policy_01::unchanged; use: digest; owner at src/main.rs:26:3-26:12 within 26:0-28:1; purpose: undetermined; used: compared at src/main.rs:27:4-27:41 as `Sha1::digest(data).as_slice() == sent` line #5d83c60f; line: `Sha1::digest(data).as_slice() == sent`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:32:14 | digest::digest::Digest::digest | [reachable] [call] in policy_01::keyed; use: digest; owner at src/main.rs:31:3-31:8 within 31:0-36:1; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:33:18-33:55 as `<Hmac<Sha256> as Mac>::new_from_slice` line #67e1d256; used: given to HMAC-SHA-256 at src/main.rs:34:8-34:14 as `update` line #a2b29c44; used: given to HMAC-SHA-256 at src/main.rs:35:8-35:16 as `finalize` line #fa7557e3; used: given to HMAC-SHA-256 at src/main.rs:35:19-35:29 as `into_bytes` line #621ca121; line: `let key = Sha1::digest(password);`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:40:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in policy_01::tagged; part of HMAC-SHA-1; owner at src/main.rs:39:3-39:9 within 39:0-43:1; purpose: security; because it is part of HMAC-SHA-1; line: `let mut mac = <Hmac<Sha1> as Mac>::new_from_slice(key).unwrap();`; code: `<Hmac<Sha1> as Mac>::new_from_slice`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:41:8 | digest::mac::Mac::update | [reachable] [component] in policy_01::tagged; part of HMAC-SHA-1; owner at src/main.rs:39:3-39:9 within 39:0-43:1; purpose: security; because it is part of HMAC-SHA-1; line: `mac.update(message);`; code: `update`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:42:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in policy_01::tagged; part of HMAC-SHA-1; owner at src/main.rs:39:3-39:9 within 39:0-43:1; purpose: security; because it is part of HMAC-SHA-1; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:42:8 | digest::mac::Mac::finalize | [reachable] [component] in policy_01::tagged; part of HMAC-SHA-1; owner at src/main.rs:39:3-39:9 within 39:0-43:1; purpose: security; because it is part of HMAC-SHA-1; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:46:4 | pbkdf2::pbkdf2_hmac_array | [reachable] [component] in policy_01::stretched; part of PBKDF2-SHA-1-1000-32; owner at src/main.rs:45:3-45:12 within 45:0-47:1; purpose: security; because it is part of PBKDF2-SHA-1-1000-32; line: `pbkdf2::pbkdf2_hmac_array::<Sha1, 32>(password, salt, 1000)`; code: `pbkdf2::pbkdf2_hmac_array::<Sha1, 32>`
+  occ SHA-224 | crypto:algorithm:SHA-224 | src/main.rs:50:4 | digest::digest::Digest::digest | [reachable] [call] in policy_01::short; use: digest; owner at src/main.rs:49:3-49:8 within 49:0-51:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:116:4-116:34 as `println!("{:?}", short(&data))` line #8115a209; line: `Sha224::digest(data).to_vec()`; code: `Sha224::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:33:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in policy_01::keyed; part of HMAC-SHA-256; owner at src/main.rs:31:3-31:8 within 31:0-36:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&key).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:34:8 | digest::mac::Mac::update | [reachable] [component] in policy_01::keyed; part of HMAC-SHA-256; owner at src/main.rs:31:3-31:8 within 31:0-36:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.update(message);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:35:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in policy_01::keyed; part of HMAC-SHA-256; owner at src/main.rs:31:3-31:8 within 31:0-36:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:35:8 | digest::mac::Mac::finalize | [reachable] [component] in policy_01::keyed; part of HMAC-SHA-256; owner at src/main.rs:31:3-31:8 within 31:0-36:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:90:31 | rsa::oaep::Oaep::new | [reachable] [component] in policy_01::encrypted; part of RSA-OAEP-SHA-256; owner at src/main.rs:87:3-87:12 within 87:0-91:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `public.encrypt(&mut OsRng, Oaep::new::<Sha256>(), message).unwrap()`; code: `Oaep::new::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:96:31 | rsa::oaep::Oaep::new | [reachable] [component] in policy_01::encrypted_short; part of RSA-OAEP-SHA-256; owner at src/main.rs:93:3-93:18 within 93:0-97:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `public.encrypt(&mut OsRng, Oaep::new::<Sha256>(), message).unwrap()`; code: `Oaep::new::<Sha256>`
+  occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via policy-01 -> aes-gcm -> aead
+  occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via policy-01 -> aes-gcm -> aes
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:27:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via policy-01 -> aes-gcm
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.toml:7:0 | aes-gcm | [manifest] declared by policy-01 (dependencies)
+  occ base64ct | pkg:cargo/base64ct@1.8.3 | Cargo.lock:47:0 | base64ct | [manifest] locked base64ct 1.8.3; reached via policy-01 -> rsa -> pkcs1 -> der -> pem-rfc7468 -> base64ct
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:53:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via policy-01 -> hmac -> digest -> block-buffer
+  occ cipher | pkg:cargo/cipher@0.4.4 | Cargo.lock:68:0 | cipher | [manifest] locked cipher 0.4.4; reached via policy-01 -> aes-gcm -> cipher
+  occ const-oid | pkg:cargo/const-oid@0.9.6 | Cargo.lock:78:0 | const-oid | [manifest] locked const-oid 0.9.6; reached via policy-01 -> rsa -> const-oid
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:93:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via policy-01 -> aes-gcm -> aead -> crypto-common
+  occ ctr | pkg:cargo/ctr@0.9.2 | Cargo.lock:104:0 | ctr | [manifest] locked ctr 0.9.2; reached via policy-01 -> aes-gcm -> ctr
+  occ curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | Cargo.lock:113:0 | curve25519-dalek | [manifest] locked curve25519-dalek 4.1.3; reached via policy-01 -> x25519-dalek -> curve25519-dalek
+  occ der | pkg:cargo/der@0.7.10 | Cargo.lock:139:0 | der | [manifest] locked der 0.7.10; reached via policy-01 -> rsa -> pkcs1 -> der
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:150:0 | digest | [manifest] locked digest 0.10.7; reached via policy-01 -> hmac -> digest
+  occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:178:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via policy-01 -> ml-kem -> rand_core -> getrandom
+  occ ghash | pkg:cargo/ghash@0.5.1 | Cargo.lock:189:0 | ghash | [manifest] locked ghash 0.5.1; reached via policy-01 -> aes-gcm -> ghash
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.lock:199:0 | hmac | [manifest] locked hmac 0.12.1; reached via policy-01 -> hmac
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.toml:8:0 | hmac | [manifest] declared by policy-01 (dependencies)
+  occ keccak | pkg:cargo/keccak@0.1.6 | Cargo.lock:226:0 | keccak | [manifest] locked keccak 0.1.6; reached via policy-01 -> ml-kem -> sha3 -> keccak
+  occ kem | pkg:cargo/kem@0.3.0-pre.0 | Cargo.lock:235:0 | kem | [manifest] locked kem 0.3.0-pre.0; reached via policy-01 -> ml-kem -> kem
+  occ ml-kem | pkg:cargo/ml-kem@0.2.3 | Cargo.lock:266:0 | ml-kem | [manifest] locked ml-kem 0.2.3; reached via policy-01 -> ml-kem
+  occ ml-kem | pkg:cargo/ml-kem@0.2.3 | Cargo.toml:9:0 | ml-kem | [manifest] declared by policy-01 (dependencies)
+  occ opaque-debug | pkg:cargo/opaque-debug@0.3.1 | Cargo.lock:323:0 | opaque-debug | [manifest] locked opaque-debug 0.3.1; reached via policy-01 -> aes-gcm -> ghash -> opaque-debug
+  occ pbkdf2 | pkg:cargo/pbkdf2@0.12.2 | Cargo.lock:329:0 | pbkdf2 | [manifest] locked pbkdf2 0.12.2; reached via policy-01 -> pbkdf2
+  occ pbkdf2 | pkg:cargo/pbkdf2@0.12.2 | Cargo.toml:10:0 | pbkdf2 | [manifest] declared by policy-01 (dependencies); features ["hmac"]
+  occ pem-rfc7468 | pkg:cargo/pem-rfc7468@0.7.0 | Cargo.lock:339:0 | pem-rfc7468 | [manifest] locked pem-rfc7468 0.7.0; reached via policy-01 -> rsa -> pkcs1 -> der -> pem-rfc7468
+  occ pkcs1 | pkg:cargo/pkcs1@0.7.5 | Cargo.lock:348:0 | pkcs1 | [manifest] locked pkcs1 0.7.5; reached via policy-01 -> rsa -> pkcs1
+  occ pkcs8 | pkg:cargo/pkcs8@0.10.2 | Cargo.lock:359:0 | pkcs8 | [manifest] locked pkcs8 0.10.2; reached via policy-01 -> rsa -> pkcs8
+  occ polyval | pkg:cargo/polyval@0.6.2 | Cargo.lock:384:0 | polyval | [manifest] locked polyval 0.6.2; reached via policy-01 -> aes-gcm -> ghash -> polyval
+  occ ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | Cargo.lock:396:0 | ppv-lite86 | [manifest] locked ppv-lite86 0.2.21; reached via policy-01 -> rand -> rand_chacha -> ppv-lite86
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.lock:423:0 | rand | [manifest] locked rand 0.8.8; reached via policy-01 -> rand
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.toml:11:0 | rand | [manifest] declared by policy-01 (dependencies)
+  occ rand_chacha | pkg:cargo/rand_chacha@0.3.1 | Cargo.lock:434:0 | rand_chacha | [manifest] locked rand_chacha 0.3.1; reached via policy-01 -> rand -> rand_chacha
+  occ rand_core | pkg:cargo/rand_core@0.6.4 | Cargo.lock:444:0 | rand_core | [manifest] locked rand_core 0.6.4; reached via policy-01 -> ml-kem -> rand_core
+  occ rsa | pkg:cargo/rsa@0.9.10 | Cargo.lock:453:0 | rsa | [manifest] locked rsa 0.9.10; reached via policy-01 -> rsa
+  occ rsa | pkg:cargo/rsa@0.9.10 | Cargo.toml:12:0 | rsa | [manifest] declared by policy-01 (dependencies)
+  occ sha1 | pkg:cargo/sha1@0.10.7 | Cargo.lock:518:0 | sha1 | [manifest] locked sha1 0.10.7; reached via policy-01 -> sha1
+  occ sha1 | pkg:cargo/sha1@0.10.7 | Cargo.toml:13:0 | sha1 | [manifest] declared by policy-01 (dependencies)
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.lock:529:0 | sha2 | [manifest] locked sha2 0.10.9; reached via policy-01 -> sha2
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.toml:14:0 | sha2 | [manifest] declared by policy-01 (dependencies)
+  occ sha3 | pkg:cargo/sha3@0.10.9 | Cargo.lock:540:0 | sha3 | [manifest] locked sha3 0.10.9; reached via policy-01 -> ml-kem -> sha3
+  occ signature | pkg:cargo/signature@2.2.0 | Cargo.lock:550:0 | signature | [manifest] locked signature 2.2.0; reached via policy-01 -> rsa -> signature
+  occ spki | pkg:cargo/spki@0.7.3 | Cargo.lock:572:0 | spki | [manifest] locked spki 0.7.3; reached via policy-01 -> rsa -> spki
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:582:0 | subtle | [manifest] locked subtle 2.6.1; reached via policy-01 -> aes-gcm -> subtle
+  occ universal-hash | pkg:cargo/universal-hash@0.5.1 | Cargo.lock:611:0 | universal-hash | [manifest] locked universal-hash 0.5.1; reached via policy-01 -> aes-gcm -> ghash -> polyval -> universal-hash
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:74:15 | x25519_dalek::x25519::StaticSecret::random_from_rng | [reachable] [call] in policy_01::agreed; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:73:3-73:9 within 73:0-76:1; line: `let mine = StaticSecret::random_from_rng(OsRng);`; code: `StaticSecret::random_from_rng`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:75:25 | core::convert::From::from | [reachable] [call] in policy_01::agreed; from: setup, not a use; owner at src/main.rs:73:3-73:9 within 73:0-76:1; line: `mine.diffie_hellman(&PublicKey::from(theirs)).to_bytes()`; code: `PublicKey::from`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:75:9 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in policy_01::agreed; use: keyderive; owner at src/main.rs:73:3-73:9 within 73:0-76:1; line: `mine.diffie_hellman(&PublicKey::from(theirs)).to_bytes()`; code: `diffie_hellman`
+  occ x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | Cargo.lock:633:0 | x25519-dalek | [manifest] locked x25519-dalek 2.0.1; reached via policy-01 -> x25519-dalek
+  occ x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | Cargo.toml:15:0 | x25519-dalek | [manifest] declared by policy-01 (dependencies); features ["static_secrets"]
+  occ zeroize | pkg:cargo/zeroize@1.9.2 | Cargo.lock:665:0 | zeroize | [manifest] locked zeroize 1.9.2; reached via policy-01 -> rsa -> zeroize
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:confidence=high
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:detection:method=type-resolved
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:finding=hard-coded-nonce
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:functions:source=observed
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:kb:version=0.2.0
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:occurrences=2
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:param:nonce_bytes=12
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:param:tag_bytes=16
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:provenance:key=parameter,rng
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:provenance:nonce=hard-coded,rng
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:purpose=security
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:reachability=reachable
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:detection:method=type-resolved
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:finding=hard-coded-nonce
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:functions:source=observed
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=4
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:nonce_bytes=12
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=parameter,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:confidence=high
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:detection:method=type-resolved
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=1
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=security
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:confidence=high
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:functions:source=observed
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:occurrences=4
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:provenance:key=parameter,rng
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:purpose=security
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:reachability=reachable
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:functions:source=observed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=4
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=environment,parameter
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:confidence=high
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:detection:method=type-resolved
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:functions:source=observed
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:kb:version=0.2.0
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:occurrences=2
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:purpose=security
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-1024
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:reachability=reachable
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:confidence=high
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:detection:method=type-resolved
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:functions:source=observed
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:kb:version=0.2.0
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:occurrences=2
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:purpose=security
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-768
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:reachability=reachable
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:detection:method=type-resolved
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=2
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=security
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:confidence=high
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:detection:method=type-resolved
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:functions:source=observed
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:kb:version=0.2.0
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:occurrences=1
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:provenance:password=environment,parameter
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:provenance:salt=parameter,rng
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:purpose=security
+  prop PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | rcbom:reachability=reachable
+  prop RSA | crypto:material:private-key:RSA | rcbom:algorithm-family=RSA
+  prop RSA | crypto:material:private-key:RSA | rcbom:confidence=high
+  prop RSA | crypto:material:private-key:RSA | rcbom:detection:method=type-resolved
+  prop RSA | crypto:material:private-key:RSA | rcbom:functions:source=observed
+  prop RSA | crypto:material:private-key:RSA | rcbom:kb:version=0.2.0
+  prop RSA | crypto:material:private-key:RSA | rcbom:occurrences=1
+  prop RSA | crypto:material:private-key:RSA | rcbom:provenance:rng=rng
+  prop RSA | crypto:material:private-key:RSA | rcbom:purpose=security
+  prop RSA | crypto:material:private-key:RSA | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
+  prop RSA | crypto:material:private-key:RSA | rcbom:reachability=reachable
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:algorithm-family=RSA
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:confidence=high
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:detection:method=type-resolved
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:functions:source=observed
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:kb:version=0.2.0
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:occurrences=1
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:provenance:rng=rng
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:purpose=security
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
+  prop RSA-1024 | crypto:material:private-key:RSA-1024 | rcbom:reachability=reachable
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:confidence=high
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:detection:method=type-resolved
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:functions:source=observed
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:kb:version=0.2.0
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:occurrences=4
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:param:mgf_hash=SHA-256
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:purpose=security
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:reachability=reachable
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:detection:method=type-resolved
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:functions:source=observed
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=9
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=security
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:confidence=high
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:detection:method=type-resolved
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:functions:source=observed
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:kb:version=0.2.0
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:occurrences=1
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:purpose=undetermined
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-224 and SHA-512/224, collision category below 1 (preimage: 3)
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=knowledge-base
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=6
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:crypto-role=algorithm
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:usage=reachable
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:crypto-role=algorithm
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:scope=required
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:usage=reachable
+  prop base64ct | pkg:cargo/base64ct@1.8.3 | rcbom:crypto-role=support
+  prop base64ct | pkg:cargo/base64ct@1.8.3 | rcbom:kb-coverage=unmodelled
+  prop base64ct | pkg:cargo/base64ct@1.8.3 | rcbom:scope=required
+  prop base64ct | pkg:cargo/base64ct@1.8.3 | rcbom:usage=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:crypto-role=trait
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:scope=required
+  prop const-oid | pkg:cargo/const-oid@0.9.6 | rcbom:crypto-role=support
+  prop const-oid | pkg:cargo/const-oid@0.9.6 | rcbom:kb-coverage=unmodelled
+  prop const-oid | pkg:cargo/const-oid@0.9.6 | rcbom:scope=required
+  prop const-oid | pkg:cargo/const-oid@0.9.6 | rcbom:usage=reachable
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:crypto-role=algorithm
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:usage=reachable
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:crypto-role=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:kb-coverage=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:scope=required
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:usage=reachable
+  prop der | pkg:cargo/der@0.7.10 | rcbom:crypto-role=support
+  prop der | pkg:cargo/der@0.7.10 | rcbom:kb-coverage=unmodelled
+  prop der | pkg:cargo/der@0.7.10 | rcbom:scope=required
+  prop der | pkg:cargo/der@0.7.10 | rcbom:usage=reachable
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:usage=reachable
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:crypto-role=algorithm
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:scope=required
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:usage=reachable
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:crypto-role=algorithm
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:usage=reachable
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:crypto-role=unmodelled
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:kb-coverage=unmodelled
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:scope=required
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:usage=reachable
+  prop kem | pkg:cargo/kem@0.3.0-pre.0 | rcbom:crypto-role=trait
+  prop kem | pkg:cargo/kem@0.3.0-pre.0 | rcbom:scope=required
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:crypto-role=algorithm
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:scope=required
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:usage=reachable
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:crypto-role=support
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:kb-coverage=unmodelled
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:scope=required
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:usage=present
+  prop pbkdf2 | pkg:cargo/pbkdf2@0.12.2 | rcbom:crypto-role=algorithm
+  prop pbkdf2 | pkg:cargo/pbkdf2@0.12.2 | rcbom:scope=required
+  prop pbkdf2 | pkg:cargo/pbkdf2@0.12.2 | rcbom:usage=reachable
+  prop pem-rfc7468 | pkg:cargo/pem-rfc7468@0.7.0 | rcbom:crypto-role=support
+  prop pem-rfc7468 | pkg:cargo/pem-rfc7468@0.7.0 | rcbom:kb-coverage=unmodelled
+  prop pem-rfc7468 | pkg:cargo/pem-rfc7468@0.7.0 | rcbom:scope=required
+  prop pem-rfc7468 | pkg:cargo/pem-rfc7468@0.7.0 | rcbom:usage=reachable
+  prop pkcs1 | pkg:cargo/pkcs1@0.7.5 | rcbom:crypto-role=support
+  prop pkcs1 | pkg:cargo/pkcs1@0.7.5 | rcbom:kb-coverage=unmodelled
+  prop pkcs1 | pkg:cargo/pkcs1@0.7.5 | rcbom:scope=required
+  prop pkcs1 | pkg:cargo/pkcs1@0.7.5 | rcbom:usage=reachable
+  prop pkcs8 | pkg:cargo/pkcs8@0.10.2 | rcbom:crypto-role=support
+  prop pkcs8 | pkg:cargo/pkcs8@0.10.2 | rcbom:kb-coverage=unmodelled
+  prop pkcs8 | pkg:cargo/pkcs8@0.10.2 | rcbom:scope=required
+  prop pkcs8 | pkg:cargo/pkcs8@0.10.2 | rcbom:usage=reachable
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:crypto-role=algorithm
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:scope=required
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:usage=reachable
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:crypto-role=support
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:kb-coverage=unmodelled
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:scope=required
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:usage=reachable
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:crypto-role=algorithm
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:scope=required
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:usage=reachable
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:crypto-role=algorithm
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:scope=required
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:usage=reachable
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:crypto-role=trait
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:scope=required
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:usage=reachable
+  prop rsa | pkg:cargo/rsa@0.9.10 | rcbom:crypto-role=algorithm
+  prop rsa | pkg:cargo/rsa@0.9.10 | rcbom:scope=required
+  prop rsa | pkg:cargo/rsa@0.9.10 | rcbom:usage=reachable
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:crypto-role=algorithm
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:scope=required
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:usage=reachable
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:usage=reachable
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:scope=required
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:usage=reachable
+  prop signature | pkg:cargo/signature@2.2.0 | rcbom:crypto-role=trait
+  prop signature | pkg:cargo/signature@2.2.0 | rcbom:scope=required
+  prop spki | pkg:cargo/spki@0.7.3 | rcbom:crypto-role=support
+  prop spki | pkg:cargo/spki@0.7.3 | rcbom:kb-coverage=unmodelled
+  prop spki | pkg:cargo/spki@0.7.3 | rcbom:scope=required
+  prop spki | pkg:cargo/spki@0.7.3 | rcbom:usage=reachable
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=reachable
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:crypto-role=trait
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:scope=required
+  prop x25519 | crypto:algorithm:x25519 | rcbom:confidence=high
+  prop x25519 | crypto:algorithm:x25519 | rcbom:detection:method=type-resolved
+  prop x25519 | crypto:algorithm:x25519 | rcbom:functions:source=observed
+  prop x25519 | crypto:algorithm:x25519 | rcbom:kb:version=0.2.0
+  prop x25519 | crypto:algorithm:x25519 | rcbom:occurrences=3
+  prop x25519 | crypto:algorithm:x25519 | rcbom:provenance:rng=rng
+  prop x25519 | crypto:algorithm:x25519 | rcbom:purpose=security
+  prop x25519 | crypto:algorithm:x25519 | rcbom:quantum-level:source=quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)
+  prop x25519 | crypto:algorithm:x25519 | rcbom:reachability=reachable
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:crypto-role=algorithm
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:scope=required
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:usage=reachable
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:crypto-role=support
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:kb-coverage=unmodelled
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:scope=required
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:usage=reachable
+asset AES-128-GCM | crypto:algorithm:AES-128-GCM | {"algorithmProperties": {"algorithmFamily": "AES", "cryptoFunctions": ["encrypt"], "mode": "gcm", "nistQuantumSecurityLevel": 1, "parameterSetIdentifier": "128", "primitive": "ae"}, "assetType": "algorithm"}
+asset AES-256-GCM | crypto:algorithm:AES-256-GCM | {"algorithmProperties": {"algorithmFamily": "AES", "cryptoFunctions": ["encrypt"], "mode": "gcm", "nistQuantumSecurityLevel": 5, "parameterSetIdentifier": "256", "primitive": "ae"}, "assetType": "algorithm"}
+asset ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | {"algorithmProperties": {"cryptoFunctions": ["generate"], "primitive": "drbg"}, "assetType": "algorithm"}
+asset HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
+asset HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
+asset ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | {"algorithmProperties": {"algorithmFamily": "ML-KEM", "cryptoFunctions": ["encapsulate", "keygen"], "nistQuantumSecurityLevel": 5, "primitive": "kem"}, "assetType": "algorithm"}
+asset ML-KEM-768 | crypto:algorithm:ML-KEM-768 | {"algorithmProperties": {"algorithmFamily": "ML-KEM", "cryptoFunctions": ["encapsulate", "keygen"], "nistQuantumSecurityLevel": 3, "primitive": "kem"}, "assetType": "algorithm"}
+asset OS-RNG | crypto:algorithm:OS-RNG | {"algorithmProperties": {"cryptoFunctions": ["generate"], "primitive": "drbg"}, "assetType": "algorithm"}
+asset PBKDF2-SHA-1-1000-32 | crypto:algorithm:PBKDF2-SHA-1-1000-32 | {"algorithmProperties": {"algorithmFamily": "PBKDF2", "cryptoFunctions": ["keyderive"], "primitive": "kdf"}, "assetType": "algorithm"}
+asset RSA | crypto:material:private-key:RSA | {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"type": "private-key"}}
+asset RSA-1024 | crypto:material:private-key:RSA-1024 | {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"size": 1024, "type": "private-key"}}
+asset RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | {"algorithmProperties": {"algorithmFamily": "RSAES-OAEP", "cryptoFunctions": ["encrypt"], "nistQuantumSecurityLevel": 0, "primitive": "pke"}, "assetType": "algorithm"}
+asset SHA-1 | crypto:algorithm:SHA-1 | {"algorithmProperties": {"algorithmFamily": "SHA-1", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 0, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-224 | crypto:algorithm:SHA-224 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 0, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset x25519 | crypto:algorithm:x25519 | {"algorithmProperties": {"algorithmFamily": "ECDH", "cryptoFunctions": ["keyderive", "keygen"], "ellipticCurve": "other/Curve25519", "nistQuantumSecurityLevel": 0, "primitive": "key-agree"}, "assetType": "algorithm"}
+component library aead 0.5.2 | pkg:cargo/aead@0.5.2 | purl pkg:cargo/aead@0.5.2
+component library aes 0.8.4 | pkg:cargo/aes@0.8.4 | purl pkg:cargo/aes@0.8.4
+component library aes-gcm 0.10.3 | pkg:cargo/aes-gcm@0.10.3 | purl pkg:cargo/aes-gcm@0.10.3
+component library base64ct 1.8.3 | pkg:cargo/base64ct@1.8.3 | purl pkg:cargo/base64ct@1.8.3
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library cipher 0.4.4 | pkg:cargo/cipher@0.4.4 | purl pkg:cargo/cipher@0.4.4
+component library const-oid 0.9.6 | pkg:cargo/const-oid@0.9.6 | purl pkg:cargo/const-oid@0.9.6
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library ctr 0.9.2 | pkg:cargo/ctr@0.9.2 | purl pkg:cargo/ctr@0.9.2
+component library curve25519-dalek 4.1.3 | pkg:cargo/curve25519-dalek@4.1.3 | purl pkg:cargo/curve25519-dalek@4.1.3
+component library der 0.7.10 | pkg:cargo/der@0.7.10 | purl pkg:cargo/der@0.7.10
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library getrandom 0.2.17 | pkg:cargo/getrandom@0.2.17 | purl pkg:cargo/getrandom@0.2.17
+component library ghash 0.5.1 | pkg:cargo/ghash@0.5.1 | purl pkg:cargo/ghash@0.5.1
+component library hmac 0.12.1 | pkg:cargo/hmac@0.12.1 | purl pkg:cargo/hmac@0.12.1
+component library keccak 0.1.6 | pkg:cargo/keccak@0.1.6 | purl pkg:cargo/keccak@0.1.6
+component library kem 0.3.0-pre.0 | pkg:cargo/kem@0.3.0-pre.0 | purl pkg:cargo/kem@0.3.0-pre.0
+component library ml-kem 0.2.3 | pkg:cargo/ml-kem@0.2.3 | purl pkg:cargo/ml-kem@0.2.3
+component library opaque-debug 0.3.1 | pkg:cargo/opaque-debug@0.3.1 | purl pkg:cargo/opaque-debug@0.3.1
+component library pbkdf2 0.12.2 | pkg:cargo/pbkdf2@0.12.2 | purl pkg:cargo/pbkdf2@0.12.2
+component library pem-rfc7468 0.7.0 | pkg:cargo/pem-rfc7468@0.7.0 | purl pkg:cargo/pem-rfc7468@0.7.0
+component library pkcs1 0.7.5 | pkg:cargo/pkcs1@0.7.5 | purl pkg:cargo/pkcs1@0.7.5
+component library pkcs8 0.10.2 | pkg:cargo/pkcs8@0.10.2 | purl pkg:cargo/pkcs8@0.10.2
+component library polyval 0.6.2 | pkg:cargo/polyval@0.6.2 | purl pkg:cargo/polyval@0.6.2
+component library ppv-lite86 0.2.21 | pkg:cargo/ppv-lite86@0.2.21 | purl pkg:cargo/ppv-lite86@0.2.21
+component library rand 0.8.8 | pkg:cargo/rand@0.8.8 | purl pkg:cargo/rand@0.8.8
+component library rand_chacha 0.3.1 | pkg:cargo/rand_chacha@0.3.1 | purl pkg:cargo/rand_chacha@0.3.1
+component library rand_core 0.6.4 | pkg:cargo/rand_core@0.6.4 | purl pkg:cargo/rand_core@0.6.4
+component library rsa 0.9.10 | pkg:cargo/rsa@0.9.10 | purl pkg:cargo/rsa@0.9.10
+component library sha1 0.10.7 | pkg:cargo/sha1@0.10.7 | purl pkg:cargo/sha1@0.10.7
+component library sha2 0.10.9 | pkg:cargo/sha2@0.10.9 | purl pkg:cargo/sha2@0.10.9
+component library sha3 0.10.9 | pkg:cargo/sha3@0.10.9 | purl pkg:cargo/sha3@0.10.9
+component library signature 2.2.0 | pkg:cargo/signature@2.2.0 | purl pkg:cargo/signature@2.2.0
+component library spki 0.7.3 | pkg:cargo/spki@0.7.3 | purl pkg:cargo/spki@0.7.3
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+component library universal-hash 0.5.1 | pkg:cargo/universal-hash@0.5.1 | purl pkg:cargo/universal-hash@0.5.1
+component library x25519-dalek 2.0.1 | pkg:cargo/x25519-dalek@2.0.1 | purl pkg:cargo/x25519-dalek@2.0.1
+component library zeroize 1.9.2 | pkg:cargo/zeroize@1.9.2 | purl pkg:cargo/zeroize@1.9.2
+dep crypto:algorithm:HMAC-SHA-1 -> crypto:algorithm:SHA-1
+dep crypto:algorithm:HMAC-SHA-256 -> crypto:algorithm:SHA-256
+dep crypto:algorithm:PBKDF2-SHA-1-1000-32 -> crypto:algorithm:SHA-1
+dep crypto:algorithm:RSA-OAEP-SHA-256 -> crypto:algorithm:SHA-256
+dep crypto:material:private-key:RSA -> crypto:algorithm:OS-RNG
+dep crypto:material:private-key:RSA-1024 -> crypto:algorithm:OS-RNG
+dep pkg:cargo/aead@0.5.2 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aead@0.5.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aes@0.8.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ctr@0.9.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ghash@0.5.1
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/aes@0.8.4 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/cipher@0.4.4 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/crypto-common@0.1.7 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ctr@0.9.2 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/der@0.7.10 -> pkg:cargo/const-oid@0.9.6
+dep pkg:cargo/der@0.7.10 -> pkg:cargo/pem-rfc7468@0.7.0
+dep pkg:cargo/der@0.7.10 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/const-oid@0.9.6
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/polyval@0.6.2
+dep pkg:cargo/hmac@0.12.1 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/kem@0.3.0-pre.0 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/kem@0.3.0-pre.0 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/kem@0.3.0-pre.0
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/sha3@0.10.9
+dep pkg:cargo/pbkdf2@0.12.2 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/pbkdf2@0.12.2 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/pem-rfc7468@0.7.0 -> pkg:cargo/base64ct@1.8.3
+dep pkg:cargo/pkcs1@0.7.5 -> pkg:cargo/der@0.7.10
+dep pkg:cargo/pkcs1@0.7.5 -> pkg:cargo/pkcs8@0.10.2
+dep pkg:cargo/pkcs1@0.7.5 -> pkg:cargo/spki@0.7.3
+dep pkg:cargo/pkcs8@0.10.2 -> pkg:cargo/der@0.7.10
+dep pkg:cargo/pkcs8@0.10.2 -> pkg:cargo/spki@0.7.3
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/aes-gcm@0.10.3
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/ml-kem@0.2.3
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/pbkdf2@0.12.2
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/rand@0.8.8
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/rsa@0.9.10
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/sha1@0.10.7
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/policy-01@0.1.0 -> pkg:cargo/x25519-dalek@2.0.1
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/universal-hash@0.5.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_chacha@0.3.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/ppv-lite86@0.2.21
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_core@0.6.4 -> pkg:cargo/getrandom@0.2.17
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/const-oid@0.9.6
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/pkcs1@0.7.5
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/pkcs8@0.10.2
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/rand@0.8.8
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/signature@2.2.0
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/spki@0.7.3
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/rsa@0.9.10 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/sha1@0.10.7 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha2@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha3@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha3@0.10.9 -> pkg:cargo/keccak@0.1.6
+dep pkg:cargo/signature@2.2.0 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/signature@2.2.0 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/spki@0.7.3 -> pkg:cargo/der@0.7.10
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/curve25519-dalek@4.1.3
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/zeroize@1.9.2
+dependency crypto:algorithm:AES-128-GCM
+dependency crypto:algorithm:AES-256-GCM
+dependency crypto:algorithm:ChaCha12-RNG
+dependency crypto:algorithm:HMAC-SHA-1
+dependency crypto:algorithm:HMAC-SHA-256
+dependency crypto:algorithm:ML-KEM-1024
+dependency crypto:algorithm:ML-KEM-768
+dependency crypto:algorithm:OS-RNG
+dependency crypto:algorithm:PBKDF2-SHA-1-1000-32
+dependency crypto:algorithm:RSA-OAEP-SHA-256
+dependency crypto:algorithm:SHA-1
+dependency crypto:algorithm:SHA-224
+dependency crypto:algorithm:SHA-256
+dependency crypto:algorithm:x25519
+dependency crypto:material:private-key:RSA
+dependency crypto:material:private-key:RSA-1024
+dependency pkg:cargo/aead@0.5.2
+dependency pkg:cargo/aes-gcm@0.10.3
+dependency pkg:cargo/aes@0.8.4
+dependency pkg:cargo/base64ct@1.8.3
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/cipher@0.4.4
+dependency pkg:cargo/const-oid@0.9.6
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/ctr@0.9.2
+dependency pkg:cargo/curve25519-dalek@4.1.3
+dependency pkg:cargo/der@0.7.10
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/getrandom@0.2.17
+dependency pkg:cargo/ghash@0.5.1
+dependency pkg:cargo/hmac@0.12.1
+dependency pkg:cargo/keccak@0.1.6
+dependency pkg:cargo/kem@0.3.0-pre.0
+dependency pkg:cargo/ml-kem@0.2.3
+dependency pkg:cargo/opaque-debug@0.3.1
+dependency pkg:cargo/pbkdf2@0.12.2
+dependency pkg:cargo/pem-rfc7468@0.7.0
+dependency pkg:cargo/pkcs1@0.7.5
+dependency pkg:cargo/pkcs8@0.10.2
+dependency pkg:cargo/policy-01@0.1.0
+dependency pkg:cargo/polyval@0.6.2
+dependency pkg:cargo/ppv-lite86@0.2.21
+dependency pkg:cargo/rand@0.8.8
+dependency pkg:cargo/rand_chacha@0.3.1
+dependency pkg:cargo/rand_core@0.6.4
+dependency pkg:cargo/rsa@0.9.10
+dependency pkg:cargo/sha1@0.10.7
+dependency pkg:cargo/sha2@0.10.9
+dependency pkg:cargo/sha3@0.10.9
+dependency pkg:cargo/signature@2.2.0
+dependency pkg:cargo/spki@0.7.3
+dependency pkg:cargo/subtle@2.6.1
+dependency pkg:cargo/universal-hash@0.5.1
+dependency pkg:cargo/x25519-dalek@2.0.1
+dependency pkg:cargo/zeroize@1.9.2
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/aes-gcm@0.10.3 -> crypto:algorithm:AES-128-GCM
+provides pkg:cargo/aes-gcm@0.10.3 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/aes@0.8.4 -> crypto:algorithm:AES-128-GCM
+provides pkg:cargo/aes@0.8.4 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/getrandom@0.2.17 -> crypto:algorithm:OS-RNG
+provides pkg:cargo/hmac@0.12.1 -> crypto:algorithm:HMAC-SHA-1
+provides pkg:cargo/hmac@0.12.1 -> crypto:algorithm:HMAC-SHA-256
+provides pkg:cargo/ml-kem@0.2.3 -> crypto:algorithm:ML-KEM-1024
+provides pkg:cargo/ml-kem@0.2.3 -> crypto:algorithm:ML-KEM-768
+provides pkg:cargo/pbkdf2@0.12.2 -> crypto:algorithm:PBKDF2-SHA-1-1000-32
+provides pkg:cargo/rand@0.8.8 -> crypto:algorithm:ChaCha12-RNG
+provides pkg:cargo/rand_chacha@0.3.1 -> crypto:algorithm:ChaCha12-RNG
+provides pkg:cargo/rand_core@0.6.4 -> crypto:algorithm:OS-RNG
+provides pkg:cargo/rsa@0.9.10 -> crypto:algorithm:RSA-OAEP-SHA-256
+provides pkg:cargo/rsa@0.9.10 -> crypto:material:private-key:RSA
+provides pkg:cargo/rsa@0.9.10 -> crypto:material:private-key:RSA-1024
+provides pkg:cargo/sha1@0.10.7 -> crypto:algorithm:SHA-1
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-224
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-256
+provides pkg:cargo/x25519-dalek@2.0.1 -> crypto:algorithm:x25519
+root {"bom-ref": "pkg:cargo/policy-01@0.1.0", "name": "policy-01", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/policy-01@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin policy-01
+run rcbom:run:boundary-check=47 calls into crypto packages: 35 cited, 0 cited by the check as unknown, 12 excused (accessor 1, format 9, public half 2)
+run rcbom:run:features=
+run rcbom:run:packages=65
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=437
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

@@ -11,6 +11,8 @@
 //!   walk check (`--check-walk`: the probes of that check);
 //! - a difference from the fixture's golden file (`expected.txt`, the whole CBOM as text:
 //!   `cargo xtask summary`);
+//! - where the fixture has `check-args` (what `cargo cbom check` is given after the CBOM: a policy
+//!   and a day), a difference of the policy's report from `expected-check.md`;
 //! - for the labelled rusi fixtures, a score that is not perfect, or that differs in any field
 //!   from the committed one (`expected-score.json`).
 //!
@@ -348,22 +350,59 @@ impl Env {
                 .collect();
         }
         std::fs::write(&txt, text)?;
-        let expected = dir.join("expected.txt");
+        let same = self.compare(
+            &txt,
+            &dir.join("expected.txt"),
+            &self.path(name, "diff"),
+            log,
+        )?;
+        Ok(self.check(dir, name, log)? && same)
+    }
+
+    /// Judge the CBOM by the policy the fixture's `check-args` name, if any.
+    fn check(&self, dir: &Path, name: &str, log: &mut String) -> Result<bool> {
+        let Ok(args) = std::fs::read_to_string(dir.join("check-args")) else {
+            return Ok(true);
+        };
+        let report = self.path(name, "check.md");
+        let _ = std::fs::remove_file(&report);
+        // (that the CBOM is at the policy's worst level is for the golden file to say)
+        let run = self
+            .cli(dir, name)
+            .args(["cbom", "check"])
+            .arg(self.path(name, "cbom.json"))
+            .args(args.split_whitespace())
+            .args(["--fail-on", "never", "-o"])
+            .arg(&report)
+            .output()?;
+        if !run.status.success() {
+            log.push_str(&String::from_utf8_lossy(&run.stderr));
+            log.push_str("policy check: failed\n");
+            return Ok(false);
+        }
+        let differs = self.path(name, "check.diff");
+        self.compare(&report, &dir.join("expected-check.md"), &differs, log)
+    }
+
+    /// Compare an output with its golden file (what differs goes to `to`), or write that file
+    /// (`RCBOM_BLESS`).
+    fn compare(&self, got: &Path, expected: &Path, to: &Path, log: &mut String) -> Result<bool> {
+        let file = base(expected);
         if self.bless {
-            std::fs::copy(&txt, &expected)?;
-            log.push_str("golden file: written\n");
+            std::fs::copy(got, expected)?;
+            log.push_str(&format!("golden file {file}: written\n"));
             return Ok(true);
         }
-        match diff(&expected, &txt)? {
+        match diff(expected, got)? {
             Some(d) => {
-                std::fs::write(self.path(name, "diff"), &d)?;
+                std::fs::write(to, &d)?;
                 log.push_str(&d.lines().take(80).collect::<Vec<_>>().join("\n"));
-                log.push_str(&format!("\ngolden file differs: {}\n", rel(&expected)));
+                log.push_str(&format!("\ngolden file differs: {}\n", rel(expected)));
                 Ok(false)
             }
             None => {
-                let _ = std::fs::remove_file(self.path(name, "diff"));
-                log.push_str("golden file: identical\n");
+                let _ = std::fs::remove_file(to);
+                log.push_str(&format!("golden file {file}: identical\n"));
                 Ok(true)
             }
         }

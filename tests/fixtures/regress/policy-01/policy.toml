@@ -1,0 +1,100 @@
+# An organisation's policy: the conditions a CBOM of cargo-cbom can answer.
+
+id = "organisation"
+name = "The rules of an organisation"
+source = "made up for this test"
+default_assessment_level = 1
+
+[[assessment_levels]]
+id = 1
+label = "compliant"
+
+[[assessment_levels]]
+id = 2
+label = "to be planned"
+
+[[assessment_levels]]
+id = 3
+label = "not compliant"
+
+[[compliance_levels]]
+id = 1
+label = "Allowed"
+description = "Nothing is said against it"
+assessment_level = 1
+
+[[compliance_levels]]
+id = 2
+label = "To replace"
+description = "Allowed until it is replaced"
+assessment_level = 2
+
+[[compliance_levels]]
+id = 3
+label = "Forbidden"
+description = "Not to be used"
+assessment_level = 3
+
+[[rule]]
+asset_type = "algorithm"
+name = ["SHA-1", "*-SHA-1", "*-SHA-1-*"]
+compliance_level = 3
+description = "SHA-1 in no new code"
+
+[[rule]]
+asset_type = "algorithm"
+name = "SHA-1"
+purpose = "non-security"
+compliance_level = 1
+description = "SHA-1 where nothing relies on it"
+
+[[rule]]
+asset_type = "algorithm"
+name = "SHA-1"
+reachability = "present"
+compliance_level = 2
+description = "SHA-1 in code the program does not reach"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = "ae"
+provenance = { nonce = ["hard-coded", "partly hard-coded"] }
+compliance_level = 3
+description = "A nonce that is a constant"
+
+[[rule]]
+asset_type = "algorithm"
+quantum = "vulnerable"
+primitive = ["key-agree", "pke"]
+from = 2027-01-01
+compliance_level = 2
+description = "Key establishment that a quantum computer breaks"
+
+[[rule]]
+asset_type = "algorithm"
+name = "RSA"
+parameter_set_identifier = "<2048"
+compliance_level = 3
+description = "RSA with less than 2048 bits"
+
+# (a key is an asset of its own, and its size is the key's)
+[[rule]]
+asset_type = "related-crypto-material"
+name = "RSA"
+size = "<2048"
+compliance_level = 3
+description = "An RSA key of less than 2048 bits"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = "kem"
+nist_quantum_security_level = "<5"
+compliance_level = 2
+description = "A category below 5"
+
+[[rule]]
+asset_type = "algorithm"
+name = "SHA-224"
+until = 2026-12-31
+compliance_level = 3
+description = "Not in force any more"
