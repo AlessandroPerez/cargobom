@@ -102,9 +102,9 @@ cargo cbom
   names, looked up in the version built as the compiler looks up a path (a re-export, an alias,
   a trait's method), or any code of the package where it names none. `not_affected` is said
   only where nothing is left open: a constant the compiler computed with the function, a trait
-  object that holds it, a library's generic code or public interface that gives it to its
-  users, a name the version does not have, native code and code that runs at build time are
-  each `in_triage`, with that reason (`in-too-deep.md` 9).
+  object that holds it, a library's generic code that may run it by a type its users choose, a
+  public interface that gives it to them, a name the version does not have, native code and
+  code that runs at build time are each `in_triage`, with that reason (`in-too-deep.md` 9).
 - **The verifier** reopens every cited file and checks each position. With each one the CBOM
   gives what the compiler records of where the code is: the item it is in, the macros that
   write it (each invocation and definition, innermost first), for every step of an
@@ -230,10 +230,11 @@ honest unknown, and jwt's `Hmac<D>` signing and verification, less specific (`HM
 | held-out 2, as first run | openmls_basic_credential, equs-one-core-crypto, reallyme-crypto-x-wing, gencrypt (four post-quantum adopters), solana-lattice-hash, rust-bls-bn254, fuel-relayer; on the build of 26 November, before any change for them | Layer 1: 175/196 crypto packages found, 175 of the 181 reported are; Layer 2: 98 live sites: 81 correct, 0 less-specific, 11 honest-unknown, 5 miss, 1 wrong (a name more specific than its label); 8 dead sites, nothing reported there |
 | review | rbw 1.15.0, biscuit-auth 6.0.0 (the reviewer's labels) | Layer 1: 67/68 found, none reported that is not (the one not found, quinn-proto, is in rbw's lockfile but not in its build); Layer 2: 33 sites: 29 correct, 1 less-specific, 3 honest-unknown, 0 miss, 0 wrong |
 | purposes (Layer 3) | the hashes and random draws of 30 real projects and their dependencies that have a label: the 22 above and eight programs that use digests and random numbers as names | of 179 there for security, 70 said to be, 109 undetermined; of 28 that are not, 28 undetermined; of 43 that depend on the library's user, 43 undetermined; 0 wrong |
+| advisories (Layer 4) | the RustSec advisories that match the lock files of 33 crates.io packages, 777 matches of 287 advisories | 41 reached, 78 not (69 by the walk, 9 for another platform), 319 of packages that are not in the build, 339 not decided; of the functions said not to be reached, 106 are in packages with a binary, and none has a symbol in it |
 | rusi fixtures | three labelled cdxgen fixtures, against rusi 4.1.1 | cargo-cbom: 14/14 core sites found, 19/19 reported correct, 14/14 fully named, key provenance 10/10; rusi: 12/14, 12/15, 7/14, 0/10 |
-| evidence | every cited position, `verify --self-test` | fixtures (412 outputs, the suite's included): 24,527 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 234,235 positions and spans of the compiler's record shifted by a line or a column rejected |
-| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 13,603 calls (4,680 cited, 21 cited by the check by name, 41 cited by the check as unknown, 8,861 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
-| walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 390 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
+| evidence | every cited position, `verify --self-test` | fixtures (415 outputs, the suite's included): 24,549 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 234,776 positions and spans of the compiler's record shifted by a line or a column rejected |
+| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 13,610 calls (4,686 cited, 21 cited by the check by name, 41 cited by the check as unknown, 8,862 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
+| walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 404 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
 | cost | one cold run per project on 4 cores: compilation, analysis, walk check | 4 s (totp-rs) to 206 s (dufs) for the corpus and held-out projects, 347 s for rbw; peak memory of the process tree 0.3 to 3.5 GB (4.8 GB for rbw), measured on the build of 26 October; reruns reproduce each CBOM exactly |
 
 Where it is not exact, the CBOM says so instead of guessing:
@@ -278,6 +279,29 @@ all in the fixtures written for it, each right. In real projects the harmless va
 leave the program (printed, sent, logged) or go to a library's users, or the search ends at a
 trait object or at its limit. Two of the 28, the names of cache files in starship and himalaya,
 are open for one reason only: they are also written to the log.
+
+**Advisories.** The packages are the fewest whose lock files hold, between them, every advisory
+that names a function and matches a package drawn for the sweeps below: 46, of which 33 build
+here. There are no labels. What is checked is that `not_affected` is never said of code that is
+in the program, in two ways. Where the package has a binary, the symbols of its unoptimised
+build are searched for each function said not to be reached: none of 106 is there, nor any code
+of the five packages said not to run. The same search finds all 26 functions said to be reached
+in the four binaries it was tried on, so it does see what is there. For a library there is no
+binary to search, and what the CBOMs of the 25 libraries exclude (109 functions and 11 whole
+packages) rests on the walk and on the reading of its generic code. Where the build with the
+fixes below newly excluded an advisory (21), the sources of the package and of its dependencies
+were read for the function's name, and none was a mistake.
+
+The first run, on the build pushed on 23 December, was not right. Some chains of calls began in
+a dependency's static, with nothing before it, and looking for the reason showed a worse error:
+a function that only a library's generic code uses, through a lazy static, a constant, a `Drop`
+or a trait object, was given as not reached. The probes `regress/advisory-05` and `advisory-06`
+hold each case. In the 33 packages no answer turned from not reached to reached, but 60 turned
+from not reached to not decided, 43 of them in philharmonic, a library that re-exports its
+dependencies.
+
+Most of what is open is open for one reason: 246 of the 339 are advisories that name no
+function on a package whose code runs or may run.
 
 **A second held-out set, as first run.** The four sets above have all been used to fix code, so
 what they say of code the tool has not seen is inferred. On 27 November a fifth was drawn by a
@@ -1332,7 +1356,7 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
 - Layer 4 reads RustSec alone: what a native library (OpenSSL, AWS-LC) has against it in other
   databases is not looked for, and an advisory on a package that brings native code is
   `not_affected` only for the Rust functions it names. An advisory that names no function, as
-  three in four do, is `not_affected` only where none of the package's code is reached; the
+  four in five do, is `not_affected` only where none of the package's code is reached; the
   knowledge base names the functions for eight such advisories on curve25519-dalek, rsa, rustls
   and rustls-webpki. `exploitable` means that the code is reached, by a walk that is an upper
   bound, not that the conditions the advisory describes hold.
