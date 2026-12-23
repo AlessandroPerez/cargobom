@@ -1,6 +1,7 @@
 //! The CBOM's `vulnerabilities`: each call that is said to lead to an advisory's function is held
 //! to the source as the steps of an occurrence are, and each verdict to what is said for it.
 
+use super::witness::{Span, Written};
 use super::*;
 
 /// What a document says of the advisories, by the entry's `bom-ref`.
@@ -98,12 +99,15 @@ impl Entry {
 impl Files<'_> {
     /// The calls that lead to a function: each is the compiler's record of a position, as an
     /// instantiation's is (`check_via`), in the function the next one calls, and the last is in
-    /// the program's own code.
+    /// the program's own code, or is no call: an attribute of an item of a dependency has the
+    /// linker keep it, for what runs before `main`, allocates, or is not Rust's. Between two
+    /// calls may be a static, that the first names and whose value holds the second's function.
     pub(super) fn check_chain(&mut self, text: &str) -> Result<(), String> {
         let ctx = split_context(text);
         self.said = said_in(ctx.tags);
         let steps = parts(ctx.details.strip_prefix(ctx.tags).unwrap_or(ctx.details));
         let mut before: Option<(String, PathBuf, usize, usize)> = None;
+        let mut kept = false;
         for whole in steps {
             let (part, via) = witness::split_via(whole)?;
             let via = via.ok_or_else(|| {
@@ -118,6 +122,9 @@ impl Files<'_> {
                 m[4].parse::<usize>().unwrap_or(0),
                 m[5].parse::<usize>().unwrap_or(0),
             );
+            if kept {
+                return Err(format!("`{part}`: after what the linker keeps"));
+            }
             if let Some((c, ..)) = &before
                 && c != callee
             {
@@ -142,6 +149,51 @@ impl Files<'_> {
                 (file, &path, line, col),
                 (&inner.0, inner.1, Some(inner.2)),
             )?;
+            // (as its code is written: a macro's, where the macro writes it)
+            let written = via.from.clone().unwrap_or_else(|| Written {
+                at: Span {
+                    file: file.to_string(),
+                    start: (line, col),
+                    end: via.to,
+                },
+                text: None,
+                line: None,
+                steps: Vec::new(),
+                within: None,
+            });
+            match via.kind {
+                // (what is cited is what reaches the static: the code names it)
+                "static" if as_read && !self.by_macro => {
+                    if !self.names_symbol(&written, callee)? {
+                        return Err(format!("`{part}`: the code there does not name `{callee}`"));
+                    }
+                }
+                // (the static's or constant's own name)
+                "held" if via.caller.is_none() => {
+                    return Err(format!("`{part}`: where `{caller}` is named is not said"));
+                }
+                "held" if as_read && via.from.is_none() => {
+                    let word = word_before(&src, line, col);
+                    if !matches!(word.as_deref(), Some("static" | "const" | "mut")) {
+                        return Err(format!("`{part}`: no static or constant is named there"));
+                    }
+                }
+                "kept" => {
+                    kept = true;
+                    if caller != rcbom_facts::THE_LINKER {
+                        return Err(format!("`{part}`: it is the linker that keeps an item"));
+                    }
+                    if !self.kept(&written)? {
+                        return Err(format!(
+                            "`{part}`: no attribute has the linker keep `{callee}`"
+                        ));
+                    }
+                }
+                _ if caller == rcbom_facts::THE_LINKER => {
+                    return Err(format!("`{part}`: the linker calls nothing"));
+                }
+                _ => {}
+            }
             if as_read
                 && src.class.get(line.wrapping_sub(1)).and_then(|c| c.get(col))
                     != Some(&Class::Code)
@@ -154,7 +206,7 @@ impl Files<'_> {
             return Err("no call is cited".into());
         };
         // (where the calls start: in a package of the workspace)
-        if self.man.owner_of(&path).is_none_or(|p| !p.member) {
+        if !kept && self.man.owner_of(&path).is_none_or(|p| !p.member) {
             return Err(format!(
                 "the calls start in `{entry}`, which is not the program's code"
             ));

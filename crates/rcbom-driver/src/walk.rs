@@ -51,6 +51,7 @@ pub(super) fn roots(
     // every user of the library runs and rustc exports for them (`reachable_set`), and those
     // generic functions themselves
     let mut generic = Vec::new();
+    let mut statics = Vec::new();
     if !is_bin {
         let reachable = tcx.reachable_set(());
         let mut extra: Vec<rustc_span::def_id::DefId> = tcx
@@ -78,11 +79,13 @@ pub(super) fn roots(
                 fns.push(i);
             }
         }
-        for i in generic_callees(cx, &generic) {
+        let (callees, named) = generic_callees(cx, &generic);
+        for i in callees {
             if !fns.contains(&i) {
                 fns.push(i);
             }
         }
+        statics = named;
     }
     // a binary also runs what its dependencies define for the standard library to call by
     // symbol (the allocator functions of a library's `#[global_allocator]`: the shipped
@@ -126,7 +129,6 @@ pub(super) fn roots(
             fns.push(i);
         }
     }
-    let mut statics = Vec::new();
     for did in tcx.hir_body_owners().map(|d| d.to_def_id()) {
         if !matches!(tcx.def_kind(did), rustc_hir::def::DefKind::Static { .. })
             || tcx.is_foreign_item(did)
@@ -135,9 +137,10 @@ pub(super) fn roots(
         }
         let attrs = tcx.codegen_fn_attrs(did);
         let exported = !is_bin && did.as_local().is_some_and(|l| vis.is_exported(l));
-        if exported
+        if (exported
             || attrs.contains_extern_indicator()
-            || attrs.flags.intersects(F::USED_COMPILER | F::USED_LINKER)
+            || attrs.flags.intersects(F::USED_COMPILER | F::USED_LINKER))
+            && !statics.contains(&did)
         {
             statics.push(did);
         }
@@ -158,21 +161,33 @@ const MAX_GENERIC_BODIES: usize = 50_000;
 /// library's own. A call whose arguments are the caller's types is followed into the callee's
 /// generic body, as are the closures and `async` bodies built, outside the standard library; a
 /// trait method called on a type parameter has no body to follow (its type is the caller's).
-fn generic_callees(cx: &Cx<'_>, generic: &[rustc_span::def_id::DefId]) -> Vec<Instance> {
+/// With them the statics those bodies name, whose values may hold more (the closure of a
+/// `LazyLock`).
+fn generic_callees(
+    cx: &Cx<'_>,
+    generic: &[rustc_span::def_id::DefId],
+) -> (Vec<Instance>, Vec<rustc_span::def_id::DefId>) {
     use rustc_middle::mir::visit::Visitor;
     use rustc_middle::{mir, ty};
     use rustc_span::def_id::DefId;
     struct V<'tcx> {
         calls: Vec<(DefId, ty::GenericArgsRef<'tcx>)>,
         bodies: Vec<DefId>,
+        pointers: Vec<mir::Const<'tcx>>,
+        statics: Vec<DefId>,
     }
     impl<'tcx> Visitor<'tcx> for V<'tcx> {
         fn visit_const_operand(&mut self, c: &mir::ConstOperand<'tcx>, _: mir::Location) {
             if let ty::FnDef(def, args) = *c.const_.ty().kind() {
                 self.calls.push((def, args.skip_binder()));
+            } else {
+                self.pointers.push(c.const_);
             }
         }
         fn visit_rvalue(&mut self, r: &mir::Rvalue<'tcx>, l: mir::Location) {
+            if let mir::Rvalue::ThreadLocalRef(d) = r {
+                self.statics.push(*d);
+            }
             if let mir::Rvalue::Aggregate(k, _) = r
                 && let mir::AggregateKind::Closure(def, _)
                 | mir::AggregateKind::Coroutine(def, _)
@@ -189,6 +204,7 @@ fn generic_callees(cx: &Cx<'_>, generic: &[rustc_span::def_id::DefId]) -> Vec<In
     let mut seen: HashSet<DefId> = generic.iter().copied().collect();
     let mut queue: VecDeque<DefId> = generic.iter().copied().collect();
     let mut out = Vec::new();
+    let mut statics: Vec<DefId> = Vec::new();
     while let Some(did) = queue.pop_front() {
         // (a dependency's closure has no MIR of its own to read)
         if seen.len() > MAX_GENERIC_BODIES
@@ -200,8 +216,41 @@ fn generic_callees(cx: &Cx<'_>, generic: &[rustc_span::def_id::DefId]) -> Vec<In
         let mut v = V {
             calls: Vec::new(),
             bodies: Vec::new(),
+            pointers: Vec::new(),
+            statics: Vec::new(),
         };
         v.visit_body(tcx.optimized_mir(did));
+        // (a static is a pointer to it, in the code that names it or in a constant's value)
+        for c in v.pointers {
+            let value = match c {
+                mir::Const::Val(..) => Some(c),
+                mir::Const::Unevaluated(u, t)
+                    if !u.args.has_non_region_param()
+                        && (t.is_any_ptr() || crate::library::may_hold(tcx, t, 0)) =>
+                {
+                    c.eval(tcx, env, rustc_span::DUMMY_SP)
+                        .ok()
+                        .map(|v| mir::Const::Val(v, t))
+                }
+                _ => None,
+            };
+            if let Some(c) = value
+                && let ConstantKind::Allocated(a) = rustc_internal::stable(c).kind()
+            {
+                let mut found = Vec::new();
+                alloc_statics(a, &mut found, &mut HashSet::new(), 0);
+                v.statics.extend(
+                    found
+                        .iter()
+                        .map(|s| rustc_internal::internal(tcx, s.def_id())),
+                );
+            }
+        }
+        statics.extend(
+            v.statics
+                .into_iter()
+                .filter(|d| !std(*d) && !tcx.is_foreign_item(*d)),
+        );
         for b in v.bodies {
             if seen.insert(b) {
                 queue.push_back(b);
@@ -228,7 +277,9 @@ fn generic_callees(cx: &Cx<'_>, generic: &[rustc_span::def_id::DefId]) -> Vec<In
     }
     out.sort_by_key(|i| i.mangled_name());
     out.dedup();
-    out
+    statics.sort_by_key(|d| def_hash(tcx, *d));
+    statics.dedup();
+    (out, statics)
 }
 /// `<T as std::process::Termination>::report` for the result type `T` of the entry function.
 fn termination_report(tcx: TyCtxt<'_>, main: rustc_span::def_id::DefId) -> Option<Instance> {
@@ -263,6 +314,15 @@ pub(super) fn step_of(
         rustc_internal::internal(tcx, span),
         rustc_internal::internal(tcx, callee.def.def_id()),
     );
+    step_from(tcx, inst, internal, edge)
+}
+/// The same, at the place the code there names what it leads to.
+pub(super) fn step_from(
+    tcx: TyCtxt<'_>,
+    inst: Instance,
+    internal: rustc_span::Span,
+    edge: Edge,
+) -> From {
     let (loc, expansion) = locate(tcx, internal);
     // the text of the function named at the call (`decrypt::aes_ctr::<Aes128Ctr>`: the span is
     // the callee's); none for a call through a value (the span is the call's)
@@ -318,7 +378,8 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             std_anchors: HashMap::new(),
             limit,
             asked: std::env::var_os(rcbom_facts::ADVISORIES_ENV).is_some(),
-            usage_parent: HashMap::new(),
+            how: HashMap::new(),
+            how_static: HashMap::new(),
             vtable_only: HashSet::new(),
             static_defs: HashSet::new(),
         }
@@ -345,7 +406,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             self.enqueue(root, None);
         }
         for s in static_roots {
-            self.reach_static(s);
+            self.reach_static(s, None);
         }
         let mut truncated = false;
         let mut usage_complete = true;
@@ -545,6 +606,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             return;
         }
         if let Some(from) = &from {
+            self.came(inst, || How::Call);
             let c = self.callers.entry(inst).or_default();
             if !c.contains(&from.inst) {
                 c.push(from.inst);
@@ -555,6 +617,21 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                 self.parent.insert(inst, f);
             }
             self.queue.push_back((inst, false));
+        }
+    }
+
+    /// Where the run asks about advisories: how the walk comes to an instance, if this is the
+    /// first time (before it is queued).
+    fn came(&mut self, inst: Instance, how: impl FnOnce() -> How) {
+        if self.asked && !self.seen.contains(&inst) && !self.usage_seen.contains(&inst) {
+            self.how.entry(inst).or_insert_with(how);
+        }
+    }
+
+    /// The same of a static.
+    fn came_static(&mut self, did: rustc_span::def_id::DefId, how: How) {
+        if self.asked && !self.static_defs.contains(&did) {
+            self.how_static.entry(did).or_insert(how);
         }
     }
 
@@ -750,10 +827,13 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
         let mut nested = Vec::new();
         alloc_callees(tcx, &a, &mut found, &mut nested, &mut Vec::new(), 0);
         for i in found {
+            self.came(i, || How::Value(did));
             self.enqueue_usage(i);
         }
         for n in nested {
-            self.usage_static(rustc_internal::internal(tcx, n.def_id()));
+            let n = rustc_internal::internal(tcx, n.def_id());
+            self.came_static(n, How::Value(did));
+            self.usage_static(n);
         }
     }
 
@@ -851,13 +931,18 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                 && let Ok(i) =
                     Instance::try_from(rustc_public::CrateItem(rustc_internal::stable(def)))
             {
+                // (as the declaration was come to)
+                let how = self.how.get(&inst).cloned();
                 if usage {
-                    if let Some(p) = self.usage_parent.get(&inst).cloned() {
-                        self.usage_parent.entry(i).or_insert(p);
+                    if let Some(how) = how {
+                        self.came(i, || how);
                     }
                     self.enqueue_usage(i);
                 } else {
                     let from = self.parent.get(&inst).cloned();
+                    if let (None, Some(how)) = (&from, how) {
+                        self.came(i, || how);
+                    }
                     self.enqueue(i, from);
                 }
             }
@@ -929,8 +1014,10 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
         if usage {
             let mut v = AllocStatics(Vec::new());
             v.visit_body(&body);
-            for s in v.0 {
-                self.usage_static(rustc_internal::internal(self.cx.tcx, s.def_id()));
+            for (s, span) in v.0 {
+                let s = rustc_internal::internal(self.cx.tcx, s.def_id());
+                self.came_static(s, How::Usage(inst, span, Edge::Static));
+                self.usage_static(s);
             }
         } else if !stop && !shim {
             let owner = fn_owner(self.cx, &inst);
@@ -983,12 +1070,8 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                     .into_iter()
                     .map(|e| (inst, e)),
             );
-            let mut statics = std::mem::take(&mut sc.statics);
-            if item_body.is_some() {
-                let mut v = AllocStatics(Vec::new());
-                v.visit_body(&body);
-                statics = v.0;
-            }
+            let mut statics = AllocStatics(Vec::new());
+            statics.visit_body(&body);
             if item {
                 let args = rustc_internal::internal(self.cx.tcx, inst).args;
                 let named = statics::fn_named(self.cx, did, Some(args));
@@ -1004,8 +1087,9 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
                 self.holder_edges(did, &named, 0);
             }
             self.sites.extend(sites);
-            for s in statics {
-                self.reach_static(rustc_internal::internal(self.cx.tcx, s.def_id()));
+            for (s, span) in statics.0 {
+                let how = How::Usage(inst, span, Edge::Static);
+                self.reach_static(rustc_internal::internal(self.cx.tcx, s.def_id()), Some(how));
             }
             // its calls into the standard library, where the calls that code makes into the
             // crypto set are cited (`std_edges`)
@@ -1134,11 +1218,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             // inside an algorithm implementation, only what it calls back into is walked; the
             // rest for usage only
             if (usage || stop) && !(stop && self.calls_back(&callee)) {
-                if self.asked {
-                    self.usage_parent
-                        .entry(callee)
-                        .or_insert_with(|| (inst, span, edge));
-                }
+                self.came(callee, || How::Usage(inst, span, edge));
                 self.enqueue_usage(callee);
                 continue;
             }
@@ -1372,9 +1452,13 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
     }
 
     /// A static is reached: remember it, and walk the function pointers and vtables in its
-    /// value (rustls keeps its providers as `&dyn` objects inside statics).
-    pub(super) fn reach_static(&mut self, did: rustc_span::def_id::DefId) {
+    /// value (rustls keeps its providers as `&dyn` objects inside statics). `how`: from where
+    /// (none: the walk starts at it).
+    pub(super) fn reach_static(&mut self, did: rustc_span::def_id::DefId, how: Option<How>) {
         let tcx = self.cx.tcx;
+        if let Some(how) = how {
+            self.came_static(did, how);
+        }
         let r = def_ref_internal(tcx, did);
         if !self.static_seen.insert(r.id.clone()) {
             return;
@@ -1415,19 +1499,33 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             self.holder_edges(did, &named, 0);
         }
         for i in found {
+            self.came(i, || How::Value(did));
             self.enqueue(i, None);
         }
         for n in nested {
-            self.reach_static(rustc_internal::internal(tcx, n.def_id()));
+            self.reach_static(
+                rustc_internal::internal(tcx, n.def_id()),
+                Some(How::Value(did)),
+            );
         }
     }
 }
 impl MirVisitor for AllocStatics {
     fn visit_const_operand(&mut self, c: &ConstOperand, loc: Location) {
         if let ConstantKind::Allocated(a) = c.const_.kind() {
-            alloc_statics(a, &mut self.0, &mut HashSet::new(), 0);
+            let mut statics = Vec::new();
+            alloc_statics(a, &mut statics, &mut HashSet::new(), 0);
+            self.0.extend(statics.into_iter().map(|s| (s, c.span)));
         }
         self.super_const_operand(c, loc);
+    }
+    fn visit_rvalue(&mut self, r: &Rvalue, loc: Location) {
+        if let Rvalue::ThreadLocalRef(item) = r
+            && let Ok(s) = rustc_public::mir::mono::StaticDef::try_from(*item)
+        {
+            self.0.push((s, loc.span()));
+        }
+        self.super_rvalue(r, loc);
     }
 }
 /// Is `local` used anywhere in `body` but where it is assigned whole, its storage marked or it

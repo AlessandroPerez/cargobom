@@ -90,6 +90,8 @@ pub(super) struct Written {
 /// What the compiler records of a step of an instantiation chain.
 #[derive(Clone, Debug)]
 pub(super) struct Via {
+    /// How the code there reaches the function: `call`, `drop`, `static`, ..
+    pub(super) kind: &'static str,
     /// For a call of a function under another name than the one instantiated (`Future::poll`
     /// for an `async` block), that function.
     pub(super) named: Option<String>,
@@ -308,7 +310,7 @@ pub(super) fn written_whole(s: &str) -> Option<Written> {
 /// without that, and the record.
 pub(super) fn split_via(part: &str) -> Result<(&str, Option<Via>), String> {
     let Some(m) = re!(
-        r" at [^\s;]+?:\d+:\d+(?: as `[^`]*`)?( \((?:call|closure pointer|constant|drop|built|pointer|object)\b)"
+        r" at [^\s;]+?:\d+:\d+(?: as `[^`]*`)?( \((?:call|closure pointer|constant|drop|built|pointer|object|static|held|kept)\b)"
     )
     .captures(part) else {
         return Ok((part, None));
@@ -324,10 +326,11 @@ pub(super) fn split_via(part: &str) -> Result<(&str, Option<Via>), String> {
         .ok_or_else(bad)?;
     // how the code there reaches the function: a call (of a function named), a value dropped,
     // a closure built, a function or a closure made a pointer, a value made a trait object, a
-    // constant holding pointers
-    let (named, rest) = if let Some(r) = inside.strip_prefix("call of `") {
+    // constant holding pointers, a static named, the value of a static or constant holding it,
+    // or nothing but an attribute for the linker
+    let (kind, named, rest) = if let Some(r) = inside.strip_prefix("call of `") {
         let k = r.find('`').ok_or_else(bad)?;
-        (Some(r[..k].to_string()), &r[k + 1..])
+        ("call", Some(r[..k].to_string()), &r[k + 1..])
     } else {
         let kind = [
             "call",
@@ -337,11 +340,14 @@ pub(super) fn split_via(part: &str) -> Result<(&str, Option<Via>), String> {
             "built",
             "pointer",
             "object",
+            "static",
+            "held",
+            "kept",
         ]
         .into_iter()
         .find(|k| inside.starts_with(k))
         .ok_or_else(bad)?;
-        (None, &inside[kind.len()..])
+        (kind, None, &inside[kind.len()..])
     };
     let t = re!(r"^, to (\d+):(\d+)").captures(rest).ok_or_else(bad)?;
     let to = (num(&t[1]), num(&t[2]));
@@ -364,6 +370,7 @@ pub(super) fn split_via(part: &str) -> Result<(&str, Option<Via>), String> {
     Ok((
         &part[..open],
         Some(Via {
+            kind,
             named,
             to,
             text,
@@ -840,7 +847,17 @@ impl Files<'_> {
                                 })
                             })
                         });
-                    if !named("", r"\s*!") && !handed {
+                    // (or handed as a path, `$next:path`: where it is invoked, `$next!(..)`, the
+                    // compiler has the path's own place, in the code or the invocation of a
+                    // macro around: the macro's path and nothing else. ctor's `__chain!` hands
+                    // itself on as `next=$crate::__chain[..]`)
+                    let path = i + 1 < n
+                        && text_of(&csrc, start, call.end)
+                            .trim_start_matches('$')
+                            .rsplit("::")
+                            .next()
+                            .is_some_and(|l| l.trim_start_matches("r#") == name);
+                    if !named("", r"\s*!") && !handed && !path {
                         // (cited inside an attribute: what reads the attribute, a procedural
                         // macro, writes the invocation at the span of what the attribute
                         // holds. derive-deftly's `Deftly` invokes the template named in
@@ -1020,6 +1037,46 @@ impl Files<'_> {
             ));
         }
         Ok(plain)
+    }
+
+    /// The item written at a position is one the linker keeps whatever names it: by an
+    /// attribute it has there (`#[used]`, `#[no_mangle]`), or one in the code of a macro that
+    /// writes it, or by the attribute that writes it (`#[global_allocator]`).
+    pub(super) fn kept(&mut self, w: &Written) -> Result<bool, String> {
+        let keeps = re!(
+            r"\b(?:used|no_mangle|export_name|link_section|linkage|global_allocator|panic_handler)\b"
+        );
+        let path = self.resolve(&w.at.file)?;
+        let src = self
+            .source(&path)
+            .ok_or_else(|| format!("cannot read {}", w.at.file))?;
+        // (its attributes: the code since the item before)
+        let at = src.idx(w.at.start);
+        let from = src.code[..at]
+            .iter()
+            .rposition(|c| matches!(c, ';' | '{' | '}'))
+            .map_or(0, |k| k + 1);
+        let own: String = src.code[from..at].iter().collect();
+        if keeps.is_match(&own) {
+            return Ok(true);
+        }
+        for st in &w.steps {
+            if keeps.is_match(&st.name) {
+                return Ok(true);
+            }
+            let Some((file, l0, l1)) = &st.def else {
+                continue;
+            };
+            let path = self.resolve(file)?;
+            let Some(src) = self.source(&path) else {
+                continue;
+            };
+            let end = macro_end(&src, *l0, false).map_or(*l1, |e| e.max(*l1));
+            if (*l0..=end.min(src.lines.len())).any(|l| keeps.is_match(&code_line(&src, l))) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     /// The code written at a position names `symbol`: a path whose last name is its last name,

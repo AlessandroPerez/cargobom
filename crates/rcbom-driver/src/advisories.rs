@@ -17,6 +17,7 @@
 //! counts like the rest: that is where most advisories on cryptography point.
 
 use super::*;
+use crate::library::{Library, name_span, step_at};
 use rcbom_facts::{AdvisoryAnswer, Found};
 use rustc_hir::def::{DefKind, Res};
 use rustc_middle::{mir, ty};
@@ -85,7 +86,7 @@ fn within(tcx: TyCtxt<'_>, did: DefId, items: &HashSet<DefId>) -> bool {
 }
 
 /// The struct, enum or union a type is, behind references.
-fn adt_of(t: ty::Ty<'_>) -> Option<DefId> {
+pub(crate) fn adt_of(t: ty::Ty<'_>) -> Option<DefId> {
     t.peel_refs().ty_adt_def().map(|a| a.did())
 }
 
@@ -311,105 +312,6 @@ fn method_of_trait(
     }
 }
 
-/// What a library's users may run through it that no instance shows: its generic functions'
-/// code, by definition, and what its public interface hands them.
-#[derive(Default)]
-struct Library {
-    /// The functions its generic functions' code leads to, each with the first edge to it.
-    reached: HashMap<DefId, Option<(DefId, rustc_span::Span, Edge)>>,
-    /// The traits' methods that code calls on a type its users choose.
-    chosen: HashSet<DefId>,
-    /// The types that code hands to the standard library, which calls their methods.
-    handed: HashSet<DefId>,
-    /// The other crates' items the public interface names: re-exported, or in a signature.
-    exposed: HashSet<DefId>,
-    /// A body was not read.
-    unread: bool,
-}
-
-impl Library {
-    fn of(cx: &Cx<'_>, generic: &[DefId]) -> Library {
-        let tcx = cx.tcx;
-        let mut out = Library {
-            exposed: exposed(cx),
-            ..Default::default()
-        };
-        let mut queue: VecDeque<DefId> = VecDeque::new();
-        for g in generic {
-            out.reached.insert(*g, None);
-            queue.push_back(*g);
-        }
-        while let Some(did) = queue.pop_front() {
-            if !tcx.is_mir_available(did) {
-                out.unread |= !tcx.is_foreign_item(did)
-                    && !matches!(tcx.def_kind(did), DefKind::Ctor(..))
-                    && tcx.intrinsic(did).is_none();
-                continue;
-            }
-            for (def, args, span) in callees(tcx.optimized_mir(did)) {
-                let mut next = vec![def];
-                let edge = match args {
-                    Some(_) => Edge::Call {
-                        named: path_of(tcx, def),
-                    },
-                    None => Edge::Built,
-                };
-                if let Some(args) = args {
-                    let env = ty::TypingEnv::post_analysis(tcx, did);
-                    let args = tcx
-                        .try_normalize_erasing_regions(env, ty::Unnormalized::new_wip(args))
-                        .unwrap_or(args);
-                    if cx.std_crate(def.krate) {
-                        out.handed.extend(
-                            args.types()
-                                .flat_map(|t| t.walk())
-                                .filter_map(|g| g.as_type().and_then(adt_of))
-                                .filter(|d| !cx.std_crate(d.krate)),
-                        );
-                    }
-                    if tcx.trait_of_assoc(def).is_some() {
-                        match ty::Instance::try_resolve(tcx, env, def, args) {
-                            Ok(Some(i)) => next = vec![i.def_id()],
-                            _ => {
-                                out.chosen.insert(def);
-                                continue;
-                            }
-                        }
-                    }
-                }
-                for n in next {
-                    if !cx.std_crate(n.krate) && !out.reached.contains_key(&n) {
-                        out.reached.insert(n, Some((did, span, edge.clone())));
-                        queue.push_back(n);
-                    }
-                }
-            }
-        }
-        out
-    }
-
-    /// The calls that lead to a function this read, from the first one's caller.
-    fn chain(&self, tcx: TyCtxt<'_>, to: DefId) -> Vec<ViaStep> {
-        let mut out = Vec::new();
-        let mut cur = to;
-        while let Some(Some((p, span, edge))) = self.reached.get(&cur) {
-            let (loc, expansion) = locate(tcx, *span);
-            out.push(ViaStep {
-                caller: path_of(tcx, *p),
-                span: loc,
-                text: None,
-                edge: Some(edge.clone()),
-                expansion,
-                caller_at: crate::names::item_at(tcx, *p, None),
-                head: cited_head(tcx, *span),
-                mark: cited_mark(tcx, *span),
-            });
-            cur = *p;
-        }
-        out
-    }
-}
-
 /// The functions a body names, with their arguments, and the closures and coroutines it builds.
 #[allow(clippy::type_complexity)]
 fn callees<'tcx>(
@@ -447,7 +349,7 @@ fn callees<'tcx>(
 
 /// The items of other crates a library's public interface names: what it re-exports, and the
 /// types in its public signatures, fields and aliases.
-fn exposed(cx: &Cx<'_>) -> HashSet<DefId> {
+pub(crate) fn exposed(cx: &Cx<'_>) -> HashSet<DefId> {
     let tcx = cx.tcx;
     let mut out = HashSet::new();
     let mut seen = HashSet::new();
@@ -649,41 +551,108 @@ fn expands(tcx: TyCtxt<'_>, reached: &HashSet<DefId>, crates: &HashSet<CrateNum>
     })
 }
 
-/// The calls that lead to an instance the walk reached: its caller first, the entry point last.
-fn chain(w: &Walker<'_, '_>, inst: Instance) -> Vec<From> {
-    let mut out: Vec<From> = Vec::new();
-    let mut seen = HashSet::from([inst]);
-    let mut cur = inst;
+/// What the walk reached first on the way back from a function: a walked instance, or a static
+/// whose value holds what comes before.
+enum At {
+    Code(Instance),
+    Static(DefId),
+}
+
+/// The steps that lead to an instance the walk reached, its caller's first, and the item they
+/// start in. Each step is of the first way the walk came to an item, from one it had come to
+/// before: the steps end.
+fn chain(w: &Walker<'_, '_>, inst: Instance) -> (Vec<ViaStep>, DefId) {
+    let tcx = w.cx.tcx;
+    let def = |i: &Instance| rustc_internal::internal(tcx, i.def.def_id());
+    let mut out: Vec<ViaStep> = Vec::new();
+    let mut cur = At::Code(inst);
     loop {
-        let from = match (w.parent.get(&cur), w.usage_parent.get(&cur)) {
-            (Some(f), _) => f.clone(),
-            (None, Some((p, span, edge))) => walk::step_of(w.cx.tcx, &cur, *p, *span, edge.clone()),
-            (None, None) => return out,
+        let (how, own) = match &cur {
+            At::Code(i) => (w.how.get(i), def(i)),
+            At::Static(s) => (w.how_static.get(s), *s),
         };
-        if !seen.insert(from.inst) {
-            return out;
-        }
-        cur = from.inst;
-        out.push(from);
+        cur = match (how, cur) {
+            (Some(How::Call), At::Code(i)) if w.parent.contains_key(&i) => {
+                let f = &w.parent[&i];
+                out.push(w.via_step(f));
+                At::Code(f.inst)
+            }
+            (Some(How::Usage(p, span, edge)), At::Code(i)) => {
+                let f = walk::step_of(tcx, &i, *p, *span, edge.clone());
+                out.push(w.via_step(&f));
+                At::Code(*p)
+            }
+            // (a static the code of `p` names)
+            (Some(How::Usage(p, span, edge)), At::Static(_)) => {
+                let f =
+                    walk::step_from(tcx, *p, rustc_internal::internal(tcx, *span), edge.clone());
+                out.push(w.via_step(&f));
+                At::Code(*p)
+            }
+            (Some(How::Value(s)), _) => {
+                out.push(step_at(
+                    tcx,
+                    path_of(tcx, *s),
+                    crate::names::item_at(tcx, *s, None),
+                    name_span(tcx, *s),
+                    Edge::Held,
+                ));
+                At::Static(*s)
+            }
+            _ => return (out, own),
+        };
     }
+}
+
+/// The step before the first: what runs an item of a dependency that nothing the walk read
+/// calls. The standard library runs `Termination::report` with what `main` returns; the rest
+/// the linker keeps by an attribute of the item (`#[used]`, `#[no_mangle]`), for the system's
+/// loader, the standard library or native code to call.
+fn before(tcx: TyCtxt<'_>, start: DefId) -> Option<ViaStep> {
+    if start.is_local() {
+        return None;
+    }
+    if tcx.crate_name(start.krate).as_str() == "std"
+        && let Some((main, _)) = tcx.entry_fn(())
+    {
+        return Some(step_at(
+            tcx,
+            path_of(tcx, main),
+            crate::names::item_at(tcx, main, None),
+            name_span(tcx, main),
+            Edge::Call {
+                named: path_of(tcx, start),
+            },
+        ));
+    }
+    Some(step_at(
+        tcx,
+        rcbom_facts::THE_LINKER.into(),
+        None,
+        name_span(tcx, start),
+        Edge::Kept,
+    ))
 }
 
 /// How long the chain to an instance is, without making its steps.
 fn depth(w: &Walker<'_, '_>, inst: Instance) -> usize {
-    let mut seen = HashSet::from([inst]);
-    let mut cur = inst;
-    while let Some(p) = w
-        .parent
-        .get(&cur)
-        .map(|f| f.inst)
-        .or_else(|| w.usage_parent.get(&cur).map(|(p, ..)| *p))
-    {
-        if !seen.insert(p) {
-            break;
-        }
-        cur = p;
+    let mut n = 0;
+    let mut cur = At::Code(inst);
+    loop {
+        let how = match &cur {
+            At::Code(i) => w.how.get(i),
+            At::Static(s) => w.how_static.get(s),
+        };
+        cur = match (how, &cur) {
+            (Some(How::Call), At::Code(i)) if w.parent.contains_key(i) => {
+                At::Code(w.parent[i].inst)
+            }
+            (Some(How::Usage(p, ..)), _) => At::Code(*p),
+            (Some(How::Value(s)), _) => At::Static(*s),
+            _ => return n,
+        };
+        n += 1;
     }
-    seen.len()
 }
 
 /// The answers to `ADVISORIES_ENV`. `complete`: the walk met no limit and every item it visited
@@ -708,9 +677,17 @@ pub(crate) fn answers(
             .push(*i);
     }
     let defs: HashSet<DefId> = walked.keys().copied().collect();
-    let library = rustc_public::entry_fn()
-        .is_none()
-        .then(|| catch_unwind(AssertUnwindSafe(|| Library::of(cx, generic))).ok());
+    let library = rustc_public::entry_fn().is_none().then(|| {
+        let types = walked
+            .values()
+            .flatten()
+            .flat_map(|i| rustc_internal::internal(tcx, *i).args.types())
+            .flat_map(|t| t.walk())
+            .filter_map(|g| g.as_type().and_then(adt_of))
+            .filter(|d| !cx.std_crate(d.krate))
+            .collect();
+        catch_unwind(AssertUnwindSafe(|| Library::of(cx, generic, types))).ok()
+    });
     // (what a library's users run was not all read)
     let complete = complete && !matches!(library, Some(None));
     let library = library.flatten();
@@ -816,14 +793,14 @@ fn answer(
             function: def_ref(rustc_internal::internal(tcx, i.def.def_id())),
             name: instance_name(tcx, i),
             chain: {
-                let steps = chain(w, *i);
+                let (mut out, start) = chain(w, *i);
                 // (what a library's generic functions call has no caller in the walk: those
                 // are read by definition)
-                let first = steps.last().map_or(*i, |f| f.inst);
-                let mut out: Vec<ViaStep> = steps.iter().map(|f| w.via_step(f)).collect();
-                if let Some(l) = library {
-                    out.extend(l.chain(tcx, rustc_internal::internal(tcx, first.def.def_id())));
+                let read = library.map(|l| l.chain(tcx, start)).unwrap_or_default();
+                if read.is_empty() {
+                    out.extend(before(tcx, start));
                 }
+                out.extend(read);
                 out
             },
         };
@@ -832,7 +809,7 @@ fn answer(
         let mut found: Vec<(String, DefId)> = l
             .reached
             .keys()
-            .filter(|d| named.has(tcx, **d, || None))
+            .filter(|d| Library::is_fn(tcx, **d) && named.has(tcx, **d, || None))
             .map(|d| (path_of(tcx, *d), *d))
             .collect();
         found.sort_by(|a, b| a.0.cmp(&b.0));
@@ -864,17 +841,45 @@ fn answer(
             "a trait object the program makes has it, and no call of the object's was found".into(),
         );
     }
-    let constants = constants.get_or_init(|| evaluated(cx, defs, &w.static_defs));
+    // (what a library's generic code leads to, with what an instance does)
+    let read = |f: bool| {
+        library
+            .into_iter()
+            .flat_map(|l| l.reached.keys().chain(l.possible.keys()))
+            .copied()
+            .filter(move |d| Library::is_fn(tcx, *d) == f)
+    };
+    let constants = constants.get_or_init(|| {
+        let fns = defs.iter().copied().chain(read(true)).collect();
+        let values = w.static_defs.iter().copied().chain(read(false)).collect();
+        evaluated(cx, &fns, &values)
+    });
     if constants.fns.iter().any(|d| named.has(tcx, *d, || None)) {
         return Found::Open(
             "the compiler runs it for a constant: its result is in the artifact".into(),
         );
     }
-    if named.under.iter().any(|d| d.is_crate_root()) && expands(tcx, defs, &crates) {
+    let whole = named.under.iter().any(|d| d.is_crate_root());
+    if whole
+        && (expands(tcx, defs, &crates)
+            || library.is_some() && expands(tcx, &read(true).collect(), &crates))
+    {
         return Found::Open("a macro of the package writes code the artifact runs".into());
     }
     if let Some(l) = library {
-        let whole = named.under.iter().any(|d| d.is_crate_root());
+        if whole && read(false).any(|d| crates.contains(&d.krate)) {
+            return Found::Open("the library's generic code uses a static of the package".into());
+        }
+        let mut may: Vec<&str> = l
+            .possible
+            .iter()
+            .filter(|(d, _)| Library::is_fn(tcx, **d) && named.has(tcx, **d, || None))
+            .map(|(_, why)| *why)
+            .collect();
+        may.sort();
+        if let Some(why) = may.first() {
+            return Found::Open((*why).into());
+        }
         let chosen = |f: DefId| {
             tcx.trait_item_of(f).is_some_and(|m| l.chosen.contains(&m)) || l.chosen.contains(&f)
         };

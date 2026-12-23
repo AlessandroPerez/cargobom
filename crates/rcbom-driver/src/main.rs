@@ -49,6 +49,7 @@ extern crate rustc_trait_selection;
 mod advisories;
 mod cx;
 mod held;
+mod library;
 mod links;
 mod names;
 mod origins;
@@ -1008,11 +1009,11 @@ struct Walker<'a, 'tcx> {
     /// standard-library instance.
     std_anchors: HashMap<Instance, Vec<Anchor>>,
     limit: usize,
-    /// The run asks about advisories (`ADVISORIES_ENV`): the walk keeps how it reached what it
-    /// walks for usage only, too.
+    /// The run asks about advisories (`ADVISORIES_ENV`): the walk keeps how it first came to
+    /// each instance and static, those it walks for usage only too (`how`, `how_static`).
     asked: bool,
-    /// The edge by which each instance walked for usage only was first reached.
-    usage_parent: HashMap<Instance, (Instance, Span, Edge)>,
+    how: HashMap<Instance, How>,
+    how_static: HashMap<rustc_span::def_id::DefId, How>,
     /// The instances only the methods of trait objects nothing uses reach (`Reach::uncalled`).
     vtable_only: HashSet<Instance>,
     /// The statics the walked code refers to.
@@ -1032,8 +1033,21 @@ struct From {
     mark: Option<String>,
 }
 
-/// The statics the constants of a body point at.
-struct AllocStatics(Vec<rustc_public::mir::mono::StaticDef>);
+/// How the walk first came to an instance or a static: from one it had come to before. One it
+/// starts at has none.
+#[derive(Clone)]
+enum How {
+    /// As `Walker::parent` says.
+    Call,
+    /// From the code of an instance, there: an instance walked for usage only, or a static.
+    Usage(Instance, Span, Edge),
+    /// The value of a static holds it.
+    Value(rustc_span::def_id::DefId),
+}
+
+/// The statics a body refers to, and where: those its constants point at, and those of the
+/// thread (`#[thread_local]`, as `thread_local!` with a `const` value writes one).
+struct AllocStatics(Vec<(rustc_public::mir::mono::StaticDef, Span)>);
 
 /// Outgoing edges of one monomorphic body.
 struct Edges<'a, 'tcx> {

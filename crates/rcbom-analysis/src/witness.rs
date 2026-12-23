@@ -210,6 +210,9 @@ pub(crate) fn via(
         Edge::ClosurePointer => "closure pointer".to_string(),
         Edge::Object => "object".to_string(),
         Edge::Constant => "constant".to_string(),
+        Edge::Static => "static".to_string(),
+        Edge::Held => "held".to_string(),
+        Edge::Kept => "kept".to_string(),
     }];
     parts.push(format!(
         "to {}:{}{}",

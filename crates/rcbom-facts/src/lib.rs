@@ -252,7 +252,7 @@ pub fn real_of<'a>(s: &'a str, names: &[String]) -> std::borrow::Cow<'a, str> {
 }
 
 /// Bumped whenever the shape below changes; the analysis refuses mismatched facts.
-pub const FACTS_VERSION: u32 = 59;
+pub const FACTS_VERSION: u32 = 60;
 
 /// How the links name a static's initializer as the owner of what it stores and calls
 /// (`FieldStore::func`, `LocalCall::caller`): `static <path> <id>`, so that a value stored there
@@ -1511,7 +1511,18 @@ pub enum Edge {
     Object,
     /// A constant whose memory holds function pointers or trait objects.
     Constant,
+    /// A static named: what its value holds is reached from there.
+    Static,
+    /// The value of the caller, a static or a constant, holds it.
+    Held,
+    /// Nothing the walk read calls it: the linker keeps it by an attribute (`#[used]`,
+    /// `#[no_mangle]`), for the loader, the standard library or native code to run. The caller
+    /// is `THE_LINKER`.
+    Kept,
 }
+
+/// What a step names as the caller of an item only the linker keeps (`Edge::Kept`).
+pub const THE_LINKER: &str = "the linker";
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct ViaStep {
