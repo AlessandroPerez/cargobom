@@ -1,0 +1,50 @@
+  field advisory:RUSTSEC-2000-0001:vuln@1.0.0 | affects=[{"ref": "pkg:cargo/vuln@1.0.0", "versions": [{"status": "affected", "version": "1.0.0"}]}]
+  field advisory:RUSTSEC-2000-0001:vuln@1.0.0 | description="A method of a trait object that is the value of a constant only generic code uses"
+  field advisory:RUSTSEC-2000-0001:vuln@1.0.0 | id="RUSTSEC-2000-0001"
+  field advisory:RUSTSEC-2000-0001:vuln@1.0.0 | published="2000-01-01T00:00:00Z"
+  field advisory:RUSTSEC-2000-0001:vuln@1.0.0 | recommendation="fixed in >=2.0.0"
+  field advisory:RUSTSEC-2000-0001:vuln@1.0.0 | source={"name": "RustSec", "url": "https://rustsec.org/advisories/RUSTSEC-2000-0001.html"}
+  field advisory:RUSTSEC-2000-0002:vuln@1.0.0 | affects=[{"ref": "pkg:cargo/vuln@1.0.0", "versions": [{"status": "affected", "version": "1.0.0"}]}]
+  field advisory:RUSTSEC-2000-0002:vuln@1.0.0 | description="A function that is a constant of a trait, for a type the library's users choose"
+  field advisory:RUSTSEC-2000-0002:vuln@1.0.0 | id="RUSTSEC-2000-0002"
+  field advisory:RUSTSEC-2000-0002:vuln@1.0.0 | published="2000-01-01T00:00:00Z"
+  field advisory:RUSTSEC-2000-0002:vuln@1.0.0 | recommendation="fixed in >=2.0.0"
+  field advisory:RUSTSEC-2000-0002:vuln@1.0.0 | source={"name": "RustSec", "url": "https://rustsec.org/advisories/RUSTSEC-2000-0002.html"}
+  field advisory:RUSTSEC-2000-0003:vuln@1.0.0 | affects=[{"ref": "pkg:cargo/vuln@1.0.0", "versions": [{"status": "unaffected", "version": "1.0.0"}]}]
+  field advisory:RUSTSEC-2000-0003:vuln@1.0.0 | description="A function nothing calls"
+  field advisory:RUSTSEC-2000-0003:vuln@1.0.0 | id="RUSTSEC-2000-0003"
+  field advisory:RUSTSEC-2000-0003:vuln@1.0.0 | published="2000-01-01T00:00:00Z"
+  field advisory:RUSTSEC-2000-0003:vuln@1.0.0 | recommendation="fixed in >=2.0.0"
+  field advisory:RUSTSEC-2000-0003:vuln@1.0.0 | source={"name": "RustSec", "url": "https://rustsec.org/advisories/RUSTSEC-2000-0003.html"}
+  prop advisory:RUSTSEC-2000-0001:vuln@1.0.0 | rcbom:advisory:function=vuln::generic_object: reached in lib advisory-06
+  prop advisory:RUSTSEC-2000-0001:vuln@1.0.0 | rcbom:advisory:package-code=reached in lib advisory-06
+  prop advisory:RUSTSEC-2000-0001:vuln@1.0.0 | rcbom:advisory:reached-by=`vuln::generic_object` reached from <advisory_06::Does as advisory_06::Runs>::runs at src/lib.rs:10:8 as `vuln::generic_object` (call, to 10:28 as `vuln::generic_object` line #94f46ccc, caller at src/lib.rs:9:7-9:11 within 9:4-11:5); `<advisory_06::Does as advisory_06::Runs>::runs` reached from advisory_06::object at src/lib.rs:27:4 (constant, to 27:10 as `OBJECT` line #06b76397, caller at src/lib.rs:26:7-26:13 within 26:0-28:1)
+  prop advisory:RUSTSEC-2000-0002:vuln@1.0.0 | rcbom:advisory:function=vuln::generic_chosen: reached in lib advisory-06
+  prop advisory:RUSTSEC-2000-0002:vuln@1.0.0 | rcbom:advisory:package-code=reached in lib advisory-06
+  prop advisory:RUSTSEC-2000-0002:vuln@1.0.0 | rcbom:advisory:reached-by=`vuln::generic_chosen` reached from <advisory_06::One as advisory_06::Kind>::RUN at src/lib.rs:23:10 (held, to 23:13 as `RUN` line #4ce52ac4, caller at src/lib.rs:23:10-23:13 within 23:4-23:51)
+  prop advisory:RUSTSEC-2000-0003:vuln@1.0.0 | rcbom:advisory:function=vuln::unused: not reached
+  prop advisory:RUSTSEC-2000-0003:vuln@1.0.0 | rcbom:advisory:package-code=reached in lib advisory-06
+  prop vuln | pkg:cargo/vuln@1.0.0 | rcbom:scope=required
+advisory advisory:RUSTSEC-2000-0001:vuln@1.0.0 | {"detail": "the program's code reaches vuln::generic_object", "state": "exploitable"}
+advisory advisory:RUSTSEC-2000-0002:vuln@1.0.0 | {"detail": "the program's code reaches vuln::generic_chosen", "state": "exploitable"}
+advisory advisory:RUSTSEC-2000-0003:vuln@1.0.0 | {"detail": "the program's code does not reach vuln::unused", "justification": "code_not_reachable", "state": "not_affected"}
+component library vuln 1.0.0 | pkg:cargo/vuln@1.0.0 | purl pkg:cargo/vuln@1.0.0
+dep pkg:cargo/advisory-06@0.1.0 -> pkg:cargo/vuln@1.0.0
+dependency pkg:cargo/advisory-06@0.1.0
+dependency pkg:cargo/vuln@1.0.0
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+root {"bom-ref": "pkg:cargo/advisory-06@0.1.0", "name": "advisory-06", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/advisory-06@0.1.0", "type": "library", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:advisories=RustSec advisory-db (no commit), 3 advisories
+run rcbom:run:artifact=lib advisory-06
+run rcbom:run:boundary-check=0 calls into crypto packages: 0 cited, 0 cited by the check as unknown, 0 excused ()
+run rcbom:run:features=
+run rcbom:run:packages=2
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=3
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

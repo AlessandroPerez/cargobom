@@ -1,0 +1,222 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:cargo/vuln@1.0.0",
+      "name": "vuln",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/vuln@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:cargo/vuln@1.0.0"
+      ],
+      "ref": "pkg:cargo/advisory-06@0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:cargo/vuln@1.0.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:cargo/advisory-06@0.1.0",
+      "name": "advisory-06",
+      "properties": [
+        {
+          "name": "rcbom:scope",
+          "value": "required"
+        }
+      ],
+      "purl": "pkg:cargo/advisory-06@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    "properties": [
+      {
+        "name": "rcbom:run:toolchain",
+        "value": "nightly-2026-09-25"
+      },
+      {
+        "name": "rcbom:run:target",
+        "value": "x86_64-unknown-linux-gnu"
+      },
+      {
+        "name": "rcbom:run:features",
+        "value": ""
+      },
+      {
+        "name": "rcbom:run:profile",
+        "value": "release"
+      },
+      {
+        "name": "rcbom:run:packages",
+        "value": "2"
+      },
+      {
+        "name": "rcbom:run:sandbox",
+        "value": "none (draft: run only on trusted code)"
+      },
+      {
+        "name": "rcbom:kb:version",
+        "value": "0.2.0"
+      },
+      {
+        "name": "rcbom:run:reachable-instances",
+        "value": "3"
+      },
+      {
+        "name": "rcbom:run:artifact",
+        "value": "lib advisory-06"
+      },
+      {
+        "name": "rcbom:run:boundary-check",
+        "value": "0 calls into crypto packages: 0 cited, 0 cited by the check as unknown, 0 excused ()"
+      },
+      {
+        "name": "rcbom:run:advisories",
+        "value": "RustSec advisory-db (no commit), 3 advisories"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "name": "cargo-cbom",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:b28bc1a3-bad8-8357-a59b-69dc2c59668e",
+  "specVersion": "1.7",
+  "version": 1,
+  "vulnerabilities": [
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::generic_object",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0001:vuln@1.0.0",
+      "description": "A method of a trait object that is the value of a constant only generic code uses",
+      "id": "RUSTSEC-2000-0001",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::generic_object: reached in lib advisory-06"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in lib advisory-06"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::generic_object` reached from <advisory_06::Does as advisory_06::Runs>::runs at src/lib.rs:10:8 as `vuln::generic_object` (call, to 10:28 as `vuln::generic_object` line #94f46ccc, caller at src/lib.rs:9:7-9:11 within 9:4-11:5); `<advisory_06::Does as advisory_06::Runs>::runs` reached from advisory_06::object at src/lib.rs:27:4 (constant, to 27:10 as `OBJECT` line #06b76397, caller at src/lib.rs:26:7-26:13 within 26:0-28:1)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0001.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code reaches vuln::generic_chosen",
+        "state": "exploitable"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0002:vuln@1.0.0",
+      "description": "A function that is a constant of a trait, for a type the library's users choose",
+      "id": "RUSTSEC-2000-0002",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::generic_chosen: reached in lib advisory-06"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in lib advisory-06"
+        },
+        {
+          "name": "rcbom:advisory:reached-by",
+          "value": "`vuln::generic_chosen` reached from <advisory_06::One as advisory_06::Kind>::RUN at src/lib.rs:23:10 (held, to 23:13 as `RUN` line #4ce52ac4, caller at src/lib.rs:23:10-23:13 within 23:4-23:51)"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0002.html"
+      }
+    },
+    {
+      "affects": [
+        {
+          "ref": "pkg:cargo/vuln@1.0.0",
+          "versions": [
+            {
+              "status": "unaffected",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "detail": "the program's code does not reach vuln::unused",
+        "justification": "code_not_reachable",
+        "state": "not_affected"
+      },
+      "bom-ref": "advisory:RUSTSEC-2000-0003:vuln@1.0.0",
+      "description": "A function nothing calls",
+      "id": "RUSTSEC-2000-0003",
+      "properties": [
+        {
+          "name": "rcbom:advisory:function",
+          "value": "vuln::unused: not reached"
+        },
+        {
+          "name": "rcbom:advisory:package-code",
+          "value": "reached in lib advisory-06"
+        }
+      ],
+      "published": "2000-01-01T00:00:00Z",
+      "recommendation": "fixed in >=2.0.0",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2000-0003.html"
+      }
+    }
+  ]
+}
