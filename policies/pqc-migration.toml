@@ -1,0 +1,178 @@
+# What has to move to post-quantum cryptography, how soon, and what is there already, from NIST
+# IR 8547, "Transition to Post-Quantum Cryptography Standards" (October 2026). Judge a CBOM by it:
+#
+#   cargo cbom check cbom.json --policy policies/pqc-migration.toml
+#   cargo cbom check cbom.json --policy policies/pqc-migration.toml --date 2031-01-01
+#
+# The format is that of the custom policies of the FBK fork of CBOMkit. `quantum`, `purpose`,
+# `from`, `until` and a `*` in a name are cargo-cbom's own. The rule with the most conditions
+# decides, the dates not counted.
+#
+# What is weak already (RSA-1024, MD5, 3DES) is not this policy's matter: the report's tables are
+# of what is approved today. Two things are this policy's and not the report's: a key is listed on
+# its own, to migrate with its algorithm, and SHA-1 may stay where nothing relies on it for
+# security.
+
+id = "pqc-migration"
+name = "Migration to post-quantum cryptography"
+source = "NIST IR 8547 (October 2026), https://doi.org/10.6028/NIST.IR.8547"
+default_assessment_level = 1
+
+[[assessment_levels]]
+id = 1
+label = "nothing to migrate"
+
+[[assessment_levels]]
+id = 2
+label = "to migrate"
+
+[[assessment_levels]]
+id = 3
+label = "disallowed"
+
+[[compliance_levels]]
+id = 1
+label = "Not judged"
+description = "No rule of this policy is about it"
+assessment_level = 1
+
+[[compliance_levels]]
+id = 2
+label = "Not public-key cryptography"
+description = "Symmetric cryptography, hash functions and random numbers are not what a quantum computer breaks (Sec. 4.1.3); this policy says nothing else of them"
+assessment_level = 1
+
+[[compliance_levels]]
+id = 3
+label = "Quantum-resistant"
+description = "A post-quantum algorithm (Tables 3 and 5)"
+assessment_level = 1
+
+[[compliance_levels]]
+id = 4
+label = "To migrate"
+description = "Deprecated after 2030 and disallowed after 2035 where it is quantum-vulnerable (Tables 2 and 4), disallowed in 2030 where it is symmetric with 112 bits of security (Sec. 4.1.3)"
+assessment_level = 2
+
+[[compliance_levels]]
+id = 5
+label = "To migrate first"
+description = "What is encrypted under it today can be kept and read later, by whoever has a quantum computer then: `harvest now, decrypt later` (Sec. 4.1.2)"
+assessment_level = 2
+
+[[compliance_levels]]
+id = 6
+label = "Deprecated"
+description = "It may be used, but there is some security risk (Sec. 4.1)"
+assessment_level = 2
+
+[[compliance_levels]]
+id = 7
+label = "Disallowed"
+description = "No longer allowed for the purpose (Sec. 4.1)"
+assessment_level = 3
+
+# --- Public-key cryptography that a quantum computer breaks, by the day
+
+[[rule]]
+asset_type = "algorithm"
+quantum = "vulnerable"
+primitive = ["key-agree", "kem", "pke"]
+until = 2030-12-31
+compliance_level = 5
+description = "Quantum-vulnerable key establishment or encryption (Table 4): what it protects now can be decrypted later"
+
+[[rule]]
+asset_type = "algorithm"
+quantum = "vulnerable"
+primitive = "signature"
+until = 2030-12-31
+compliance_level = 4
+description = "Quantum-vulnerable signature (Table 2): deprecated after 2030, disallowed after 2035"
+
+[[rule]]
+asset_type = "algorithm"
+quantum = "vulnerable"
+primitive = ["key-agree", "kem", "pke", "signature"]
+from = 2031-01-01
+until = 2035-12-31
+compliance_level = 6
+description = "Quantum-vulnerable public-key cryptography is deprecated after 2030 (Tables 2 and 4)"
+
+[[rule]]
+asset_type = "algorithm"
+quantum = "vulnerable"
+primitive = ["key-agree", "kem", "pke", "signature"]
+from = 2036-01-01
+compliance_level = 7
+description = "Quantum-vulnerable public-key cryptography is disallowed after 2035 (Tables 2 and 4)"
+
+[[rule]]
+asset_type = "related-crypto-material"
+quantum = "vulnerable"
+compliance_level = 4
+description = "A key of a quantum-vulnerable algorithm: it is replaced with the algorithm"
+
+# --- What is there already
+
+[[rule]]
+asset_type = "algorithm"
+primitive = ["kem", "signature"]
+nist_quantum_security_level = ">=1"
+compliance_level = 3
+description = "A post-quantum algorithm, of one of NIST's security categories (Tables 3 and 5)"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = ["kem", "combiner"]
+name = "X-Wing"
+compliance_level = 3
+description = "A hybrid with ML-KEM-768: one approved input is enough (Sec. 4.1.2)"
+
+# --- The rest
+
+[[rule]]
+asset_type = "algorithm"
+primitive = ["hash", "xof", "mac", "kdf", "drbg", "ae", "block-cipher", "stream-cipher"]
+compliance_level = 2
+description = "Not public-key cryptography"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = "hash"
+name = ["SHA-224", "SHA-512/224", "SHA3-224"]
+until = 2030-12-31
+compliance_level = 4
+description = "A hash function with 112 bits of collision resistance (Table 8), a level that is disallowed in 2030 (Sec. 4.1.3)"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = "hash"
+name = ["SHA-224", "SHA-512/224", "SHA3-224"]
+from = 2031-01-01
+compliance_level = 7
+description = "A hash function with 112 bits of collision resistance (Table 8), a level that is disallowed in 2030 (Sec. 4.1.3)"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = ["hash", "mac", "kdf"]
+name = ["SHA-1", "*-SHA-1", "*-SHA-1-*"]
+until = 2030-12-31
+compliance_level = 6
+description = "SHA-1 is deprecated for all its remaining applications, and disallowed in FIPS-validated modules after 2030 (Table 8, note 4)"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = ["hash", "mac", "kdf"]
+name = ["SHA-1", "*-SHA-1", "*-SHA-1-*"]
+from = 2031-01-01
+compliance_level = 7
+description = "SHA-1 is disallowed in FIPS-validated modules after 2030 (Table 8, note 4)"
+
+[[rule]]
+asset_type = "algorithm"
+primitive = "hash"
+name = "SHA-1"
+purpose = "non-security"
+compliance_level = 2
+description = "SHA-1 where nothing relies on it for security (this policy's reading: the report has no such exception)"

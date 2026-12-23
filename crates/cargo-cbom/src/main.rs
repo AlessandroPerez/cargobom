@@ -109,6 +109,60 @@ enum Cmd {
         #[arg(long)]
         self_test: bool,
     },
+    /// Judge the uses of cryptography in a CBOM by a policy (Layer 5). Any CycloneDX CBOM can
+    /// be judged; one of this tool's says more of each use.
+    Check {
+        cbom: PathBuf,
+        /// The policy: TOML, in the format of the FBK fork of CBOMkit.
+        #[arg(long, value_name = "FILE")]
+        policy: PathBuf,
+        /// The day to judge as of, for rules that hold from or until one (default: today).
+        #[arg(long, value_name = "YYYY-MM-DD")]
+        date: Option<rcbom_policy::Day>,
+        #[arg(long, value_enum, default_value = "markdown")]
+        format: Format,
+        /// Output file (default: stdout).
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+        /// When to exit with an error: where a use the program reaches is at the policy's worst
+        /// assessment level (`decided`), where it may be, for all the CBOM says (`open`), or
+        /// never.
+        #[arg(long, value_enum, default_value = "decided")]
+        fail_on: FailOn,
+    },
+    /// What changed in the uses of cryptography from one CBOM to another (a pull request's base
+    /// and head), wherever the lines moved.
+    Diff {
+        old: PathBuf,
+        new: PathBuf,
+        /// Judge what is new or changed by this policy, and exit with an error where it is at the
+        /// policy's worst assessment level.
+        #[arg(long, value_name = "FILE")]
+        policy: Option<PathBuf>,
+        /// The day to judge as of (default: today).
+        #[arg(long, value_name = "YYYY-MM-DD")]
+        date: Option<rcbom_policy::Day>,
+        /// JSON and not Markdown.
+        #[arg(long)]
+        json: bool,
+        /// Output file (default: stdout).
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+    },
+}
+
+#[derive(Clone, Copy, clap::ValueEnum)]
+enum Format {
+    Markdown,
+    Json,
+    Sarif,
+}
+
+#[derive(Clone, Copy, PartialEq, clap::ValueEnum)]
+enum FailOn {
+    Decided,
+    Open,
+    Never,
 }
 
 fn main() -> Result<()> {
@@ -128,8 +182,106 @@ fn main() -> Result<()> {
             manifest_path,
             self_test,
         }) => verify::run(&cbom, &manifest_path, self_test),
+        Some(Cmd::Check {
+            cbom,
+            policy,
+            date,
+            format,
+            output,
+            fail_on,
+        }) => check(&cbom, &policy, date, format, output.as_deref(), fail_on),
+        Some(Cmd::Diff {
+            old,
+            new,
+            policy,
+            date,
+            json,
+            output,
+        }) => diff(&old, &new, policy.as_deref(), date, json, output.as_deref()),
         None => generate(&cli.args),
     }
+}
+
+fn read(p: &std::path::Path) -> Result<String> {
+    std::fs::read_to_string(p).with_context(|| format!("reading {}", p.display()))
+}
+
+fn write(output: Option<&std::path::Path>, text: &str) -> Result<()> {
+    match output {
+        Some(p) => std::fs::write(p, text).with_context(|| format!("writing {}", p.display())),
+        None => {
+            print!("{text}");
+            Ok(())
+        }
+    }
+}
+
+fn read_cbom(p: &std::path::Path) -> Result<rcbom_policy::Cbom> {
+    let bom = serde_json::from_str(&read(p)?);
+    rcbom_policy::Cbom::read(&bom.with_context(|| format!("reading {}", p.display()))?)
+}
+
+fn diff(
+    old: &std::path::Path,
+    new: &std::path::Path,
+    policy: Option<&std::path::Path>,
+    date: Option<rcbom_policy::Day>,
+    json: bool,
+    output: Option<&std::path::Path>,
+) -> Result<()> {
+    use rcbom_policy::{Changes, Day, Policy};
+    let given = policy.map(|p| Policy::parse(&read(p)?)).transpose()?;
+    let policy = given.clone().unwrap_or_else(Policy::none);
+    let (old, new) = (read_cbom(old)?, read_cbom(new)?);
+    let judged = policy.evaluate(&new, date.unwrap_or_else(Day::today));
+    let changes = Changes::of(&old, &judged);
+    let by = given.is_some().then_some(&judged);
+    let text = if json {
+        serde_json::to_string_pretty(&changes.json(by))? + "\n"
+    } else {
+        changes.markdown(by)
+    };
+    write(output, &text)?;
+    let worst = policy.assessment_levels.iter().map(|a| a.id).max();
+    if given.is_some() && changes.judged(&judged).assessment().0 == worst {
+        let label = &policy.assessment(worst.unwrap_or(0)).label;
+        bail!("by the policy `{}` what is new is {label}", policy.id);
+    }
+    Ok(())
+}
+
+/// Layer 5: the CBOM alone is read, not the project.
+fn check(
+    cbom: &std::path::Path,
+    policy: &std::path::Path,
+    date: Option<rcbom_policy::Day>,
+    format: Format,
+    output: Option<&std::path::Path>,
+    fail_on: FailOn,
+) -> Result<()> {
+    use rcbom_policy::{Day, Policy, json, markdown, sarif};
+    let policy = Policy::parse(&read(policy)?)?;
+    let bom = read_cbom(cbom)?;
+    let judged = policy.evaluate(&bom, date.unwrap_or_else(Day::today));
+    let text = match format {
+        Format::Markdown => markdown(&judged),
+        Format::Json => serde_json::to_string_pretty(&json(&judged))? + "\n",
+        Format::Sarif => serde_json::to_string_pretty(&sarif(&judged))? + "\n",
+    };
+    write(output, &text)?;
+    let worst = policy.assessment_levels.iter().map(|a| a.id).max();
+    let (decided, at_worst) = judged.assessment();
+    let of = match fail_on {
+        FailOn::Decided => decided,
+        FailOn::Open => at_worst,
+        FailOn::Never => None,
+    };
+    if of.is_some() && of == worst {
+        let label = &policy.assessment(worst.unwrap_or(0)).label;
+        let may = if decided == worst { "" } else { "at worst " };
+        bail!("by the policy `{}` the CBOM is {may}{label}", policy.id);
+    }
+    Ok(())
 }
 
 impl GenArgs {

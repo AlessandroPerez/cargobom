@@ -56,12 +56,14 @@ fn param(name: &str) -> Param {
 
 struct Registry {
     patterns: Vec<(String, Vec<Tok>)>,
+    /// The same as they are written.
+    texts: Vec<(String, String)>,
     curves: Vec<String>,
 }
 
 static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
     let defs: serde_json::Value = serde_json::from_str(DEFS).expect("registry JSON");
-    let mut patterns = Vec::new();
+    let (mut patterns, mut texts) = (Vec::new(), Vec::new());
     for a in defs["algorithms"].as_array().into_iter().flatten() {
         let family = a["family"].as_str().unwrap_or_default().to_string();
         for v in a["variant"].as_array().into_iter().flatten() {
@@ -69,6 +71,7 @@ static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
                 let chars: Vec<char> = p.chars().collect();
                 let (toks, _) = parse(&chars, 0);
                 patterns.push((family.clone(), toks));
+                texts.push((family.clone(), p.to_string()));
             }
         }
     }
@@ -81,7 +84,11 @@ static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
             }
         }
     }
-    Registry { patterns, curves }
+    Registry {
+        patterns,
+        texts,
+        curves,
+    }
 });
 
 /// The registry notation from `i` to the end of the group it is in: its alternatives' parts,
@@ -258,6 +265,18 @@ pub fn names_algorithm(package: &str) -> bool {
 /// enum does not (`TLS-PRF`): see [`crate::in_family_enum`].
 pub fn family(family: &str) -> bool {
     REGISTRY.patterns.iter().any(|(f, _)| f == family)
+}
+
+/// Do the names of a family say one of `what` of an algorithm (`{ellipticCurve}`, `CBC`)? None
+/// for a family the registry does not have.
+pub fn says(family: &str, what: &[&str]) -> Option<bool> {
+    let mut of = REGISTRY.texts.iter().filter(|(f, _)| f == family);
+    let first = of.next()?;
+    Some(
+        std::iter::once(first)
+            .chain(of)
+            .any(|(_, p)| what.iter().any(|w| p.contains(w))),
+    )
 }
 
 /// Does some registry pattern produce this name? A parameter is a number, an elliptic curve of
