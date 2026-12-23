@@ -858,6 +858,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -898,21 +902,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; line: `OsRng.fill_bytes(&mut *key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; purpose: undetermined; because nothing is done with its content; line: `OsRng.fill_bytes(&mut *key);`; code: `fill_bytes`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; line: `OsRng.fill_bytes(&mut key2);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; purpose: undetermined; because nothing is done with its content; line: `OsRng.fill_bytes(&mut key2);`; code: `fill_bytes`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; purpose: undetermined; because nothing is done with its content; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 10,
@@ -943,6 +947,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -969,7 +977,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in t23::choose; owner at src/main.rs:61:9-61:15 within 61:0-63:1; line: `if fast { &SHA256 } else { &SHA384 }`; code: `SHA256`",
+            "additionalContext": "[present] [static] in t23::choose; owner at src/main.rs:61:9-61:15 within 61:0-63:1; purpose: undetermined; because it is not reached from the entry points; line: `if fast { &SHA256 } else { &SHA384 }`; code: `SHA256`",
             "line": 62,
             "location": "src/main.rs",
             "offset": 15,
@@ -1000,6 +1008,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1026,21 +1038,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in t23::choose; owner at src/main.rs:61:9-61:15 within 61:0-63:1; line: `if fast { &SHA256 } else { &SHA384 }`; code: `SHA384`",
+            "additionalContext": "[present] [static] in t23::choose; owner at src/main.rs:61:9-61:15 within 61:0-63:1; purpose: undetermined; because it is not reached from the entry points; line: `if fast { &SHA256 } else { &SHA384 }`; code: `SHA384`",
             "line": 62,
             "location": "src/main.rs",
             "offset": 32,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in t23::o5; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:71:3-71:5 within 71:0-73:1; line: `digest(Picked::ALG, d).as_ref().len()`; code: `digest`",
+            "additionalContext": "[reachable] [call] in t23::o5; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:71:3-71:5 within 71:0-73:1; purpose: undetermined; because nothing is done with its content; line: `digest(Picked::ALG, d).as_ref().len()`; code: `digest`",
             "line": 72,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in t23::o5; <t23::Picked as t23::Scheme>::ALG -> ring::digest::SHA384; owner at src/main.rs:71:3-71:5 within 71:0-73:1; line: `digest(Picked::ALG, d).as_ref().len()`; code: `Picked::ALG`",
+            "additionalContext": "[reachable] [via-static] in t23::o5; <t23::Picked as t23::Scheme>::ALG -> ring::digest::SHA384; owner at src/main.rs:71:3-71:5 within 71:0-73:1; purpose: undetermined; because its result is not followed from here; line: `digest(Picked::ALG, d).as_ref().len()`; code: `Picked::ALG`",
             "line": 72,
             "location": "src/main.rs",
             "offset": 11,
@@ -1071,6 +1083,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -1097,28 +1113,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; new: setup, not a use; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); line: `let mut h = Sha512::new();`; code: `Sha512::new`",
+            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; new: setup, not a use; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); purpose: undetermined; used: given to `alloc::io::copy::copy` at src/main.rs:46:4-46:12 as `io::copy` line #0bd50189; used: given to `core::io::write::Write::write_all` at src/main.rs:47:6-47:15 as `write_all` line #c45def60; used: may be given to `alloc::io::copy::copy` at src/main.rs:46:4-46:12 as `io::copy` line #0bd50189; used: may be given to `std::io::stdio::_print` at src/main.rs:78:4-78:88 as `println!(\"{} {} {} {:?} {}\", o1(), o2(), o3(o), o4(&d[..]).map(|h| h.len()), o5(&d))` line #f552e861; line: `let mut h = Sha512::new();`; code: `Sha512::new`",
             "line": 45,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; use: digest; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); line: `io::copy(&mut r, &mut h)?;`; code: `io::copy`",
+            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; use: digest; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); purpose: undetermined; because its result is not followed from here; line: `io::copy(&mut r, &mut h)?;`; code: `io::copy`",
             "line": 46,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "alloc::io::copy::copy"
           },
           {
-            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; use: digest; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); line: `h.write_all(b\"trailer\")?;`; code: `write_all`",
+            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; use: digest; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); purpose: undetermined; because its result is not followed from here; line: `h.write_all(b\"trailer\")?;`; code: `write_all`",
             "line": 47,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "core::io::write::Write::write_all"
           },
           {
-            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; use: digest; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); line: `Ok(h.finalize().to_vec())`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in t23::o4::<&[u8]>; use: digest; owner at src/main.rs:44:3-44:5 within 44:0-49:1; instantiated by t23::main at src/main.rs:78:52 as `o4` (call, to 78:54 as `o4` line #c344c10d, caller at src/main.rs:75:3-75:7 within 75:0-79:1); purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:78:4-78:88 as `println!(\"{} {} {} {:?} {}\", o1(), o2(), o3(o), o4(&d[..]).map(|h| h.len()), o5(&d))` line #f552e861; line: `Ok(h.finalize().to_vec())`; code: `finalize`",
             "line": 48,
             "location": "src/main.rs",
             "offset": 9,
@@ -1147,6 +1163,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1409,7 +1429,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e25f3ed3-fa04-8980-9673-d89c45b4a2c6",
+  "serialNumber": "urn:uuid:d71dea8f-4140-8789-befc-036c8fe28bc1",
   "specVersion": "1.7",
   "version": 1
 }

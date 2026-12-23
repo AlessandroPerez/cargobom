@@ -621,6 +621,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -661,49 +665,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `rng.fill_bytes(&mut k1);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:32:13-32:38 as `Aes256Gcm::new_from_slice` line #96ffaabc; line: `rng.fill_bytes(&mut k1);`; code: `fill_bytes`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 8,
             "symbol": "rand_core::Rng::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let n: u64 = rng.random();`; code: `random`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!(\"{n} {r} {x} {y} {} {} {ok}\", b[0], v[0])` line #7e76492a; line: `let n: u64 = rng.random();`; code: `random`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "rand::rng::RngExt::random"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let r = rng.random_range(0..10u32);`; code: `random_range`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!(\"{n} {r} {x} {y} {} {} {ok}\", b[0], v[0])` line #7e76492a; line: `let r = rng.random_range(0..10u32);`; code: `random_range`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "rand::rng::RngExt::random_range"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let x: u32 = rand::random();`; code: `rand::random`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!(\"{n} {r} {x} {y} {} {} {ok}\", b[0], v[0])` line #7e76492a; line: `let x: u32 = rand::random();`; code: `rand::random`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 17,
             "symbol": "rand::random"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `rand::fill(&mut b);`; code: `rand::fill`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!(\"{n} {r} {x} {y} {} {} {ok}\", b[0], v[0])` line #7e76492a; line: `rand::fill(&mut b);`; code: `rand::fill`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "rand::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let y = std.next_u64();`; code: `next_u64`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!(\"{n} {r} {x} {y} {} {} {ok}\", b[0], v[0])` line #7e76492a; line: `let y = std.next_u64();`; code: `next_u64`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "rand_core::Rng::next_u64"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `v.shuffle(&mut rng);`; code: `shuffle`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!(\"{n} {r} {x} {y} {} {} {ok}\", b[0], v[0])` line #7e76492a; line: `v.shuffle(&mut rng);`; code: `shuffle`",
             "line": 29,
             "location": "src/main.rs",
             "offset": 6,
@@ -734,6 +738,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -758,7 +766,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `seeded.fill_bytes(&mut k3);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:34:10-34:35 as `Aes256Gcm::new_from_slice` line #734ffd73; line: `seeded.fill_bytes(&mut k3);`; code: `fill_bytes`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 11,
@@ -789,6 +797,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -813,14 +825,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `SysRng.try_fill_bytes(&mut k2).unwrap();`; code: `try_fill_bytes`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:33:10-33:35 as `Aes256Gcm::new_from_slice` line #0bfaf2da; line: `SysRng.try_fill_bytes(&mut k2).unwrap();`; code: `try_fill_bytes`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 11,
             "symbol": "rand_core::TryRng::try_fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `getrandom::fill(&mut k4).unwrap();`; code: `getrandom::fill`",
+            "additionalContext": "[reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:35:10-35:35 as `Aes256Gcm::new_from_slice` line #6557d61d; line: `getrandom::fill(&mut k4).unwrap();`; code: `getrandom::fill`",
             "line": 31,
             "location": "src/main.rs",
             "offset": 4,
@@ -849,6 +861,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -1074,7 +1090,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:4b678dfb-9e27-8763-ae2e-0c4b3251f92e",
+  "serialNumber": "urn:uuid:bcf5ddde-c59d-833a-b1bd-da3e659ee644",
   "specVersion": "1.7",
   "version": 1
 }

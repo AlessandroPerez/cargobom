@@ -1,12 +1,12 @@
-  occ BLAKE3-256 | crypto:algorithm:BLAKE3-256 | src/main.rs:3:4 | blake3::hash | [reachable] [call] in select_03::checksum; use: digest; owner at src/main.rs:2:3-2:11 within 2:0-4:1; line: `blake3::hash(data).as_bytes().to_vec()`; code: `blake3::hash`
+  occ BLAKE3-256 | crypto:algorithm:BLAKE3-256 | src/main.rs:3:4 | blake3::hash | [reachable] [call] in select_03::checksum; use: digest; owner at src/main.rs:2:3-2:11 within 2:0-4:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:22:4-22:49 as `println!("{:x?}", checksum(input.as_bytes()))` line #b227a049; line: `blake3::hash(data).as_bytes().to_vec()`; code: `blake3::hash`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:15:16 | digest::mac::Mac::new_from_slice | [reachable] [call] in select_03::tag; new_from_slice: setup, not a use; key: hard-coded (24 bytes, literal at line 24) or parameter (argument 0 of the enclosing function); owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `let mut m = Hmac::<sha2::Sha256>::new_from_slice(key).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:16:6 | digest::mac::Mac::update | [reachable] [call] in select_03::tag; use: tag; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.update(data);`; code: `update`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:17:17 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in select_03::tag; into_bytes: setup, not a use; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:17:6 | digest::mac::Mac::finalize | [reachable] [call] in select_03::tag; use: tag; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:16 | digest::mac::Mac::new_from_slice | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `let mut m = Hmac::<sha2::Sha256>::new_from_slice(key).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:6 | digest::mac::Mac::update | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.update(data);`; code: `update`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:17 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:6 | digest::mac::Mac::finalize | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:16 | digest::mac::Mac::new_from_slice | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = Hmac::<sha2::Sha256>::new_from_slice(key).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:6 | digest::mac::Mac::update | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.update(data);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:17 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:6 | digest::mac::Mac::finalize | [reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`
   occ blake3 | pkg:cargo/blake3@1.8.7 | Cargo.lock:12:0 | blake3 | [manifest] locked blake3 1.8.7; reached via select-03 -> blake3
   occ blake3 | pkg:cargo/blake3@1.8.7 | Cargo.toml:14:0 | blake3 | [manifest] declared by select-03 (dependencies)
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:25:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via select-03 -> hmac -> digest -> block-buffer
@@ -24,6 +24,7 @@
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:kb:version=0.2.0
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:occurrences=1
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:param:mode=unkeyed
+  prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:purpose=undetermined
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -32,6 +33,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=4
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=hard-coded,parameter
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
@@ -39,6 +41,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=4
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop blake3 | pkg:cargo/blake3@1.8.7 | rcbom:crypto-role=algorithm

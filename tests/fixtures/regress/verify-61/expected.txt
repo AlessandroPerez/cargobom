@@ -1,5 +1,5 @@
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:14:22 | digest::digest::Digest::digest | [reachable] [call] [macro seal!] in verify_61::main; use: digest; owner at src/main.rs:10:3-10:7 within 10:0-15:1; expanded from src/main.rs:7:0-7:13 as `#[pm::sealed]` line #8e9f40c9 (by macro seal! at src/main.rs:14:22-14:37 line #2ed966ac defined src/main.rs:7-7); line: `println!("{:x?}", seal!(&token.0));`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:12:22 | digest::digest::Digest::digest | [reachable] [call] [macro stamp!] in verify_61::main; use: digest; owner at src/main.rs:10:3-10:7 within 10:0-15:1; expanded from src/main.rs:3:4-3:13 as `pm::Stamp` line #526d547b (by macro stamp! at src/main.rs:12:22-12:44 line #908744d0 defined src/main.rs:3-3); line: `println!("{:x?}", stamp!(&key.clone().0));`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:14:22 | digest::digest::Digest::digest | [reachable] [call] [macro seal!] in verify_61::main; use: digest; owner at src/main.rs:10:3-10:7 within 10:0-15:1; expanded from src/main.rs:7:0-7:13 as `#[pm::sealed]` line #8e9f40c9 (by macro seal! at src/main.rs:14:22-14:37 line #2ed966ac defined src/main.rs:7-7); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:14:4-14:38 as `println!("{:x?}", seal!(&token.0))` line #5e2b603e; line: `println!("{:x?}", seal!(&token.0));`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:12:22 | digest::digest::Digest::digest | [reachable] [call] [macro stamp!] in verify_61::main; use: digest; owner at src/main.rs:10:3-10:7 within 10:0-15:1; expanded from src/main.rs:3:4-3:13 as `pm::Stamp` line #526d547b (by macro stamp! at src/main.rs:12:22-12:44 line #908744d0 defined src/main.rs:3-3); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:12:4-12:45 as `println!("{:x?}", stamp!(&key.clone().0))` line #48fd71d6; line: `println!("{:x?}", stamp!(&key.clone().0));`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via verify-61 -> sha2 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via verify-61 -> sha2 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via verify-61 -> sha2 -> digest
@@ -10,6 +10,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=1
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -17,6 +18,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=1
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=undetermined
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support

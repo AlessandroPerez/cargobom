@@ -103,28 +103,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a73::Ignores as a73::Pick>::alg; owner at src/main.rs:8:27-8:30 within 8:24-8:66; line: `impl Pick for Ignores { fn alg(&self) -> &'static Digest { &SHA1 } }`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in <a73::Ignores as a73::Pick>::alg; owner at src/main.rs:8:27-8:30 within 8:24-8:66; purpose: undetermined; because its result is not followed from here; line: `impl Pick for Ignores { fn alg(&self) -> &'static Digest { &SHA1 } }`; code: `SHA1`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 60,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [static] in <a73::C1 as a73::Conf>::cfg; owner at src/main.rs:17:22-17:25 within 17:19-17:78; line: `impl Conf for C1 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA256, other: &SHA1 } } }`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in <a73::C1 as a73::Conf>::cfg; owner at src/main.rs:17:22-17:25 within 17:19-17:78; purpose: undetermined; because its result is not followed from here; line: `impl Conf for C1 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA256, other: &SHA1 } } }`; code: `SHA1`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 70,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [static] in <a73::C2 as a73::Conf>::cfg; owner at src/main.rs:18:22-18:25 within 18:19-18:78; line: `impl Conf for C2 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA384, other: &SHA1 } } }`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in <a73::C2 as a73::Conf>::cfg; owner at src/main.rs:18:22-18:25 within 18:19-18:78; purpose: undetermined; because its result is not followed from here; line: `impl Conf for C2 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA384, other: &SHA1 } } }`; code: `SHA1`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 70,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: dyn (dyn: `a73::Ignores`, the only type coerced to `dyn a73::Pick` at src/main.rs:29:27-29:59 as `Box::new(Ignores { a: &SHA512 })` line #aa948109); owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = digest(p.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: dyn (dyn: `a73::Ignores`, the only type coerced to `dyn a73::Pick` at src/main.rs:29:27-29:59 as `Box::new(Ignores { a: &SHA512 })` line #aa948109); owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(p.alg(), &d);`; code: `digest`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 12,
@@ -153,6 +153,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -185,28 +189,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a73::C1 as a73::Conf>::cfg; owner at src/main.rs:17:22-17:25 within 17:19-17:78; line: `impl Conf for C1 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA256, other: &SHA1 } } }`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in <a73::C1 as a73::Conf>::cfg; owner at src/main.rs:17:22-17:25 within 17:19-17:78; purpose: undetermined; because its result is not followed from here; line: `impl Conf for C1 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA256, other: &SHA1 } } }`; code: `SHA256`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 54,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a73::C1` is coerced to `dyn a73::Conf` at src/main.rs:34:50-34:62 as `Box::new(C1)` line #6d709593); owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = digest(c.cfg().alg, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a73::C1` is coerced to `dyn a73::Conf` at src/main.rs:34:50-34:62 as `Box::new(C1)` line #6d709593); owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c.cfg().alg, &d);`; code: `digest`",
             "line": 35,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `if let Some(x) = Some(Ignores { a: &SHA256 }) { let _ = x.a; }`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because its result is not followed from here; line: `if let Some(x) = Some(Ignores { a: &SHA256 }) { let _ = x.a; }`; code: `SHA256`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 40,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = Plain { a: &SHA256 }.a;`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because its result is not followed from here; line: `let _ = Plain { a: &SHA256 }.a;`; code: `SHA256`",
             "line": 41,
             "location": "src/main.rs",
             "offset": 24,
@@ -237,6 +241,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -263,28 +271,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a73::Plain::pick; owner at src/main.rs:10:16-10:20 within 10:13-10:58; line: `impl Plain { fn pick(&self) -> &'static Digest { &SHA384 } }`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a73::Plain::pick; owner at src/main.rs:10:16-10:20 within 10:13-10:58; purpose: undetermined; because its result is not followed from here; line: `impl Plain { fn pick(&self) -> &'static Digest { &SHA384 } }`; code: `SHA384`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 50,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [static] in <a73::C2 as a73::Conf>::cfg; owner at src/main.rs:18:22-18:25 within 18:19-18:78; line: `impl Conf for C2 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA384, other: &SHA1 } } }`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in <a73::C2 as a73::Conf>::cfg; owner at src/main.rs:18:22-18:25 within 18:19-18:78; purpose: undetermined; because its result is not followed from here; line: `impl Conf for C2 { fn cfg(&self) -> Cfg { Cfg { alg: &SHA384, other: &SHA1 } } }`; code: `SHA384`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 54,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `a73::Plain::pick`; owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = digest(q.pick(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `a73::Plain::pick`; owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(q.pick(), &d);`; code: `digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `a73::C2` is coerced to `dyn a73::Conf` at src/main.rs:34:72-34:84 as `Box::new(C2)` line #c55a913d); owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = digest(c.cfg().alg, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `a73::C2` is coerced to `dyn a73::Conf` at src/main.rs:34:72-34:84 as `Box::new(C2)` line #c55a913d); owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c.cfg().alg, &d);`; code: `digest`",
             "line": 35,
             "location": "src/main.rs",
             "offset": 12,
@@ -315,6 +323,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -341,28 +353,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a73::Leaf as a73::Chain>::alg; owner at src/main.rs:22:25-22:28 within 22:22-22:66; line: `impl Chain for Leaf { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in <a73::Leaf as a73::Chain>::alg; owner at src/main.rs:22:25-22:28 within 22:22-22:66; purpose: undetermined; because its result is not followed from here; line: `impl Chain for Leaf { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 58,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let p: Box<dyn Pick> = Box::new(Ignores { a: &SHA512 });`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because its result is not followed from here; line: `let p: Box<dyn Pick> = Box::new(Ignores { a: &SHA512 });`; code: `SHA512`",
             "line": 29,
             "location": "src/main.rs",
             "offset": 50,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let q = Plain { a: &SHA512 };`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a73::main; owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because its result is not followed from here; line: `let q = Plain { a: &SHA512 };`; code: `SHA512`",
             "line": 31,
             "location": "src/main.rs",
             "offset": 24,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: dyn, possible (dyn: `a73::Leaf` is coerced to `dyn a73::Chain` at src/main.rs:37:54-37:68 as `Box::new(Leaf)` line #04f2c9a7); owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = digest(w.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: dyn, possible (dyn: `a73::Leaf` is coerced to `dyn a73::Chain` at src/main.rs:37:54-37:68 as `Box::new(Leaf)` line #04f2c9a7); owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(w.alg(), &d);`; code: `digest`",
             "line": 38,
             "location": "src/main.rs",
             "offset": 12,
@@ -393,6 +405,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -417,7 +433,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm unresolved: the search for the value hit its bound: other algorithms than these may reach the call; owner at src/main.rs:26:3-26:7 within 26:0-45:1; line: `let _ = digest(w.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a73::main; use: digest; algorithm unresolved: the search for the value hit its bound: other algorithms than these may reach the call; owner at src/main.rs:26:3-26:7 within 26:0-45:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(w.alg(), &d);`; code: `digest`",
             "line": 38,
             "location": "src/main.rs",
             "offset": 12,
@@ -446,6 +462,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -570,7 +590,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:3158f502-ef70-8b47-abe9-fe7336104c99",
+  "serialNumber": "urn:uuid:71d32349-4ea4-8912-9c59-48a705deb876",
   "specVersion": "1.7",
   "version": 1
 }

@@ -583,6 +583,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -627,14 +631,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t2::o5; use: generate; owner at src/main.rs:41:3-41:5 within 41:0-45:1; line: `OsRng.fill_bytes(&mut nonce[..]);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t2::o5; use: generate; owner at src/main.rs:41:3-41:5 within 41:0-45:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:96:4-96:144 as `println!` line #5f98859c; line: `OsRng.fill_bytes(&mut nonce[..]);`; code: `fill_bytes`",
             "line": 43,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t2::o7; use: generate; owner at src/main.rs:56:3-56:5 within 56:0-62:1; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t2::o7; use: generate; owner at src/main.rs:56:3-56:5 within 56:0-62:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:61:4-61:29 as `Aes256Gcm::new_from_slice` line #cb4a9d3c; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
             "line": 58,
             "location": "src/main.rs",
             "offset": 10,
@@ -663,6 +667,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -857,7 +865,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:a4c67782-3659-8bb0-a05b-cef774dac623",
+  "serialNumber": "urn:uuid:e39d2ab8-51de-84d0-aeeb-eb3aa9ccdde2",
   "specVersion": "1.7",
   "version": 1
 }

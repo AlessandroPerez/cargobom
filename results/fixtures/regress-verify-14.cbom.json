@@ -103,14 +103,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in v14::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-12:1; line: `let _ = digest(&SHA256, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in v14::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-12:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(&SHA256, &d);`; code: `digest`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in v14::main; owner at src/main.rs:7:3-7:7 within 7:0-12:1; line: `let _ = digest(&SHA256, &d);`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in v14::main; owner at src/main.rs:7:3-7:7 within 7:0-12:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(&SHA256, &d);`; code: `SHA256`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 20,
@@ -141,6 +141,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -167,21 +171,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in v14::algs::CHOSEN; owner at src/algs.rs:2:10-2:16 within 2:0-2:39; line: `pub const CHOSEN: &Algorithm = &SHA384;`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in v14::algs::CHOSEN; owner at src/algs.rs:2:10-2:16 within 2:0-2:39; purpose: undetermined; because its result is not followed from here; line: `pub const CHOSEN: &Algorithm = &SHA384;`; code: `SHA384`",
             "line": 2,
             "location": "src/algs.rs",
             "offset": 32,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in v14::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-12:1; line: `let _ = digest(algs::CHOSEN, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in v14::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-12:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(algs::CHOSEN, &d);`; code: `digest`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in v14::main; v14::algs::CHOSEN -> ring::digest::SHA384; owner at src/main.rs:7:3-7:7 within 7:0-12:1; line: `let _ = digest(algs::CHOSEN, &d);`; code: `algs::CHOSEN`",
+            "additionalContext": "[reachable] [via-static] in v14::main; v14::algs::CHOSEN -> ring::digest::SHA384; owner at src/main.rs:7:3-7:7 within 7:0-12:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(algs::CHOSEN, &d);`; code: `algs::CHOSEN`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 19,
@@ -212,6 +216,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -238,21 +246,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in v14::algs::OTHER; owner at src/algs.rs:3:11-3:16 within 3:0-3:39; line: `pub static OTHER: &Algorithm = &SHA512;`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in v14::algs::OTHER; owner at src/algs.rs:3:11-3:16 within 3:0-3:39; purpose: undetermined; because its result is not followed from here; line: `pub static OTHER: &Algorithm = &SHA512;`; code: `SHA512`",
             "line": 3,
             "location": "src/algs.rs",
             "offset": 32,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in v14::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-12:1; line: `let _ = digest(algs::OTHER, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in v14::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-12:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(algs::OTHER, &d);`; code: `digest`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in v14::main; v14::algs::OTHER -> ring::digest::SHA512; owner at src/main.rs:7:3-7:7 within 7:0-12:1; line: `let _ = digest(algs::OTHER, &d);`; code: `algs::OTHER`",
+            "additionalContext": "[reachable] [via-static] in v14::main; v14::algs::OTHER -> ring::digest::SHA512; owner at src/main.rs:7:3-7:7 within 7:0-12:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(algs::OTHER, &d);`; code: `algs::OTHER`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 19,
@@ -281,6 +289,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -395,7 +407,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:8d471e5d-e6b1-8a86-a7e1-9c87541f440a",
+  "serialNumber": "urn:uuid:cad0f658-de51-86d6-a09c-00a91c247c01",
   "specVersion": "1.7",
   "version": 1
 }

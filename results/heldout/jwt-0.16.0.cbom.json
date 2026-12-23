@@ -310,6 +310,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:occurrences",
           "value": "7"
         }
@@ -403,6 +407,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:occurrences",
@@ -500,6 +508,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:occurrences",
           "value": "7"
         }
@@ -522,49 +534,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-256; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; line: `let mac_result = hmac.finalize();`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-256; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; purpose: security; because it is part of HMAC-SHA-256; line: `let mac_result = hmac.finalize();`; code: `finalize`",
             "line": 57,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 30,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-256; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; line: `let code = mac_result.into_bytes();`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-256; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; purpose: security; because it is part of HMAC-SHA-256; line: `let code = mac_result.into_bytes();`; code: `into_bytes`",
             "line": 58,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 30,
             "symbol": "digest::mac::CtOutput::<T>::into_bytes"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::VerifyingAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::verify_bytes; part of HMAC-SHA-256; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:79:7-79:19 within 79:4-83:5; line: `hmac.verify_slice(signature)?;`; code: `verify_slice`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::VerifyingAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::verify_bytes; part of HMAC-SHA-256; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:79:7-79:19 within 79:4-83:5; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.verify_slice(signature)?;`; code: `verify_slice`",
             "line": 81,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 13,
             "symbol": "digest::mac::Mac::verify_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.reset();`; code: `reset`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.reset();`; code: `reset`",
             "line": 99,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::reset"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(header.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(header.as_bytes());`; code: `update`",
             "line": 100,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(SEPARATOR.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(SEPARATOR.as_bytes());`; code: `update`",
             "line": 101,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(claims.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-256; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(claims.as_bytes());`; code: `update`",
             "line": 102,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
@@ -593,6 +605,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -625,49 +641,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-384; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; line: `let mac_result = hmac.finalize();`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-384; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; purpose: security; because it is part of HMAC-SHA-256; line: `let mac_result = hmac.finalize();`; code: `finalize`",
             "line": 57,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 30,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-384; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; line: `let code = mac_result.into_bytes();`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-384; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; purpose: security; because it is part of HMAC-SHA-256; line: `let code = mac_result.into_bytes();`; code: `into_bytes`",
             "line": 58,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 30,
             "symbol": "digest::mac::CtOutput::<T>::into_bytes"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::VerifyingAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::verify_bytes; part of HMAC-SHA-384; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:79:7-79:19 within 79:4-83:5; line: `hmac.verify_slice(signature)?;`; code: `verify_slice`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::VerifyingAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::verify_bytes; part of HMAC-SHA-384; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:79:7-79:19 within 79:4-83:5; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.verify_slice(signature)?;`; code: `verify_slice`",
             "line": 81,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 13,
             "symbol": "digest::mac::Mac::verify_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.reset();`; code: `reset`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.reset();`; code: `reset`",
             "line": 99,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::reset"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(header.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(header.as_bytes());`; code: `update`",
             "line": 100,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(SEPARATOR.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(SEPARATOR.as_bytes());`; code: `update`",
             "line": 101,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(claims.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-384; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U48>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(claims.as_bytes());`; code: `update`",
             "line": 102,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
@@ -696,6 +712,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -728,49 +748,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-512; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; line: `let mac_result = hmac.finalize();`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-512; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; purpose: security; because it is part of HMAC-SHA-256; line: `let mac_result = hmac.finalize();`; code: `finalize`",
             "line": 57,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 30,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-512; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; line: `let code = mac_result.into_bytes();`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::SigningAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::sign; part of HMAC-SHA-512; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:55:7-55:11 within 55:4-60:5; purpose: security; because it is part of HMAC-SHA-256; line: `let code = mac_result.into_bytes();`; code: `into_bytes`",
             "line": 58,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 30,
             "symbol": "digest::mac::CtOutput::<T>::into_bytes"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::VerifyingAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::verify_bytes; part of HMAC-SHA-512; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:79:7-79:19 within 79:4-83:5; line: `hmac.verify_slice(signature)?;`; code: `verify_slice`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::<impl jwt::algorithm::VerifyingAlgorithm for digest::core_api::wrapper::CoreWrapper<hmac::optim::HmacCore<D>>>::verify_bytes; part of HMAC-SHA-512; `D` is one of 3 types the build implements `jwt::algorithm::rust_crypto::TypeLevelAlgorithmType` for, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:79:7-79:19 within 79:4-83:5; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.verify_slice(signature)?;`; code: `verify_slice`",
             "line": 81,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 13,
             "symbol": "digest::mac::Mac::verify_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.reset();`; code: `reset`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.reset();`; code: `reset`",
             "line": 99,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::reset"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(header.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(header.as_bytes());`; code: `update`",
             "line": 100,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(SEPARATOR.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(SEPARATOR.as_bytes());`; code: `update`",
             "line": 101,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; line: `hmac.update(claims.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [component] in jwt::algorithm::rust_crypto::get_hmac_with_data; part of HMAC-SHA-512; `D` is one of 3 types the calls of `jwt::algorithm::rust_crypto::get_hmac_with_data` give it, which only its crate makes, beside those another crate may: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha512VarCore, typenum::U64>>`; owner at src/algorithm/rust_crypto.rs:86:3-86:21 within 86:0-104:1; purpose: security; because it is part of HMAC-SHA-256; line: `hmac.update(claims.as_bytes());`; code: `update`",
             "line": 102,
             "location": "src/algorithm/rust_crypto.rs",
             "offset": 9,
@@ -799,6 +819,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -965,7 +989,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:f1a114ba-4ece-8401-b88c-ffad92fdb989",
+  "serialNumber": "urn:uuid:ea09e334-e6ba-8063-b0d6-fbe1c60716ca",
   "specVersion": "1.7",
   "version": 1
 }

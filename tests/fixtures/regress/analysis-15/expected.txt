@@ -30,12 +30,12 @@
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:33:4 | core::default::Default::default | [reachable] [call] in a15::a2; default: setup, not a use; owner at src/main.rs:30:3-30:5 within 30:0-37:1; line: `Argon2::default()`; code: `Argon2::default`
   occ Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | src/main.rs:32:17 | argon2::params::Params::new | [reachable] [call] in a15::a2; new: setup, not a use; owner at src/main.rs:30:3-30:5 within 30:0-37:1; line: `let params = Params::new(65536, 3, 4, None).unwrap();`; code: `Params::new`
   occ Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | src/main.rs:34:9 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [call] in a15::a2; use: keyderive; hash_password_customized: its own parameters, not its receiver's; password: environment (std::env::args) or parameter (argument 0 of the enclosing function); salt: rng (salt::SaltString::generate); owner at src/main.rs:30:3-30:5 within 30:0-37:1; line: `.hash_password_customized(pw, None, None, params, &salt)`; code: `hash_password_customized`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:26:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a15::a1; part of Argon2; owner at src/main.rs:24:3-24:5 within 24:0-27:1; line: `Argon2::default().verify_password(pw, &parsed).is_ok()`; code: `verify_password`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:34:9 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a15::a2; part of Argon2id-65536-3-4; owner at src/main.rs:30:3-30:5 within 30:0-37:1; line: `.hash_password_customized(pw, None, None, params, &salt)`; code: `hash_password_customized`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:44:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a15::a3; part of Argon2i-19456-2-1; owner at src/main.rs:40:3-40:5 within 40:0-46:1; line: `h.hash_password_into(pw, salt, &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:26:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a15::a1; part of Argon2; owner at src/main.rs:24:3-24:5 within 24:0-27:1; line: `Argon2::default().verify_password(pw, &parsed).is_ok()`; code: `verify_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:34:9 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a15::a2; part of Argon2id-65536-3-4; owner at src/main.rs:30:3-30:5 within 30:0-37:1; line: `.hash_password_customized(pw, None, None, params, &salt)`; code: `hash_password_customized`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:44:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a15::a3; part of Argon2i-19456-2-1; owner at src/main.rs:40:3-40:5 within 40:0-46:1; line: `h.hash_password_into(pw, salt, &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:26:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a15::a1; part of Argon2; owner at src/main.rs:24:3-24:5 within 24:0-27:1; purpose: security; because it is part of Argon2; line: `Argon2::default().verify_password(pw, &parsed).is_ok()`; code: `verify_password`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:34:9 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a15::a2; part of Argon2id-65536-3-4; owner at src/main.rs:30:3-30:5 within 30:0-37:1; purpose: security; because it is part of Argon2id-65536-3-4; line: `.hash_password_customized(pw, None, None, params, &salt)`; code: `hash_password_customized`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:44:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a15::a3; part of Argon2i-19456-2-1; owner at src/main.rs:40:3-40:5 within 40:0-46:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `h.hash_password_into(pw, salt, &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:26:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a15::a1; part of Argon2; owner at src/main.rs:24:3-24:5 within 24:0-27:1; purpose: security; because it is part of Argon2; line: `Argon2::default().verify_password(pw, &parsed).is_ok()`; code: `verify_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:34:9 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a15::a2; part of Argon2id-65536-3-4; owner at src/main.rs:30:3-30:5 within 30:0-37:1; purpose: security; because it is part of Argon2id-65536-3-4; line: `.hash_password_customized(pw, None, None, params, &salt)`; code: `hash_password_customized`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:44:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a15::a3; part of Argon2i-19456-2-1; owner at src/main.rs:40:3-40:5 within 40:0-46:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `h.hash_password_into(pw, salt, &mut out).unwrap();`; code: `hash_password_into`
   occ BLAKE3 | crypto:algorithm:BLAKE3 | src/main.rs:51:16 | blake3::Hasher::new_derive_key | [reachable] [call] in a15::a4; new_derive_key: setup, not a use; owner at src/main.rs:50:3-50:5 within 50:0-57:1; line: `let mut h = blake3::Hasher::new_derive_key("app 2024 aes key");`; code: `blake3::Hasher::new_derive_key`
   occ BLAKE3 | crypto:algorithm:BLAKE3 | src/main.rs:52:6 | blake3::Hasher::update | [reachable] [call] in a15::a4; update: setup, not a use; owner at src/main.rs:50:3-50:5 within 50:0-57:1; line: `h.update(secret);`; code: `update`
   occ BLAKE3 | crypto:algorithm:BLAKE3 | src/main.rs:54:6 | blake3::Hasher::finalize_xof | [reachable] [call] in a15::a4; use: keyderive; owner at src/main.rs:50:3-50:5 within 50:0-57:1; line: `h.finalize_xof().fill(&mut key);`; code: `finalize_xof`
@@ -61,7 +61,7 @@
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:72:6 | digest::mac::Mac::update | [reachable] [call] in a15::a6; use: tag; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `m.update(secret);`; code: `update`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:73:16 | digest::mac::Mac::finalize | [reachable] [call] in a15::a6; use: tag; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `let key = m.finalize().into_bytes();`; code: `finalize`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:73:27 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in a15::a6; into_bytes: setup, not a use; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `let key = m.finalize().into_bytes();`; code: `into_bytes`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:31:15 | password_hash::salt::SaltString::generate | [reachable] [call] in a15::a2; use: generate; owner at src/main.rs:30:3-30:5 within 30:0-37:1; line: `let salt = SaltString::generate(&mut OsRng);`; code: `SaltString::generate`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:31:15 | password_hash::salt::SaltString::generate | [reachable] [call] in a15::a2; use: generate; owner at src/main.rs:30:3-30:5 within 30:0-37:1; purpose: undetermined; because its result is not followed from here; line: `let salt = SaltString::generate(&mut OsRng);`; code: `SaltString::generate`
   occ RSA-2048 | crypto:material:private-key:RSA-2048 | src/main.rs:105:13 | rsa::key::RsaPrivateKey::new_with_exp | [reachable] [call] in a15::a9; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:103:3-103:5 within 103:0-112:1; line: `let k1 = rsa::RsaPrivateKey::new_with_exp(&mut OsRng, 2048, &e).unwrap();`; code: `rsa::RsaPrivateKey::new_with_exp`
   occ RSA-2048 | crypto:material:private-key:RSA-2048 | src/main.rs:244:12 | rsa::key::RsaPrivateKey::new | [reachable] [call] in a15::main; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:214:3-214:7 within 214:0-246:1; line: `let k = rsa::RsaPrivateKey::new(&mut OsRng, 2048).unwrap();`; code: `rsa::RsaPrivateKey::new`
   occ RSA-2048 | crypto:material:private-key:RSA-2048 | src/main.rs:96:12 | rsa::key::RsaPrivateKey::new | [reachable] [call] in a15::a8; use: keygen; rng: rng (default::Default::default); owner at src/main.rs:94:3-94:5 within 94:0-99:1; line: `let k = rsa::RsaPrivateKey::new(&mut rng, 2048).unwrap();`; code: `rsa::RsaPrivateKey::new`
@@ -72,27 +72,27 @@
   occ RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | src/main.rs:207:12 | rsa::oaep::Oaep::new_with_mgf_hash | [reachable] [call] in a15::a16; new_with_mgf_hash: setup, not a use; owner at src/main.rs:199:3-199:6 within 199:0-212:1; line: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>(),`; code: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>`
   occ RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | src/main.rs:109:9 | rsa::key::RsaPublicKey::encrypt | [reachable] [call] in a15::a9; use: encrypt; rng: hard-coded (literal at line 107); owner at src/main.rs:103:3-103:5 within 103:0-112:1; line: `.encrypt(&mut seeded, rsa::Pkcs1v15Encrypt, b"m")`; code: `encrypt`
   occ RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | src/main.rs:106:13 | rsa::pkcs1v15::signing_key::SigningKey::<D>::random | [reachable] [call] in a15::a9; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:103:3-103:5 within 103:0-112:1; line: `let sk = rsa::pkcs1v15::SigningKey::<Sha256>::random(&mut OsRng, 3072).unwrap();`; code: `rsa::pkcs1v15::SigningKey::<Sha256>::random`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:207:12 | rsa::oaep::Oaep::new_with_mgf_hash | [reachable] [component] in a15::a16; part of RSA-OAEP-SHA-256-MGF1-SHA-1; owner at src/main.rs:199:3-199:6 within 199:0-212:1; line: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>(),`; code: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:106:13 | rsa::pkcs1v15::signing_key::SigningKey::<D>::random | [reachable] [component] in a15::a9; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:103:3-103:5 within 103:0-112:1; line: `let sk = rsa::pkcs1v15::SigningKey::<Sha256>::random(&mut OsRng, 3072).unwrap();`; code: `rsa::pkcs1v15::SigningKey::<Sha256>::random`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:183:17 | digest::digest::Digest::new | [reachable] [call] in a15::a15; new: setup, not a use; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `let hashed = Sha256::new().chain_update(secret).finalize();`; code: `Sha256::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:183:31 | digest::digest::Digest::chain_update | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `let hashed = Sha256::new().chain_update(secret).finalize();`; code: `chain_update`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:183:52 | digest::digest::Digest::finalize | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `let hashed = Sha256::new().chain_update(secret).finalize();`; code: `finalize`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:184:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in a15::a15; part of HMAC-SHA-256; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&hashed).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:185:8 | digest::mac::Mac::update | [reachable] [component] in a15::a15; part of HMAC-SHA-256; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `mac.update(b"challenge");`; code: `update`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:186:16 | digest::mac::Mac::finalize | [reachable] [component] in a15::a15; part of HMAC-SHA-256; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `let _ = mac.finalize();`; code: `finalize`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:202:29 | rsa::oaep::Oaep::new | [reachable] [component] in a15::a16; part of RSA-OAEP-SHA-256; owner at src/main.rs:199:3-199:6 within 199:0-212:1; line: `.encrypt(&mut OsRng, rsa::Oaep::new::<Sha256>(), msg)`; code: `rsa::Oaep::new::<Sha256>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:207:12 | rsa::oaep::Oaep::new_with_mgf_hash | [reachable] [component] in a15::a16; part of RSA-OAEP-SHA-256-MGF1-SHA-1; owner at src/main.rs:199:3-199:6 within 199:0-212:1; line: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>(),`; code: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:71:16 | digest::mac::Mac::new_from_slice | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `let mut m = <Hmac<Sha256> as Mac>::new_from_slice(b"label").unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:72:6 | digest::mac::Mac::update | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `m.update(secret);`; code: `update`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:73:16 | digest::mac::Mac::finalize | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `let key = m.finalize().into_bytes();`; code: `finalize`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:73:27 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; line: `let key = m.finalize().into_bytes();`; code: `into_bytes`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:168:4 | ed25519_dalek::hazmat::raw_sign | [reachable] [component] in a15::a13; part of Ed25519; owner at src/main.rs:165:3-165:6 within 165:0-169:1; line: `ed25519_dalek::hazmat::raw_sign::<Sha512>(&esk, msg, &vk)`; code: `ed25519_dalek::hazmat::raw_sign::<Sha512>`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:176:17 | signature::signer::Signer::sign | [reachable] [component] in a15::a14; part of Ed25519; owner at src/main.rs:173:3-173:6 within 173:0-178:1; line: `let sig = sk.sign(b"msg");`; code: `sign`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:177:23 | signature::verifier::Verifier::verify | [reachable] [component] in a15::a14; part of Ed25519; owner at src/main.rs:173:3-173:6 within 173:0-178:1; line: `sk.verifying_key().verify(b"msg", &sig).is_ok()`; code: `verify`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:188:4 | digest::digest::Digest::new | [reachable] [call] in a15::a15; new: setup, not a use; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `Sha512::new()`; code: `Sha512::new`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:189:9 | digest::digest::Digest::chain_update | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `.chain_update(secret.as_bytes())`; code: `chain_update`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:190:9 | digest::digest::Digest::finalize_into | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; line: `.finalize_into((&mut out).into());`; code: `finalize_into`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:97:13 | ed25519_dalek::signing::SigningKey::generate | [reachable] [component] in a15::a8; part of Ed25519; owner at src/main.rs:94:3-94:5 within 94:0-99:1; line: `let sk = ed25519_dalek::SigningKey::generate(&mut ThreadRng::default());`; code: `ed25519_dalek::SigningKey::generate`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:207:12 | rsa::oaep::Oaep::new_with_mgf_hash | [reachable] [component] in a15::a16; part of RSA-OAEP-SHA-256-MGF1-SHA-1; owner at src/main.rs:199:3-199:6 within 199:0-212:1; purpose: security; because it is part of RSA-OAEP-SHA-256-MGF1-SHA-1; line: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>(),`; code: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:106:13 | rsa::pkcs1v15::signing_key::SigningKey::<D>::random | [reachable] [component] in a15::a9; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:103:3-103:5 within 103:0-112:1; purpose: security; because it is part of RSA-3072; line: `let sk = rsa::pkcs1v15::SigningKey::<Sha256>::random(&mut OsRng, 3072).unwrap();`; code: `rsa::pkcs1v15::SigningKey::<Sha256>::random`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:183:17 | digest::digest::Digest::new | [reachable] [call] in a15::a15; new: setup, not a use; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:184:18-184:55 as `<Hmac<Sha256> as Mac>::new_from_slice` line #5dde09be; used: given to HMAC-SHA-256 at src/main.rs:185:8-185:14 as `update` line #86cc6b54; used: given to HMAC-SHA-256 at src/main.rs:186:16-186:24 as `finalize` line #ad1adb21; used: given to AES-256-CBC as its key at src/main.rs:192:13-192:47 as `cbc::Encryptor::<aes::Aes256>::new` line #0dfdc3bf; used 1 times more; line: `let hashed = Sha256::new().chain_update(secret).finalize();`; code: `Sha256::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:183:31 | digest::digest::Digest::chain_update | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:184:18-184:55 as `<Hmac<Sha256> as Mac>::new_from_slice` line #5dde09be; used: given to HMAC-SHA-256 at src/main.rs:185:8-185:14 as `update` line #86cc6b54; used: given to HMAC-SHA-256 at src/main.rs:186:16-186:24 as `finalize` line #ad1adb21; used: given to AES-256-CBC as its key at src/main.rs:192:13-192:47 as `cbc::Encryptor::<aes::Aes256>::new` line #0dfdc3bf; used 1 times more; line: `let hashed = Sha256::new().chain_update(secret).finalize();`; code: `chain_update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:183:52 | digest::digest::Digest::finalize | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:184:18-184:55 as `<Hmac<Sha256> as Mac>::new_from_slice` line #5dde09be; used: given to HMAC-SHA-256 at src/main.rs:185:8-185:14 as `update` line #86cc6b54; used: given to HMAC-SHA-256 at src/main.rs:186:16-186:24 as `finalize` line #ad1adb21; used: given to AES-256-CBC as its key at src/main.rs:192:13-192:47 as `cbc::Encryptor::<aes::Aes256>::new` line #0dfdc3bf; used 1 times more; line: `let hashed = Sha256::new().chain_update(secret).finalize();`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:184:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in a15::a15; part of HMAC-SHA-256; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&hashed).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:185:8 | digest::mac::Mac::update | [reachable] [component] in a15::a15; part of HMAC-SHA-256; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.update(b"challenge");`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:186:16 | digest::mac::Mac::finalize | [reachable] [component] in a15::a15; part of HMAC-SHA-256; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: security; because it is part of HMAC-SHA-256; line: `let _ = mac.finalize();`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:202:29 | rsa::oaep::Oaep::new | [reachable] [component] in a15::a16; part of RSA-OAEP-SHA-256; owner at src/main.rs:199:3-199:6 within 199:0-212:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `.encrypt(&mut OsRng, rsa::Oaep::new::<Sha256>(), msg)`; code: `rsa::Oaep::new::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:207:12 | rsa::oaep::Oaep::new_with_mgf_hash | [reachable] [component] in a15::a16; part of RSA-OAEP-SHA-256-MGF1-SHA-1; owner at src/main.rs:199:3-199:6 within 199:0-212:1; purpose: security; because it is part of RSA-OAEP-SHA-256-MGF1-SHA-1; line: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>(),`; code: `rsa::Oaep::new_with_mgf_hash::<Sha256, sha1::Sha1>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:71:16 | digest::mac::Mac::new_from_slice | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = <Hmac<Sha256> as Mac>::new_from_slice(b"label").unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:72:6 | digest::mac::Mac::update | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.update(secret);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:73:16 | digest::mac::Mac::finalize | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; purpose: security; because it is part of HMAC-SHA-256; line: `let key = m.finalize().into_bytes();`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:73:27 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a15::a6; part of HMAC-SHA-256; owner at src/main.rs:70:3-70:5 within 70:0-76:1; purpose: security; because it is part of HMAC-SHA-256; line: `let key = m.finalize().into_bytes();`; code: `into_bytes`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:168:4 | ed25519_dalek::hazmat::raw_sign | [reachable] [component] in a15::a13; part of Ed25519; owner at src/main.rs:165:3-165:6 within 165:0-169:1; purpose: security; because it is part of Ed25519; line: `ed25519_dalek::hazmat::raw_sign::<Sha512>(&esk, msg, &vk)`; code: `ed25519_dalek::hazmat::raw_sign::<Sha512>`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:176:17 | signature::signer::Signer::sign | [reachable] [component] in a15::a14; part of Ed25519; owner at src/main.rs:173:3-173:6 within 173:0-178:1; purpose: security; because it is part of Ed25519; line: `let sig = sk.sign(b"msg");`; code: `sign`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:177:23 | signature::verifier::Verifier::verify | [reachable] [component] in a15::a14; part of Ed25519; owner at src/main.rs:173:3-173:6 within 173:0-178:1; purpose: security; because it is part of Ed25519; line: `sk.verifying_key().verify(b"msg", &sig).is_ok()`; code: `verify`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:188:4 | digest::digest::Digest::new | [reachable] [call] in a15::a15; new: setup, not a use; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: undetermined; because nothing is done with its content; line: `Sha512::new()`; code: `Sha512::new`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:189:9 | digest::digest::Digest::chain_update | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: undetermined; because nothing is done with its content; line: `.chain_update(secret.as_bytes())`; code: `chain_update`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:190:9 | digest::digest::Digest::finalize_into | [reachable] [call] in a15::a15; use: digest; owner at src/main.rs:182:3-182:6 within 182:0-195:1; purpose: undetermined; because nothing is done with its content; line: `.finalize_into((&mut out).into());`; code: `finalize_into`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:97:13 | ed25519_dalek::signing::SigningKey::generate | [reachable] [component] in a15::a8; part of Ed25519; owner at src/main.rs:94:3-94:5 within 94:0-99:1; purpose: security; because it is part of Ed25519; line: `let sk = ed25519_dalek::SigningKey::generate(&mut ThreadRng::default());`; code: `ed25519_dalek::SigningKey::generate`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:25:0 | aead | [manifest] locked aead 0.5.2; reached via a15 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:35:0 | aes | [manifest] locked aes 0.8.4; reached via a15 -> aes
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.toml:9:0 | aes | [manifest] declared by a15 (dependencies)
@@ -147,7 +147,7 @@
   occ spki | pkg:cargo/spki@0.7.3 | Cargo.lock:666:0 | spki | [manifest] locked spki 0.7.3; reached via a15 -> rsa -> spki
   occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:676:0 | subtle | [manifest] locked subtle 2.6.1; reached via a15 -> aes-gcm -> subtle
   occ universal-hash | pkg:cargo/universal-hash@0.5.1 | Cargo.lock:716:0 | universal-hash | [manifest] locked universal-hash 0.5.1; reached via a15 -> aes-gcm -> ghash -> polyval -> universal-hash
-  occ unknown | crypto:algorithm:unknown:unknown:blake3 | src/main.rs:54:21 | blake3::OutputReader::fill | [reachable] [call] in a15::a4; use: generate or keyderive; algorithm unresolved: `blake3::OutputReader::fill` of blake3 1.8.5, an API the knowledge base does not name; owner at src/main.rs:50:3-50:5 within 50:0-57:1; line: `h.finalize_xof().fill(&mut key);`; code: `fill`
+  occ unknown | crypto:algorithm:unknown:unknown:blake3 | src/main.rs:54:21 | blake3::OutputReader::fill | [reachable] [call] in a15::a4; use: generate or keyderive; algorithm unresolved: `blake3::OutputReader::fill` of blake3 1.8.5, an API the knowledge base does not name; owner at src/main.rs:50:3-50:5 within 50:0-57:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at src/main.rs:55:12-55:37 as `Aes256Gcm::new_from_slice` line #61794254; used: may be given to AES-256-GCM at src/main.rs:56:6-56:13 as `encrypt` line #98f97305; used: may be given to `blake3::OutputReader::fill`, of unknown algorithm, at src/main.rs:54:21-54:25 as `fill` line #7de89de2; because what it digests is a key derived; line: `h.finalize_xof().fill(&mut key);`; code: `fill`
   occ zeroize | pkg:cargo/zeroize@1.9.1 | Cargo.lock:758:0 | zeroize | [manifest] locked zeroize 1.9.1; reached via a15 -> ed25519-dalek -> zeroize
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:confidence=high
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:detection:method=type-resolved
@@ -156,6 +156,7 @@
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:kb:version=0.2.0
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:occurrences=2
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:provenance:key=hard-coded
+  prop AES-128 | crypto:algorithm:AES-128 | rcbom:purpose=security
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:reachability=reachable
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:confidence=high
@@ -165,6 +166,7 @@
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:occurrences=4
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:provenance:iv=environment,parameter
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:provenance:key=environment,parameter
+  prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:purpose=security
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:reachability=reachable
   prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:confidence=high
@@ -174,6 +176,7 @@
   prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:occurrences=2
   prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:provenance:iv=environment,parameter
   prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:provenance:key=environment,parameter
+  prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:purpose=security
   prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128-CTR | crypto:algorithm:AES-128-CTR | rcbom:reachability=reachable
   prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:confidence=high
@@ -184,6 +187,7 @@
   prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:occurrences=2
   prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:provenance:iv=hard-coded
   prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:provenance:key=environment,parameter
+  prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:purpose=security
   prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-CBC | crypto:algorithm:AES-256-CBC | rcbom:reachability=reachable
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
@@ -195,6 +199,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=computed,derived,environment,file,parameter
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=computed,environment,parameter,partly hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:confidence=high
@@ -203,6 +208,7 @@
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:kb:version=0.2.0
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:occurrences=2
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:provenance:password=environment,parameter
+  prop Argon2 | crypto:algorithm:Argon2 | rcbom:purpose=security
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:reachability=reachable
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:registry-name=unmatched
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:confidence=high
@@ -215,6 +221,7 @@
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:key=environment,parameter
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:password=environment,parameter
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:salt=environment,parameter
+  prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:purpose=security
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:reachability=reachable
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:confidence=high
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:detection:method=type-resolved
@@ -223,6 +230,7 @@
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:occurrences=1
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:output_bytes=32
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:version=19
+  prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:purpose=security
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:reachability=reachable
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:confidence=high
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:detection:method=type-resolved
@@ -231,6 +239,7 @@
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:occurrences=2
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:provenance:password=environment,parameter
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:provenance:salt=rng
+  prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:purpose=security
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:confidence=high
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:detection:method=type-resolved
@@ -239,6 +248,7 @@
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:occurrences=2
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:only-as-component=true
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:param:unresolved=digest length: not resolved to a registry length (the Argon2 tag's when it is at most 64 bytes)
+  prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:purpose=security
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:registry-name=unmatched
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:confidence=high
@@ -247,6 +257,7 @@
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:kb:version=0.2.0
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:occurrences=1
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:only-as-component=true
+  prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:purpose=security
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:reachability=reachable
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:detection:method=type-resolved
@@ -254,6 +265,7 @@
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=3
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:only-as-component=true
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=security
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:confidence=high
   prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:detection:method=type-resolved
@@ -262,6 +274,7 @@
   prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:note=key derivation mode
   prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:occurrences=6
   prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:param:mode=derive-key
+  prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:purpose=security
   prop BLAKE3 | crypto:algorithm:BLAKE3 | rcbom:reachability=reachable
   prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:confidence=high
   prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:detection:method=type-resolved
@@ -272,6 +285,7 @@
   prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:occurrences=2
   prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:provenance:iv=hard-coded
   prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:provenance:key=hard-coded
+  prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:purpose=security
   prop ChaCha20 | crypto:algorithm:ChaCha20 | rcbom:reachability=reachable
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:detection:method=type-resolved
@@ -280,6 +294,7 @@
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=10
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:key=environment,parameter
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:rng=rng
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
@@ -289,12 +304,14 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=7
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=environment,hard-coded,parameter
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:detection:method=type-resolved
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=1
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=undetermined
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:algorithm-family=RSA
@@ -304,6 +321,7 @@
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:kb:version=0.2.0
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:occurrences=3
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:provenance:rng=rng
+  prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:purpose=security
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:reachability=reachable
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:algorithm-family=RSA
@@ -313,6 +331,7 @@
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:kb:version=0.2.0
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:occurrences=1
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:provenance:rng=rng
+  prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:purpose=security
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:reachability=reachable
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:confidence=high
@@ -322,6 +341,7 @@
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:occurrences=2
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:param:mgf_hash=SHA-256
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:purpose=security
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:reachability=reachable
   prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:confidence=high
@@ -330,6 +350,7 @@
   prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:kb:version=0.2.0
   prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:occurrences=2
   prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:provenance:rng=rng
+  prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:purpose=security
   prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-OAEP-SHA-256-MGF1-SHA-1 | crypto:algorithm:RSA-OAEP-SHA-256-MGF1-SHA-1 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:confidence=high
@@ -339,6 +360,7 @@
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:occurrences=1
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:provenance:rng=hard-coded
+  prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:purpose=security
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:confidence=high
@@ -347,6 +369,7 @@
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:occurrences=1
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:reachability=reachable
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
@@ -356,6 +379,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=1
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:only-as-component=true
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=security
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -363,6 +387,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=13
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -370,6 +395,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=7
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
@@ -509,6 +535,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:blake3 | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:unknown:blake3 | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:blake3 | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:unknown:blake3 | rcbom:purpose=undetermined
   prop unknown | crypto:algorithm:unknown:unknown:blake3 | rcbom:reachability=reachable
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:crypto-role=support
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:kb-coverage=unmodelled

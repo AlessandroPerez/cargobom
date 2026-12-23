@@ -9,12 +9,12 @@
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:37:38 | ring::aead::algorithm::AES_256_GCM | [reachable] [static] in a11::m1; owner at src/main.rs:35:3-35:5 within 35:0-43:1; line: `let okm = prk.expand(&[b"info"], &AES_256_GCM).unwrap();`; code: `AES_256_GCM`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:38:31 | core::convert::From::from | [reachable] [call] in a11::m1; from: setup, not a use; algorithm from ring::aead::algorithm::AES_256_GCM in the arguments; key: derived (hkdf::Prk::expand); owner at src/main.rs:35:3-35:5 within 35:0-43:1; line: `let key = LessSafeKey::new(UnboundKey::from(okm));`; code: `UnboundKey::from`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:40:8 | ring::aead::less_safe_key::LessSafeKey::seal_in_place_append_tag | [reachable] [call] in a11::m1; use: encrypt; algorithm from ring::aead::algorithm::AES_256_GCM in the arguments; nonce: hard-coded (all zero, 12 bytes, literal at line 117) or parameter (argument 2 of the enclosing function); owner at src/main.rs:35:3-35:5 within 35:0-43:1; line: `key.seal_in_place_append_tag(ring::aead::Nonce::assume_unique_for_key(n), Aad::empty(), &mut buf)`; code: `seal_in_place_append_tag`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:47:16 | blake3::Hasher::new | [reachable] [call] in a11::m2; new: setup, not a use; owner at src/main.rs:46:3-46:5 within 46:0-50:1; line: `let mut h = blake3::Hasher::new();`; code: `blake3::Hasher::new`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:48:6 | blake3::Hasher::update | [reachable] [call] in a11::m2; use: digest; owner at src/main.rs:46:3-46:5 within 46:0-50:1; line: `h.update(&blake3::derive_key("a11 2026-10-08 context", ikm));`; code: `update`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:49:7 | blake3::Hasher::finalize | [reachable] [call] in a11::m2; use: digest; owner at src/main.rs:46:3-46:5 within 46:0-50:1; line: `*h.finalize().as_bytes()`; code: `finalize`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:55:4 | blake3::Hasher::new | [reachable] [call] in a11::pick; new: setup, not a use; owner at src/main.rs:54:3-54:7 within 54:0-56:1; line: `blake3::Hasher::new()`; code: `blake3::Hasher::new`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:59:6 | blake3::Hasher::update | [reachable] [call] in a11::m3; use: digest; owner at src/main.rs:57:3-57:5 within 57:0-61:1; line: `h.update(d);`; code: `update`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:60:7 | blake3::Hasher::finalize | [reachable] [call] in a11::m3; use: digest; owner at src/main.rs:57:3-57:5 within 57:0-61:1; line: `*h.finalize().as_bytes()`; code: `finalize`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:47:16 | blake3::Hasher::new | [reachable] [call] in a11::m2; new: setup, not a use; owner at src/main.rs:46:3-46:5 within 46:0-50:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:115:4-125:5 as `println!` line #48415c61; used: may be compared at arrayvec-0.7.6/src/arrayvec_impl.rs:79:15-79:28 as `new_len` line #a78f18fa; because what it digests is a key derived; line: `let mut h = blake3::Hasher::new();`; code: `blake3::Hasher::new`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:48:6 | blake3::Hasher::update | [reachable] [call] in a11::m2; use: digest; owner at src/main.rs:46:3-46:5 within 46:0-50:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:115:4-125:5 as `println!` line #48415c61; used: may be compared at arrayvec-0.7.6/src/arrayvec_impl.rs:79:15-79:28 as `new_len` line #a78f18fa; because what it digests is a key derived; line: `h.update(&blake3::derive_key("a11 2026-10-08 context", ikm));`; code: `update`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:49:7 | blake3::Hasher::finalize | [reachable] [call] in a11::m2; use: digest; owner at src/main.rs:46:3-46:5 within 46:0-50:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:115:4-125:5 as `println!` line #48415c61; because what it digests is a key derived; line: `*h.finalize().as_bytes()`; code: `finalize`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:55:4 | blake3::Hasher::new | [reachable] [call] in a11::pick; new: setup, not a use; owner at src/main.rs:54:3-54:7 within 54:0-56:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:115:4-125:5 as `println!` line #48415c61; used: may be compared at arrayvec-0.7.6/src/arrayvec_impl.rs:79:15-79:28 as `new_len` line #a78f18fa; line: `blake3::Hasher::new()`; code: `blake3::Hasher::new`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:59:6 | blake3::Hasher::update | [reachable] [call] in a11::m3; use: digest; owner at src/main.rs:57:3-57:5 within 57:0-61:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:115:4-125:5 as `println!` line #48415c61; used: may be compared at arrayvec-0.7.6/src/arrayvec_impl.rs:79:15-79:28 as `new_len` line #a78f18fa; line: `h.update(d);`; code: `update`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:60:7 | blake3::Hasher::finalize | [reachable] [call] in a11::m3; use: digest; owner at src/main.rs:57:3-57:5 within 57:0-61:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:115:4-125:5 as `println!` line #48415c61; line: `*h.finalize().as_bytes()`; code: `finalize`
   occ BLAKE3 | crypto:algorithm:BLAKE3:mac | src/main.rs:58:21 | blake3::Hasher::new_keyed | [reachable] [call] in a11::m3; new_keyed: setup, not a use; key: hard-coded (32 bytes, literal at line 119) or parameter (argument 0 of the enclosing function); owner at src/main.rs:57:3-57:5 within 57:0-61:1; line: `let mut h = pick(blake3::Hasher::new_keyed(key));`; code: `blake3::Hasher::new_keyed`
   occ BLAKE3-256 | crypto:algorithm:BLAKE3-256 | src/main.rs:48:14 | blake3::derive_key | [reachable] [call] in a11::m2; use: keyderive; ikm: hard-coded (3 bytes, literal at line 118) or parameter (argument 0 of the enclosing function); owner at src/main.rs:46:3-46:5 within 46:0-50:1; line: `h.update(&blake3::derive_key("a11 2026-10-08 context", ikm));`; code: `blake3::derive_key`
   occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:36:14 | ring::hkdf::Salt::new | [reachable] [call] in a11::m1; new: setup, not a use; algorithm from ring::hkdf::HKDF_SHA256 in the arguments; salt: hard-coded (4 bytes, literal at line 36); owner at src/main.rs:35:3-35:5 within 35:0-43:1; line: `let prk = hkdf::Salt::new(hkdf::HKDF_SHA256, b"salt").extract(ikm);`; code: `hkdf::Salt::new`
@@ -27,9 +27,9 @@
   occ RSA-2048 | crypto:material:private-key:RSA-2048 | src/main.rs:30:4 | rsa::key::RsaPrivateKey::new | [reachable] [call] in a11::p3; use: keygen; rng: hard-coded (literal at line 29); owner at src/main.rs:28:3-28:5 within 28:0-31:1; line: `RsaPrivateKey::new(&mut rng, 2048).is_ok()`; code: `RsaPrivateKey::new`
   occ RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | src/main.rs:65:18 | rsa::oaep::Oaep::new | [reachable] [call] in a11::m4; new: setup, not a use; owner at src/main.rs:64:3-64:5 within 64:0-67:1; line: `let padding = Oaep::new::<Sha256>();`; code: `Oaep::new::<Sha256>`
   occ RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | src/main.rs:66:6 | rsa::key::RsaPublicKey::encrypt | [reachable] [call] in a11::m4; use: encrypt; rng: rng (rngs::thread::thread_rng); owner at src/main.rs:64:3-64:5 within 64:0-67:1; line: `k.encrypt(&mut rand::thread_rng(), padding, m).unwrap()`; code: `encrypt`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:36:30 | ring::hkdf::HKDF_SHA256 | [reachable] [component] in a11::m1; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:35:3-35:5 within 35:0-43:1; line: `let prk = hkdf::Salt::new(hkdf::HKDF_SHA256, b"salt").extract(ikm);`; code: `hkdf::HKDF_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:65:18 | rsa::oaep::Oaep::new | [reachable] [component] in a11::m4; part of RSA-OAEP-SHA-256; owner at src/main.rs:64:3-64:5 within 64:0-67:1; line: `let padding = Oaep::new::<Sha256>();`; code: `Oaep::new::<Sha256>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:83:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in a11::m6; part of PBKDF2-SHA-256; owner at src/main.rs:81:3-81:5 within 81:0-85:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, b"salt", rounds, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:36:30 | ring::hkdf::HKDF_SHA256 | [reachable] [component] in a11::m1; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:35:3-35:5 within 35:0-43:1; purpose: security; because it is part of HKDF-SHA-256; line: `let prk = hkdf::Salt::new(hkdf::HKDF_SHA256, b"salt").extract(ikm);`; code: `hkdf::HKDF_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:65:18 | rsa::oaep::Oaep::new | [reachable] [component] in a11::m4; part of RSA-OAEP-SHA-256; owner at src/main.rs:64:3-64:5 within 64:0-67:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let padding = Oaep::new::<Sha256>();`; code: `Oaep::new::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:83:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in a11::m6; part of PBKDF2-SHA-256; owner at src/main.rs:81:3-81:5 within 81:0-85:1; purpose: security; because it is part of PBKDF2-SHA-256; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, b"salt", rounds, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:23:0 | aead | [manifest] locked aead 0.5.2; reached via a11 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:33:0 | aes | [manifest] locked aes 0.8.4; reached via a11 -> aes
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.toml:10:0 | aes | [manifest] declared by a11 (dependencies)
@@ -91,6 +91,7 @@
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:occurrences=2
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:provenance:iv=environment,parameter
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:provenance:key=environment,parameter
+  prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:purpose=security
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:reachability=reachable
   prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:confidence=high
@@ -100,6 +101,7 @@
   prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:occurrences=2
   prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:provenance:iv=environment,parameter
   prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:provenance:key=environment,parameter
+  prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:purpose=security
   prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-CTR | crypto:algorithm:AES-256-CTR | rcbom:reachability=reachable
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
@@ -112,6 +114,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=derived,environment,parameter,partly hard-coded
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=computed,environment,hard-coded,parameter,partly hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:confidence=high
@@ -120,6 +123,7 @@
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:kb:version=0.2.0
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:occurrences=6
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:param:mode=unkeyed
+  prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:purpose=undetermined
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:reachability=reachable
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:confidence=high
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:detection:method=type-resolved
@@ -130,6 +134,7 @@
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:occurrences=1
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:param:mode=keyed
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:provenance:key=hard-coded,parameter
+  prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:purpose=security
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:reachability=reachable
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:confidence=high
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:detection:method=type-resolved
@@ -140,6 +145,7 @@
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:occurrences=1
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:param:mode=derive-key
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:provenance:ikm=hard-coded,parameter
+  prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:purpose=security
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256 | rcbom:reachability=reachable
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:confidence=high
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:detection:method=type-resolved
@@ -150,6 +156,7 @@
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=4
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:ikm=hard-coded,parameter
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:salt=hard-coded
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -157,6 +164,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=1
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:only-as-component=true
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:confidence=high
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:detection:method=type-resolved
@@ -168,6 +176,7 @@
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:param:dk_len=32
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:provenance:password=hard-coded,parameter
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:provenance:salt=hard-coded
+  prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:purpose=security
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:reachability=reachable
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:algorithm-family=RSA
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:confidence=high
@@ -177,6 +186,7 @@
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:kb:version=0.2.0
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:occurrences=2
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:provenance:rng=hard-coded,rng
+  prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:purpose=security
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:reachability=reachable
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:confidence=high
@@ -186,6 +196,7 @@
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:occurrences=2
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:param:mgf_hash=SHA-256
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:purpose=security
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -194,6 +205,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=3
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
@@ -311,6 +323,7 @@
   prop scrypt | crypto:algorithm:scrypt | rcbom:param:unresolved=N: not a constant where scrypt::Params is built
   prop scrypt | crypto:algorithm:scrypt | rcbom:provenance:password=hard-coded,parameter
   prop scrypt | crypto:algorithm:scrypt | rcbom:provenance:salt=hard-coded
+  prop scrypt | crypto:algorithm:scrypt | rcbom:purpose=security
   prop scrypt | crypto:algorithm:scrypt | rcbom:reachability=reachable
   prop scrypt | pkg:cargo/scrypt@0.11.0 | rcbom:crypto-role=algorithm
   prop scrypt | pkg:cargo/scrypt@0.11.0 | rcbom:scope=required
@@ -323,6 +336,7 @@
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:occurrences=2
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:provenance:password=environment,parameter
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:provenance:salt=hard-coded
+  prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:purpose=security
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:reachability=reachable
   prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
   prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required

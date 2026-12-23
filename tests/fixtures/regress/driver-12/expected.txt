@@ -1,5 +1,5 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:38:12 | ring::digest::digest | [reachable] [call] in t12::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:37:3-37:7 within 37:0-40:1; line: `let d = digest(&SHA256, &[LESS as u8, GREATER as u8, std_generics() as u8]);`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:38:20 | ring::digest::SHA256 | [reachable] [static] in t12::main; owner at src/main.rs:37:3-37:7 within 37:0-40:1; line: `let d = digest(&SHA256, &[LESS as u8, GREATER as u8, std_generics() as u8]);`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:38:12 | ring::digest::digest | [reachable] [call] in t12::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:37:3-37:7 within 37:0-40:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:39:4-39:23 as `println!("{:?}", d)` line #b3911f4a; line: `let d = digest(&SHA256, &[LESS as u8, GREATER as u8, std_generics() as u8]);`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:38:20 | ring::digest::SHA256 | [reachable] [static] in t12::main; owner at src/main.rs:37:3-37:7 within 37:0-40:1; purpose: undetermined; because its result is not followed from here; line: `let d = digest(&SHA256, &[LESS as u8, GREATER as u8, std_generics() as u8]);`; code: `SHA256`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:28:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via t12 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:45:0 | ring | [manifest] locked ring 0.17.14; reached via t12 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by t12 (dependencies)
@@ -9,6 +9,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

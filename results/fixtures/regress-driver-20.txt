@@ -12,8 +12,8 @@
   occ HMAC | crypto:candidate:hmac@0.12.1:HMAC | Cargo.toml:16:0 | hmac | [manifest] declared by t20 (dependencies)
   occ PBKDF2 | crypto:candidate:pbkdf2@0.12.2:PBKDF2 | Cargo.lock:264:0 | pbkdf2 | [manifest] locked pbkdf2 0.12.2; reached via t20 -> pbkdf2
   occ PBKDF2 | crypto:candidate:pbkdf2@0.12.2:PBKDF2 | Cargo.toml:15:0 | pbkdf2 | [manifest] declared by t20 (dependencies); features ["hmac"]; default-features = false
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:34:8 | digest::digest::Digest::digest | [reachable] [call] in <t20::Pub as t20::Hashy>::other; use: digest; owner at src/lib.rs:33:7-33:12 within 33:4-35:5; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/lib.rs:25:8 | digest::digest::Digest::digest | [reachable] [call] in t20::Hashy::hashy; use: digest; owner at src/lib.rs:24:7-24:12 within 24:4-26:5; line: `Sha384::digest(d).to_vec()`; code: `Sha384::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:34:8 | digest::digest::Digest::digest | [reachable] [call] in <t20::Pub as t20::Hashy>::other; use: digest; owner at src/lib.rs:33:7-33:12 within 33:4-35:5; purpose: undetermined; used: returned to the library's users at src/lib.rs:33:4-33:40 as `fn other(&self, d: &[u8]) -> Vec<u8>` line #74be1f4a; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/lib.rs:25:8 | digest::digest::Digest::digest | [reachable] [call] in t20::Hashy::hashy; use: digest; owner at src/lib.rs:24:7-24:12 within 24:4-26:5; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `Sha384::digest(d).to_vec()`; code: `Sha384::digest`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via t20 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via t20 -> aes
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.toml:10:0 | aes | [manifest] declared by t20 (dependencies)
@@ -64,6 +64,7 @@
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:param:tag_bytes=16
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:provenance:key=hard-coded
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:provenance:nonce=parameter
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:purpose=security
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:reachability=reachable
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
@@ -75,6 +76,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=parameter
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=parameter
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop BLAKE3 | crypto:candidate:blake3@1.8.5:BLAKE3 | rcbom:confidence=low
@@ -102,6 +104,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=1
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -109,6 +112,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=1
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait

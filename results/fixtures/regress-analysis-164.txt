@@ -17,8 +17,8 @@
   occ unknown | crypto:algorithm:unknown:mac:ghash | src/main.rs:14:14 | universal_hash::UniversalHash::finalize | [reachable] [call] in a164::main; use: tag; algorithm unresolved: the type `ghash::GHash` of ghash 0.5.1, which the knowledge base does not name; owner at src/main.rs:4:3-4:7 within 4:0-18:1; line: `let _ = g.finalize(); // an unknown MAC (GHASH)`; code: `finalize`
   occ unknown | crypto:algorithm:unknown:mac:polyval | src/main.rs:16:6 | universal_hash::UniversalHash::update_padded | [reachable] [call] in a164::main; use: tag; algorithm unresolved: the type `polyval::backend::autodetect::Polyval` of polyval 0.6.2, which the knowledge base does not name; owner at src/main.rs:4:3-4:7 within 4:0-18:1; line: `v.update_padded(&d); // an unknown MAC (POLYVAL)`; code: `update_padded`
   occ unknown | crypto:algorithm:unknown:mac:polyval | src/main.rs:17:14 | universal_hash::UniversalHash::verify | [reachable] [call] in a164::main; use: verify; algorithm unresolved: the type `polyval::backend::autodetect::Polyval` of polyval 0.6.2, which the knowledge base does not name; owner at src/main.rs:4:3-4:7 within 4:0-18:1; line: `let _ = v.verify(&[0u8; 16].into()); // an unknown MAC (POLYVAL)`; code: `verify`
-  occ unknown | crypto:algorithm:unknown:unknown:ghash | src/main.rs:12:16 | crypto_common::KeyInit::new | [reachable] [call] in a164::main; new: setup, not a use; algorithm unresolved: the type `ghash::GHash` of ghash 0.5.1, which the knowledge base does not name; key: hard-coded (16 bytes, literal at line 11); owner at src/main.rs:4:3-4:7 within 4:0-18:1; line: `let mut g = ghash::GHash::new(&h.into());`; code: `ghash::GHash::new`
-  occ unknown | crypto:algorithm:unknown:unknown:polyval | src/main.rs:15:16 | crypto_common::KeyInit::new | [reachable] [call] in a164::main; new: setup, not a use; algorithm unresolved: the type `polyval::backend::autodetect::Polyval` of polyval 0.6.2, which the knowledge base does not name; key: hard-coded (16 bytes, literal at line 11); owner at src/main.rs:4:3-4:7 within 4:0-18:1; line: `let mut v = polyval::Polyval::new(&h.into());`; code: `polyval::Polyval::new`
+  occ unknown | crypto:algorithm:unknown:unknown:ghash | src/main.rs:12:16 | crypto_common::KeyInit::new | [reachable] [call] in a164::main; new: setup, not a use; algorithm unresolved: the type `ghash::GHash` of ghash 0.5.1, which the knowledge base does not name; key: hard-coded (16 bytes, literal at line 11); owner at src/main.rs:4:3-4:7 within 4:0-18:1; purpose: security; used: given to an unknown algorithm at src/main.rs:13:6-13:19 as `update_padded` line #ed8c1192; used: given to an unknown algorithm at src/main.rs:14:14-14:22 as `finalize` line #ba3bb677; line: `let mut g = ghash::GHash::new(&h.into());`; code: `ghash::GHash::new`
+  occ unknown | crypto:algorithm:unknown:unknown:polyval | src/main.rs:15:16 | crypto_common::KeyInit::new | [reachable] [call] in a164::main; new: setup, not a use; algorithm unresolved: the type `polyval::backend::autodetect::Polyval` of polyval 0.6.2, which the knowledge base does not name; key: hard-coded (16 bytes, literal at line 11); owner at src/main.rs:4:3-4:7 within 4:0-18:1; purpose: security; used: given to an unknown algorithm at src/main.rs:16:6-16:19 as `update_padded` line #6a78c2a9; used: given to an unknown algorithm at src/main.rs:17:14-17:20 as `verify` line #56e3a687; line: `let mut v = polyval::Polyval::new(&h.into());`; code: `polyval::Polyval::new`
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:confidence=high
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:detection:method=type-resolved
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:finding=hard-coded-key
@@ -26,6 +26,7 @@
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:kb:version=0.2.0
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:occurrences=5
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:provenance:key=hard-coded
+  prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:purpose=security
   prop Poly1305 | crypto:algorithm:Poly1305 | rcbom:reachability=reachable
   prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
   prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
@@ -54,6 +55,7 @@
   prop unknown | crypto:algorithm:unknown:mac:ghash | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:mac:ghash | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:mac:ghash | rcbom:occurrences=2
+  prop unknown | crypto:algorithm:unknown:mac:ghash | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:mac:ghash | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:confidence=high
@@ -61,6 +63,7 @@
   prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:occurrences=2
+  prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:mac:polyval | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:confidence=high
@@ -70,6 +73,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:provenance:key=hard-coded
+  prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:unknown:ghash | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:confidence=high
@@ -79,6 +83,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:provenance:key=hard-coded
+  prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:unknown:polyval | rcbom:reachability=reachable
 asset Poly1305 | crypto:algorithm:Poly1305 | {"algorithmProperties": {"algorithmFamily": "Poly1305", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
 asset unknown | crypto:algorithm:unknown:mac:ghash | {"algorithmProperties": {"cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}

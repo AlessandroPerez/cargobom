@@ -4,12 +4,12 @@
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:53:16 | core::default::Default::default | [reachable] [call] in a181::main; default: setup, not a use; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let argon = Argon2::default();`; code: `Argon2::default`
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:54:21 | password_hash::traits::PasswordHasher::hash_password | [reachable] [call] in a181::main; use: keyderive; password: hard-coded (8 bytes, literal at line 54); salt: hard-coded (16 bytes, literal at line 52); owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let hash = argon.hash_password(b"password", &salt).unwrap();`; code: `hash_password`
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:56:20 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [call] in a181::main; use: verify; verify_password: its own parameters, not its receiver's; password: hard-coded (8 bytes, literal at line 56); owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let ok1 = other.verify_password(b"password", &hash).is_ok();`; code: `verify_password`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:58:28 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `Ok(stored) => argon.verify_password(b"password", &stored).is_ok(),`; code: `verify_password`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:54:21 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let hash = argon.hash_password(b"password", &salt).unwrap();`; code: `hash_password`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:56:20 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let ok1 = other.verify_password(b"password", &hash).is_ok();`; code: `verify_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:54:21 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let hash = argon.hash_password(b"password", &salt).unwrap();`; code: `hash_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:56:20 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let ok1 = other.verify_password(b"password", &hash).is_ok();`; code: `verify_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:58:28 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `Ok(stored) => argon.verify_password(b"password", &stored).is_ok(),`; code: `verify_password`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:58:28 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of Argon2; line: `Ok(stored) => argon.verify_password(b"password", &stored).is_ok(),`; code: `verify_password`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:54:21 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `let hash = argon.hash_password(b"password", &salt).unwrap();`; code: `hash_password`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:56:20 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `let ok1 = other.verify_password(b"password", &hash).is_ok();`; code: `verify_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:54:21 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `let hash = argon.hash_password(b"password", &salt).unwrap();`; code: `hash_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:56:20 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2id-19456-2-1; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `let ok1 = other.verify_password(b"password", &hash).is_ok();`; code: `verify_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:58:28 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a181::main; part of Argon2; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of Argon2; line: `Ok(stored) => argon.verify_password(b"password", &stored).is_ok(),`; code: `verify_password`
   occ RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | src/main.rs:50:19 | rsa::key::RsaPrivateKey::sign | [reachable] [call] in a181::main; use: sign; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let s2 = b.key.sign(b.scheme.clone(), &h).unwrap();`; code: `sign`
   occ RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | src/main.rs:34:34 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [call] in a181::two; new: setup, not a use; owner at src/main.rs:32:3-32:6 within 32:0-38:1; line: `Two { key: key(), scheme: Pkcs1v15Sign::new::<Sha256>() }`; code: `Pkcs1v15Sign::new::<Sha256>`
   occ RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | src/main.rs:29:30 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [call] in a181::one; new: setup, not a use; owner at src/main.rs:28:3-28:6 within 28:0-30:1; line: `One { key: key(), scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`
@@ -17,11 +17,11 @@
   occ RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | src/main.rs:41:6 | rsa::key::RsaPrivateKey::sign | [reachable] [call] in a181::sign_with; use: sign; owner at src/main.rs:40:3-40:12 within 40:0-42:1; line: `k.sign(scheme, h).unwrap()`; code: `sign`
   occ RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | src/main.rs:48:19 | rsa::key::RsaPrivateKey::sign | [reachable] [call] in a181::main; use: sign; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let s1 = a.key.sign(a.scheme.clone(), &h).unwrap();`; code: `sign`
   occ RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | src/main.rs:51:31 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [call] in a181::main; new: setup, not a use; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let s3 = sign_with(&a.key, Pkcs1v15Sign::new::<Sha384>(), &h);`; code: `Pkcs1v15Sign::new::<Sha384>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:34:34 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::two; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:32:3-32:6 within 32:0-38:1; line: `Two { key: key(), scheme: Pkcs1v15Sign::new::<Sha256>() }`; code: `Pkcs1v15Sign::new::<Sha256>`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:29:30 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::one; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:28:3-28:6 within 28:0-30:1; line: `One { key: key(), scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:36:34 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::two; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:32:3-32:6 within 32:0-38:1; line: `Two { key: key(), scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:46:12 | digest::digest::Digest::digest | [reachable] [call] in a181::main; use: digest; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let h = Sha384::digest(input.as_bytes());`; code: `Sha384::digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:51:31 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::main; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:44:3-44:7 within 44:0-62:1; line: `let s3 = sign_with(&a.key, Pkcs1v15Sign::new::<Sha384>(), &h);`; code: `Pkcs1v15Sign::new::<Sha384>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:34:34 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::two; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:32:3-32:6 within 32:0-38:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `Two { key: key(), scheme: Pkcs1v15Sign::new::<Sha256>() }`; code: `Pkcs1v15Sign::new::<Sha256>`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:29:30 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::one; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:28:3-28:6 within 28:0-30:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `One { key: key(), scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:36:34 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::two; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:32:3-32:6 within 32:0-38:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `Two { key: key(), scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:46:12 | digest::digest::Digest::digest | [reachable] [call] in a181::main; use: digest; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; used: given to RSA-PKCS1-1.5-SHA-384 at src/main.rs:41:6-41:10 as `sign` line #c233df27; used: given to RSA-PKCS1-1.5-SHA-384 at src/main.rs:48:19-48:23 as `sign` line #755e987e; used: given to RSA-PKCS1-1.5 at src/main.rs:50:19-50:23 as `sign` line #be3c3fff; line: `let h = Sha384::digest(input.as_bytes());`; code: `Sha384::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:51:31 | rsa::pkcs1v15::Pkcs1v15Sign::new | [reachable] [component] in a181::main; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:44:3-44:7 within 44:0-62:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `let s3 = sign_with(&a.key, Pkcs1v15Sign::new::<Sha384>(), &h);`; code: `Pkcs1v15Sign::new::<Sha384>`
   occ argon2 | pkg:cargo/argon2@0.5.3 | Cargo.lock:15:0 | argon2 | [manifest] locked argon2 0.5.3; reached via a181 -> argon2
   occ argon2 | pkg:cargo/argon2@0.5.3 | Cargo.toml:11:0 | argon2 | [manifest] declared by a181 (dependencies)
   occ base64ct | pkg:cargo/base64ct@1.8.3 | Cargo.lock:33:0 | base64ct | [manifest] locked base64ct 1.8.3; reached via a181 -> argon2 -> base64ct
@@ -55,6 +55,7 @@
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:kb:version=0.2.0
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:occurrences=1
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:provenance:password=hard-coded
+  prop Argon2 | crypto:algorithm:Argon2 | rcbom:purpose=security
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:reachability=reachable
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:registry-name=unmatched
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:confidence=high
@@ -64,6 +65,7 @@
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:occurrences=2
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:param:output_bytes=32
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:param:version=19
+  prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:purpose=security
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:reachability=reachable
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:confidence=high
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:detection:method=type-resolved
@@ -76,6 +78,7 @@
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:version=19
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:provenance:password=hard-coded
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:provenance:salt=hard-coded
+  prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:purpose=security
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:confidence=high
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:detection:method=type-resolved
@@ -84,6 +87,7 @@
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:occurrences=1
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:only-as-component=true
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:param:unresolved=digest length: not resolved to a registry length (the Argon2 tag's when it is at most 64 bytes)
+  prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:purpose=security
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:registry-name=unmatched
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:confidence=high
@@ -92,6 +96,7 @@
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:kb:version=0.2.0
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:occurrences=2
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:only-as-component=true
+  prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:purpose=security
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:reachability=reachable
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:detection:method=type-resolved
@@ -99,12 +104,14 @@
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=3
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:only-as-component=true
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=security
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:confidence=high
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:detection:method=type-resolved
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:functions:source=observed
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:occurrences=1
+  prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:purpose=security
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:confidence=high
@@ -112,6 +119,7 @@
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:functions:source=knowledge-base
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:occurrences=1
+  prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:confidence=high
@@ -119,6 +127,7 @@
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:functions:source=observed
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:occurrences=5
+  prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -127,6 +136,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=1
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -134,6 +144,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=4
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=security
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop argon2 | pkg:cargo/argon2@0.5.3 | rcbom:crypto-role=algorithm

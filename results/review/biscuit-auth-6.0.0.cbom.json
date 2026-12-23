@@ -1579,6 +1579,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -1780,6 +1784,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -1814,21 +1822,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in biscuit_auth::crypto::ed25519::KeyPair::new_with_rng::<..>; part of Ed25519; owner at src/crypto/ed25519.rs:37:11-37:23 within 37:4-40:5; instantiated by biscuit_auth::crypto::ed25519::KeyPair::new at src/crypto/ed25519.rs:34:8 as `Self::new_with_rng` (call, to 34:26 as `Self::new_with_rng` line #f93f005f, caller at src/crypto/ed25519.rs:33:11-33:14 within 33:4-35:5); line: `let kp = ed25519_dalek::SigningKey::generate(rng);`; code: `ed25519_dalek::SigningKey::generate`",
+            "additionalContext": "[reachable] [component] in biscuit_auth::crypto::ed25519::KeyPair::new_with_rng::<..>; part of Ed25519; owner at src/crypto/ed25519.rs:37:11-37:23 within 37:4-40:5; instantiated by biscuit_auth::crypto::ed25519::KeyPair::new at src/crypto/ed25519.rs:34:8 as `Self::new_with_rng` (call, to 34:26 as `Self::new_with_rng` line #f93f005f, caller at src/crypto/ed25519.rs:33:11-33:14 within 33:4-35:5); purpose: security; because it is part of Ed25519; line: `let kp = ed25519_dalek::SigningKey::generate(rng);`; code: `ed25519_dalek::SigningKey::generate`",
             "line": 38,
             "location": "src/crypto/ed25519.rs",
             "offset": 17,
             "symbol": "ed25519_dalek::signing::SigningKey::generate"
           },
           {
-            "additionalContext": "[reachable] [component] in biscuit_auth::crypto::ed25519::KeyPair::sign; part of Ed25519; owner at src/crypto/ed25519.rs:59:11-59:15 within 59:4-69:5; line: `.try_sign(&data)`; code: `try_sign`",
+            "additionalContext": "[reachable] [component] in biscuit_auth::crypto::ed25519::KeyPair::sign; part of Ed25519; owner at src/crypto/ed25519.rs:59:11-59:15 within 59:4-69:5; purpose: security; because it is part of Ed25519; line: `.try_sign(&data)`; code: `try_sign`",
             "line": 62,
             "location": "src/crypto/ed25519.rs",
             "offset": 17,
             "symbol": "signature::signer::Signer::try_sign"
           },
           {
-            "additionalContext": "[reachable] [component] in biscuit_auth::crypto::ed25519::PublicKey::verify_signature; part of Ed25519; owner at src/crypto/ed25519.rs:260:11-260:27 within 260:4-278:5; line: `.verify_strict(&data, &sig)`; code: `verify_strict`",
+            "additionalContext": "[reachable] [component] in biscuit_auth::crypto::ed25519::PublicKey::verify_signature; part of Ed25519; owner at src/crypto/ed25519.rs:260:11-260:27 within 260:4-278:5; purpose: security; because it is part of Ed25519; line: `.verify_strict(&data, &sig)`; code: `verify_strict`",
             "line": 274,
             "location": "src/crypto/ed25519.rs",
             "offset": 13,
@@ -1857,6 +1865,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -2258,7 +2270,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:97bcc673-618e-89e5-9beb-d48530a9cb94",
+  "serialNumber": "urn:uuid:8d551de8-40bc-87a3-aa30-b8a4142129f3",
   "specVersion": "1.7",
   "version": 1
 }

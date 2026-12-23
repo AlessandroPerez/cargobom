@@ -1016,6 +1016,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -1094,6 +1098,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -1126,42 +1134,42 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in rustic_core::chunker::rabin::random_poly; use: generate; owner at src/chunker/rabin.rs:203:7-203:18 within 203:0-224:1; line: `let mut poly: u64 = rng().random();`; code: `random`",
+            "additionalContext": "[reachable] [call] in rustic_core::chunker::rabin::random_poly; use: generate; owner at src/chunker/rabin.rs:203:7-203:18 within 203:0-224:1; purpose: undetermined; used: compared at rustic_cdc-0.3.1/src/polynom.rs:26:14-26:38 as `p.degree()` line #2ae520b1; used: returned to the library's users at src/chunker/rabin.rs:203:0-203:41 as `pub fn random_poly() -> RusticResult<u64>` line #124641bb; used: compared at src/chunker/rabin.rs:250:21-250:38 as `self.degree() / 2` line #7262bd49; used: compared at src/chunker/rabin.rs:251:15-251:42 as `self.gcd(qp(i, *self)) != 1` line #d63a5fac; used 8 times more; line: `let mut poly: u64 = rng().random();`; code: `random`",
             "line": 205,
             "location": "src/chunker/rabin.rs",
             "offset": 34,
             "symbol": "rand::rng::RngExt::random"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::commands::check::ReadSubsetOption::apply_with_rng; use: generate; `impl Rng` is `rand::rngs::thread::ThreadRng` at every call of `rustic_core::commands::check::ReadSubsetOption::apply_with_rng`, which only its crate makes; owner at src/commands/check.rs:60:7-60:21 within 60:4-102:5; line: `packs.shuffle(rng);`; code: `shuffle`",
+            "additionalContext": "[reachable] [call] in rustic_core::commands::check::ReadSubsetOption::apply_with_rng; use: generate; `impl Rng` is `rand::rngs::thread::ThreadRng` at every call of `rustic_core::commands::check::ReadSubsetOption::apply_with_rng`, which only its crate makes; owner at src/commands/check.rs:60:7-60:21 within 60:4-102:5; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `packs.shuffle(rng);`; code: `shuffle`",
             "line": 90,
             "location": "src/commands/check.rs",
             "offset": 18,
             "symbol": "rand::seq::slice::SliceRandom::shuffle"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::crypto::aespoly1305::Key::new; use: generate; owner at src/crypto/aespoly1305.rs:31:11-31:14 within 31:4-35:5; line: `rng().fill_bytes(&mut key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in rustic_core::crypto::aespoly1305::Key::new; use: generate; owner at src/crypto/aespoly1305.rs:31:11-31:14 within 31:4-35:5; purpose: undetermined; used: returned to the library's users at src/crypto/aespoly1305.rs:31:4-31:24 as `pub fn new() -> Self` line #6b485161; used: returned to the library's users at src/repofile/keyfile.rs:333:4-333:24 as `fn default() -> Self` line #fc54d2b3; used: returned to the library's users at src/repofile/keyfile.rs:341:4-341:24 as `pub fn new() -> Self` line #6b485161; line: `rng().fill_bytes(&mut key);`; code: `fill_bytes`",
             "line": 33,
             "location": "src/crypto/aespoly1305.rs",
             "offset": 14,
             "symbol": "rand_core::Rng::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in <rustic_core::crypto::aespoly1305::Key as rustic_core::crypto::CryptoKey>::encrypt_data; use: generate; owner at src/crypto/aespoly1305.rs:119:7-119:19 within 119:4-134:5; line: `rng().fill_bytes(&mut nonce);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in <rustic_core::crypto::aespoly1305::Key as rustic_core::crypto::CryptoKey>::encrypt_data; use: generate; owner at src/crypto/aespoly1305.rs:119:7-119:19 within 119:4-134:5; purpose: security; used: given to AES-256-CTR at aes256ctr_poly1305aes-0.2.1/src/cipher.rs:41:20-41:35 as `apply_keystream` line #a98e2ff0; used: given to Poly1305 at aes256ctr_poly1305aes-0.2.1/src/cipher.rs:42:20-42:36 as `compute_unpadded` line #cb24ba65; used: given to AES-256-CTR as its iv at aes256ctr_poly1305aes-0.2.1/src/lib.rs:164:12-164:41 as `<Aes256Ctr as KeyIvInit>::new` line #cb2f5c33; used: given to Poly1305 as its key at aes256ctr_poly1305aes-0.2.1/src/lib.rs:165:12-165:25 as `Poly1305::new` line #916a9914; used 2 times more; line: `rng().fill_bytes(&mut nonce);`; code: `fill_bytes`",
             "line": 121,
             "location": "src/crypto/aespoly1305.rs",
             "offset": 14,
             "symbol": "rand_core::Rng::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::id::Id::random_from_rng::<..>; use: generate; owner at src/id.rs:138:11-138:26 within 138:4-142:5; instantiated by rustic_core::id::Id::random at src/id.rs:147:8 as `Self::random_from_rng` (call, to 147:29 as `Self::random_from_rng` line #953f8be8, caller at src/id.rs:146:11-146:17 within 146:4-148:5); line: `rng.fill_bytes(&mut id.0);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in rustic_core::id::Id::random_from_rng::<..>; use: generate; owner at src/id.rs:138:11-138:26 within 138:4-142:5; instantiated by rustic_core::id::Id::random at src/id.rs:147:8 as `Self::random_from_rng` (call, to 147:29 as `Self::random_from_rng` line #953f8be8, caller at src/id.rs:146:11-146:17 within 146:4-148:5); purpose: undetermined; used: returned to the library's users at src/id.rs:146:4-146:27 as `pub fn random() -> Self` line #87b355e8; line: `rng.fill_bytes(&mut id.0);`; code: `fill_bytes`",
             "line": 140,
             "location": "src/id.rs",
             "offset": 12,
             "symbol": "rand_core::Rng::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::repofile::keyfile::KeyFile::generate::<&str>; use: generate; owner at src/repofile/keyfile.rs:199:11-199:19 within 199:4-244:5; line: `rng().fill_bytes(&mut salt);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in rustic_core::repofile::keyfile::KeyFile::generate::<&str>; use: generate; owner at src/repofile/keyfile.rs:199:11-199:19 within 199:4-244:5; purpose: security; used: given to scrypt as its salt at src/repofile/keyfile.rs:212:8-212:22 as `scrypt::scrypt` line #4d5d2942; line: `rng().fill_bytes(&mut salt);`; code: `fill_bytes`",
             "line": 209,
             "location": "src/repofile/keyfile.rs",
             "offset": 14,
@@ -1192,6 +1200,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -1216,7 +1228,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in tempfile::util::create_helper; use: generate; owner at tempfile-3.27.0/src/util.rs:22:7-22:20 within 22:0-82:1; line: `if let Ok(seed) = getrandom::u64() {`; code: `getrandom::u64`",
+            "additionalContext": "[present] [call] in tempfile::util::create_helper; use: generate; owner at tempfile-3.27.0/src/util.rs:22:7-22:20 within 22:0-82:1; purpose: undetermined; because it is not reached from the entry points; line: `if let Ok(seed) = getrandom::u64() {`; code: `getrandom::u64`",
             "line": 61,
             "location": "tempfile-3.27.0/src/util.rs",
             "offset": 30,
@@ -1245,6 +1257,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:registry-name",
@@ -1317,6 +1333,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "computed,parameter"
         },
@@ -1343,28 +1363,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::hash; use: digest; owner at src/crypto/hasher.rs:17:7-17:11 within 17:0-19:1; line: `Id::new(Sha256::digest(data).into())`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::hash; use: digest; owner at src/crypto/hasher.rs:17:7-17:11 within 17:0-19:1; purpose: undetermined; used: given to `std::thread::local::LocalKey::<T>::try_with` at crossbeam-channel-0.5.16/src/context.rs:56:13-56:21 as `try_with` line #503d0bf5; used: given to `log::Log::log` at log-0.4.33/src/__private_api.rs:49:17-49:20 as `log` line #c2673072; used: given to `core::io::write::Write::write_all` at serde_json-1.0.151/src/ser.rs:1751:15-1751:24 as `write_all` line #b3b67666; used: given to `core::io::write::Write::write_all` at serde_json-1.0.151/src/ser.rs:1761:15-1761:24 as `write_all` line #ca3075f5; used 48 times more; because what it digests was decrypted; line: `Id::new(Sha256::digest(data).into())`; code: `Sha256::digest`",
             "line": 18,
             "location": "src/crypto/hasher.rs",
             "offset": 12,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::Hasher::new; default: setup, not a use; owner at src/crypto/hasher.rs:24:11-24:14 within 24:4-26:5; line: `Self(Sha256::default())`; code: `Sha256::default`",
+            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::Hasher::new; default: setup, not a use; owner at src/crypto/hasher.rs:24:11-24:14 within 24:4-26:5; purpose: undetermined; used: given to `log::Log::log` at log-0.4.33/src/__private_api.rs:49:17-49:20 as `log` line #c2673072; used: compared at src/commands/check.rs:782:7-782:20 as `id != comp_id` line #e672c127; used: returned to the library's users at src/crypto/hasher.rs:24:4-24:24 as `pub fn new() -> Self` line #6b485161; used: returned to the library's users at src/crypto/hasher.rs:49:0-49:55 as `pub fn hash_reader(mut reader: impl Read) -> Result<Id>` line #3e7826fe; used 21 times more; because it is handed to a function called through a pointer; because it is handed to a method of a trait object; because it is put where another value made with it reads; because too many uses; because too many values hold it; line: `Self(Sha256::default())`; code: `Sha256::default`",
             "line": 25,
             "location": "src/crypto/hasher.rs",
             "offset": 13,
             "symbol": "core::default::Default::default"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::Hasher::update; use: digest; owner at src/crypto/hasher.rs:28:11-28:17 within 28:4-30:5; line: `self.0.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::Hasher::update; use: digest; owner at src/crypto/hasher.rs:28:11-28:17 within 28:4-30:5; purpose: undetermined; used: given to `log::Log::log` at log-0.4.33/src/__private_api.rs:49:17-49:20 as `log` line #c2673072; used: compared at src/commands/check.rs:782:7-782:20 as `id != comp_id` line #e672c127; used: returned to the library's users at src/crypto/hasher.rs:28:4-28:41 as `pub fn update(&mut self, data: &[u8])` line #61bfd012; used: returned to the library's users at src/crypto/hasher.rs:49:0-49:55 as `pub fn hash_reader(mut reader: impl Read) -> Result<Id>` line #3e7826fe; used 21 times more; because it is handed to a function called through a pointer; because it is handed to a method of a trait object; because it is put where another value made with it reads; because too many uses; because too many values hold it; line: `self.0.update(data);`; code: `update`",
             "line": 29,
             "location": "src/crypto/hasher.rs",
             "offset": 15,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::Hasher::finalize; use: digest; owner at src/crypto/hasher.rs:32:11-32:19 within 32:4-34:5; line: `Id::new(self.0.finalize().into())`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in rustic_core::crypto::hasher::Hasher::finalize; use: digest; owner at src/crypto/hasher.rs:32:11-32:19 within 32:4-34:5; purpose: undetermined; used: given to `log::Log::log` at log-0.4.33/src/__private_api.rs:49:17-49:20 as `log` line #c2673072; used: compared at src/commands/check.rs:782:7-782:20 as `id != comp_id` line #e672c127; used: returned to the library's users at src/crypto/hasher.rs:32:4-32:31 as `pub fn finalize(self) -> Id` line #e1be0fa0; used: returned to the library's users at src/crypto/hasher.rs:49:0-49:55 as `pub fn hash_reader(mut reader: impl Read) -> Result<Id>` line #3e7826fe; used 21 times more; because it is handed to a function called through a pointer; because it is handed to a method of a trait object; because it is put where another value made with it reads; because too many uses; because too many values hold it; line: `Id::new(self.0.finalize().into())`; code: `finalize`",
             "line": 33,
             "location": "src/crypto/hasher.rs",
             "offset": 23,
@@ -1393,6 +1413,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1463,6 +1487,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:param:dk_len",
@@ -1540,6 +1568,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:nonce",
           "value": "parameter,rng"
         },
@@ -1568,14 +1600,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <rustic_core::crypto::aespoly1305::Key as rustic_core::crypto::CryptoKey>::decrypt_data; use: unknown; algorithm unresolved: `aes256ctr_poly1305aes::Aes256CtrPoly1305Aes::new` of aes256ctr_poly1305aes 0.2.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/crypto/aespoly1305.rs:88:7-88:19 within 88:4-108:5; line: `Aes256CtrPoly1305Aes::new(&self.0)`; code: `Aes256CtrPoly1305Aes::new`",
+            "additionalContext": "[reachable] [call] in <rustic_core::crypto::aespoly1305::Key as rustic_core::crypto::CryptoKey>::decrypt_data; use: unknown; algorithm unresolved: `aes256ctr_poly1305aes::Aes256CtrPoly1305Aes::new` of aes256ctr_poly1305aes 0.2.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/crypto/aespoly1305.rs:88:7-88:19 within 88:4-108:5; purpose: security; used: given to an unknown algorithm at src/crypto/aespoly1305.rs:98:13-98:20 as `decrypt` line #e4b03e8d; line: `Aes256CtrPoly1305Aes::new(&self.0)`; code: `Aes256CtrPoly1305Aes::new`",
             "line": 97,
             "location": "src/crypto/aespoly1305.rs",
             "offset": 8,
             "symbol": "aes256ctr_poly1305aes::Aes256CtrPoly1305Aes::new"
           },
           {
-            "additionalContext": "[reachable] [call] in <rustic_core::crypto::aespoly1305::Key as rustic_core::crypto::CryptoKey>::encrypt_data; use: unknown; algorithm unresolved: `aes256ctr_poly1305aes::Aes256CtrPoly1305Aes::new` of aes256ctr_poly1305aes 0.2.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/crypto/aespoly1305.rs:119:7-119:19 within 119:4-134:5; line: `let tag = Aes256CtrPoly1305Aes::new(&self.0)`; code: `Aes256CtrPoly1305Aes::new`",
+            "additionalContext": "[reachable] [call] in <rustic_core::crypto::aespoly1305::Key as rustic_core::crypto::CryptoKey>::encrypt_data; use: unknown; algorithm unresolved: `aes256ctr_poly1305aes::Aes256CtrPoly1305Aes::new` of aes256ctr_poly1305aes 0.2.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/crypto/aespoly1305.rs:119:7-119:19 within 119:4-134:5; purpose: security; used: given to AES-256-CTR at aes256ctr_poly1305aes-0.2.1/src/cipher.rs:41:20-41:35 as `apply_keystream` line #a98e2ff0; used: given to Poly1305 at aes256ctr_poly1305aes-0.2.1/src/cipher.rs:42:20-42:36 as `compute_unpadded` line #cb24ba65; used: given to AES-128 as its key at aes256ctr_poly1305aes-0.2.1/src/lib.rs:159:8-159:19 as `Aes128::new` line #c9d88d1c; used: given to AES-128 at aes256ctr_poly1305aes-0.2.1/src/lib.rs:159:38-159:51 as `encrypt_block` line #009f0b3a; used 4 times more; line: `let tag = Aes256CtrPoly1305Aes::new(&self.0)`; code: `Aes256CtrPoly1305Aes::new`",
             "line": 126,
             "location": "src/crypto/aespoly1305.rs",
             "offset": 18,
@@ -1604,6 +1636,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:algorithm",
@@ -1931,7 +1967,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:03845354-cba6-8036-b1dd-f7893967dcb1",
+  "serialNumber": "urn:uuid:af0be0ad-d151-8ebb-89b6-cbac0650c6a3",
   "specVersion": "1.7",
   "version": 1
 }

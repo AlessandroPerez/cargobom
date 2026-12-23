@@ -1,15 +1,15 @@
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/lib.rs:64:15 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in d56::set_first; owner at src/lib.rs:60:7-60:16 within 60:0-69:1; line: `cfg.alg = &digest::SHA1_FOR_LEGACY_USE_ONLY;`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/lib.rs:68:4 | ring::digest::digest | [reachable] [call] in d56::set_first; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: type-join, possible (a value `d56::set_first` stores in the field); owner at src/lib.rs:60:7-60:16 within 60:0-69:1; line: `digest::digest(cfg.alg, data).as_ref().to_vec()`; code: `digest::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:32:41 | ring::digest::SHA256 | [reachable] [static] in d56::walk; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; line: `let mut early: &'static Algorithm = &digest::SHA256;`; code: `digest::SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:34:40 | ring::digest::SHA256 | [reachable] [static] in d56::walk; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; line: `let mut late: &'static Algorithm = &digest::SHA256;`; code: `digest::SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:46:26 | ring::digest::digest | [reachable] [call] in d56::walk; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: object, from `d56::choose`; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; line: `out.extend_from_slice(digest::digest(early, data).as_ref());`; code: `digest::digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/lib.rs:45:12 | ring::digest::SHA384 | [reachable] [static] in d56::walk; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; line: `late = &digest::SHA384;`; code: `digest::SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/lib.rs:47:26 | ring::digest::digest | [reachable] [call] in d56::walk; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; line: `out.extend_from_slice(digest::digest(late, data).as_ref());`; code: `digest::digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/lib.rs:55:15 | ring::digest::SHA512 | [reachable] [static] in d56::set_last; owner at src/lib.rs:51:7-51:15 within 51:0-57:1; line: `cfg.alg = &digest::SHA512;`; code: `digest::SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/lib.rs:56:4 | ring::digest::digest | [reachable] [call] in d56::set_last; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/lib.rs:51:7-51:15 within 51:0-57:1; line: `digest::digest(cfg.alg, data).as_ref().to_vec()`; code: `digest::digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/lib.rs:68:4 | ring::digest::digest | [reachable] [call] in d56::set_first; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: type-join, possible (a value `d56::set_last` stores in the field); owner at src/lib.rs:60:7-60:16 within 60:0-69:1; line: `digest::digest(cfg.alg, data).as_ref().to_vec()`; code: `digest::digest`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/lib.rs:26:14 | ring::digest::SHA512_256 | [reachable] [static] in d56::choose; owner at src/lib.rs:24:3-24:9 within 24:0-28:1; line: `*a = &digest::SHA512_256;`; code: `digest::SHA512_256`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/lib.rs:46:26 | ring::digest::digest | [reachable] [call] in d56::walk; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512_256; member: object, from `d56::choose`; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; line: `out.extend_from_slice(digest::digest(early, data).as_ref());`; code: `digest::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/lib.rs:64:15 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in d56::set_first; owner at src/lib.rs:60:7-60:16 within 60:0-69:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `cfg.alg = &digest::SHA1_FOR_LEGACY_USE_ONLY;`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/lib.rs:68:4 | ring::digest::digest | [reachable] [call] in d56::set_first; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: type-join, possible (a value `d56::set_first` stores in the field); owner at src/lib.rs:60:7-60:16 within 60:0-69:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `digest::digest(cfg.alg, data).as_ref().to_vec()`; code: `digest::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:32:41 | ring::digest::SHA256 | [reachable] [static] in d56::walk; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `let mut early: &'static Algorithm = &digest::SHA256;`; code: `digest::SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:34:40 | ring::digest::SHA256 | [reachable] [static] in d56::walk; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `let mut late: &'static Algorithm = &digest::SHA256;`; code: `digest::SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/lib.rs:46:26 | ring::digest::digest | [reachable] [call] in d56::walk; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: object, from `d56::choose`; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `out.extend_from_slice(digest::digest(early, data).as_ref());`; code: `digest::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/lib.rs:45:12 | ring::digest::SHA384 | [reachable] [static] in d56::walk; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `late = &digest::SHA384;`; code: `digest::SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/lib.rs:47:26 | ring::digest::digest | [reachable] [call] in d56::walk; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `out.extend_from_slice(digest::digest(late, data).as_ref());`; code: `digest::digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/lib.rs:55:15 | ring::digest::SHA512 | [reachable] [static] in d56::set_last; owner at src/lib.rs:51:7-51:15 within 51:0-57:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `cfg.alg = &digest::SHA512;`; code: `digest::SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/lib.rs:56:4 | ring::digest::digest | [reachable] [call] in d56::set_last; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/lib.rs:51:7-51:15 within 51:0-57:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `digest::digest(cfg.alg, data).as_ref().to_vec()`; code: `digest::digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/lib.rs:68:4 | ring::digest::digest | [reachable] [call] in d56::set_first; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: type-join, possible (a value `d56::set_last` stores in the field); owner at src/lib.rs:60:7-60:16 within 60:0-69:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `digest::digest(cfg.alg, data).as_ref().to_vec()`; code: `digest::digest`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/lib.rs:26:14 | ring::digest::SHA512_256 | [reachable] [static] in d56::choose; owner at src/lib.rs:24:3-24:9 within 24:0-28:1; purpose: undetermined; because its result is not followed from here; line: `*a = &digest::SHA512_256;`; code: `digest::SHA512_256`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/lib.rs:46:26 | ring::digest::digest | [reachable] [call] in d56::walk; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512_256; member: object, from `d56::choose`; owner at src/lib.rs:31:7-31:11 within 31:0-48:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `out.extend_from_slice(digest::digest(early, data).as_ref());`; code: `digest::digest`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:35:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via d56 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:52:0 | ring | [manifest] locked ring 0.17.14; reached via d56 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:25:0 | ring | [manifest] declared by d56 (dependencies)
@@ -20,6 +20,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=2
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=undetermined
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -27,6 +28,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=3
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -34,6 +36,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=2
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -41,6 +44,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=3
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=undetermined
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:confidence=high
@@ -48,6 +52,7 @@
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:functions:source=observed
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:kb:version=0.2.0
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:occurrences=2
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:purpose=undetermined
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

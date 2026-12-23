@@ -234,21 +234,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in ext_hash_const_enum::main; owner at src/main.rs:12:3-12:7 within 12:0-23:1; line: `Mode::Fast => &digest::SHA256,`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in ext_hash_const_enum::main; owner at src/main.rs:12:3-12:7 within 12:0-23:1; purpose: undetermined; because its result is not followed from here; line: `Mode::Fast => &digest::SHA256,`; code: `digest::SHA256`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 23,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_hash_const_enum::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-23:1; line: `let a = digest::digest(alg, b\"const enum\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in ext_hash_const_enum::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-23:1; purpose: undetermined; because nothing is done with its content; line: `let a = digest::digest(alg, b\"const enum\");`; code: `digest::digest`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_hash_const_enum::main; use: digest; owner at src/main.rs:12:3-12:7 within 12:0-23:1; line: `Mode::Fast => Sha256::digest(b\"const enum\").to_vec(),`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in ext_hash_const_enum::main; use: digest; owner at src/main.rs:12:3-12:7 within 12:0-23:1; purpose: undetermined; because nothing is done with its content; line: `Mode::Fast => Sha256::digest(b\"const enum\").to_vec(),`; code: `Sha256::digest`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 22,
@@ -277,6 +277,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -406,7 +410,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:737672ba-c5af-863d-97f3-65dc0cb6c366",
+  "serialNumber": "urn:uuid:0d98727d-1976-8672-bae2-f6ebb02abda9",
   "specVersion": "1.7",
   "version": 1
 }

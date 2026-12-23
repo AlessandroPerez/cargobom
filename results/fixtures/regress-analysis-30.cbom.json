@@ -1154,6 +1154,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded"
         },
@@ -1187,7 +1191,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let b = blake2::Blake2b512::digest(b\"abc\");`; code: `blake2::Blake2b512::digest`",
+            "additionalContext": "[reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:101 as `println!(\"{:x} {:x} {:x} {:?} {:?} {:?} {:?}\", a, b, t, blk, buf, sig, shared.raw_secret_bytes())` line #67b11922; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `let b = blake2::Blake2b512::digest(b\"abc\");`; code: `blake2::Blake2b512::digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 12,
@@ -1216,6 +1220,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:occurrences",
@@ -1284,6 +1292,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1355,6 +1367,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -1385,7 +1401,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; called through a function pointer to `digest::digest::Digest::digest` named at src/main.rs:13:12 as `<sha2::Sha256 as Digest>::digest` line #908c32b9; line: `let a = f(b\"abc\");`; code: `f`",
+            "additionalContext": "[reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; called through a function pointer to `digest::digest::Digest::digest` named at src/main.rs:13:12 as `<sha2::Sha256 as Digest>::digest` line #908c32b9; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:101 as `println!(\"{:x} {:x} {:x} {:?} {:?} {:?} {:?}\", a, b, t, blk, buf, sig, shared.raw_secret_bytes())` line #67b11922; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `let a = f(b\"abc\");`; code: `f`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
@@ -1414,6 +1430,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1469,6 +1489,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:algorithm",
@@ -1527,6 +1551,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:algorithm",
           "value": "unresolved"
         },
@@ -1549,7 +1577,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in probe30::main; new_from_slice: setup, not a use; algorithm unresolved: the type `blowfish::Blowfish` of blowfish 0.9.1, a crypto package the knowledge base does not model; key: hard-coded (16 bytes, literal at line 21); owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let bf = blowfish::Blowfish::<byteorder::BE>::new_from_slice(b\"0123456789abcdef\").unwrap();`; code: `blowfish::Blowfish::<byteorder::BE>::new_from_slice`",
+            "additionalContext": "[reachable] [call] in probe30::main; new_from_slice: setup, not a use; algorithm unresolved: the type `blowfish::Blowfish` of blowfish 0.9.1, a crypto package the knowledge base does not model; key: hard-coded (16 bytes, literal at line 21); owner at src/main.rs:11:3-11:7 within 11:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let bf = blowfish::Blowfish::<byteorder::BE>::new_from_slice(b\"0123456789abcdef\").unwrap();`; code: `blowfish::Blowfish::<byteorder::BE>::new_from_slice`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 13,
@@ -1578,6 +1606,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:provenance:key",
@@ -1610,7 +1642,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in probe30::main; new: setup, not a use; algorithm unresolved: the type `salsa20::SalsaCore` of salsa20 0.10.2, a crypto package the knowledge base does not model; key: hard-coded (32 bytes, literal at line 25); iv: hard-coded (8 bytes, literal at line 25); owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let mut s = salsa20::Salsa20::new(&[1u8; 32].into(), &[2u8; 8].into());`; code: `salsa20::Salsa20::new`",
+            "additionalContext": "[reachable] [call] in probe30::main; new: setup, not a use; algorithm unresolved: the type `salsa20::SalsaCore` of salsa20 0.10.2, a crypto package the knowledge base does not model; key: hard-coded (32 bytes, literal at line 25); iv: hard-coded (8 bytes, literal at line 25); owner at src/main.rs:11:3-11:7 within 11:0-36:1; purpose: security; used: given to an unknown algorithm at src/main.rs:27:6-27:21 as `apply_keystream` line #60732a65; line: `let mut s = salsa20::Salsa20::new(&[1u8; 32].into(), &[2u8; 8].into());`; code: `salsa20::Salsa20::new`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 16,
@@ -1639,6 +1671,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:iv",
@@ -2019,7 +2055,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:5558476c-14df-8d5d-ab9c-0bf33fba5372",
+  "serialNumber": "urn:uuid:82a4d5a1-6704-80c4-ab56-572f64943b99",
   "specVersion": "1.7",
   "version": 1
 }

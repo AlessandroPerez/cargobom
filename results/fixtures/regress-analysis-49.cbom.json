@@ -164,6 +164,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -285,6 +289,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "computed,hard-coded,parameter"
         },
@@ -323,14 +331,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
+            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `mixed(&s, &SHA1, arg(2).len(), &buf);`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; purpose: undetermined; because its result is not followed from here; line: `mixed(&s, &SHA1, arg(2).len(), &buf);`; code: `SHA1`",
             "line": 41,
             "location": "src/main.rs",
             "offset": 15,
@@ -359,6 +367,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -391,14 +403,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in m3::mixed; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let a = match n { 0 => &SHA256, 1 => p, 2 => s.alg, _ => pick() };`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in m3::mixed; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because its result is not followed from here; line: `let a = match n { 0 => &SHA256, 1 => p, 2 => s.alg, _ => pick() };`; code: `SHA256`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
+            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 12,
@@ -429,6 +441,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -455,14 +471,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in m3::pick; owner at src/main.rs:20:3-20:7 within 20:0-20:40; line: `fn pick() -> &'static Digest { &SHA384 }`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in m3::pick; owner at src/main.rs:20:3-20:7 within 20:0-20:40; purpose: undetermined; because its result is not followed from here; line: `fn pick() -> &'static Digest { &SHA384 }`; code: `SHA384`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 32,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA384; member: object, from `m3::pick`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
+            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA384; member: object, from `m3::pick`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 12,
@@ -493,6 +509,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -519,14 +539,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA512; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
+            "additionalContext": "[reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA512; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `let s = S { alg: &SHA512 };`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; purpose: undetermined; because its result is not followed from here; line: `let s = S { alg: &SHA512 };`; code: `SHA512`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 22,
@@ -555,6 +575,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -684,7 +708,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:df2844ae-9c0e-846b-b17e-ac661c6f073b",
+  "serialNumber": "urn:uuid:6dfb6ed0-b083-81c1-a7c9-308975a229cf",
   "specVersion": "1.7",
   "version": 1
 }

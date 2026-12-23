@@ -103,14 +103,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a74::Fast as a74::Pick>::alg; owner at src/main.rs:9:24-9:27 within 9:21-9:65; line: `impl Pick for Fast { fn alg(&self) -> &'static Digest { &SHA256 } }`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in <a74::Fast as a74::Pick>::alg; owner at src/main.rs:9:24-9:27 within 9:21-9:65; purpose: undetermined; because its result is not followed from here; line: `impl Pick for Fast { fn alg(&self) -> &'static Digest { &SHA256 } }`; code: `SHA256`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 57,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a74::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: dyn (dyn: `a74::Fast`, the only type coerced to `dyn a74::Pick` at src/main.rs:14:63-14:77 as `Box::new(Fast)` line #1411806e); owner at src/main.rs:12:3-12:7 within 12:0-16:1; line: `let _ = digest(p.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a74::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: dyn (dyn: `a74::Fast`, the only type coerced to `dyn a74::Pick` at src/main.rs:14:63-14:77 as `Box::new(Fast)` line #1411806e); owner at src/main.rs:12:3-12:7 within 12:0-16:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(p.alg(), &d);`; code: `digest`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 12,
@@ -141,6 +141,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -167,7 +171,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in <a74::Dead as a74::Pick>::alg; owner at src/main.rs:10:24-10:27 within 10:21-10:65; line: `impl Pick for Dead { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
+            "additionalContext": "[present] [static] in <a74::Dead as a74::Pick>::alg; owner at src/main.rs:10:24-10:27 within 10:21-10:65; purpose: undetermined; because it is not reached from the entry points; line: `impl Pick for Dead { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 57,
@@ -196,6 +200,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -305,7 +313,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:27b0e3e3-51c2-8a0a-a4fd-2a5a2c396d4a",
+  "serialNumber": "urn:uuid:4369b56a-2b9c-886c-a665-1833dcdcc044",
   "specVersion": "1.7",
   "version": 1
 }

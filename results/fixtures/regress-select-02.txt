@@ -1,4 +1,4 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:9:4 | digest::digest::Digest::digest | [reachable] [call] in select_02::checksum; use: digest; owner at src/main.rs:7:3-7:11 within 7:0-10:1; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:9:4 | digest::digest::Digest::digest | [reachable] [call] in select_02::checksum; use: digest; owner at src/main.rs:7:3-7:11 within 7:0-10:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:22:4-22:49 as `println!("{:x?}", checksum(input.as_bytes()))` line #b227a049; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:25:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via select-02 -> sha2 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:74:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via select-02 -> sha2 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:84:0 | digest | [manifest] locked digest 0.10.7; reached via select-02 -> sha2 -> digest
@@ -9,6 +9,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=1
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support

@@ -12,8 +12,8 @@
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:39:29 | ring::aead::algorithm::AES_256_GCM | [reachable] [static] in a71::main; owner at src/main.rs:21:3-21:7 within 21:0-44:1; line: `let _ = UnboundKey::new(&AES_256_GCM, &k6.key); // computed only`; code: `AES_256_GCM`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:42:12 | ring::aead::unbound_key::UnboundKey::new | [reachable] [call] in a71::main; new: setup, not a use; algorithm from ring::aead::algorithm::AES_256_GCM in the arguments; key: computed (a71::from_args); owner at src/main.rs:21:3-21:7 within 21:0-44:1; line: `let _ = UnboundKey::new(&AES_256_GCM, &k7.key); // computed only`; code: `UnboundKey::new`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:42:29 | ring::aead::algorithm::AES_256_GCM | [reachable] [static] in a71::main; owner at src/main.rs:21:3-21:7 within 21:0-44:1; line: `let _ = UnboundKey::new(&AES_256_GCM, &k7.key); // computed only`; code: `AES_256_GCM`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:12:62 | ring::rand::SecureRandom::fill | [reachable] [call] in <a71::K as a71::Rekey>::rekey2; use: generate; owner at src/main.rs:12:22-12:28 within 12:19-12:93; line: `impl Rekey for K { fn rekey2(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); } }`; code: `fill`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:14:46 | ring::rand::SecureRandom::fill | [reachable] [call] in a71::K::rekey; use: generate; owner at src/main.rs:14:7-14:12 within 14:4-14:111; line: `fn rekey(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); self.salt = [9; 16]; self.n += 1; }`; code: `fill`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:12:62 | ring::rand::SecureRandom::fill | [reachable] [call] in <a71::K as a71::Rekey>::rekey2; use: generate; owner at src/main.rs:12:22-12:28 within 12:19-12:93; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:33:12-33:27 as `UnboundKey::new` line #a574cb96; line: `impl Rekey for K { fn rekey2(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); } }`; code: `fill`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:14:46 | ring::rand::SecureRandom::fill | [reachable] [call] in a71::K::rekey; use: generate; owner at src/main.rs:14:7-14:12 within 14:4-14:111; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:24:12-24:27 as `UnboundKey::new` line #64618317; used: given to AES-256-GCM as its key at src/main.rs:27:12-27:27 as `UnboundKey::new` line #42f6eaf6; line: `fn rekey(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); self.salt = [9; 16]; self.n += 1; }`; code: `fill`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:35:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via a71 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:52:0 | ring | [manifest] locked ring 0.17.14; reached via a71 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by a71 (dependencies)
@@ -25,6 +25,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=14
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=computed,hard-coded,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
@@ -32,6 +33,7 @@
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=2
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=security
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

@@ -438,6 +438,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -471,21 +475,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a162::main; new: setup, not a use; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let mut c = md5::Context::new();`; code: `md5::Context::new`",
+            "additionalContext": "[reachable] [call] in a162::main; new: setup, not a use; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: undetermined; because nothing is done with its content; line: `let mut c = md5::Context::new();`; code: `md5::Context::new`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "md5::Context::new"
           },
           {
-            "additionalContext": "[reachable] [call] in a162::main; use: digest; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `c.consume(&d);`; code: `consume`",
+            "additionalContext": "[reachable] [call] in a162::main; use: digest; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: undetermined; because nothing is done with its content; line: `c.consume(&d);`; code: `consume`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "md5::Context::consume"
           },
           {
-            "additionalContext": "[reachable] [call] in a162::main; use: digest; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let _ = c.finalize(); // MD5`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in a162::main; use: digest; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: undetermined; because nothing is done with its content; line: `let _ = c.finalize(); // MD5`; code: `finalize`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 14,
@@ -516,6 +520,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:param:output_bytes",
           "value": "16"
         },
@@ -542,14 +550,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a162::main; part of Ed25519; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let s = k.sign(&d); // Ed25519`; code: `sign`",
+            "additionalContext": "[reachable] [component] in a162::main; part of Ed25519; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of Ed25519; line: `let s = k.sign(&d); // Ed25519`; code: `sign`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 14,
             "symbol": "signature::signer::Signer::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in a162::main; part of Ed25519; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let _ = k.verify(&d, &s); // Ed25519`; code: `verify`",
+            "additionalContext": "[reachable] [component] in a162::main; part of Ed25519; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of Ed25519; line: `let _ = k.verify(&d, &s); // Ed25519`; code: `verify`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 14,
@@ -578,6 +586,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -754,7 +766,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b2cb3c1b-eb1d-8bae-9460-719a20c35896",
+  "serialNumber": "urn:uuid:6f7a65bb-d019-8c18-80ac-242bc9fb3cf9",
   "specVersion": "1.7",
   "version": 1
 }

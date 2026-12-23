@@ -18,38 +18,38 @@
   occ HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | src/main.rs:26:16 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in a174::main; new_from_slice: setup, not a use; key: hard-coded (3 bytes, literal at line 26); owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let mut v = Hmac::<Sha512>::new_from_slice(b"key").unwrap();`; code: `Hmac::<Sha512>::new_from_slice`
   occ HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | src/main.rs:27:6 | digest::mac::Mac::update | [reachable] [call] in a174::main; use: tag; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `v.update(data);`; code: `update`
   occ HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | src/main.rs:28:15 | digest::mac::Mac::verify_slice | [reachable] [call] in a174::main; use: verify; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let ok = v.verify_slice(&tag).is_ok();`; code: `verify_slice`
-  occ MD5 | crypto:algorithm:MD5 | src/main.rs:21:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d7 = md5::Md5::digest(data);`; code: `md5::Md5::digest`
+  occ MD5 | crypto:algorithm:MD5 | src/main.rs:21:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d7 = md5::Md5::digest(data);`; code: `md5::Md5::digest`
   occ PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | src/main.rs:44:4 | pbkdf2::pbkdf2 | [reachable] [call] in a174::main; use: keyderive; password: environment (std::env::args); salt: hard-coded (4 bytes, literal at line 44); owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `pbkdf2::pbkdf2::<Hmac<sha1::Sha1>>(data, b"salt", 4_096, &mut k3).unwrap();`; code: `pbkdf2::pbkdf2::<Hmac<sha1::Sha1>>`
   occ PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | src/main.rs:41:4 | pbkdf2::pbkdf2_hmac | [reachable] [call] in a174::main; use: keyderive; password: environment (std::env::args); salt: hard-coded (4 bytes, literal at line 41); owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(data, b"salt", 600_000, &mut k1);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | src/main.rs:42:13 | pbkdf2::pbkdf2_hmac_array | [reachable] [call] in a174::main; use: keyderive; password: environment (std::env::args); salt: hard-coded (4 bytes, literal at line 42); owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let k2 = pbkdf2::pbkdf2_hmac_array::<Sha512, 20>(data, b"salt", 1_000);`; code: `pbkdf2::pbkdf2_hmac_array::<Sha512, 20>`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:20:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d6 = sha1::Sha1::digest(data);`; code: `sha1::Sha1::digest`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:32:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let mut s = SimpleHmac::<sha1::Sha1>::new_from_slice(b"key").unwrap();`; code: `SimpleHmac::<sha1::Sha1>::new_from_slice`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:33:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `s.update(data);`; code: `update`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:34:15 | digest::mac::Mac::finalize | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let t3 = s.finalize().into_bytes();`; code: `finalize`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:34:26 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let t3 = s.finalize().into_bytes();`; code: `into_bytes`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:44:4 | pbkdf2::pbkdf2 | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `pbkdf2::pbkdf2::<Hmac<sha1::Sha1>>(data, b"salt", 4_096, &mut k3).unwrap();`; code: `pbkdf2::pbkdf2::<Hmac<sha1::Sha1>>`
-  occ SHA-224 | crypto:algorithm:SHA-224 | src/main.rs:18:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d4 = Sha224::digest(data);`; code: `Sha224::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:13:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d1 = Sha256::digest(data);`; code: `Sha256::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let mut m = Hmac::<Sha256>::new_from_slice(b"key").unwrap();`; code: `Hmac::<Sha256>::new_from_slice`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:24:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `m.update(data);`; code: `update`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:25:16 | digest::mac::Mac::finalize | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let tag = m.finalize().into_bytes();`; code: `finalize`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:25:27 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let tag = m.finalize().into_bytes();`; code: `into_bytes`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:36:13 | hkdf::GenericHkdf::<H>::new | [reachable] [component] in a174::main; part of HKDF-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let hk = hkdf::Hkdf::<Sha256>::new(Some(b"salt"), data);`; code: `hkdf::Hkdf::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:38:7 | hkdf::GenericHkdf::<H>::expand | [reachable] [component] in a174::main; part of HKDF-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `hk.expand(b"info", &mut okm).unwrap();`; code: `expand`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:41:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in a174::main; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(data, b"salt", 600_000, &mut k1);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:17:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d3 = Sha384::digest(data);`; code: `Sha384::digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:29:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let mut r = HmacReset::<Sha384>::new_from_slice(b"key").unwrap();`; code: `HmacReset::<Sha384>::new_from_slice`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:30:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `r.update(data);`; code: `update`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:31:15 | digest::mac::Mac::finalize_reset | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let t2 = r.finalize_reset().into_bytes();`; code: `finalize_reset`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:31:32 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let t2 = r.finalize_reset().into_bytes();`; code: `into_bytes`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:14:16 | digest::digest::Digest::new | [reachable] [call] in a174::main; new: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let mut h = Sha512::new();`; code: `Sha512::new`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:15:6 | digest::digest::Digest::update | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `h.update(data);`; code: `update`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:16:15 | digest::digest::Digest::finalize | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d2 = h.finalize();`; code: `finalize`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:26:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-512; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let mut v = Hmac::<Sha512>::new_from_slice(b"key").unwrap();`; code: `Hmac::<Sha512>::new_from_slice`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:27:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-512; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `v.update(data);`; code: `update`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:28:15 | digest::mac::Mac::verify_slice | [reachable] [component] in a174::main; part of HMAC-SHA-512; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let ok = v.verify_slice(&tag).is_ok();`; code: `verify_slice`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:42:13 | pbkdf2::pbkdf2_hmac_array | [reachable] [component] in a174::main; part of PBKDF2-SHA-512-1000-20; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let k2 = pbkdf2::pbkdf2_hmac_array::<Sha512, 20>(data, b"salt", 1_000);`; code: `pbkdf2::pbkdf2_hmac_array::<Sha512, 20>`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:19:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; line: `let d5 = Sha512_256::digest(data);`; code: `Sha512_256::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:20:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d6 = sha1::Sha1::digest(data);`; code: `sha1::Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:32:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-1; line: `let mut s = SimpleHmac::<sha1::Sha1>::new_from_slice(b"key").unwrap();`; code: `SimpleHmac::<sha1::Sha1>::new_from_slice`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:33:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-1; line: `s.update(data);`; code: `update`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:34:15 | digest::mac::Mac::finalize | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-1; line: `let t3 = s.finalize().into_bytes();`; code: `finalize`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:34:26 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-1; line: `let t3 = s.finalize().into_bytes();`; code: `into_bytes`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:44:4 | pbkdf2::pbkdf2 | [reachable] [component] in a174::main; part of HMAC-SHA-1; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of PBKDF2-SHA-1-4096-16; line: `pbkdf2::pbkdf2::<Hmac<sha1::Sha1>>(data, b"salt", 4_096, &mut k3).unwrap();`; code: `pbkdf2::pbkdf2::<Hmac<sha1::Sha1>>`
+  occ SHA-224 | crypto:algorithm:SHA-224 | src/main.rs:18:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d4 = Sha224::digest(data);`; code: `Sha224::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:13:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d1 = Sha256::digest(data);`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = Hmac::<Sha256>::new_from_slice(b"key").unwrap();`; code: `Hmac::<Sha256>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:24:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.update(data);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:25:16 | digest::mac::Mac::finalize | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-256; line: `let tag = m.finalize().into_bytes();`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:25:27 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a174::main; part of HMAC-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-256; line: `let tag = m.finalize().into_bytes();`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:36:13 | hkdf::GenericHkdf::<H>::new | [reachable] [component] in a174::main; part of HKDF-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HKDF-SHA-256; line: `let hk = hkdf::Hkdf::<Sha256>::new(Some(b"salt"), data);`; code: `hkdf::Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:38:7 | hkdf::GenericHkdf::<H>::expand | [reachable] [component] in a174::main; part of HKDF-SHA-256; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HKDF-SHA-256; line: `hk.expand(b"info", &mut okm).unwrap();`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:41:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in a174::main; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of PBKDF2-SHA-256-600000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(data, b"salt", 600_000, &mut k1);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:17:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d3 = Sha384::digest(data);`; code: `Sha384::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:29:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-384; line: `let mut r = HmacReset::<Sha384>::new_from_slice(b"key").unwrap();`; code: `HmacReset::<Sha384>::new_from_slice`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:30:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-384; line: `r.update(data);`; code: `update`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:31:15 | digest::mac::Mac::finalize_reset | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-384; line: `let t2 = r.finalize_reset().into_bytes();`; code: `finalize_reset`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:31:32 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in a174::main; part of HMAC-SHA-384; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-384; line: `let t2 = r.finalize_reset().into_bytes();`; code: `into_bytes`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:14:16 | digest::digest::Digest::new | [reachable] [call] in a174::main; new: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let mut h = Sha512::new();`; code: `Sha512::new`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:15:6 | digest::digest::Digest::update | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `h.update(data);`; code: `update`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:16:15 | digest::digest::Digest::finalize | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d2 = h.finalize();`; code: `finalize`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:26:16 | crypto_common::KeyInit::new_from_slice | [reachable] [component] in a174::main; part of HMAC-SHA-512; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-512; line: `let mut v = Hmac::<Sha512>::new_from_slice(b"key").unwrap();`; code: `Hmac::<Sha512>::new_from_slice`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:27:6 | digest::mac::Mac::update | [reachable] [component] in a174::main; part of HMAC-SHA-512; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-512; line: `v.update(data);`; code: `update`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:28:15 | digest::mac::Mac::verify_slice | [reachable] [component] in a174::main; part of HMAC-SHA-512; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of HMAC-SHA-512; line: `let ok = v.verify_slice(&tag).is_ok();`; code: `verify_slice`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:42:13 | pbkdf2::pbkdf2_hmac_array | [reachable] [component] in a174::main; part of PBKDF2-SHA-512-1000-20; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: security; because it is part of PBKDF2-SHA-512-1000-20; line: `let k2 = pbkdf2::pbkdf2_hmac_array::<Sha512, 20>(data, b"salt", 1_000);`; code: `pbkdf2::pbkdf2_hmac_array::<Sha512, 20>`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:19:13 | digest::digest::Digest::digest | [reachable] [call] in a174::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-56:1; purpose: undetermined; because nothing is done with its content; line: `let d5 = Sha512_256::digest(data);`; code: `Sha512_256::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.12.1 | Cargo.lock:19:0 | block-buffer | [manifest] locked block-buffer 0.12.1; reached via a174 -> hmac -> digest -> block-buffer
   occ cipher | pkg:cargo/cipher@0.5.2 | Cargo.lock:34:0 | cipher | [manifest] locked cipher 0.5.2; reached via a174 -> scrypt -> salsa20 -> cipher
   occ cmov | pkg:cargo/cmov@0.5.4 | Cargo.lock:45:0 | cmov | [manifest] locked cmov 0.5.4; reached via a174 -> hmac -> digest -> ctutils -> cmov
@@ -83,6 +83,7 @@
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=2
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:ikm=environment
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:salt=hard-coded
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:confidence=high
   prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:detection:method=type-resolved
@@ -91,6 +92,7 @@
   prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:occurrences=5
   prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:provenance:key=hard-coded
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:purpose=security
   prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -99,6 +101,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=6
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=hard-coded
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:confidence=high
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:detection:method=type-resolved
@@ -107,6 +110,7 @@
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:occurrences=4
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:provenance:key=hard-coded
+  prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:purpose=security
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:reachability=reachable
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:confidence=high
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:detection:method=type-resolved
@@ -115,6 +119,7 @@
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:occurrences=3
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:provenance:key=hard-coded
+  prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:purpose=security
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:reachability=reachable
   prop MD5 | crypto:algorithm:MD5 | rcbom:confidence=high
   prop MD5 | crypto:algorithm:MD5 | rcbom:detection:method=type-resolved
@@ -122,6 +127,7 @@
   prop MD5 | crypto:algorithm:MD5 | rcbom:kb:version=0.2.0
   prop MD5 | crypto:algorithm:MD5 | rcbom:occurrences=1
   prop MD5 | crypto:algorithm:MD5 | rcbom:param:output_bytes=16
+  prop MD5 | crypto:algorithm:MD5 | rcbom:purpose=undetermined
   prop MD5 | crypto:algorithm:MD5 | rcbom:reachability=reachable
   prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:confidence=high
   prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:detection:method=type-resolved
@@ -131,6 +137,7 @@
   prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:occurrences=1
   prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:provenance:password=environment
   prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:provenance:salt=hard-coded
+  prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:purpose=security
   prop PBKDF2-SHA-1-4096-16 | crypto:algorithm:PBKDF2-SHA-1-4096-16 | rcbom:reachability=reachable
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:confidence=high
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:detection:method=type-resolved
@@ -140,6 +147,7 @@
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:occurrences=1
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:provenance:password=environment
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:provenance:salt=hard-coded
+  prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:purpose=security
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:reachability=reachable
   prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:confidence=high
   prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:detection:method=type-resolved
@@ -149,6 +157,7 @@
   prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:occurrences=1
   prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:provenance:password=environment
   prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:provenance:salt=hard-coded
+  prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:purpose=security
   prop PBKDF2-SHA-512-1000-20 | crypto:algorithm:PBKDF2-SHA-512-1000-20 | rcbom:reachability=reachable
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:detection:method=type-resolved
@@ -156,6 +165,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=6
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=security
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:confidence=high
@@ -163,6 +173,7 @@
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:functions:source=observed
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:kb:version=0.2.0
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:occurrences=1
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:purpose=undetermined
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-224 and SHA-512/224, collision category below 1 (preimage: 3)
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -170,6 +181,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=8
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -177,6 +189,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=5
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=security
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -184,6 +197,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=7
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:confidence=high
@@ -191,6 +205,7 @@
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:functions:source=observed
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:kb:version=0.2.0
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:occurrences=1
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:purpose=undetermined
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.12.1 | rcbom:crypto-role=support
@@ -240,6 +255,7 @@
   prop scrypt | crypto:algorithm:scrypt | rcbom:param:dk_len=32
   prop scrypt | crypto:algorithm:scrypt | rcbom:provenance:password=environment
   prop scrypt | crypto:algorithm:scrypt | rcbom:provenance:salt=hard-coded
+  prop scrypt | crypto:algorithm:scrypt | rcbom:purpose=security
   prop scrypt | crypto:algorithm:scrypt | rcbom:reachability=reachable
   prop scrypt | pkg:cargo/scrypt@0.12.0 | rcbom:crypto-role=algorithm
   prop scrypt | pkg:cargo/scrypt@0.12.0 | rcbom:scope=required
@@ -252,6 +268,7 @@
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:occurrences=2
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:provenance:password=environment
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:provenance:salt=hard-coded
+  prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:purpose=security
   prop scrypt-32768-8-1-64 | crypto:algorithm:scrypt-32768-8-1-64 | rcbom:reachability=reachable
   prop sha1 | pkg:cargo/sha1@0.11.0 | rcbom:crypto-role=algorithm
   prop sha1 | pkg:cargo/sha1@0.11.0 | rcbom:scope=required

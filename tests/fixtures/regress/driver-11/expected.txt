@@ -1,9 +1,9 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:26 | ring::digest::digest | [reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `t11::sha256_table`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:33 | t11::TABLE | [reachable] [via-static] in t11::main; t11::TABLE -> ring::digest::SHA256; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `TABLE`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:7:18 | ring::digest::SHA256 | [present] [static] in t11::sha256_table; owner at src/main.rs:6:9-6:21 within 6:0-8:1; line: `Table { alg: &SHA256 }`; code: `SHA256`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:13:37 | ring::digest::SHA384 | [reachable] [static] in t11::TABLE2; owner at src/main.rs:13:7-13:13 within 13:0-13:46; line: `static TABLE2: Table = Table { alg: &SHA384 };`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:16:51 | ring::digest::digest | [reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA384, stored in `static t11::TABLE2`; member: table, stored by `static t11::TABLE2`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:16:58 | t11::TABLE2 | [reachable] [via-static] in t11::main; t11::TABLE2 -> ring::digest::SHA384; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `TABLE2`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:26 | ring::digest::digest | [reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `t11::sha256_table`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:16:4-16:76 as `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"))` line #abf4c524; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:33 | t11::TABLE | [reachable] [via-static] in t11::main; t11::TABLE -> ring::digest::SHA256; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; because its result is not followed from here; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `TABLE`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:7:18 | ring::digest::SHA256 | [present] [static] in t11::sha256_table; owner at src/main.rs:6:9-6:21 within 6:0-8:1; purpose: undetermined; because it is not reached from the entry points; line: `Table { alg: &SHA256 }`; code: `SHA256`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:13:37 | ring::digest::SHA384 | [reachable] [static] in t11::TABLE2; owner at src/main.rs:13:7-13:13 within 13:0-13:46; purpose: undetermined; because its result is not followed from here; line: `static TABLE2: Table = Table { alg: &SHA384 };`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:16:51 | ring::digest::digest | [reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA384, stored in `static t11::TABLE2`; member: table, stored by `static t11::TABLE2`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:16:4-16:76 as `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"))` line #abf4c524; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:16:58 | t11::TABLE2 | [reachable] [via-static] in t11::main; t11::TABLE2 -> ring::digest::SHA384; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; because its result is not followed from here; line: `println!("{:?} {:?}", digest(TABLE.alg, b"a"), digest(TABLE2.alg, b"b"));`; code: `TABLE2`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:28:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via t11 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:45:0 | ring | [manifest] locked ring 0.17.14; reached via t11 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by t11 (dependencies)
@@ -13,6 +13,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=3
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -20,6 +21,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=3
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

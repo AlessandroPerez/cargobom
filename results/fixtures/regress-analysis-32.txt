@@ -1,8 +1,8 @@
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:51:21 | rand::rng::Rng::gen_bool | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let b: bool = tr.gen_bool(0.5);`; code: `gen_bool`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:52:20 | rand::rng::Rng::gen | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let g: u64 = tr.r#gen();`; code: `r#gen`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:54:7 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `sr.fill_bytes(&mut out);`; code: `fill_bytes`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:56:11 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `seeded.fill_bytes(&mut out);`; code: `fill_bytes`
-  occ ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | src/main.rs:60:7 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `cc.fill_bytes(&mut out);`; code: `fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:51:21 | rand::rng::Rng::gen_bool | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `let b: bool = tr.gen_bool(0.5);`; code: `gen_bool`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:52:20 | rand::rng::Rng::gen | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `let g: u64 = tr.r#gen();`; code: `r#gen`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:54:7 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `sr.fill_bytes(&mut out);`; code: `fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:56:11 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `seeded.fill_bytes(&mut out);`; code: `fill_bytes`
+  occ ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | src/main.rs:60:7 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `cc.fill_bytes(&mut out);`; code: `fill_bytes`
   occ ECDH-P-256 | crypto:algorithm:ECDH-P-256 | src/main.rs:26:12 | elliptic_curve::ecdh::EphemeralSecret::<C>::random | [reachable] [call] in probe32::main; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let e = p256::ecdh::EphemeralSecret::random(&mut OsRng);`; code: `p256::ecdh::EphemeralSecret::random`
   occ ECDH-P-256 | crypto:algorithm:ECDH-P-256 | src/main.rs:27:19 | elliptic_curve::ecdh::EphemeralSecret::<C>::diffie_hellman | [reachable] [call] in probe32::main; use: keyderive; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let shared = e.diffie_hellman(&sk.public_key());`; code: `diffie_hellman`
   occ ECDH-P-384 | crypto:algorithm:ECDH-P-384 | src/main.rs:31:15 | elliptic_curve::ecdh::EphemeralSecret::<C>::random | [reachable] [call] in probe32::main; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let e384 = p384::ecdh::EphemeralSecret::random(&mut OsRng);`; code: `p384::ecdh::EphemeralSecret::random`
@@ -23,19 +23,19 @@
   occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:46:22 | kem::Encapsulate::encapsulate | [reachable] [call] in probe32::main; use: encapsulate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let (ct, ss) = ek.encapsulate(&mut OsRng).unwrap();`; code: `encapsulate`
   occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:47:17 | kem::Decapsulate::decapsulate | [reachable] [call] in probe32::main; use: decapsulate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let ss2 = dk.decapsulate(&ct).unwrap();`; code: `decapsulate`
   occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:48:23 | ml_kem::KemCore::generate | [reachable] [call] in probe32::main; use: keygen; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let (_dk2, _ek2) = MlKem768::generate(&mut OsRng);`; code: `MlKem768::generate`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:61:26 | rand::distributions::distribution::DistString::sample_string | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let pw = Alphanumeric.sample_string(&mut OsRng, 16);`; code: `sample_string`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:63:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `OsRng.fill_bytes(&mut os);`; code: `fill_bytes`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:28:20 | elliptic_curve::ecdh::SharedSecret::<C>::extract | [reachable] [component] in probe32::main; part of HKDF-SHA-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let hk = shared.extract::<sha2::Sha256>(None);`; code: `extract`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:30:7 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in probe32::main; part of HKDF-SHA-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `hk.expand(b"info", &mut okm).unwrap();`; code: `expand`
-  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:18:12 | digest::digest::Digest::digest | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let a = Sha3_256::digest(&d);`; code: `Sha3_256::digest`
-  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:37:28 | signature::signer::DigestSigner::sign_digest | [reachable] [component] in probe32::main; part of ECDSA-P-256-SHA3-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let sig2: Signature = s.sign_digest(Sha3_256::new_with_prefix(&d));`; code: `sign_digest`
-  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:37:40 | digest::digest::Digest::new_with_prefix | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let sig2: Signature = s.sign_digest(Sha3_256::new_with_prefix(&d));`; code: `Sha3_256::new_with_prefix`
-  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:41:20 | digest::digest::Digest::new_with_prefix | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `v.verify_digest(Sha3_256::new_with_prefix(&d), &sig2).unwrap();`; code: `Sha3_256::new_with_prefix`
-  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:41:6 | signature::verifier::DigestVerifier::verify_digest | [reachable] [component] in probe32::main; part of ECDSA-P-256-SHA3-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `v.verify_digest(Sha3_256::new_with_prefix(&d), &sig2).unwrap();`; code: `verify_digest`
-  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:19:16 | core::default::Default::default | [reachable] [call] in probe32::main; default: setup, not a use; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let mut x = Shake128::default();`; code: `Shake128::default`
-  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:20:6 | digest::Update::update | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `x.update(&d);`; code: `update`
-  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:21:18 | digest::ExtendableOutput::finalize_xof | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let mut r = x.finalize_xof();`; code: `finalize_xof`
-  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:23:6 | digest::XofReader::read | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `r.read(&mut out);`; code: `read`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:61:26 | rand::distributions::distribution::DistString::sample_string | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `let pw = Alphanumeric.sample_string(&mut OsRng, 16);`; code: `sample_string`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:63:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in probe32::main; use: generate; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `OsRng.fill_bytes(&mut os);`; code: `fill_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:28:20 | elliptic_curve::ecdh::SharedSecret::<C>::extract | [reachable] [component] in probe32::main; part of HKDF-SHA-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: security; because it is part of HKDF-SHA-256; line: `let hk = shared.extract::<sha2::Sha256>(None);`; code: `extract`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:30:7 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in probe32::main; part of HKDF-SHA-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: security; because it is part of HKDF-SHA-256; line: `hk.expand(b"info", &mut okm).unwrap();`; code: `expand`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:18:12 | digest::digest::Digest::digest | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `let a = Sha3_256::digest(&d);`; code: `Sha3_256::digest`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:37:28 | signature::signer::DigestSigner::sign_digest | [reachable] [component] in probe32::main; part of ECDSA-P-256-SHA3-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: security; because it is part of ECDSA-P-256-SHA3-256; line: `let sig2: Signature = s.sign_digest(Sha3_256::new_with_prefix(&d));`; code: `sign_digest`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:37:40 | digest::digest::Digest::new_with_prefix | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: security; used: given to ECDSA-P-256-SHA3-256 at src/main.rs:37:28-37:39 as `sign_digest` line #99d2cf7f; line: `let sig2: Signature = s.sign_digest(Sha3_256::new_with_prefix(&d));`; code: `Sha3_256::new_with_prefix`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:41:20 | digest::digest::Digest::new_with_prefix | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: security; used: given to ECDSA-P-256-SHA3-256 at src/main.rs:41:6-41:19 as `verify_digest` line #b06c86a4; line: `v.verify_digest(Sha3_256::new_with_prefix(&d), &sig2).unwrap();`; code: `Sha3_256::new_with_prefix`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:41:6 | signature::verifier::DigestVerifier::verify_digest | [reachable] [component] in probe32::main; part of ECDSA-P-256-SHA3-256; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: security; because it is part of ECDSA-P-256-SHA3-256; line: `v.verify_digest(Sha3_256::new_with_prefix(&d), &sig2).unwrap();`; code: `verify_digest`
+  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:19:16 | core::default::Default::default | [reachable] [call] in probe32::main; default: setup, not a use; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; because what it digests may have been drawn at random; line: `let mut x = Shake128::default();`; code: `Shake128::default`
+  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:20:6 | digest::Update::update | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; because what it digests may have been drawn at random; line: `x.update(&d);`; code: `update`
+  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:21:18 | digest::ExtendableOutput::finalize_xof | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; because what it digests may have been drawn at random; line: `let mut r = x.finalize_xof();`; code: `finalize_xof`
+  occ SHAKE128 | crypto:algorithm:SHAKE128 | src/main.rs:23:6 | digest::XofReader::read | [reachable] [call] in probe32::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; because what it digests may have been drawn at random; line: `r.read(&mut out);`; code: `read`
   occ base16ct | pkg:cargo/base16ct@0.2.0 | Cargo.lock:6:0 | base16ct | [manifest] locked base16ct 0.2.0; reached via probe32 -> p256 -> elliptic-curve -> base16ct
   occ base64ct | pkg:cargo/base64ct@1.8.3 | Cargo.lock:12:0 | base64ct | [manifest] locked base64ct 1.8.3; reached via probe32 -> p256 -> elliptic-curve -> pem-rfc7468 -> base64ct
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:18:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via probe32 -> sha2 -> digest -> block-buffer
@@ -79,7 +79,7 @@
   occ signature | pkg:cargo/signature@2.2.0 | Cargo.lock:404:0 | signature | [manifest] locked signature 2.2.0; reached via probe32 -> p256 -> ecdsa -> signature
   occ spki | pkg:cargo/spki@0.7.3 | Cargo.lock:414:0 | spki | [manifest] locked spki 0.7.3; reached via probe32 -> p256 -> ecdsa -> spki
   occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:424:0 | subtle | [manifest] locked subtle 2.6.1; reached via probe32 -> p256 -> elliptic-curve -> subtle
-  occ unknown | crypto:algorithm:unknown:hash:sha3 | src/main.rs:16:12 | digest::digest::Digest::digest | [reachable] [call] in probe32::main; use: digest; algorithm unresolved: the type `sha3::Keccak256Core` of sha3 0.10.9, which the knowledge base does not name; owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let k = Keccak256::digest(&d);`; code: `Keccak256::digest`
+  occ unknown | crypto:algorithm:unknown:hash:sha3 | src/main.rs:16:12 | digest::digest::Digest::digest | [reachable] [call] in probe32::main; use: digest; algorithm unresolved: the type `sha3::Keccak256Core` of sha3 0.10.9, which the knowledge base does not name; owner at src/main.rs:13:3-13:7 within 13:0-68:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:64:4-67:5 as `println!` line #48415c61; line: `let k = Keccak256::digest(&d);`; code: `Keccak256::digest`
   occ unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | src/main.rs:25:13 | elliptic_curve::secret_key::SecretKey::<C>::random | [reachable] [call] in probe32::main; use: keygen; algorithm unresolved: the type `elliptic_curve::secret_key::SecretKey` of elliptic-curve 0.13.8, which the knowledge base does not name; rng: rng (rand_core::os::OsRng); owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let sk = p256::SecretKey::random(&mut OsRng);`; code: `p256::SecretKey::random`
   occ unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | src/main.rs:32:16 | elliptic_curve::secret_key::SecretKey::<C>::random | [reachable] [call] in probe32::main; use: keygen; algorithm unresolved: the type `elliptic_curve::secret_key::SecretKey` of elliptic-curve 0.13.8, which the knowledge base does not name; rng: rng (rand_core::os::OsRng); owner at src/main.rs:13:3-13:7 within 13:0-68:1; line: `let pk384 = p384::SecretKey::random(&mut OsRng).public_key();`; code: `p384::SecretKey::random`
   occ zeroize | pkg:cargo/zeroize@1.9.1 | Cargo.lock:485:0 | zeroize | [manifest] locked zeroize 1.9.1; reached via probe32 -> ml-kem -> kem -> zeroize
@@ -88,6 +88,7 @@
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=4
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=undetermined
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:confidence=high
@@ -95,6 +96,7 @@
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:functions:source=observed
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:kb:version=0.2.0
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:occurrences=1
+  prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:purpose=undetermined
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:reachability=reachable
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:registry-name=unmatched
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:confidence=high
@@ -103,6 +105,7 @@
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:kb:version=0.2.0
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:occurrences=2
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:provenance:rng=rng
+  prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:purpose=security
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:quantum-level:source=quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:reachability=reachable
   prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:confidence=high
@@ -111,6 +114,7 @@
   prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:kb:version=0.2.0
   prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:occurrences=2
   prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:provenance:rng=rng
+  prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:purpose=security
   prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:quantum-level:source=quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)
   prop ECDH-P-384 | crypto:algorithm:ECDH-P-384 | rcbom:reachability=reachable
   prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:confidence=high
@@ -118,6 +122,7 @@
   prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:functions:source=observed
   prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:kb:version=0.2.0
   prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:occurrences=1
+  prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:purpose=security
   prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256 | crypto:algorithm:ECDSA-P-256 | rcbom:reachability=reachable
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:confidence=high
@@ -126,6 +131,7 @@
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:kb:version=0.2.0
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:occurrences=4
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:rng=rng
+  prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:reachability=reachable
   prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:confidence=high
@@ -133,6 +139,7 @@
   prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:functions:source=observed
   prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:kb:version=0.2.0
   prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:occurrences=2
+  prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA3-256 | crypto:algorithm:ECDSA-P-256-SHA3-256 | rcbom:reachability=reachable
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:confidence=high
@@ -141,6 +148,7 @@
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:kb:version=0.2.0
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:occurrences=2
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:provenance:rng=rng
+  prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:purpose=security
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:reachability=reachable
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:confidence=high
@@ -148,6 +156,7 @@
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:functions:source=observed
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:kb:version=0.2.0
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=2
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -155,12 +164,14 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=1
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:only-as-component=true
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:confidence=high
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:detection:method=type-resolved
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:functions:source=observed
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:kb:version=0.2.0
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:occurrences=4
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:purpose=security
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-768
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
@@ -168,6 +179,7 @@
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=2
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=undetermined
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -176,6 +188,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:confidence=high
@@ -183,6 +196,7 @@
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:functions:source=observed
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:kb:version=0.2.0
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:occurrences=5
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:purpose=security
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA3-256, collision category (preimage: 5)
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:reachability=reachable
   prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:confidence=high
@@ -190,6 +204,7 @@
   prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:functions:source=observed
   prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:kb:version=0.2.0
   prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:occurrences=4
+  prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:purpose=undetermined
   prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHAKE128 with an output long enough, collision and preimage category
   prop SHAKE128 | crypto:algorithm:SHAKE128 | rcbom:reachability=reachable
   prop base16ct | pkg:cargo/base16ct@0.2.0 | rcbom:crypto-role=support
@@ -313,6 +328,7 @@
   prop unknown | crypto:algorithm:unknown:hash:sha3 | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:hash:sha3 | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:hash:sha3 | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:hash:sha3 | rcbom:purpose=undetermined
   prop unknown | crypto:algorithm:unknown:hash:sha3 | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:confidence=high
@@ -321,6 +337,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:provenance:rng=rng
+  prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p256 | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:confidence=high
@@ -329,6 +346,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:provenance:rng=rng
+  prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:unknown:elliptic-curve+p384 | rcbom:reachability=reachable
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:crypto-role=support
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:kb-coverage=unmodelled

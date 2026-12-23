@@ -352,3 +352,20 @@ through a procedural macro. `name`, `version` as locked, `kind`, `why` (one line
 
 The kinds earlier label sets gave are in `kinds.txt`; a package listed there keeps its kind. The
 package under analysis itself is not listed.
+
+### L3. Purposes
+
+`tests/fixtures/purpose/labels.tsv` labels calls that hash or draw a random number, in the real
+projects and their dependencies, from the source alone and before the tool's answer is seen. The
+test: were the operation replaced by one that is not cryptographic (a CRC for the hash, a plain
+generator for the random one), would anything the program relies on for security be weaker?
+
+| label | when |
+|---|---|
+| `S` | yes |
+| `N` | no |
+| `D` | it depends on who uses the library, and nothing in the package says |
+| `A` | arguable: either answer can be defended. Reported apart, never counted as right |
+
+An answer is wrong where it is definite and is not the label, and on `D` where it is definite at
+all. `undetermined` is never wrong: it is counted as not decided.

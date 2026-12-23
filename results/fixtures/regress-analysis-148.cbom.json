@@ -103,14 +103,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a148::main; owner at src/main.rs:37:3-37:7 within 37:0-41:1; line: `let mut root = Node::A(Box::new(Pair { l: Node::Leaf(&SHA256), r: Node::Leaf(&SHA384) }));`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a148::main; owner at src/main.rs:37:3-37:7 within 37:0-41:1; purpose: undetermined; because its result is not followed from here; line: `let mut root = Node::A(Box::new(Pair { l: Node::Leaf(&SHA256), r: Node::Leaf(&SHA384) }));`; code: `SHA256`",
             "line": 38,
             "location": "src/main.rs",
             "offset": 58,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm one of 3 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: object, from `a148::deepest`; owner at src/main.rs:37:3-37:7 within 37:0-41:1; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm one of 3 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: object, from `a148::deepest`; owner at src/main.rs:37:3-37:7 within 37:0-41:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 12,
@@ -141,6 +141,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -167,14 +171,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a148::main; owner at src/main.rs:37:3-37:7 within 37:0-41:1; line: `let mut root = Node::A(Box::new(Pair { l: Node::Leaf(&SHA256), r: Node::Leaf(&SHA384) }));`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a148::main; owner at src/main.rs:37:3-37:7 within 37:0-41:1; purpose: undetermined; because its result is not followed from here; line: `let mut root = Node::A(Box::new(Pair { l: Node::Leaf(&SHA256), r: Node::Leaf(&SHA384) }));`; code: `SHA384`",
             "line": 38,
             "location": "src/main.rs",
             "offset": 82,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm one of 3 that may reach the call from other functions, beside others not followed: ring::digest::SHA384; member: type-join, possible (a value `a148::main` stores in the field); owner at src/main.rs:37:3-37:7 within 37:0-41:1; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm one of 3 that may reach the call from other functions, beside others not followed: ring::digest::SHA384; member: type-join, possible (a value `a148::main` stores in the field); owner at src/main.rs:37:3-37:7 within 37:0-41:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 12,
@@ -205,6 +209,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -231,14 +239,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a148::deepest; owner at src/main.rs:14:3-14:10 within 14:0-27:1; line: `*a = &SHA512;`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a148::deepest; owner at src/main.rs:14:3-14:10 within 14:0-27:1; purpose: undetermined; because its result is not followed from here; line: `*a = &SHA512;`; code: `SHA512`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 14,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm one of 3 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: type-join, possible (a value `a148::deepest` stores in the field); owner at src/main.rs:37:3-37:7 within 37:0-41:1; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm one of 3 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: type-join, possible (a value `a148::deepest` stores in the field); owner at src/main.rs:37:3-37:7 within 37:0-41:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 12,
@@ -269,6 +277,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -293,7 +305,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm unresolved: the search for the value hit its bound: other algorithms than these may reach the call; owner at src/main.rs:37:3-37:7 within 37:0-41:1; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a148::main; use: digest; algorithm unresolved: the search for the value hit its bound: other algorithms than these may reach the call; owner at src/main.rs:37:3-37:7 within 37:0-41:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(first(&root), b\"data\");`; code: `digest::digest`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 12,
@@ -322,6 +334,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -441,7 +457,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:6cefb204-3673-89ba-9da1-c7be313c60bd",
+  "serialNumber": "urn:uuid:9208ab3e-d94d-8518-bdd9-1f2e4a7d0dc3",
   "specVersion": "1.7",
   "version": 1
 }

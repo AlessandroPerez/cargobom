@@ -103,49 +103,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a79::Super::sup; owner at src/main.rs:6:17-6:20 within 6:14-6:56; owner `<a79::S2 as a79::Super>::sup` at src/main.rs:6:17-6:20 within 6:14-6:56; `<a79::S2 as a79::Super>::sup` instantiated by a79::main at src/main.rs:26:58 as `&S2` (object, to 26:61 as `&S2` line #0b6d5b76, caller at src/main.rs:24:3-24:7 within 24:0-39:1); line: `trait Super { fn sup(&self) -> &'static Digest { &SHA1 } fn via(&self) -> &'static Digest { self.sup() } }`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in a79::Super::sup; owner at src/main.rs:6:17-6:20 within 6:14-6:56; owner `<a79::S2 as a79::Super>::sup` at src/main.rs:6:17-6:20 within 6:14-6:56; `<a79::S2 as a79::Super>::sup` instantiated by a79::main at src/main.rs:26:58 as `&S2` (object, to 26:61 as `&S2` line #0b6d5b76, caller at src/main.rs:24:3-24:7 within 24:0-39:1); purpose: undetermined; because its result is not followed from here; line: `trait Super { fn sup(&self) -> &'static Digest { &SHA1 } fn via(&self) -> &'static Digest { self.sup() } }`; code: `SHA1`",
             "line": 6,
             "location": "src/main.rs",
             "offset": 50,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [static] in a79::Gen::alg; owner at src/main.rs:20:15-20:18 within 20:12-20:54; owner `<a79::W<a79::S2> as a79::Gen>::alg` at src/main.rs:20:15-20:18 within 20:12-20:54; `<a79::W<a79::S2> as a79::Gen>::alg` instantiated by a79::main at src/main.rs:36:22 (object, to 36:28 as `&W(S2)` line #10a031ef, caller at src/main.rs:24:3-24:7 within 24:0-39:1); line: `trait Gen { fn alg(&self) -> &'static Digest { &SHA1 } }`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in a79::Gen::alg; owner at src/main.rs:20:15-20:18 within 20:12-20:54; owner `<a79::W<a79::S2> as a79::Gen>::alg` at src/main.rs:20:15-20:18 within 20:12-20:54; `<a79::W<a79::S2> as a79::Gen>::alg` instantiated by a79::main at src/main.rs:36:22 (object, to 36:28 as `&W(S2)` line #10a031ef, caller at src/main.rs:24:3-24:7 within 24:0-39:1); purpose: undetermined; because its result is not followed from here; line: `trait Gen { fn alg(&self) -> &'static Digest { &SHA1 } }`; code: `SHA1`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 48,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Sub` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(s.sub(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Sub` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(s.sub(), &d);`; code: `digest`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Sub` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(s.via(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Sub` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(s.via(), &d);`; code: `digest`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Super` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(up.sup(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Super` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(up.sup(), &d);`; code: `digest`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Sub` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(one.via(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: dyn, possible (dyn: `a79::S2` is coerced to `dyn a79::Sub` at src/main.rs:26:58-26:61 as `&S2` line #0b6d5b76); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(one.via(), &d);`; code: `digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: dyn (dyn: `a79::W<a79::S2>`, the only type coerced to `dyn a79::Gen` at src/main.rs:36:22-36:28 as `&W(S2)` line #10a031ef); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(g.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: dyn (dyn: `a79::W<a79::S2>`, the only type coerced to `dyn a79::Gen` at src/main.rs:36:22-36:28 as `&W(S2)` line #10a031ef); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(g.alg(), &d);`; code: `digest`",
             "line": 37,
             "location": "src/main.rs",
             "offset": 12,
@@ -174,6 +174,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -206,35 +210,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a79::S1 as a79::Super>::sup; owner at src/main.rs:10:23-10:26 within 10:20-10:64; line: `impl Super for S1 { fn sup(&self) -> &'static Digest { &SHA256 } }`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in <a79::S1 as a79::Super>::sup; owner at src/main.rs:10:23-10:26 within 10:20-10:64; purpose: undetermined; because its result is not followed from here; line: `impl Super for S1 { fn sup(&self) -> &'static Digest { &SHA256 } }`; code: `SHA256`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 56,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Sub` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(s.sub(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Sub` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(s.sub(), &d);`; code: `digest`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Sub` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(s.via(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Sub` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(s.via(), &d);`; code: `digest`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Super` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(up.sup(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Super` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(up.sup(), &d);`; code: `digest`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Sub` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(one.via(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: dyn, possible (dyn: `a79::S1` is coerced to `dyn a79::Sub` at src/main.rs:26:45-26:48 as `&S1` line #59636cdc); owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(one.via(), &d);`; code: `digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 12,
@@ -265,6 +269,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -291,21 +299,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a79::B1 as a79::Base>::base; owner at src/main.rs:18:22-18:26 within 18:19-18:64; line: `impl Base for B1 { fn base(&self) -> &'static Digest { &SHA384 } }`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in <a79::B1 as a79::Base>::base; owner at src/main.rs:18:22-18:26 within 18:19-18:64; purpose: undetermined; because its result is not followed from here; line: `impl Base for B1 { fn base(&self) -> &'static Digest { &SHA384 } }`; code: `SHA384`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 56,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `<a79::B1 as a79::Base>::base`; owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(p.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `<a79::B1 as a79::Base>::base`; owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(p.alg(), &d);`; code: `digest`",
             "line": 34,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `<a79::B1 as a79::Base>::base`; owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(B1.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `<a79::B1 as a79::Base>::base`; owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(B1.alg(), &d);`; code: `digest`",
             "line": 35,
             "location": "src/main.rs",
             "offset": 12,
@@ -336,6 +344,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -362,14 +374,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <a79::W<a79::S1> as a79::Gen>::alg; owner at src/main.rs:21:24-21:27 within 21:21-21:65; line: `impl Gen for W<S1> { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in <a79::W<a79::S1> as a79::Gen>::alg; owner at src/main.rs:21:24-21:27 within 21:21-21:65; purpose: undetermined; because its result is not followed from here; line: `impl Gen for W<S1> { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 57,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `<a79::W<a79::S1> as a79::Gen>::alg`; owner at src/main.rs:24:3-24:7 within 24:0-39:1; line: `let _ = digest(W(S1).alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a79::main; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `<a79::W<a79::S1> as a79::Gen>::alg`; owner at src/main.rs:24:3-24:7 within 24:0-39:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(W(S1).alg(), &d);`; code: `digest`",
             "line": 38,
             "location": "src/main.rs",
             "offset": 12,
@@ -398,6 +410,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -517,7 +533,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:ec7cf462-9084-81a8-9b95-a58ba1dccc54",
+  "serialNumber": "urn:uuid:15fd24e5-ac5a-844a-b6e1-96fa7a28538a",
   "specVersion": "1.7",
   "version": 1
 }

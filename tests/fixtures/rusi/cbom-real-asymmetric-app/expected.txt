@@ -2,8 +2,8 @@
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:12:29 | ring::aead::algorithm::AES_256_GCM | [reachable] [static] in cbom_real_asymmetric_app::main; owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = UnboundKey::new(&AES_256_GCM, &signing_secret.as_bytes()[..32]);`; code: `AES_256_GCM`
   occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:16:12 | ed25519_dalek::signing::SigningKey::from_bytes | [reachable] [call] in cbom_real_asymmetric_app::main; from_bytes: setup, not a use; key: hard-coded (32 bytes, literal at line 16); owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = SigningKey::from_bytes(&[42u8; 32]);`; code: `SigningKey::from_bytes`
   occ RSA-2048 | crypto:material:private-key:RSA-2048 | src/main.rs:15:12 | rsa::key::RsaPrivateKey::new | [reachable] [call] in cbom_real_asymmetric_app::main; use: keygen; rng: rng (rngs::thread::thread_rng); owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = RsaPrivateKey::new(&mut rng, 2048).unwrap();`; code: `RsaPrivateKey::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:11:12 | ring::digest::digest | [reachable] [call] in cbom_real_asymmetric_app::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:11:20 | ring::digest::SHA256 | [reachable] [static] in cbom_real_asymmetric_app::main; owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:11:12 | ring::digest::digest | [reachable] [call] in cbom_real_asymmetric_app::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-19:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:11:20 | ring::digest::SHA256 | [reachable] [static] in cbom_real_asymmetric_app::main; owner at src/main.rs:7:3-7:7 within 7:0-19:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `SHA256`
   occ base64ct | pkg:cargo/base64ct@1.8.3 | Cargo.lock:12:0 | base64ct | [manifest] locked base64ct 1.8.3; reached via cbom-real-asymmetric-app -> rsa -> pkcs1 -> der -> pem-rfc7468 -> base64ct
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:18:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via cbom-real-asymmetric-app -> rsa -> digest -> block-buffer
   occ const-oid | pkg:cargo/const-oid@0.9.6 | Cargo.lock:53:0 | const-oid | [manifest] locked const-oid 0.9.6; reached via cbom-real-asymmetric-app -> rsa -> const-oid
@@ -40,6 +40,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=2
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=environment,hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
@@ -49,6 +50,7 @@
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:kb:version=0.2.0
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=1
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:key=hard-coded
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=reachable
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:algorithm-family=RSA
@@ -58,6 +60,7 @@
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:kb:version=0.2.0
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:occurrences=1
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:provenance:rng=rng
+  prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:purpose=security
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -65,6 +68,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop base64ct | pkg:cargo/base64ct@1.8.3 | rcbom:crypto-role=support

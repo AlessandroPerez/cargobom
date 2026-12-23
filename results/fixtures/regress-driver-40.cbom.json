@@ -148,28 +148,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in driver_40::main; new: setup, not a use; owner at src/main.rs:18:3-18:7 within 18:0-24:1; line: `let mut h = Sha256::new();`; code: `Sha256::new`",
+            "additionalContext": "[reachable] [call] in driver_40::main; new: setup, not a use; owner at src/main.rs:18:3-18:7 within 18:0-24:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:23:4-23:34 as `println!(\"{:x}\", h.finalize())` line #3db198e0; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `let mut h = Sha256::new();`; code: `Sha256::new`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_40::main; use: digest; owner at src/main.rs:18:3-18:7 within 18:0-24:1; line: `h.update(Tag::MID.to_le_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [call] in driver_40::main; use: digest; owner at src/main.rs:18:3-18:7 within 18:0-24:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:23:4-23:34 as `println!(\"{:x}\", h.finalize())` line #3db198e0; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `h.update(Tag::MID.to_le_bytes());`; code: `update`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_40::main; use: digest; owner at src/main.rs:18:3-18:7 within 18:0-24:1; line: `h.update(&input);`; code: `update`",
+            "additionalContext": "[reachable] [call] in driver_40::main; use: digest; owner at src/main.rs:18:3-18:7 within 18:0-24:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:23:4-23:34 as `println!(\"{:x}\", h.finalize())` line #3db198e0; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `h.update(&input);`; code: `update`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_40::main; use: digest; owner at src/main.rs:18:3-18:7 within 18:0-24:1; line: `println!(\"{:x}\", h.finalize());`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in driver_40::main; use: digest; owner at src/main.rs:18:3-18:7 within 18:0-24:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:23:4-23:34 as `println!(\"{:x}\", h.finalize())` line #3db198e0; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `println!(\"{:x}\", h.finalize());`; code: `finalize`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 23,
@@ -198,6 +198,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -313,7 +317,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:0d41a157-d04c-8772-a078-f507600464c8",
+  "serialNumber": "urn:uuid:a749baad-423f-8d45-8f11-b7abf9ba50e5",
   "specVersion": "1.7",
   "version": 1
 }

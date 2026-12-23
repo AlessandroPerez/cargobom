@@ -1,4 +1,4 @@
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:29:4 | getrandom::getrandom | [reachable] [call] in a167::generate; use: generate; owner at src/main.rs:26:3-26:11 within 26:0-34:1; line: `getrandom::getrandom(&mut kdf_salt).unwrap();`; code: `getrandom::getrandom`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:29:4 | getrandom::getrandom | [reachable] [call] in a167::generate; use: generate; owner at src/main.rs:26:3-26:11 within 26:0-34:1; purpose: undetermined; because its result is not followed from here; line: `getrandom::getrandom(&mut kdf_salt).unwrap();`; code: `getrandom::getrandom`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:14:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via a167 -> scrypt -> pbkdf2 -> digest -> block-buffer
   occ cipher | pkg:cargo/cipher@0.4.4 | Cargo.lock:29:0 | cipher | [manifest] locked cipher 0.4.4; reached via a167 -> scrypt -> salsa20 -> cipher
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:48:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via a167 -> scrypt -> pbkdf2 -> digest -> crypto-common
@@ -19,6 +19,7 @@
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=1
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=undetermined
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
@@ -54,6 +55,7 @@
   prop scrypt-1024-8-1-32 | crypto:algorithm:scrypt-1024-8-1-32 | rcbom:occurrences=2
   prop scrypt-1024-8-1-32 | crypto:algorithm:scrypt-1024-8-1-32 | rcbom:provenance:password=environment,parameter
   prop scrypt-1024-8-1-32 | crypto:algorithm:scrypt-1024-8-1-32 | rcbom:provenance:salt=parameter,rng
+  prop scrypt-1024-8-1-32 | crypto:algorithm:scrypt-1024-8-1-32 | rcbom:purpose=security
   prop scrypt-1024-8-1-32 | crypto:algorithm:scrypt-1024-8-1-32 | rcbom:reachability=reachable
   prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
   prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required

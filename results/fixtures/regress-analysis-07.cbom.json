@@ -582,6 +582,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -630,7 +634,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t7::seeded; use: generate; owner at src/main.rs:12:3-12:9 within 12:0-17:1; line: `let key: [u8; 32] = rng.gen();`; code: `gen`",
+            "additionalContext": "[reachable] [call] in t7::seeded; use: generate; owner at src/main.rs:12:3-12:9 within 12:0-17:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:15:12-15:37 as `Aes256Gcm::new_from_slice` line #61794254; used: given to AES-256-GCM at src/main.rs:16:14-16:21 as `encrypt` line #d6e8426d; line: `let key: [u8; 32] = rng.gen();`; code: `gen`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 28,
@@ -659,6 +663,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -865,7 +873,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:271382f9-5071-8afe-9a88-4e0cc1393017",
+  "serialNumber": "urn:uuid:47ab6c99-1cd9-8ef0-b10c-3691e6ec95bd",
   "specVersion": "1.7",
   "version": 1
 }

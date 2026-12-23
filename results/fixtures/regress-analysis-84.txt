@@ -2,23 +2,23 @@
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:14:27 | ring::hmac::HMAC_SHA256 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let k = hmac::Key::new(hmac::HMAC_SHA256, kb.as_ref());`; code: `hmac::HMAC_SHA256`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:15:12 | ring::hmac::sign | [reachable] [call] in a84::main; use: tag; algorithm from ring::hmac::HMAC_SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let _ = hmac::sign(&hmac::Key::new(k.algorithm(), b"placeholder"), &d);`; code: `hmac::sign`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:15:24 | ring::hmac::Key::new | [reachable] [call] in a84::main; new: setup, not a use; algorithm from ring::hmac::HMAC_SHA256 in the arguments; key: hard-coded (11 bytes, literal at line 15); owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let _ = hmac::sign(&hmac::Key::new(k.algorithm(), b"placeholder"), &d);`; code: `hmac::Key::new`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:16:50 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let c2 = Context::new(if arg(1).is_empty() { &SHA1 } else { &SHA256 });`; code: `SHA1`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:17:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let _ = digest(c2.algorithm(), &d);`; code: `digest`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:18:16 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let inner = digest(&SHA1, &d);`; code: `digest`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:18:24 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let inner = digest(&SHA1, &d);`; code: `SHA1`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:10:14 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let fed = digest(&SHA256, &d);`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:10:22 | ring::digest::SHA256 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let fed = digest(&SHA256, &d);`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:14:27 | ring::hmac::HMAC_SHA256 | [reachable] [component] in a84::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let k = hmac::Key::new(hmac::HMAC_SHA256, kb.as_ref());`; code: `hmac::HMAC_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:65 | ring::digest::SHA256 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let c2 = Context::new(if arg(1).is_empty() { &SHA1 } else { &SHA256 });`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let _ = digest(c2.algorithm(), &d);`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:11:8 | ring::digest::Context::update | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `ctx.update(fed.as_ref());`; code: `update`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:12:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let _ = digest(ctx.algorithm(), &d);`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:9:32 | ring::digest::SHA384 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let mut ctx = Context::new(&SHA384);`; code: `SHA384`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:13:13 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let kb = digest(&SHA512, &d);`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:13:21 | ring::digest::SHA512 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let kb = digest(&SHA512, &d);`; code: `SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:19:14 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let out = digest(&SHA512, inner.as_ref());`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:19:22 | ring::digest::SHA512 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let out = digest(&SHA512, inner.as_ref());`; code: `SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:20:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; line: `let _ = digest(out.algorithm(), &d);`; code: `digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:16:50 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let c2 = Context::new(if arg(1).is_empty() { &SHA1 } else { &SHA256 });`; code: `SHA1`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:17:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c2.algorithm(), &d);`; code: `digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:18:16 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let inner = digest(&SHA1, &d);`; code: `digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:18:24 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let inner = digest(&SHA1, &d);`; code: `SHA1`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:10:14 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let fed = digest(&SHA256, &d);`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:10:22 | ring::digest::SHA256 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let fed = digest(&SHA256, &d);`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:14:27 | ring::hmac::HMAC_SHA256 | [reachable] [component] in a84::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: security; because it is part of HMAC-SHA-256; line: `let k = hmac::Key::new(hmac::HMAC_SHA256, kb.as_ref());`; code: `hmac::HMAC_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:65 | ring::digest::SHA256 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let c2 = Context::new(if arg(1).is_empty() { &SHA1 } else { &SHA256 });`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c2.algorithm(), &d);`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:11:8 | ring::digest::Context::update | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `ctx.update(fed.as_ref());`; code: `update`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:12:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(ctx.algorithm(), &d);`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:9:32 | ring::digest::SHA384 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let mut ctx = Context::new(&SHA384);`; code: `SHA384`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:13:13 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:14:12-14:26 as `hmac::Key::new` line #01c7b25a; used: given to HMAC-SHA-256 at src/main.rs:15:12-15:22 as `hmac::sign` line #a8a2a601; used: given to HMAC-SHA-256 at src/main.rs:15:24-15:38 as `hmac::Key::new` line #1ffacd29; line: `let kb = digest(&SHA512, &d);`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:13:21 | ring::digest::SHA512 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let kb = digest(&SHA512, &d);`; code: `SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:19:14 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let out = digest(&SHA512, inner.as_ref());`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:19:22 | ring::digest::SHA512 | [reachable] [static] in a84::main; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because its result is not followed from here; line: `let out = digest(&SHA512, inner.as_ref());`; code: `SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:20:12 | ring::digest::digest | [reachable] [call] in a84::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-21:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(out.algorithm(), &d);`; code: `digest`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:35:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via a84 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:52:0 | ring | [manifest] locked ring 0.17.14; reached via a84 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by a84 (dependencies)
@@ -30,6 +30,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=4
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=computed,hard-coded
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:detection:method=type-resolved
@@ -37,6 +38,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=4
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=undetermined
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -44,6 +46,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=5
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -51,6 +54,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=3
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -58,6 +62,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=5
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

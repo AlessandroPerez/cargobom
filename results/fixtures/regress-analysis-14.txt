@@ -19,12 +19,12 @@
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:45:17 | ring::hmac::Key::new | [reachable] [call] in a14::Mac::new; new: setup, not a use; algorithm from ring::hmac::HMAC_SHA256 in the arguments; key: environment (std::env::args) or parameter (argument 0 of the enclosing function); owner at src/main.rs:43:7-43:10 within 43:4-47:5; line: `key: hmac::Key::new(hmac::HMAC_SHA256, secret),`; code: `hmac::Key::new`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:45:32 | ring::hmac::HMAC_SHA256 | [reachable] [static] in a14::Mac::new; owner at src/main.rs:43:7-43:10 within 43:4-47:5; line: `key: hmac::Key::new(hmac::HMAC_SHA256, secret),`; code: `hmac::HMAC_SHA256`
   occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:50:8 | ring::hmac::sign | [reachable] [call] in a14::Mac::tag; use: tag; algorithm from ring::hmac::HMAC_SHA256, reaching the call from another function; member: object, from `a14::Mac::new`; owner at src/main.rs:49:7-49:10 within 49:4-51:5; line: `hmac::sign(&self.key, msg)`; code: `hmac::sign`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:101:4 | ring::digest::digest | [reachable] [call] in a14::hash_with; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: caller, passed by `a14::main`; owner at src/main.rs:100:3-100:12 within 100:0-102:1; line: `digest::digest(alg, data)`; code: `digest::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:136:19 | ring::digest::SHA256 | [reachable] [static] in a14::main; owner at src/main.rs:118:3-118:7 within 118:0-140:1; line: `hash_with(&digest::SHA256, &input).as_ref().len(),`; code: `digest::SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:30 | ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING | [reachable] [component] in a14::key_pair; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at src/main.rs:14:3-14:11 within 14:0-17:1; line: `EcdsaKeyPair::from_pkcs8(&signature::ECDSA_P256_SHA256_FIXED_SIGNING, pkcs8, rng)`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:45:32 | ring::hmac::HMAC_SHA256 | [reachable] [component] in a14::Mac::new; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:43:7-43:10 within 43:4-47:5; line: `key: hmac::Key::new(hmac::HMAC_SHA256, secret),`; code: `hmac::HMAC_SHA256`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:101:4 | ring::digest::digest | [reachable] [call] in a14::hash_with; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: caller, passed by `a14::main`; owner at src/main.rs:100:3-100:12 within 100:0-102:1; line: `digest::digest(alg, data)`; code: `digest::digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:137:19 | ring::digest::SHA384 | [reachable] [static] in a14::main; owner at src/main.rs:118:3-118:7 within 118:0-140:1; line: `hash_with(&digest::SHA384, &input).as_ref().len()`; code: `digest::SHA384`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:101:4 | ring::digest::digest | [reachable] [call] in a14::hash_with; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: caller, passed by `a14::main`; owner at src/main.rs:100:3-100:12 within 100:0-102:1; purpose: undetermined; because nothing is done with its content; line: `digest::digest(alg, data)`; code: `digest::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:136:19 | ring::digest::SHA256 | [reachable] [static] in a14::main; owner at src/main.rs:118:3-118:7 within 118:0-140:1; purpose: undetermined; because its result is not followed from here; line: `hash_with(&digest::SHA256, &input).as_ref().len(),`; code: `digest::SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:30 | ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING | [reachable] [component] in a14::key_pair; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at src/main.rs:14:3-14:11 within 14:0-17:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `EcdsaKeyPair::from_pkcs8(&signature::ECDSA_P256_SHA256_FIXED_SIGNING, pkcs8, rng)`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:45:32 | ring::hmac::HMAC_SHA256 | [reachable] [component] in a14::Mac::new; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:43:7-43:10 within 43:4-47:5; purpose: security; because it is part of HMAC-SHA-256; line: `key: hmac::Key::new(hmac::HMAC_SHA256, secret),`; code: `hmac::HMAC_SHA256`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:101:4 | ring::digest::digest | [reachable] [call] in a14::hash_with; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: caller, passed by `a14::main`; owner at src/main.rs:100:3-100:12 within 100:0-102:1; purpose: undetermined; because nothing is done with its content; line: `digest::digest(alg, data)`; code: `digest::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:137:19 | ring::digest::SHA384 | [reachable] [static] in a14::main; owner at src/main.rs:118:3-118:7 within 118:0-140:1; purpose: undetermined; because its result is not followed from here; line: `hash_with(&digest::SHA384, &input).as_ref().len()`; code: `digest::SHA384`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:35:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via a14 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:52:0 | ring | [manifest] locked ring 0.17.14; reached via a14 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by a14 (dependencies)
@@ -37,6 +37,7 @@
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:occurrences=6
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:provenance:key=environment,parameter
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:purpose=security
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128-GCM | crypto:algorithm:AES-128-GCM | rcbom:reachability=reachable
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
@@ -47,6 +48,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=6
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=environment,parameter
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:confidence=high
@@ -55,6 +57,7 @@
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:kb:version=0.2.0
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:occurrences=3
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:provenance:key=environment,parameter
+  prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:purpose=security
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:reachability=reachable
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:confidence=high
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:detection:method=type-resolved
@@ -62,6 +65,7 @@
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:kb:version=0.2.0
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:occurrences=3
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:key=environment,parameter
+  prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
@@ -70,12 +74,14 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=3
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=environment,parameter
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=4
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -83,6 +89,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=2
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

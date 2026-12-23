@@ -101,28 +101,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: `bitcoin_hashes::Hash::hash` of bitcoin_hashes 0.14.101, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; line: `let a = <older::sha256::Hash as older::Hash>::hash(input.as_bytes());`; code: `<older::sha256::Hash as older::Hash>::hash`",
+            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: `bitcoin_hashes::Hash::hash` of bitcoin_hashes 0.14.101, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:6:4-6:61 as `println!(\"{:02x} {:02x}\", a[..][0], b.to_byte_array()[0])` line #e16aed61; used: given to `core::ops::index::Index::index`, of unknown algorithm, at src/main.rs:6:31-6:35 as `[..]` line #ab5483db; line: `let a = <older::sha256::Hash as older::Hash>::hash(input.as_bytes());`; code: `<older::sha256::Hash as older::Hash>::hash`",
             "line": 3,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "bitcoin_hashes::Hash::hash"
           },
           {
-            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: `bitcoin_hashes::sha256::Hash::hash` of bitcoin_hashes 1.2.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; line: `let b = newer::sha256::Hash::hash(input.as_bytes());`; code: `newer::sha256::Hash::hash`",
+            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: `bitcoin_hashes::sha256::Hash::hash` of bitcoin_hashes 1.2.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:6:4-6:61 as `println!(\"{:02x} {:02x}\", a[..][0], b.to_byte_array()[0])` line #e16aed61; used: given to `bitcoin_hashes::sha256::Hash::to_byte_array`, of unknown algorithm, at src/main.rs:6:42-6:55 as `to_byte_array` line #b0f77827; line: `let b = newer::sha256::Hash::hash(input.as_bytes());`; code: `newer::sha256::Hash::hash`",
             "line": 4,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "bitcoin_hashes::sha256::Hash::hash"
           },
           {
-            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: `bitcoin_hashes::sha256::Hash::to_byte_array` of bitcoin_hashes 1.2.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; line: `println!(\"{:02x} {:02x}\", a[..][0], b.to_byte_array()[0]);`; code: `to_byte_array`",
+            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: `bitcoin_hashes::sha256::Hash::to_byte_array` of bitcoin_hashes 1.2.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; purpose: undetermined; because what the operation does is not known; line: `println!(\"{:02x} {:02x}\", a[..][0], b.to_byte_array()[0]);`; code: `to_byte_array`",
             "line": 6,
             "location": "src/main.rs",
             "offset": 42,
             "symbol": "bitcoin_hashes::sha256::Hash::to_byte_array"
           },
           {
-            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: the boundary check: `<bitcoin_hashes::sha256::Hash as core::ops::index::Index<I>>::index` of bitcoin_hashes 0.14.101, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; line: `println!(\"{:02x} {:02x}\", a[..][0], b.to_byte_array()[0]);`; code: `[..]`",
+            "additionalContext": "[reachable] [call] in analysis_198::main; use: unknown; algorithm unresolved: the boundary check: `<bitcoin_hashes::sha256::Hash as core::ops::index::Index<I>>::index` of bitcoin_hashes 0.14.101, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/main.rs:1:3-1:7 within 1:0-7:1; purpose: undetermined; because what the operation does is not known; line: `println!(\"{:02x} {:02x}\", a[..][0], b.to_byte_array()[0]);`; code: `[..]`",
             "line": 6,
             "location": "src/main.rs",
             "offset": 31,
@@ -151,6 +151,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -257,7 +261,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:dc0087bf-7dfb-8b07-8c99-6592e22f847f",
+  "serialNumber": "urn:uuid:f0450fc3-d316-8cc4-a2ce-b43a870c5d07",
   "specVersion": "1.7",
   "version": 1
 }

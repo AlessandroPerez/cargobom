@@ -228,6 +228,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -260,14 +264,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <a71::K as a71::Rekey>::rekey2; use: generate; owner at src/main.rs:12:22-12:28 within 12:19-12:93; line: `impl Rekey for K { fn rekey2(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); } }`; code: `fill`",
+            "additionalContext": "[reachable] [call] in <a71::K as a71::Rekey>::rekey2; use: generate; owner at src/main.rs:12:22-12:28 within 12:19-12:93; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:33:12-33:27 as `UnboundKey::new` line #a574cb96; line: `impl Rekey for K { fn rekey2(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); } }`; code: `fill`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 62,
             "symbol": "ring::rand::SecureRandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in a71::K::rekey; use: generate; owner at src/main.rs:14:7-14:12 within 14:4-14:111; line: `fn rekey(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); self.salt = [9; 16]; self.n += 1; }`; code: `fill`",
+            "additionalContext": "[reachable] [call] in a71::K::rekey; use: generate; owner at src/main.rs:14:7-14:12 within 14:4-14:111; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:24:12-24:27 as `UnboundKey::new` line #64618317; used: given to AES-256-GCM as its key at src/main.rs:27:12-27:27 as `UnboundKey::new` line #42f6eaf6; line: `fn rekey(&mut self) { SystemRandom::new().fill(&mut self.key).unwrap(); self.salt = [9; 16]; self.n += 1; }`; code: `fill`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 46,
@@ -296,6 +300,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -405,7 +413,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:8dc9a243-f40b-84ce-9fdc-092836ac88e0",
+  "serialNumber": "urn:uuid:96813dd0-3b3b-8aae-9b0b-93646904590b",
   "specVersion": "1.7",
   "version": 1
 }

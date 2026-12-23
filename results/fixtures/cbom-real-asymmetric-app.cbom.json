@@ -905,6 +905,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -971,6 +975,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -1032,6 +1040,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -1066,14 +1078,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in cbom_real_asymmetric_app::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `digest`",
+            "additionalContext": "[reachable] [call] in cbom_real_asymmetric_app::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-19:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `digest`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in cbom_real_asymmetric_app::main; owner at src/main.rs:7:3-7:7 within 7:0-19:1; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in cbom_real_asymmetric_app::main; owner at src/main.rs:7:3-7:7 within 7:0-19:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(&SHA256, signing_secret.as_bytes());`; code: `SHA256`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 20,
@@ -1102,6 +1114,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1371,7 +1387,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:db35d1ce-e20e-897b-85e6-9ea9a9b43d0b",
+  "serialNumber": "urn:uuid:6f8a8d7f-da88-8955-9cb6-8b7c9be27843",
   "specVersion": "1.7",
   "version": 1
 }

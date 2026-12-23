@@ -243,7 +243,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in app::main; use: digest; owner at app/src/main.rs:3:3-3:7 within 3:0-10:1; line: `let d = Sha256::digest(input.as_bytes());`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in app::main; use: digest; owner at app/src/main.rs:3:3-3:7 within 3:0-10:1; purpose: undetermined; used: given to `std::io::stdio::_print` at app/src/main.rs:9:4-9:22 as `println!(\"{f:x?}\")` line #fedbf504; line: `let d = Sha256::digest(input.as_bytes());`; code: `Sha256::digest`",
             "line": 6,
             "location": "app/src/main.rs",
             "offset": 12,
@@ -274,6 +274,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -300,7 +304,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in shared::fingerprint; use: digest; owner at shared/src/lib.rs:3:7-3:18 within 3:0-5:1; line: `Sha512::digest(data).to_vec()`; code: `Sha512::digest`",
+            "additionalContext": "[reachable] [call] in shared::fingerprint; use: digest; owner at shared/src/lib.rs:3:7-3:18 within 3:0-5:1; purpose: undetermined; used: given to `std::io::stdio::_print` at app/src/main.rs:9:4-9:22 as `println!(\"{f:x?}\")` line #fedbf504; line: `Sha512::digest(data).to_vec()`; code: `Sha512::digest`",
             "line": 4,
             "location": "shared/src/lib.rs",
             "offset": 4,
@@ -331,6 +335,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -357,7 +365,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in shared::unused; use: digest; owner at shared/src/lib.rs:9:7-9:13 within 9:0-12:1; line: `Sha3_256::digest(data).to_vec()`; code: `Sha3_256::digest`",
+            "additionalContext": "[present] [call] in shared::unused; use: digest; owner at shared/src/lib.rs:9:7-9:13 within 9:0-12:1; purpose: undetermined; because it is not reached from the entry points; line: `Sha3_256::digest(data).to_vec()`; code: `Sha3_256::digest`",
             "line": 11,
             "location": "shared/src/lib.rs",
             "offset": 4,
@@ -386,6 +394,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -536,7 +548,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:a7ff6a23-641e-8391-8f95-06116f871abf",
+  "serialNumber": "urn:uuid:ef73a0c4-fa37-8404-851b-0018f8002ff6",
   "specVersion": "1.7",
   "version": 1
 }

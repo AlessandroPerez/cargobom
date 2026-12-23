@@ -12,20 +12,20 @@
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:18:4 | core::default::Default::default | [reachable] [call] in a151::a2; default: setup, not a use; owner at src/main.rs:16:3-16:5 within 16:0-20:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `Argon2::default`
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:23:22 | password_hash::traits::PasswordHasher::hash_password | [reachable] [call] in a151::a3; use: keyderive; password: hard-coded (8 bytes, literal at line 23); salt: hard-coded (16 bytes, literal at line 63) or parameter (argument 0 of the enclosing function); owner at src/main.rs:22:3-22:5 within 22:0-24:1; line: `Argon2::default().hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:23:4 | core::default::Default::default | [reachable] [call] in a151::a3; default: setup, not a use; owner at src/main.rs:22:3-22:5 within 22:0-24:1; line: `Argon2::default().hash_password(b"password", salt).unwrap().to_string()`; code: `Argon2::default`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:18:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a151::a2; part of Argon2id-19456-2-1; owner at src/main.rs:16:3-16:5 within 16:0-20:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:34:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a5; part of Argon2d-65536-3-4; owner at src/main.rs:31:3-31:5 within 31:0-35:1; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:39:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a151::a6; part of Argon2; owner at src/main.rs:37:3-37:5 within 37:0-40:1; line: `Argon2::default().verify_password(b"password", &parsed).is_ok()`; code: `verify_password`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:23:22 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a3; part of Argon2id-19456-2-1; owner at src/main.rs:22:3-22:5 within 22:0-24:1; line: `Argon2::default().hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:28:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a4; part of Argon2i-19456-2-1; owner at src/main.rs:26:3-26:5 within 26:0-29:1; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:12:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a151::a1; part of Argon2id-19456-2-1; owner at src/main.rs:10:3-10:5 within 10:0-14:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:18:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a151::a2; part of Argon2id-19456-2-1; owner at src/main.rs:16:3-16:5 within 16:0-20:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:23:22 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a3; part of Argon2id-19456-2-1; owner at src/main.rs:22:3-22:5 within 22:0-24:1; line: `Argon2::default().hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:28:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a4; part of Argon2i-19456-2-1; owner at src/main.rs:26:3-26:5 within 26:0-29:1; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:34:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a5; part of Argon2d-65536-3-4; owner at src/main.rs:31:3-31:5 within 31:0-35:1; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:39:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a151::a6; part of Argon2; owner at src/main.rs:37:3-37:5 within 37:0-40:1; line: `Argon2::default().verify_password(b"password", &parsed).is_ok()`; code: `verify_password`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:43:16 | blake3::Hasher::new | [reachable] [call] in a151::b1; new: setup, not a use; owner at src/main.rs:42:3-42:5 within 42:0-46:1; line: `let mut h = blake3::Hasher::new();`; code: `blake3::Hasher::new`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:44:6 | blake3::Hasher::update | [reachable] [call] in a151::b1; use: digest; owner at src/main.rs:42:3-42:5 within 42:0-46:1; line: `h.update(b"data");`; code: `update`
-  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:45:6 | blake3::Hasher::finalize | [reachable] [call] in a151::b1; use: digest; owner at src/main.rs:42:3-42:5 within 42:0-46:1; line: `h.finalize()`; code: `finalize`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:18:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a151::a2; part of Argon2id-19456-2-1; owner at src/main.rs:16:3-16:5 within 16:0-20:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:34:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a5; part of Argon2d-65536-3-4; owner at src/main.rs:31:3-31:5 within 31:0-35:1; purpose: security; because it is part of Argon2d-65536-3-4; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:39:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a151::a6; part of Argon2; owner at src/main.rs:37:3-37:5 within 37:0-40:1; purpose: security; because it is part of Argon2; line: `Argon2::default().verify_password(b"password", &parsed).is_ok()`; code: `verify_password`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:23:22 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a3; part of Argon2id-19456-2-1; owner at src/main.rs:22:3-22:5 within 22:0-24:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:28:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a4; part of Argon2i-19456-2-1; owner at src/main.rs:26:3-26:5 within 26:0-29:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:12:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a151::a1; part of Argon2id-19456-2-1; owner at src/main.rs:10:3-10:5 within 10:0-14:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:18:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in a151::a2; part of Argon2id-19456-2-1; owner at src/main.rs:16:3-16:5 within 16:0-20:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:23:22 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a3; part of Argon2id-19456-2-1; owner at src/main.rs:22:3-22:5 within 22:0-24:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:28:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a4; part of Argon2i-19456-2-1; owner at src/main.rs:26:3-26:5 within 26:0-29:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:34:6 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in a151::a5; part of Argon2d-65536-3-4; owner at src/main.rs:31:3-31:5 within 31:0-35:1; purpose: security; because it is part of Argon2d-65536-3-4; line: `a.hash_password(b"password", salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:39:22 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a151::a6; part of Argon2; owner at src/main.rs:37:3-37:5 within 37:0-40:1; purpose: security; because it is part of Argon2; line: `Argon2::default().verify_password(b"password", &parsed).is_ok()`; code: `verify_password`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:43:16 | blake3::Hasher::new | [reachable] [call] in a151::b1; new: setup, not a use; owner at src/main.rs:42:3-42:5 within 42:0-46:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:66:4-75:5 as `println!` line #48415c61; used: may be compared at arrayvec-0.7.8/src/arrayvec_impl.rs:79:15-79:28 as `new_len` line #a78f18fa; line: `let mut h = blake3::Hasher::new();`; code: `blake3::Hasher::new`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:44:6 | blake3::Hasher::update | [reachable] [call] in a151::b1; use: digest; owner at src/main.rs:42:3-42:5 within 42:0-46:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:66:4-75:5 as `println!` line #48415c61; used: may be compared at arrayvec-0.7.8/src/arrayvec_impl.rs:79:15-79:28 as `new_len` line #a78f18fa; line: `h.update(b"data");`; code: `update`
+  occ BLAKE3 | crypto:algorithm:BLAKE3:hash | src/main.rs:45:6 | blake3::Hasher::finalize | [reachable] [call] in a151::b1; use: digest; owner at src/main.rs:42:3-42:5 within 42:0-46:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:66:4-75:5 as `println!` line #48415c61; line: `h.finalize()`; code: `finalize`
   occ BLAKE3 | crypto:algorithm:BLAKE3:mac | src/main.rs:49:16 | blake3::Hasher::new_keyed | [reachable] [call] in a151::b2; new_keyed: setup, not a use; key: hard-coded (32 bytes, literal at line 49); owner at src/main.rs:48:3-48:5 within 48:0-52:1; line: `let mut h = blake3::Hasher::new_keyed(&[7u8; 32]);`; code: `blake3::Hasher::new_keyed`
   occ BLAKE3 | crypto:algorithm:BLAKE3:mac | src/main.rs:50:6 | blake3::Hasher::update | [reachable] [call] in a151::b2; use: tag; owner at src/main.rs:48:3-48:5 within 48:0-52:1; line: `h.update(b"data");`; code: `update`
   occ BLAKE3 | crypto:algorithm:BLAKE3:mac | src/main.rs:51:6 | blake3::Hasher::finalize | [reachable] [call] in a151::b2; use: tag; owner at src/main.rs:48:3-48:5 within 48:0-52:1; line: `h.finalize()`; code: `finalize`
@@ -51,6 +51,7 @@
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:kb:version=0.2.0
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:occurrences=2
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:provenance:password=hard-coded
+  prop Argon2 | crypto:algorithm:Argon2 | rcbom:purpose=security
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:reachability=reachable
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:registry-name=unmatched
   prop Argon2d-65536-3-4 | crypto:algorithm:Argon2d-65536-3-4 | rcbom:confidence=high
@@ -63,6 +64,7 @@
   prop Argon2d-65536-3-4 | crypto:algorithm:Argon2d-65536-3-4 | rcbom:param:version=19
   prop Argon2d-65536-3-4 | crypto:algorithm:Argon2d-65536-3-4 | rcbom:provenance:password=hard-coded
   prop Argon2d-65536-3-4 | crypto:algorithm:Argon2d-65536-3-4 | rcbom:provenance:salt=hard-coded,parameter
+  prop Argon2d-65536-3-4 | crypto:algorithm:Argon2d-65536-3-4 | rcbom:purpose=security
   prop Argon2d-65536-3-4 | crypto:algorithm:Argon2d-65536-3-4 | rcbom:reachability=reachable
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:confidence=high
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:detection:method=type-resolved
@@ -75,6 +77,7 @@
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:param:version=16
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:password=hard-coded
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:salt=hard-coded,parameter
+  prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:purpose=security
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:reachability=reachable
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:confidence=high
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:detection:method=type-resolved
@@ -87,6 +90,7 @@
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:version=19
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:provenance:password=hard-coded
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:provenance:salt=hard-coded,parameter
+  prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:purpose=security
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:confidence=high
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:detection:method=type-resolved
@@ -95,6 +99,7 @@
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:occurrences=3
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:only-as-component=true
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:param:unresolved=digest length: not resolved to a registry length (the Argon2 tag's when it is at most 64 bytes)
+  prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:purpose=security
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:registry-name=unmatched
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:confidence=high
@@ -103,6 +108,7 @@
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:kb:version=0.2.0
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:occurrences=2
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:only-as-component=true
+  prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:purpose=security
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:reachability=reachable
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:detection:method=type-resolved
@@ -110,6 +116,7 @@
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=6
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:only-as-component=true
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=security
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:confidence=high
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:detection:method=type-resolved
@@ -117,6 +124,7 @@
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:kb:version=0.2.0
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:occurrences=3
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:param:mode=unkeyed
+  prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:purpose=undetermined
   prop BLAKE3 | crypto:algorithm:BLAKE3:hash | rcbom:reachability=reachable
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:confidence=high
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:detection:method=type-resolved
@@ -127,6 +135,7 @@
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:occurrences=3
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:param:mode=keyed
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:provenance:key=hard-coded
+  prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:purpose=security
   prop BLAKE3 | crypto:algorithm:BLAKE3:mac | rcbom:reachability=reachable
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:confidence=high
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:detection:method=type-resolved
@@ -137,6 +146,7 @@
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:occurrences=1
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:param:mode=derive-key
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:provenance:ikm=hard-coded
+  prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:purpose=security
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:kdf | rcbom:reachability=reachable
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:confidence=high
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:detection:method=type-resolved
@@ -147,6 +157,7 @@
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:occurrences=1
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:param:mode=keyed
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:provenance:key=hard-coded
+  prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:purpose=security
   prop BLAKE3-256 | crypto:algorithm:BLAKE3-256:mac | rcbom:reachability=reachable
   prop argon2 | pkg:cargo/argon2@0.5.3 | rcbom:crypto-role=algorithm
   prop argon2 | pkg:cargo/argon2@0.5.3 | rcbom:scope=required

@@ -179,6 +179,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -213,14 +217,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_interproc::signing_alg; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at src/main.rs:4:3-4:14 within 4:0-6:1; line: `&signature::ECDSA_P256_SHA256_FIXED_SIGNING`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`",
+            "additionalContext": "[reachable] [component] in pilot_sig_interproc::signing_alg; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at src/main.rs:4:3-4:14 within 4:0-6:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `&signature::ECDSA_P256_SHA256_FIXED_SIGNING`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`",
             "line": 5,
             "location": "src/main.rs",
             "offset": 5,
             "symbol": "ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING"
           },
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_interproc::main; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED -> ring::digest::SHA256); owner at src/main.rs:20:3-20:7 within 20:0-25:1; line: `let ok = UnparsedPublicKey::new(&signature::ECDSA_P256_SHA256_FIXED, &pk).verify(msg, &sig);`; code: `signature::ECDSA_P256_SHA256_FIXED`",
+            "additionalContext": "[reachable] [component] in pilot_sig_interproc::main; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED -> ring::digest::SHA256); owner at src/main.rs:20:3-20:7 within 20:0-25:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let ok = UnparsedPublicKey::new(&signature::ECDSA_P256_SHA256_FIXED, &pk).verify(msg, &sig);`; code: `signature::ECDSA_P256_SHA256_FIXED`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 37,
@@ -249,6 +253,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -364,7 +372,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:dea65bc5-8ff9-83ce-80ea-29566f1406c4",
+  "serialNumber": "urn:uuid:2aaaf75d-8f96-8752-b502-1f09d1d0ce2e",
   "specVersion": "1.7",
   "version": 1
 }

@@ -335,6 +335,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -466,6 +470,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -608,6 +616,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -725,6 +737,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -822,6 +838,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -923,6 +943,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -996,6 +1020,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -1030,140 +1058,140 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in rcgen::certificate::CertificateParams::serialize_der_with_signer::{closure#1}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; instantiated by rcgen::certificate::CertificateParams::serialize_der_with_signer::<..> at src/certificate.rs:451:42 (built, to 512:3 as `|writer| {` line #c25f5cd7, caller at src/certificate.rs:435:15-435:40 within 435:1-515:2); instantiated by rcgen::certificate::CertificateParams::self_signed::<..> at src/certificate.rs:157:13 as `serialize_der_with_signer` (call, to 157:38 as `serialize_der_with_signer` line #5d44262b, caller at src/certificate.rs:154:8-154:19 within 154:1-159:2); line: `let hash = digest::digest(&digest::SHA256, pub_key.der_bytes());`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in rcgen::certificate::CertificateParams::serialize_der_with_signer::{closure#1}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; instantiated by rcgen::certificate::CertificateParams::serialize_der_with_signer::<..> at src/certificate.rs:451:42 (built, to 512:3 as `|writer| {` line #c25f5cd7, caller at src/certificate.rs:435:15-435:40 within 435:1-515:2); instantiated by rcgen::certificate::CertificateParams::self_signed::<..> at src/certificate.rs:157:13 as `serialize_der_with_signer` (call, to 157:38 as `serialize_der_with_signer` line #5d44262b, caller at src/certificate.rs:154:8-154:19 within 154:1-159:2); purpose: undetermined; used: compared at yasna-0.6.0/src/writer/mod.rs:476:14-476:38 as `bytes.get(0) == Some(&0)` line #329b7552; used: compared at yasna-0.6.0/src/writer/mod.rs:483:37-483:52 as `bytes[0] == 255` line #df2c5a1c; used: compared at yasna-0.6.0/src/writer/mod.rs:483:56-483:93 as `bytes.get(1).unwrap_or(&0) & 128 != 0` line #768ab8a2; used: compared at yasna-0.6.0/src/writer/mod.rs:489:31-489:44 as `bytes[0] == 0` line #7b0a60d1; used 7 times more; because it is given to a trait object; because too many values hold it; line: `let hash = digest::digest(&digest::SHA256, pub_key.der_bytes());`; code: `digest::digest`",
             "line": 463,
             "location": "src/certificate.rs",
             "offset": 16,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in rcgen::certificate::CertificateParams::serialize_der_with_signer::{closure#1}; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; instantiated by rcgen::certificate::CertificateParams::serialize_der_with_signer::<..> at src/certificate.rs:451:42 (built, to 512:3 as `|writer| {` line #c25f5cd7, caller at src/certificate.rs:435:15-435:40 within 435:1-515:2); instantiated by rcgen::certificate::CertificateParams::self_signed::<..> at src/certificate.rs:157:13 as `serialize_der_with_signer` (call, to 157:38 as `serialize_der_with_signer` line #5d44262b, caller at src/certificate.rs:154:8-154:19 within 154:1-159:2); line: `let hash = digest::digest(&digest::SHA256, pub_key.der_bytes());`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in rcgen::certificate::CertificateParams::serialize_der_with_signer::{closure#1}; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; owner at src/certificate.rs:451:42-451:50 as `|writer|` line #c25f5cd7 within 451:42-512:3; instantiated by rcgen::certificate::CertificateParams::serialize_der_with_signer::<..> at src/certificate.rs:451:42 (built, to 512:3 as `|writer| {` line #c25f5cd7, caller at src/certificate.rs:435:15-435:40 within 435:1-515:2); instantiated by rcgen::certificate::CertificateParams::self_signed::<..> at src/certificate.rs:157:13 as `serialize_der_with_signer` (call, to 157:38 as `serialize_der_with_signer` line #5d44262b, caller at src/certificate.rs:154:8-154:19 within 154:1-159:2); purpose: undetermined; because its result is not followed from here; line: `let hash = digest::digest(&digest::SHA256, pub_key.der_bytes());`; code: `digest::SHA256`",
             "line": 463,
             "location": "src/certificate.rs",
             "offset": 32,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::generate; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:85:8-85:16 within 85:1-87:2; line: `Self::generate_for(&PKCS_ECDSA_P256_SHA256)`; code: `PKCS_ECDSA_P256_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::generate; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:85:8-85:16 within 85:1-87:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `Self::generate_for(&PKCS_ECDSA_P256_SHA256)`; code: `PKCS_ECDSA_P256_SHA256`",
             "line": 86,
             "location": "src/key_pair.rs",
             "offset": 22,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `} else if alg == &PKCS_ECDSA_P256_SHA256 {`; code: `PKCS_ECDSA_P256_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `} else if alg == &PKCS_ECDSA_P256_SHA256 {`; code: `PKCS_ECDSA_P256_SHA256`",
             "line": 241,
             "location": "src/key_pair.rs",
             "offset": 20,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `&signature::ECDSA_P256_SHA256_ASN1_SIGNING,`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `&signature::ECDSA_P256_SHA256_ASN1_SIGNING,`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
             "line": 243,
             "location": "src/key_pair.rs",
             "offset": 5,
             "symbol": "ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `} else if alg == &PKCS_RSA_SHA256 {`; code: `PKCS_RSA_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `} else if alg == &PKCS_RSA_SHA256 {`; code: `PKCS_RSA_SHA256`",
             "line": 253,
             "location": "src/key_pair.rs",
             "offset": 20,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA256)`; code: `signature::RSA_PKCS1_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA256)`; code: `signature::RSA_PKCS1_SHA256`",
             "line": 255,
             "location": "src/key_pair.rs",
             "offset": 28,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; line: `ecdsa_from_pkcs8(&signature::ECDSA_P256_SHA256_ASN1_SIGNING, pkcs8, &rng)`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `ecdsa_from_pkcs8(&signature::ECDSA_P256_SHA256_ASN1_SIGNING, pkcs8, &rng)`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
             "line": 541,
             "location": "src/key_pair.rs",
             "offset": 22,
             "symbol": "ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; line: `(KeyPairKind::Ec(eckp), &PKCS_ECDSA_P256_SHA256)`; code: `PKCS_ECDSA_P256_SHA256`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `(KeyPairKind::Ec(eckp), &PKCS_ECDSA_P256_SHA256)`; code: `PKCS_ECDSA_P256_SHA256`",
             "line": 543,
             "location": "src/key_pair.rs",
             "offset": 29,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA256),`; code: `signature::RSA_PKCS1_SHA256`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA256),`; code: `signature::RSA_PKCS1_SHA256`",
             "line": 550,
             "location": "src/key_pair.rs",
             "offset": 30,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; line: `&PKCS_RSA_SHA256,`; code: `PKCS_RSA_SHA256`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `&PKCS_RSA_SHA256,`; code: `PKCS_RSA_SHA256`",
             "line": 551,
             "location": "src/key_pair.rs",
             "offset": 6,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA256"
           },
           {
-            "additionalContext": "[reachable] [static] in rcgen::KeyIdMethod::derive; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>` at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); line: `Self::Sha256 => &digest::SHA256,`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in rcgen::KeyIdMethod::derive; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>` at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); purpose: undetermined; because its result is not followed from here; line: `Self::Sha256 => &digest::SHA256,`; code: `digest::SHA256`",
             "line": 725,
             "location": "src/lib.rs",
             "offset": 20,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); line: `let digest = digest::digest(digest_method, subject_public_key_info.as_ref());`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); purpose: undetermined; used: returned to the library's users at src/lib.rs:721:1-721:82 as `pub(crate) fn derive(&self, subject_public_key_info: impl AsRef<[u8]>) -> Vec<u8>` line #f55492ff; used: may be returned to the library's users at src/certificate.rs:252:1-252:86 as `fn write_ca_extensions(&self, writer: &mut DERWriterSeq, pub_key_spki: Option<&[u8]>)` line #af61dbe0; used: may be compared at yasna-0.6.0/src/writer/mod.rs:199:11-199:30 as `tag.tag_number` line #1280faa5; used: may be compared at yasna-0.6.0/src/writer/mod.rs:206:14-206:47 as `(tag.tag_number >` line #04fdee6a; used 10 times more; because too many values hold it; line: `let digest = digest::digest(digest_method, subject_public_key_info.as_ref());`; code: `digest::digest`",
             "line": 736,
             "location": "src/lib.rs",
             "offset": 16,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; line: `if self == &PKCS_RSA_SHA256 {`; code: `PKCS_RSA_SHA256`",
+            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `if self == &PKCS_RSA_SHA256 {`; code: `PKCS_RSA_SHA256`",
             "line": 46,
             "location": "src/sign_algo.rs",
             "offset": 14,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; line: `} else if self == &PKCS_ECDSA_P256_SHA256 {`; code: `PKCS_ECDSA_P256_SHA256`",
+            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `} else if self == &PKCS_ECDSA_P256_SHA256 {`; code: `PKCS_ECDSA_P256_SHA256`",
             "line": 52,
             "location": "src/sign_algo.rs",
             "offset": 21,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; line: `&PKCS_RSA_SHA256,`; code: `PKCS_RSA_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `&PKCS_RSA_SHA256,`; code: `PKCS_RSA_SHA256`",
             "line": 96,
             "location": "src/sign_algo.rs",
             "offset": 4,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; line: `&PKCS_ECDSA_P256_SHA256,`; code: `PKCS_ECDSA_P256_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `&PKCS_ECDSA_P256_SHA256,`; code: `PKCS_ECDSA_P256_SHA256`",
             "line": 99,
             "location": "src/sign_algo.rs",
             "offset": 4,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:93:15-93:19 within 93:1-110:2; line: `ALGORITHMS.iter()`; code: `ALGORITHMS`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:93:15-93:19 within 93:1-110:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `ALGORITHMS.iter()`; code: `ALGORITHMS`",
             "line": 109,
             "location": "src/sign_algo.rs",
             "offset": 2,
             "symbol": "rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_RSA_SHA256; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/sign_algo.rs:129:12-129:27 within 129:1-136:3; line: `sign_alg: SignAlgo::Rsa(&signature::RSA_PKCS1_SHA256),`; code: `signature::RSA_PKCS1_SHA256`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_RSA_SHA256; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/sign_algo.rs:129:12-129:27 within 129:1-136:3; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `sign_alg: SignAlgo::Rsa(&signature::RSA_PKCS1_SHA256),`; code: `signature::RSA_PKCS1_SHA256`",
             "line": 132,
             "location": "src/sign_algo.rs",
             "offset": 27,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:159:12-159:34 within 159:1-166:3; line: `sign_alg: SignAlgo::EcDsa(&signature::ECDSA_P256_SHA256_ASN1_SIGNING),`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_ECDSA_P256_SHA256; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/sign_algo.rs:159:12-159:34 within 159:1-166:3; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `sign_alg: SignAlgo::EcDsa(&signature::ECDSA_P256_SHA256_ASN1_SIGNING),`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
             "line": 162,
             "location": "src/sign_algo.rs",
             "offset": 29,
@@ -1194,6 +1222,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1220,105 +1252,105 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `} else if alg == &PKCS_ECDSA_P384_SHA384 {`; code: `PKCS_ECDSA_P384_SHA384`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `} else if alg == &PKCS_ECDSA_P384_SHA384 {`; code: `PKCS_ECDSA_P384_SHA384`",
             "line": 247,
             "location": "src/key_pair.rs",
             "offset": 20,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P384_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `&signature::ECDSA_P384_SHA384_ASN1_SIGNING,`; code: `signature::ECDSA_P384_SHA384_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `&signature::ECDSA_P384_SHA384_ASN1_SIGNING,`; code: `signature::ECDSA_P384_SHA384_ASN1_SIGNING`",
             "line": 249,
             "location": "src/key_pair.rs",
             "offset": 5,
             "symbol": "ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `} else if alg == &PKCS_RSA_SHA384 {`; code: `PKCS_RSA_SHA384`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `} else if alg == &PKCS_RSA_SHA384 {`; code: `PKCS_RSA_SHA384`",
             "line": 256,
             "location": "src/key_pair.rs",
             "offset": 20,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA384)`; code: `signature::RSA_PKCS1_SHA384`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA384)`; code: `signature::RSA_PKCS1_SHA384`",
             "line": 258,
             "location": "src/key_pair.rs",
             "offset": 28,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; line: `ecdsa_from_pkcs8(&signature::ECDSA_P384_SHA384_ASN1_SIGNING, pkcs8, &rng)`; code: `signature::ECDSA_P384_SHA384_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `ecdsa_from_pkcs8(&signature::ECDSA_P384_SHA384_ASN1_SIGNING, pkcs8, &rng)`; code: `signature::ECDSA_P384_SHA384_ASN1_SIGNING`",
             "line": 545,
             "location": "src/key_pair.rs",
             "offset": 22,
             "symbol": "ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; line: `(KeyPairKind::Ec(eckp), &PKCS_ECDSA_P384_SHA384)`; code: `PKCS_ECDSA_P384_SHA384`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as core::convert::TryFrom<&rustls_pki_types::PrivateKeyDer<'_>>>::try_from; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/key_pair.rs:530:4-530:12 within 530:1-601:2; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `(KeyPairKind::Ec(eckp), &PKCS_ECDSA_P384_SHA384)`; code: `PKCS_ECDSA_P384_SHA384`",
             "line": 547,
             "location": "src/key_pair.rs",
             "offset": 29,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P384_SHA384"
           },
           {
-            "additionalContext": "[reachable] [static] in rcgen::KeyIdMethod::derive; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>` at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); line: `Self::Sha384 => &digest::SHA384,`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in rcgen::KeyIdMethod::derive; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>` at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); purpose: undetermined; because its result is not followed from here; line: `Self::Sha384 => &digest::SHA384,`; code: `digest::SHA384`",
             "line": 727,
             "location": "src/lib.rs",
             "offset": 20,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); line: `let digest = digest::digest(digest_method, subject_public_key_info.as_ref());`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); purpose: undetermined; used: returned to the library's users at src/lib.rs:721:1-721:82 as `pub(crate) fn derive(&self, subject_public_key_info: impl AsRef<[u8]>) -> Vec<u8>` line #f55492ff; used: may be returned to the library's users at src/certificate.rs:252:1-252:86 as `fn write_ca_extensions(&self, writer: &mut DERWriterSeq, pub_key_spki: Option<&[u8]>)` line #af61dbe0; used: may be compared at yasna-0.6.0/src/writer/mod.rs:199:11-199:30 as `tag.tag_number` line #1280faa5; used: may be compared at yasna-0.6.0/src/writer/mod.rs:206:14-206:47 as `(tag.tag_number >` line #04fdee6a; used 10 times more; because too many values hold it; line: `let digest = digest::digest(digest_method, subject_public_key_info.as_ref());`; code: `digest::digest`",
             "line": 736,
             "location": "src/lib.rs",
             "offset": 16,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; line: `} else if self == &PKCS_RSA_SHA384 {`; code: `PKCS_RSA_SHA384`",
+            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `} else if self == &PKCS_RSA_SHA384 {`; code: `PKCS_RSA_SHA384`",
             "line": 48,
             "location": "src/sign_algo.rs",
             "offset": 21,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; line: `} else if self == &PKCS_ECDSA_P384_SHA384 {`; code: `PKCS_ECDSA_P384_SHA384`",
+            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `} else if self == &PKCS_ECDSA_P384_SHA384 {`; code: `PKCS_ECDSA_P384_SHA384`",
             "line": 54,
             "location": "src/sign_algo.rs",
             "offset": 21,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P384_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; line: `&PKCS_RSA_SHA384,`; code: `PKCS_RSA_SHA384`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `&PKCS_RSA_SHA384,`; code: `PKCS_RSA_SHA384`",
             "line": 97,
             "location": "src/sign_algo.rs",
             "offset": 4,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; line: `&PKCS_ECDSA_P384_SHA384,`; code: `PKCS_ECDSA_P384_SHA384`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `&PKCS_ECDSA_P384_SHA384,`; code: `PKCS_ECDSA_P384_SHA384`",
             "line": 100,
             "location": "src/sign_algo.rs",
             "offset": 4,
             "symbol": "rcgen::sign_algo::algo::PKCS_ECDSA_P384_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:93:15-93:19 within 93:1-110:2; line: `ALGORITHMS.iter()`; code: `ALGORITHMS`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:93:15-93:19 within 93:1-110:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `ALGORITHMS.iter()`; code: `ALGORITHMS`",
             "line": 109,
             "location": "src/sign_algo.rs",
             "offset": 2,
             "symbol": "rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_RSA_SHA384; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/sign_algo.rs:139:12-139:27 within 139:1-146:3; line: `sign_alg: SignAlgo::Rsa(&signature::RSA_PKCS1_SHA384),`; code: `signature::RSA_PKCS1_SHA384`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_RSA_SHA384; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at src/sign_algo.rs:139:12-139:27 within 139:1-146:3; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `sign_alg: SignAlgo::Rsa(&signature::RSA_PKCS1_SHA384),`; code: `signature::RSA_PKCS1_SHA384`",
             "line": 142,
             "location": "src/sign_algo.rs",
             "offset": 27,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_ECDSA_P384_SHA384; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:169:12-169:34 within 169:1-176:3; line: `sign_alg: SignAlgo::EcDsa(&signature::ECDSA_P384_SHA384_ASN1_SIGNING),`; code: `signature::ECDSA_P384_SHA384_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_ECDSA_P384_SHA384; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_ASN1_SIGNING -> ring::digest::SHA384); owner at src/sign_algo.rs:169:12-169:34 within 169:1-176:3; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `sign_alg: SignAlgo::EcDsa(&signature::ECDSA_P384_SHA384_ASN1_SIGNING),`; code: `signature::ECDSA_P384_SHA384_ASN1_SIGNING`",
             "line": 172,
             "location": "src/sign_algo.rs",
             "offset": 29,
@@ -1349,6 +1381,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -1375,70 +1411,70 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::generate_for; part of Ed25519; owner at src/key_pair.rs:96:8-96:20 within 96:1-141:2; line: `let key_pair_doc = Ed25519KeyPair::generate_pkcs8(rng)._err()?;`; code: `Ed25519KeyPair::generate_pkcs8`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::generate_for; part of Ed25519; owner at src/key_pair.rs:96:8-96:20 within 96:1-141:2; purpose: security; because it is part of Ed25519; line: `let key_pair_doc = Ed25519KeyPair::generate_pkcs8(rng)._err()?;`; code: `Ed25519KeyPair::generate_pkcs8`",
             "line": 112,
             "location": "src/key_pair.rs",
             "offset": 23,
             "symbol": "ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::generate_pkcs8"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `} else if alg == &PKCS_RSA_SHA512 {`; code: `PKCS_RSA_SHA512`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `} else if alg == &PKCS_RSA_SHA512 {`; code: `PKCS_RSA_SHA512`",
             "line": 259,
             "location": "src/key_pair.rs",
             "offset": 20,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA512)`; code: `signature::RSA_PKCS1_SHA512`",
+            "additionalContext": "[reachable] [component] in rcgen::key_pair::KeyPair::from_pkcs8_der_and_sign_algo; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/key_pair.rs:232:8-232:36 within 232:1-295:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `KeyPairKind::Rsa(rsakp, &signature::RSA_PKCS1_SHA512)`; code: `signature::RSA_PKCS1_SHA512`",
             "line": 261,
             "location": "src/key_pair.rs",
             "offset": 28,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as rcgen::key_pair::SigningKey>::sign; part of Ed25519; owner at src/key_pair.rs:453:4-453:8 within 453:1-475:2; line: `KeyPairKind::Ed(kp) => kp.sign(msg).as_ref().to_owned(),`; code: `sign`",
+            "additionalContext": "[reachable] [component] in <rcgen::key_pair::KeyPair as rcgen::key_pair::SigningKey>::sign; part of Ed25519; owner at src/key_pair.rs:453:4-453:8 within 453:1-475:2; purpose: security; because it is part of Ed25519; line: `KeyPairKind::Ed(kp) => kp.sign(msg).as_ref().to_owned(),`; code: `sign`",
             "line": 460,
             "location": "src/key_pair.rs",
             "offset": 29,
             "symbol": "ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign"
           },
           {
-            "additionalContext": "[reachable] [static] in rcgen::KeyIdMethod::derive; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>` at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); line: `Self::Sha512 => &digest::SHA512,`; code: `digest::SHA512`",
+            "additionalContext": "[reachable] [static] in rcgen::KeyIdMethod::derive; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>` at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); purpose: undetermined; because its result is not followed from here; line: `Self::Sha512 => &digest::SHA512,`; code: `digest::SHA512`",
             "line": 729,
             "location": "src/lib.rs",
             "offset": 20,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); line: `let digest = digest::digest(digest_method, subject_public_key_info.as_ref());`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in rcgen::KeyIdMethod::derive::<alloc::vec::Vec<u8>>; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/lib.rs:721:15-721:21 within 721:1-739:2; owner `rcgen::KeyIdMethod::derive::<&[u8]>` at src/lib.rs:721:15-721:21 within 721:1-739:2; `rcgen::KeyIdMethod::derive::<&[u8]>` instantiated by rcgen::certificate::CertificateParams::write_ca_extensions::{closure#0} at src/certificate.rs:265:52 as `derive` (call, to 265:58 as `derive` line #62f849fe, caller at src/certificate.rs:264:4-264:12 as `|writer|` line #1fc6f337 within 264:4-266:5); instantiated by rcgen::certificate::CertificateParams::write_ca_extensions at src/certificate.rs:264:4 (built, to 266:5 as `|writer| {` line #1fc6f337, caller at src/certificate.rs:252:4-252:23 within 252:1-286:2); purpose: undetermined; used: returned to the library's users at src/lib.rs:721:1-721:82 as `pub(crate) fn derive(&self, subject_public_key_info: impl AsRef<[u8]>) -> Vec<u8>` line #f55492ff; used: may be returned to the library's users at src/certificate.rs:252:1-252:86 as `fn write_ca_extensions(&self, writer: &mut DERWriterSeq, pub_key_spki: Option<&[u8]>)` line #af61dbe0; used: may be compared at yasna-0.6.0/src/writer/mod.rs:199:11-199:30 as `tag.tag_number` line #1280faa5; used: may be compared at yasna-0.6.0/src/writer/mod.rs:206:14-206:47 as `(tag.tag_number >` line #04fdee6a; used 10 times more; because too many values hold it; line: `let digest = digest::digest(digest_method, subject_public_key_info.as_ref());`; code: `digest::digest`",
             "line": 736,
             "location": "src/lib.rs",
             "offset": 16,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; line: `} else if self == &PKCS_RSA_SHA512 {`; code: `PKCS_RSA_SHA512`",
+            "additionalContext": "[reachable] [component] in <rcgen::sign_algo::SignatureAlgorithm as core::fmt::Debug>::fmt; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:44:4-44:7 within 44:1-74:2; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `} else if self == &PKCS_RSA_SHA512 {`; code: `PKCS_RSA_SHA512`",
             "line": 50,
             "location": "src/sign_algo.rs",
             "offset": 21,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; line: `&PKCS_RSA_SHA512,`; code: `PKCS_RSA_SHA512`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:95:9-95:19 within 95:2-108:4; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `&PKCS_RSA_SHA512,`; code: `PKCS_RSA_SHA512`",
             "line": 98,
             "location": "src/sign_algo.rs",
             "offset": 4,
             "symbol": "rcgen::sign_algo::algo::PKCS_RSA_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:93:15-93:19 within 93:1-110:2; line: `ALGORITHMS.iter()`; code: `ALGORITHMS`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::SignatureAlgorithm::iter; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:93:15-93:19 within 93:1-110:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `ALGORITHMS.iter()`; code: `ALGORITHMS`",
             "line": 109,
             "location": "src/sign_algo.rs",
             "offset": 2,
             "symbol": "rcgen::sign_algo::SignatureAlgorithm::iter::ALGORITHMS"
           },
           {
-            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_RSA_SHA512; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:149:12-149:27 within 149:1-156:3; line: `sign_alg: SignAlgo::Rsa(&signature::RSA_PKCS1_SHA512),`; code: `signature::RSA_PKCS1_SHA512`",
+            "additionalContext": "[reachable] [component] in rcgen::sign_algo::algo::PKCS_RSA_SHA512; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at src/sign_algo.rs:149:12-149:27 within 149:1-156:3; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `sign_alg: SignAlgo::Rsa(&signature::RSA_PKCS1_SHA512),`; code: `signature::RSA_PKCS1_SHA512`",
             "line": 152,
             "location": "src/sign_algo.rs",
             "offset": 27,
@@ -1467,6 +1503,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1644,7 +1684,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:9fd17d2a-d02b-871c-847a-c89a45b107c7",
+  "serialNumber": "urn:uuid:2855c3d2-c72e-82f7-8fa8-0307e2528814",
   "specVersion": "1.7",
   "version": 1
 }

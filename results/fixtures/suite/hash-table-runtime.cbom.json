@@ -103,21 +103,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in ext_hash_table_runtime::TABLE; owner at src/main.rs:3:7-3:12 within 3:0-3:92; line: `static TABLE: [&digest::Algorithm; 3] = [&digest::SHA256, &digest::SHA384, &digest::SHA512];`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in ext_hash_table_runtime::TABLE; owner at src/main.rs:3:7-3:12 within 3:0-3:92; purpose: undetermined; because its result is not followed from here; line: `static TABLE: [&digest::Algorithm; 3] = [&digest::SHA256, &digest::SHA384, &digest::SHA512];`; code: `digest::SHA256`",
             "line": 3,
             "location": "src/main.rs",
             "offset": 42,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_hash_table_runtime::main; use: digest; algorithm one of the 3 in `ext_hash_table_runtime::TABLE`, the element read by an index or a field the analysis does not follow: ring::digest::SHA256; owner at src/main.rs:5:3-5:7 within 5:0-9:1; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in ext_hash_table_runtime::main; use: digest; algorithm one of the 3 in `ext_hash_table_runtime::TABLE`, the element read by an index or a field the analysis does not follow: ring::digest::SHA256; owner at src/main.rs:5:3-5:7 within 5:0-9:1; purpose: undetermined; because nothing is done with its content; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `digest::digest`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in ext_hash_table_runtime::main; ext_hash_table_runtime::TABLE -> ring::digest::SHA256; owner at src/main.rs:5:3-5:7 within 5:0-9:1; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `TABLE`",
+            "additionalContext": "[reachable] [via-static] in ext_hash_table_runtime::main; ext_hash_table_runtime::TABLE -> ring::digest::SHA256; owner at src/main.rs:5:3-5:7 within 5:0-9:1; purpose: undetermined; because its result is not followed from here; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `TABLE`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 27,
@@ -148,6 +148,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -174,21 +178,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in ext_hash_table_runtime::TABLE; owner at src/main.rs:3:7-3:12 within 3:0-3:92; line: `static TABLE: [&digest::Algorithm; 3] = [&digest::SHA256, &digest::SHA384, &digest::SHA512];`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in ext_hash_table_runtime::TABLE; owner at src/main.rs:3:7-3:12 within 3:0-3:92; purpose: undetermined; because its result is not followed from here; line: `static TABLE: [&digest::Algorithm; 3] = [&digest::SHA256, &digest::SHA384, &digest::SHA512];`; code: `digest::SHA384`",
             "line": 3,
             "location": "src/main.rs",
             "offset": 59,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_hash_table_runtime::main; use: digest; algorithm one of the 3 in `ext_hash_table_runtime::TABLE`, the element read by an index or a field the analysis does not follow: ring::digest::SHA384; owner at src/main.rs:5:3-5:7 within 5:0-9:1; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in ext_hash_table_runtime::main; use: digest; algorithm one of the 3 in `ext_hash_table_runtime::TABLE`, the element read by an index or a field the analysis does not follow: ring::digest::SHA384; owner at src/main.rs:5:3-5:7 within 5:0-9:1; purpose: undetermined; because nothing is done with its content; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `digest::digest`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in ext_hash_table_runtime::main; ext_hash_table_runtime::TABLE -> ring::digest::SHA384; owner at src/main.rs:5:3-5:7 within 5:0-9:1; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `TABLE`",
+            "additionalContext": "[reachable] [via-static] in ext_hash_table_runtime::main; ext_hash_table_runtime::TABLE -> ring::digest::SHA384; owner at src/main.rs:5:3-5:7 within 5:0-9:1; purpose: undetermined; because its result is not followed from here; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `TABLE`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 27,
@@ -219,6 +223,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -245,21 +253,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in ext_hash_table_runtime::TABLE; owner at src/main.rs:3:7-3:12 within 3:0-3:92; line: `static TABLE: [&digest::Algorithm; 3] = [&digest::SHA256, &digest::SHA384, &digest::SHA512];`; code: `digest::SHA512`",
+            "additionalContext": "[reachable] [static] in ext_hash_table_runtime::TABLE; owner at src/main.rs:3:7-3:12 within 3:0-3:92; purpose: undetermined; because its result is not followed from here; line: `static TABLE: [&digest::Algorithm; 3] = [&digest::SHA256, &digest::SHA384, &digest::SHA512];`; code: `digest::SHA512`",
             "line": 3,
             "location": "src/main.rs",
             "offset": 76,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_hash_table_runtime::main; use: digest; algorithm one of the 3 in `ext_hash_table_runtime::TABLE`, the element read by an index or a field the analysis does not follow: ring::digest::SHA512; owner at src/main.rs:5:3-5:7 within 5:0-9:1; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in ext_hash_table_runtime::main; use: digest; algorithm one of the 3 in `ext_hash_table_runtime::TABLE`, the element read by an index or a field the analysis does not follow: ring::digest::SHA512; owner at src/main.rs:5:3-5:7 within 5:0-9:1; purpose: undetermined; because nothing is done with its content; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `digest::digest`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in ext_hash_table_runtime::main; ext_hash_table_runtime::TABLE -> ring::digest::SHA512; owner at src/main.rs:5:3-5:7 within 5:0-9:1; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `TABLE`",
+            "additionalContext": "[reachable] [via-static] in ext_hash_table_runtime::main; ext_hash_table_runtime::TABLE -> ring::digest::SHA512; owner at src/main.rs:5:3-5:7 within 5:0-9:1; purpose: undetermined; because its result is not followed from here; line: `let d = digest::digest(TABLE[i], b\"table\");`; code: `TABLE`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 27,
@@ -288,6 +296,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -402,7 +414,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b83c817d-0a87-8055-bd51-bff8580f563d",
+  "serialNumber": "urn:uuid:5c1a6a46-e953-8373-9d4e-8792bb6b2958",
   "specVersion": "1.7",
   "version": 1
 }

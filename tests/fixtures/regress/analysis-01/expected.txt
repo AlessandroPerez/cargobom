@@ -8,10 +8,10 @@
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:53:11 | password_hash::traits::PasswordHasher::hash_password | [reachable] [call] in t1::argon_two_lines; use: keyderive; password: hard-coded (2 bytes, literal at line 93) or parameter (argument 0 of the enclosing function); salt: hard-coded (16 bytes, literal at line 52); owner at src/main.rs:50:3-50:18 within 50:0-54:1; line: `argon2.hash_password(pw, &salt).unwrap().to_string()`; code: `hash_password`
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:58:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [call] in t1::argon_into; use: keyderive; password: hard-coded (8 bytes, literal at line 58); salt: hard-coded (16 bytes, literal at line 58); owner at src/main.rs:56:3-56:13 within 56:0-60:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:58:4 | core::default::Default::default | [reachable] [call] in t1::argon_into; default: setup, not a use; owner at src/main.rs:56:3-56:13 within 56:0-60:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `Argon2::default`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:53:11 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in t1::argon_two_lines; part of Argon2id-19456-2-1; owner at src/main.rs:50:3-50:18 within 50:0-54:1; line: `argon2.hash_password(pw, &salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:58:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t1::argon_into; part of Argon2id-19456-2-1; owner at src/main.rs:56:3-56:13 within 56:0-60:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:53:11 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in t1::argon_two_lines; part of Argon2id-19456-2-1; owner at src/main.rs:50:3-50:18 within 50:0-54:1; line: `argon2.hash_password(pw, &salt).unwrap().to_string()`; code: `hash_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:58:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t1::argon_into; part of Argon2id-19456-2-1; owner at src/main.rs:56:3-56:13 within 56:0-60:1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:53:11 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in t1::argon_two_lines; part of Argon2id-19456-2-1; owner at src/main.rs:50:3-50:18 within 50:0-54:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `argon2.hash_password(pw, &salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:58:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t1::argon_into; part of Argon2id-19456-2-1; owner at src/main.rs:56:3-56:13 within 56:0-60:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:53:11 | password_hash::traits::PasswordHasher::hash_password | [reachable] [component] in t1::argon_two_lines; part of Argon2id-19456-2-1; owner at src/main.rs:50:3-50:18 within 50:0-54:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `argon2.hash_password(pw, &salt).unwrap().to_string()`; code: `hash_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:58:22 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t1::argon_into; part of Argon2id-19456-2-1; owner at src/main.rs:56:3-56:13 within 56:0-60:1; purpose: security; because it is part of Argon2id-19456-2-1; line: `Argon2::default().hash_password_into(b"password", b"fixed-salt-value", &mut out).unwrap();`; code: `hash_password_into`
   occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:70:13 | ed25519_dalek::signing::SigningKey::generate | [reachable] [call] in t1::ed; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:69:3-69:5 within 69:0-74:1; line: `let sk = SigningKey::generate(&mut OsRng);`; code: `SigningKey::generate`
   occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:71:17 | signature::signer::Signer::sign | [reachable] [call] in t1::ed; use: sign; owner at src/main.rs:69:3-69:5 within 69:0-74:1; line: `let sig = sk.sign(b"msg");`; code: `sign`
   occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:72:16 | ed25519_dalek::signing::SigningKey::verifying_key | [reachable] [call] in t1::ed; verifying_key: setup, not a use; owner at src/main.rs:69:3-69:5 within 69:0-74:1; line: `let vk = sk.verifying_key();`; code: `verifying_key`
@@ -25,17 +25,17 @@
   occ HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | src/main.rs:41:37 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in t1::sha512_trunc; into_bytes: setup, not a use; owner at src/main.rs:37:3-37:15 within 37:0-42:1; line: `a.len() + b.len() + m.finalize().into_bytes().len()`; code: `into_bytes`
   occ PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | src/main.rs:46:4 | pbkdf2::pbkdf2_hmac | [reachable] [call] in t1::pbkdf; use: keyderive; password: hard-coded (2 bytes, literal at line 46); salt: hard-coded (4 bytes, literal at line 46); owner at src/main.rs:44:3-44:8 within 44:0-48:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(b"pw", b"salt", iters, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ RSA-2048 | crypto:material:private-key:RSA-2048 | src/main.rs:77:13 | rsa::key::RsaPrivateKey::new | [reachable] [call] in t1::rsa_osrng; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:76:3-76:12 within 76:0-78:1; line: `let _k = rsa::RsaPrivateKey::new(&mut OsRng, 2048).unwrap();`; code: `rsa::RsaPrivateKey::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:13:13 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in t1::hkdf_key; part of HKDF-SHA-256; owner at src/main.rs:12:3-12:11 within 12:0-18:1; line: `let hk = Hkdf::<Sha256>::new(None, &std::env::args().next().unwrap().into_bytes());`; code: `Hkdf::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:7 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in t1::hkdf_key; part of HKDF-SHA-256; owner at src/main.rs:12:3-12:11 within 12:0-18:1; line: `hk.expand(b"my app info", &mut okm).unwrap();`; code: `expand`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:46:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t1::pbkdf; part of PBKDF2-SHA-256; owner at src/main.rs:44:3-44:8 within 44:0-48:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(b"pw", b"salt", iters, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:70:13 | ed25519_dalek::signing::SigningKey::generate | [reachable] [component] in t1::ed; part of Ed25519; owner at src/main.rs:69:3-69:5 within 69:0-74:1; line: `let sk = SigningKey::generate(&mut OsRng);`; code: `SigningKey::generate`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:71:17 | signature::signer::Signer::sign | [reachable] [component] in t1::ed; part of Ed25519; owner at src/main.rs:69:3-69:5 within 69:0-74:1; line: `let sig = sk.sign(b"msg");`; code: `sign`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:73:7 | signature::verifier::Verifier::verify | [reachable] [component] in t1::ed; part of Ed25519; owner at src/main.rs:69:3-69:5 within 69:0-74:1; line: `vk.verify(b"msg", &sig).unwrap();`; code: `verify`
-  occ SHA-512/224 | crypto:algorithm:SHA-512/224 | src/main.rs:39:12 | digest::digest::Digest::digest | [reachable] [call] in t1::sha512_trunc; use: digest; owner at src/main.rs:37:3-37:15 within 37:0-42:1; line: `let b = Sha512_224::digest(d);`; code: `Sha512_224::digest`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:38:12 | digest::digest::Digest::digest | [reachable] [call] in t1::sha512_trunc; use: digest; owner at src/main.rs:37:3-37:15 within 37:0-42:1; line: `let a = Sha512_256::digest(d);`; code: `Sha512_256::digest`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:40:12 | digest::mac::Mac::new_from_slice | [reachable] [component] in t1::sha512_trunc; part of HMAC-SHA-512/256; owner at src/main.rs:37:3-37:15 within 37:0-42:1; line: `let m = <Hmac<Sha512_256> as Mac>::new_from_slice(d).unwrap();`; code: `<Hmac<Sha512_256> as Mac>::new_from_slice`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:41:26 | digest::mac::Mac::finalize | [reachable] [component] in t1::sha512_trunc; part of HMAC-SHA-512/256; owner at src/main.rs:37:3-37:15 within 37:0-42:1; line: `a.len() + b.len() + m.finalize().into_bytes().len()`; code: `finalize`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:41:37 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in t1::sha512_trunc; part of HMAC-SHA-512/256; owner at src/main.rs:37:3-37:15 within 37:0-42:1; line: `a.len() + b.len() + m.finalize().into_bytes().len()`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:13:13 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in t1::hkdf_key; part of HKDF-SHA-256; owner at src/main.rs:12:3-12:11 within 12:0-18:1; purpose: security; because it is part of HKDF-SHA-256; line: `let hk = Hkdf::<Sha256>::new(None, &std::env::args().next().unwrap().into_bytes());`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:7 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in t1::hkdf_key; part of HKDF-SHA-256; owner at src/main.rs:12:3-12:11 within 12:0-18:1; purpose: security; because it is part of HKDF-SHA-256; line: `hk.expand(b"my app info", &mut okm).unwrap();`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:46:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t1::pbkdf; part of PBKDF2-SHA-256; owner at src/main.rs:44:3-44:8 within 44:0-48:1; purpose: security; because it is part of PBKDF2-SHA-256; line: `pbkdf2::pbkdf2_hmac::<Sha256>(b"pw", b"salt", iters, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:70:13 | ed25519_dalek::signing::SigningKey::generate | [reachable] [component] in t1::ed; part of Ed25519; owner at src/main.rs:69:3-69:5 within 69:0-74:1; purpose: security; because it is part of Ed25519; line: `let sk = SigningKey::generate(&mut OsRng);`; code: `SigningKey::generate`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:71:17 | signature::signer::Signer::sign | [reachable] [component] in t1::ed; part of Ed25519; owner at src/main.rs:69:3-69:5 within 69:0-74:1; purpose: security; because it is part of Ed25519; line: `let sig = sk.sign(b"msg");`; code: `sign`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:73:7 | signature::verifier::Verifier::verify | [reachable] [component] in t1::ed; part of Ed25519; owner at src/main.rs:69:3-69:5 within 69:0-74:1; purpose: security; because it is part of Ed25519; line: `vk.verify(b"msg", &sig).unwrap();`; code: `verify`
+  occ SHA-512/224 | crypto:algorithm:SHA-512/224 | src/main.rs:39:12 | digest::digest::Digest::digest | [reachable] [call] in t1::sha512_trunc; use: digest; owner at src/main.rs:37:3-37:15 within 37:0-42:1; purpose: undetermined; because nothing is done with its content; line: `let b = Sha512_224::digest(d);`; code: `Sha512_224::digest`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:38:12 | digest::digest::Digest::digest | [reachable] [call] in t1::sha512_trunc; use: digest; owner at src/main.rs:37:3-37:15 within 37:0-42:1; purpose: undetermined; because nothing is done with its content; line: `let a = Sha512_256::digest(d);`; code: `Sha512_256::digest`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:40:12 | digest::mac::Mac::new_from_slice | [reachable] [component] in t1::sha512_trunc; part of HMAC-SHA-512/256; owner at src/main.rs:37:3-37:15 within 37:0-42:1; purpose: security; because it is part of HMAC-SHA-512/256; line: `let m = <Hmac<Sha512_256> as Mac>::new_from_slice(d).unwrap();`; code: `<Hmac<Sha512_256> as Mac>::new_from_slice`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:41:26 | digest::mac::Mac::finalize | [reachable] [component] in t1::sha512_trunc; part of HMAC-SHA-512/256; owner at src/main.rs:37:3-37:15 within 37:0-42:1; purpose: security; because it is part of HMAC-SHA-512/256; line: `a.len() + b.len() + m.finalize().into_bytes().len()`; code: `finalize`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:41:37 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in t1::sha512_trunc; part of HMAC-SHA-512/256; owner at src/main.rs:37:3-37:15 within 37:0-42:1; purpose: security; because it is part of HMAC-SHA-512/256; line: `a.len() + b.len() + m.finalize().into_bytes().len()`; code: `into_bytes`
   occ XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | src/main.rs:33:12 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in t1::xchacha; new_from_slice: setup, not a use; key: hard-coded (32 bytes, literal at line 33); owner at src/main.rs:32:3-32:10 within 32:0-35:1; line: `let c = XChaCha20Poly1305::new_from_slice(&[1u8; 32]).unwrap();`; code: `XChaCha20Poly1305::new_from_slice`
   occ XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | src/main.rs:34:14 | aead::Aead::encrypt | [reachable] [call] in t1::xchacha; use: encrypt; nonce: hard-coded (default value); owner at src/main.rs:32:3-32:10 within 32:0-35:1; line: `let _ = c.encrypt(&Default::default(), &b"x"[..]);`; code: `encrypt`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via t1 -> aes-gcm -> aead
@@ -105,6 +105,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=derived,environment,hard-coded
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:confidence=high
@@ -118,6 +119,7 @@
   prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:param:tag_bytes=16
   prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:provenance:key=hard-coded
   prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:purpose=security
   prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM-128-128 | crypto:algorithm:AES-256-GCM-128-128 | rcbom:reachability=reachable
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:confidence=high
@@ -131,6 +133,7 @@
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:version=19
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:provenance:password=hard-coded,parameter
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:provenance:salt=hard-coded
+  prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:purpose=security
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:reachability=reachable
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:confidence=high
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:detection:method=type-resolved
@@ -138,6 +141,7 @@
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:kb:version=0.2.0
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:occurrences=2
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:only-as-component=true
+  prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:purpose=security
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:reachability=reachable
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:detection:method=type-resolved
@@ -145,6 +149,7 @@
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=2
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:only-as-component=true
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=security
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:detection:method=type-resolved
@@ -152,6 +157,7 @@
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:kb:version=0.2.0
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=4
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:rng=rng
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=reachable
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:confidence=high
@@ -160,6 +166,7 @@
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:kb:version=0.2.0
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=2
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:ikm=environment
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -167,6 +174,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=2
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:only-as-component=true
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:confidence=high
   prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:detection:method=type-resolved
@@ -175,6 +183,7 @@
   prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:occurrences=3
   prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:provenance:key=hard-coded,parameter
+  prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:purpose=security
   prop HMAC-SHA-512/256 | crypto:algorithm:HMAC-SHA-512/256 | rcbom:reachability=reachable
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:confidence=high
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:detection:method=type-resolved
@@ -186,6 +195,7 @@
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:param:dk_len=32
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:provenance:password=hard-coded
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:provenance:salt=hard-coded
+  prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:purpose=security
   prop PBKDF2-SHA-256 | crypto:algorithm:PBKDF2-SHA-256 | rcbom:reachability=reachable
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:algorithm-family=RSA
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:confidence=high
@@ -194,6 +204,7 @@
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:kb:version=0.2.0
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:occurrences=1
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:provenance:rng=rng
+  prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:purpose=security
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -202,6 +213,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=3
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -210,6 +222,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=3
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:only-as-component=true
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:confidence=high
@@ -217,6 +230,7 @@
   prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:functions:source=observed
   prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:kb:version=0.2.0
   prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:occurrences=1
+  prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:purpose=undetermined
   prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-224 and SHA-512/224, collision category below 1 (preimage: 3)
   prop SHA-512/224 | crypto:algorithm:SHA-512/224 | rcbom:reachability=reachable
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:confidence=high
@@ -224,6 +238,7 @@
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:functions:source=observed
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:kb:version=0.2.0
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:occurrences=4
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:purpose=security
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:reachability=reachable
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:confidence=high
@@ -236,6 +251,7 @@
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:param:nonce_bytes=24
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:provenance:key=hard-coded
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:provenance:nonce=hard-coded
+  prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:purpose=security
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:reachability=reachable
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:scope=required
@@ -363,6 +379,7 @@
   prop scrypt-131072-8-1-32 | crypto:algorithm:scrypt-131072-8-1-32 | rcbom:occurrences=2
   prop scrypt-131072-8-1-32 | crypto:algorithm:scrypt-131072-8-1-32 | rcbom:provenance:password=hard-coded
   prop scrypt-131072-8-1-32 | crypto:algorithm:scrypt-131072-8-1-32 | rcbom:provenance:salt=hard-coded
+  prop scrypt-131072-8-1-32 | crypto:algorithm:scrypt-131072-8-1-32 | rcbom:purpose=security
   prop scrypt-131072-8-1-32 | crypto:algorithm:scrypt-131072-8-1-32 | rcbom:reachability=reachable
   prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
   prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required

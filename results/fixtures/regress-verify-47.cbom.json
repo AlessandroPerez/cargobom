@@ -390,6 +390,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -480,6 +484,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -567,6 +575,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -646,6 +658,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -738,6 +754,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -825,6 +845,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -859,7 +883,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <<verify_47::wrap::NoiseInit as verify_47::wrap::Init>::leader::{closure#0}::Fin as verify_47::wrap::Finalizer>::finalize; use: digest; owner at src/wrap.rs:34:19-34:27 within 34:16-36:17; line: `sha2::Sha224::digest(data).to_vec()`; code: `sha2::Sha224::digest`",
+            "additionalContext": "[reachable] [call] in <<verify_47::wrap::NoiseInit as verify_47::wrap::Init>::leader::{closure#0}::Fin as verify_47::wrap::Finalizer>::finalize; use: digest; owner at src/wrap.rs:34:19-34:27 within 34:16-36:17; purpose: undetermined; because the function that makes it is called through a pointer or a trait object; line: `sha2::Sha224::digest(data).to_vec()`; code: `sha2::Sha224::digest`",
             "line": 35,
             "location": "src/wrap.rs",
             "offset": 20,
@@ -890,6 +914,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-224 and SHA-512/224, collision category below 1 (preimage: 3)"
         },
@@ -916,42 +944,42 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in verify_47::ctx::resp::<impl verify_47::ctx::Respond for verify_47::ctx::Ctx<verify_47::own::Sha256>>::respond; use: digest; owner at src/ctx/resp.rs:8:7-8:14 within 8:4-12:5; line: `out.extend(Sha256::digest(data));`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in verify_47::ctx::resp::<impl verify_47::ctx::Respond for verify_47::ctx::Ctx<verify_47::own::Sha256>>::respond; use: digest; owner at src/ctx/resp.rs:8:7-8:14 within 8:4-12:5; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:37:4-37:41 as `println!(\"{:x?}\", ctx::respond(data))` line #fb3fd8d7; line: `out.extend(Sha256::digest(data));`; code: `Sha256::digest`",
             "line": 10,
             "location": "src/ctx/resp.rs",
             "offset": 19,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [instantiation] in <verify_47::kdf::HkdfSha256 as verify_47::kdf::Kdf>::extract; chosen as generic argument of verify_47::kdf::two_stage::extract; owner at src/kdf.rs:17:7-17:14 within 17:4-19:5; line: `two_stage::extract::<sha2::Sha256>(ikm)`; code: `two_stage::extract::<sha2::Sha256>`",
+            "additionalContext": "[reachable] [instantiation] in <verify_47::kdf::HkdfSha256 as verify_47::kdf::Kdf>::extract; chosen as generic argument of verify_47::kdf::two_stage::extract; owner at src/kdf.rs:17:7-17:14 within 17:4-19:5; purpose: undetermined; because its result is not followed from here; line: `two_stage::extract::<sha2::Sha256>(ikm)`; code: `two_stage::extract::<sha2::Sha256>`",
             "line": 18,
             "location": "src/kdf.rs",
             "offset": 8,
             "symbol": "verify_47::kdf::two_stage::extract"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_47::kdf::two_stage::extract::<..>; use: digest; owner at src/kdf.rs:31:11-31:18 within 31:4-33:5; instantiated by <verify_47::kdf::HkdfSha256 as verify_47::kdf::Kdf>::extract at src/kdf.rs:18:8 as `two_stage::extract::<sha2::Sha256>` (call, to 18:42 as `two_stage::extract::<sha2::Sha256>` line #f28782da, caller at src/kdf.rs:17:7-17:14 within 17:4-19:5); line: `D::digest(ikm).to_vec()`; code: `D::digest`",
+            "additionalContext": "[reachable] [call] in verify_47::kdf::two_stage::extract::<..>; use: digest; owner at src/kdf.rs:31:11-31:18 within 31:4-33:5; instantiated by <verify_47::kdf::HkdfSha256 as verify_47::kdf::Kdf>::extract at src/kdf.rs:18:8 as `two_stage::extract::<sha2::Sha256>` (call, to 18:42 as `two_stage::extract::<sha2::Sha256>` line #f28782da, caller at src/kdf.rs:17:7-17:14 within 17:4-19:5); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:17:4-17:38 as `println!(\"{:x?}\", kdf::both(data))` line #ed11a5bd; line: `D::digest(ikm).to_vec()`; code: `D::digest`",
             "line": 32,
             "location": "src/kdf.rs",
             "offset": 8,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] [derive Default] in <verify_47::wrap::Sha256 as core::default::Default>::default; default: setup, not a use; owner at src/wrap.rs:8:9-8:16 as `Default` line #6465b0f4 (by derive Default at src/wrap.rs:8:9-8:16 line #6465b0f4 defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); expanded from src/wrap.rs:9:18-9:30 as `sha2::Sha256` line #1f8c154b (by derive Default at src/wrap.rs:8:9-8:16 line #6465b0f4 defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); line: `#[derive(Default, Clone)]`",
+            "additionalContext": "[reachable] [call] [derive Default] in <verify_47::wrap::Sha256 as core::default::Default>::default; default: setup, not a use; owner at src/wrap.rs:8:9-8:16 as `Default` line #6465b0f4 (by derive Default at src/wrap.rs:8:9-8:16 line #6465b0f4 defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); expanded from src/wrap.rs:9:18-9:30 as `sha2::Sha256` line #1f8c154b (by derive Default at src/wrap.rs:8:9-8:16 line #6465b0f4 defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:41 as `println!(\"{:x?}\", wrap::digest(data))` line #485279c9; line: `#[derive(Default, Clone)]`",
             "line": 8,
             "location": "src/wrap.rs",
             "offset": 9,
             "symbol": "core::default::Default::default"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_47::wrap::digest; use: digest; owner at src/wrap.rs:11:7-11:13 within 11:0-15:1; line: `h.0.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [call] in verify_47::wrap::digest; use: digest; owner at src/wrap.rs:11:7-11:13 within 11:0-15:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:41 as `println!(\"{:x?}\", wrap::digest(data))` line #485279c9; line: `h.0.update(data);`; code: `update`",
             "line": 13,
             "location": "src/wrap.rs",
             "offset": 8,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_47::wrap::digest; use: digest; owner at src/wrap.rs:11:7-11:13 within 11:0-15:1; line: `h.0.finalize().to_vec()`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in verify_47::wrap::digest; use: digest; owner at src/wrap.rs:11:7-11:13 within 11:0-15:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:41 as `println!(\"{:x?}\", wrap::digest(data))` line #485279c9; line: `h.0.finalize().to_vec()`; code: `finalize`",
             "line": 14,
             "location": "src/wrap.rs",
             "offset": 8,
@@ -982,6 +1010,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1008,7 +1040,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <verify_47::kem::Suite as verify_47::kdf::Kdf>::extract; use: digest; owner at src/kem.rs:10:7-10:14 within 10:4-12:5; line: `sha2::Sha384::digest(ikm).to_vec()`; code: `sha2::Sha384::digest`",
+            "additionalContext": "[reachable] [call] in <verify_47::kem::Suite as verify_47::kdf::Kdf>::extract; use: digest; owner at src/kem.rs:10:7-10:14 within 10:4-12:5; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:18:4-18:39 as `println!(\"{:x?}\", kem::suite(data))` line #e2c00318; line: `sha2::Sha384::digest(ikm).to_vec()`; code: `sha2::Sha384::digest`",
             "line": 11,
             "location": "src/kem.rs",
             "offset": 8,
@@ -1039,6 +1071,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -1065,7 +1101,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in verify_47::own::Sha256::finish; use: digest; owner at src/own.rs:11:11-11:17 within 11:4-14:5; line: `sha2::Sha512_256::digest(&data[..self.seen.min(data.len())]).to_vec()`; code: `sha2::Sha512_256::digest`",
+            "additionalContext": "[reachable] [call] in verify_47::own::Sha256::finish; use: digest; owner at src/own.rs:11:11-11:17 within 11:4-14:5; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:37:4-37:41 as `println!(\"{:x?}\", ctx::respond(data))` line #fb3fd8d7; line: `sha2::Sha512_256::digest(&data[..self.seen.min(data.len())]).to_vec()`; code: `sha2::Sha512_256::digest`",
             "line": 13,
             "location": "src/own.rs",
             "offset": 8,
@@ -1096,6 +1132,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1122,14 +1162,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [instantiation] in <verify_47::kdf::HkdfSha512 as verify_47::kdf::Kdf>::extract; chosen as generic argument of verify_47::kdf::two_stage::extract; owner at src/kdf.rs:23:7-23:14 within 23:4-25:5; line: `two_stage::extract::<sha2::Sha512>(ikm)`; code: `two_stage::extract::<sha2::Sha512>`",
+            "additionalContext": "[reachable] [instantiation] in <verify_47::kdf::HkdfSha512 as verify_47::kdf::Kdf>::extract; chosen as generic argument of verify_47::kdf::two_stage::extract; owner at src/kdf.rs:23:7-23:14 within 23:4-25:5; purpose: undetermined; because its result is not followed from here; line: `two_stage::extract::<sha2::Sha512>(ikm)`; code: `two_stage::extract::<sha2::Sha512>`",
             "line": 24,
             "location": "src/kdf.rs",
             "offset": 8,
             "symbol": "verify_47::kdf::two_stage::extract"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_47::kdf::two_stage::extract::<..>; use: digest; owner at src/kdf.rs:31:11-31:18 within 31:4-33:5; instantiated by <verify_47::kdf::HkdfSha512 as verify_47::kdf::Kdf>::extract at src/kdf.rs:24:8 as `two_stage::extract::<sha2::Sha512>` (call, to 24:42 as `two_stage::extract::<sha2::Sha512>` line #17e432df, caller at src/kdf.rs:23:7-23:14 within 23:4-25:5); line: `D::digest(ikm).to_vec()`; code: `D::digest`",
+            "additionalContext": "[reachable] [call] in verify_47::kdf::two_stage::extract::<..>; use: digest; owner at src/kdf.rs:31:11-31:18 within 31:4-33:5; instantiated by <verify_47::kdf::HkdfSha512 as verify_47::kdf::Kdf>::extract at src/kdf.rs:24:8 as `two_stage::extract::<sha2::Sha512>` (call, to 24:42 as `two_stage::extract::<sha2::Sha512>` line #17e432df, caller at src/kdf.rs:23:7-23:14 within 23:4-25:5); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:17:4-17:38 as `println!(\"{:x?}\", kdf::both(data))` line #ed11a5bd; line: `D::digest(ikm).to_vec()`; code: `D::digest`",
             "line": 32,
             "location": "src/kdf.rs",
             "offset": 8,
@@ -1158,6 +1198,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1365,7 +1409,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:213e3a2f-89eb-877b-8d16-baa7fb471aec",
+  "serialNumber": "urn:uuid:826ba9f3-b963-88a5-887a-0c78a7c85d4b",
   "specVersion": "1.7",
   "version": 1
 }

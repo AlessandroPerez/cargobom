@@ -954,14 +954,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in d33::derive_point; use: digest; owner at src/lib.rs:11:7-11:19 within 11:0-15:1; line: `let h = Sha256::digest(seed.as_ref());`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in d33::derive_point; use: digest; owner at src/lib.rs:11:7-11:19 within 11:0-15:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `let h = Sha256::digest(seed.as_ref());`; code: `Sha256::digest`",
             "line": 12,
             "location": "src/lib.rs",
             "offset": 12,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in d33::derive_point_bytes; use: digest; owner at src/lib.rs:17:7-17:25 within 17:0-21:1; line: `let h = Sha256::digest(seed);`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in d33::derive_point_bytes; use: digest; owner at src/lib.rs:17:7-17:25 within 17:0-21:1; purpose: undetermined; used: compared at subtle-2.6.1/src/lib.rs:701:8-701:47 as `assert_eq!(self.is_some.unwrap_u8(), 1)` line #92bb0f0f; used: given to `core::panicking::assert_failed` at subtle-2.6.1/src/lib.rs:701:8-701:47 as `assert_eq!(self.is_some.unwrap_u8(), 1)` line #92bb0f0f; because too many uses; line: `let h = Sha256::digest(seed);`; code: `Sha256::digest`",
             "line": 18,
             "location": "src/lib.rs",
             "offset": 12,
@@ -992,6 +992,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1016,14 +1020,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in d33::Boxed::<K>::shared; use: unknown; algorithm unresolved: `curve25519_dalek::montgomery::MontgomeryPoint::as_bytes` of curve25519-dalek 4.1.3, a crypto package the knowledge base does not model: what the call does is not known; owner at src/lib.rs:29:11-29:17 within 29:4-32:5; line: `(self.kdf)(s.as_bytes())`; code: `as_bytes`",
+            "additionalContext": "[reachable] [call] in d33::Boxed::<K>::shared; use: unknown; algorithm unresolved: `curve25519_dalek::montgomery::MontgomeryPoint::as_bytes` of curve25519-dalek 4.1.3, a crypto package the knowledge base does not model: what the call does is not known; owner at src/lib.rs:29:11-29:17 within 29:4-32:5; purpose: undetermined; because what the operation does is not known; line: `(self.kdf)(s.as_bytes())`; code: `as_bytes`",
             "line": 31,
             "location": "src/lib.rs",
             "offset": 21,
             "symbol": "curve25519_dalek::montgomery::MontgomeryPoint::as_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in d33::Boxed::<K>::shared; use: unknown; algorithm unresolved: the boundary check: `curve25519_dalek::montgomery::<impl core::ops::arith::Mul<&'b curve25519_dalek::montgomery::MontgomeryPoint> for curve25519_dalek::scalar::Scalar>::mul` of curve25519-dalek 4.1.3, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:29:11-29:17 within 29:4-32:5; line: `let s = self.secret * peer;`; code: `*`",
+            "additionalContext": "[reachable] [call] in d33::Boxed::<K>::shared; use: unknown; algorithm unresolved: the boundary check: `curve25519_dalek::montgomery::<impl core::ops::arith::Mul<&'b curve25519_dalek::montgomery::MontgomeryPoint> for curve25519_dalek::scalar::Scalar>::mul` of curve25519-dalek 4.1.3, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:29:11-29:17 within 29:4-32:5; purpose: undetermined; because what the operation does is not known; line: `let s = self.secret * peer;`; code: `*`",
             "line": 30,
             "location": "src/lib.rs",
             "offset": 28,
@@ -1054,6 +1058,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:algorithm",
           "value": "unresolved"
         },
@@ -1078,14 +1086,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in d33::derive_point; use: unknown; algorithm unresolved: the boundary check: `<primeorder::projective::ProjectivePoint<C> as core::ops::arith::Mul<S>>::mul` of primeorder 0.13.6, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:11:7-11:19 within 11:0-15:1; line: `ProjectivePoint::GENERATOR * s`; code: `*`",
+            "additionalContext": "[reachable] [call] in d33::derive_point; use: unknown; algorithm unresolved: the boundary check: `<primeorder::projective::ProjectivePoint<C> as core::ops::arith::Mul<S>>::mul` of primeorder 0.13.6, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:11:7-11:19 within 11:0-15:1; purpose: undetermined; because what the operation does is not known; line: `ProjectivePoint::GENERATOR * s`; code: `*`",
             "line": 14,
             "location": "src/lib.rs",
             "offset": 31,
             "symbol": "<primeorder::projective::ProjectivePoint<C> as core::ops::arith::Mul<S>>::mul"
           },
           {
-            "additionalContext": "[reachable] [call] in d33::derive_point_bytes; use: unknown; algorithm unresolved: the boundary check: `<primeorder::projective::ProjectivePoint<C> as core::ops::arith::Mul<S>>::mul` of primeorder 0.13.6, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:17:7-17:25 within 17:0-21:1; line: `ProjectivePoint::GENERATOR * s`; code: `*`",
+            "additionalContext": "[reachable] [call] in d33::derive_point_bytes; use: unknown; algorithm unresolved: the boundary check: `<primeorder::projective::ProjectivePoint<C> as core::ops::arith::Mul<S>>::mul` of primeorder 0.13.6, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:17:7-17:25 within 17:0-21:1; purpose: undetermined; because what the operation does is not known; line: `ProjectivePoint::GENERATOR * s`; code: `*`",
             "line": 20,
             "location": "src/lib.rs",
             "offset": 31,
@@ -1114,6 +1122,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -1458,7 +1470,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b75d4c4c-c67e-89c3-9fda-8ca1d7fa05d8",
+  "serialNumber": "urn:uuid:9e2e0f3e-e8c6-8688-b0be-0153d74cf8bf",
   "specVersion": "1.7",
   "version": 1
 }

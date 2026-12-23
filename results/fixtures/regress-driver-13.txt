@@ -13,20 +13,20 @@
   occ Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | src/main.rs:109:12 | argon2::Argon2::<'key>::new | [reachable] [call] in t13::n3; new: setup, not a use; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `let a = Argon2::new(Algorithm::Argon2i, Version::V0x13, Params::default());`; code: `Argon2::new`
   occ Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | src/main.rs:109:60 | core::default::Default::default | [reachable] [call] in t13::n3; default: setup, not a use; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `let a = Argon2::new(Algorithm::Argon2i, Version::V0x13, Params::default());`; code: `Params::default`
   occ Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | src/main.rs:110:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [call] in t13::n3; use: keyderive; password: hard-coded (1 bytes, literal at line 118) or parameter (argument 0 of the enclosing function); salt: hard-coded (12 bytes, literal at line 110); owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `a.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:110:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `a.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:112:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `b.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:110:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `a.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:112:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `b.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:32:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in t13::o3; use: generate; owner at src/main.rs:30:3-30:5 within 30:0-36:1; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:72:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in t13::o7; use: generate; owner at src/main.rs:68:3-68:5 within 68:0-74:1; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:80:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in t13::o8; use: generate; owner at src/main.rs:77:3-77:5 within 77:0-82:1; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:110:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `a.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | src/main.rs:112:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2d-19456-2-1; line: `b.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:110:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `a.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:112:6 | argon2::Argon2::<'key>::hash_password_into | [reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2d-19456-2-1; line: `b.hash_password_into(pw, b"saltsaltsalt", &mut out).unwrap();`; code: `hash_password_into`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:32:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in t13::o3; use: generate; owner at src/main.rs:30:3-30:5 within 30:0-36:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:35:4-35:29 as `Aes256Gcm::new_from_slice` line #cb4a9d3c; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:72:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in t13::o7; use: generate; owner at src/main.rs:68:3-68:5 within 68:0-74:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:73:4-73:29 as `Aes256Gcm::new_from_slice` line #4e55e0ae; used: given to AES-256-GCM as its key at src/main.rs:73:45-73:70 as `Aes256Gcm::new_from_slice` line #9a701294; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:80:10 | rand_core::RngCore::fill_bytes | [reachable] [call] in t13::o8; use: generate; owner at src/main.rs:77:3-77:5 within 77:0-82:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:81:4-81:29 as `Aes256Gcm::new_from_slice` line #9e0fc6ce; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`
   occ PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | src/main.rs:95:4 | pbkdf2::pbkdf2_hmac | [reachable] [call] in t13::n1; use: keyderive; password: hard-coded (1 bytes, literal at line 118) or parameter (argument 0 of the enclosing function); salt: hard-coded (1 bytes, literal at line 118) or parameter (argument 1 of the enclosing function); owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, 100_000, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | src/main.rs:94:4 | pbkdf2::pbkdf2_hmac | [reachable] [call] in t13::n1; use: keyderive; password: hard-coded (1 bytes, literal at line 118) or parameter (argument 0 of the enclosing function); salt: hard-coded (1 bytes, literal at line 118) or parameter (argument 1 of the enclosing function); owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, n, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | src/main.rs:92:4 | pbkdf2::pbkdf2_hmac | [reachable] [call] in t13::n1; use: keyderive; password: hard-coded (1 bytes, literal at line 118) or parameter (argument 0 of the enclosing function); salt: hard-coded (1 bytes, literal at line 118) or parameter (argument 1 of the enclosing function); owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, ITERATIONS, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ RSA-3072 | crypto:material:private-key:RSA-3072 | src/main.rs:102:4 | rsa::key::RsaPrivateKey::new | [reachable] [call] in t13::n2; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:101:3-101:5 within 101:0-103:1; line: `rsa::RsaPrivateKey::new(&mut OsRng, BITS).is_ok()`; code: `rsa::RsaPrivateKey::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:92:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t13::n1; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, ITERATIONS, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:94:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t13::n1; part of PBKDF2-SHA-256-210000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, n, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:95:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t13::n1; part of PBKDF2-SHA-256-100000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, 100_000, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:92:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t13::n1; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; purpose: security; because it is part of PBKDF2-SHA-256-600000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, ITERATIONS, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:94:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t13::n1; part of PBKDF2-SHA-256-210000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; purpose: security; because it is part of PBKDF2-SHA-256-210000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, n, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:95:4 | pbkdf2::pbkdf2_hmac | [reachable] [component] in t13::n1; part of PBKDF2-SHA-256-100000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; purpose: security; because it is part of PBKDF2-SHA-256-100000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, 100_000, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via t13 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via t13 -> aes-gcm -> aes
   occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:27:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via t13 -> aes-gcm
@@ -76,6 +76,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:nonce_bytes=12
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=computed,hard-coded,partly hard-coded,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop Argon2d-19456-2-1 | crypto:algorithm:Argon2d-19456-2-1 | rcbom:confidence=high
@@ -89,6 +90,7 @@
   prop Argon2d-19456-2-1 | crypto:algorithm:Argon2d-19456-2-1 | rcbom:param:version=19
   prop Argon2d-19456-2-1 | crypto:algorithm:Argon2d-19456-2-1 | rcbom:provenance:password=hard-coded,parameter
   prop Argon2d-19456-2-1 | crypto:algorithm:Argon2d-19456-2-1 | rcbom:provenance:salt=hard-coded
+  prop Argon2d-19456-2-1 | crypto:algorithm:Argon2d-19456-2-1 | rcbom:purpose=security
   prop Argon2d-19456-2-1 | crypto:algorithm:Argon2d-19456-2-1 | rcbom:reachability=reachable
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:confidence=high
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:detection:method=type-resolved
@@ -101,6 +103,7 @@
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:param:version=19
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:password=hard-coded,parameter
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:provenance:salt=hard-coded
+  prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:purpose=security
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:reachability=reachable
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:confidence=high
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:detection:method=type-resolved
@@ -108,6 +111,7 @@
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:kb:version=0.2.0
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:occurrences=2
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:only-as-component=true
+  prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:purpose=security
   prop BLAKE2b-256 | crypto:algorithm:BLAKE2b-256 | rcbom:reachability=reachable
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:detection:method=type-resolved
@@ -115,12 +119,14 @@
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=2
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:only-as-component=true
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=security
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:detection:method=type-resolved
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=3
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=security
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | rcbom:confidence=high
@@ -132,6 +138,7 @@
   prop PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | rcbom:occurrences=1
   prop PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | rcbom:provenance:password=hard-coded,parameter
   prop PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | rcbom:provenance:salt=hard-coded,parameter
+  prop PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | rcbom:purpose=security
   prop PBKDF2-SHA-256-100000-32 | crypto:algorithm:PBKDF2-SHA-256-100000-32 | rcbom:reachability=reachable
   prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:confidence=high
   prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:detection:method=type-resolved
@@ -142,6 +149,7 @@
   prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:occurrences=1
   prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:provenance:password=hard-coded,parameter
   prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:provenance:salt=hard-coded,parameter
+  prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:purpose=security
   prop PBKDF2-SHA-256-210000-32 | crypto:algorithm:PBKDF2-SHA-256-210000-32 | rcbom:reachability=reachable
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:confidence=high
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:detection:method=type-resolved
@@ -152,6 +160,7 @@
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:occurrences=1
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:provenance:password=hard-coded,parameter
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:provenance:salt=hard-coded,parameter
+  prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:purpose=security
   prop PBKDF2-SHA-256-600000-32 | crypto:algorithm:PBKDF2-SHA-256-600000-32 | rcbom:reachability=reachable
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:algorithm-family=RSA
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:confidence=high
@@ -160,6 +169,7 @@
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:kb:version=0.2.0
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:occurrences=1
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:provenance:rng=rng
+  prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:purpose=security
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-3072 | crypto:material:private-key:RSA-3072 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -168,6 +178,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=3
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:only-as-component=true
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait

@@ -147,6 +147,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "computed"
         },
@@ -173,28 +177,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in analysis_204::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::HMAC_SHA256`",
+            "additionalContext": "[reachable] [component] in analysis_204::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:3:3-3:7 within 3:0-15:1; purpose: security; because it is part of HMAC-SHA-256; line: `let key = hmac::Key::new(hmac::HMAC_SHA256, &key);`; code: `hmac::HMAC_SHA256`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 29,
             "symbol": "ring::hmac::HMAC_SHA256"
           },
           {
-            "additionalContext": "[present] [static] [crate wrap: wrap 1.0.0] in wrap::make; owner at wrap-1.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; line: `Cfg { alg: &digest::SHA256 }`; code: `digest::SHA256`",
+            "additionalContext": "[present] [static] [crate wrap: wrap 1.0.0] in wrap::make; owner at wrap-1.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; purpose: undetermined; because it is not reached from the entry points; line: `Cfg { alg: &digest::SHA256 }`; code: `digest::SHA256`",
             "line": 8,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 16,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:6:4-6:37 as `println!(\"{:?}\", old::made(data))` line #865f1021; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`",
             "line": 14,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 4,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] [crate wrap: wrap 1.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA256; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `MADE`",
+            "additionalContext": "[reachable] [via-static] [crate wrap: wrap 1.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA256; owner at wrap-1.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; purpose: undetermined; because its result is not followed from here; line: `digest::digest(MADE.alg, data)`; code: `MADE`",
             "line": 14,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 19,
@@ -225,6 +229,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -251,14 +259,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in analysis_204::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `wrap::alg`; owner at src/main.rs:3:3-3:7 within 3:0-15:1; line: `println!(\"{:?}\", digest::digest(old::alg(), data));`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in analysis_204::main; use: digest; algorithm from ring::digest::SHA384, reaching the call from another function; member: object, from `wrap::alg`; owner at src/main.rs:3:3-3:7 within 3:0-15:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:10:4-10:54 as `println!(\"{:?}\", digest::digest(old::alg(), data))` line #b1a3f77b; line: `println!(\"{:?}\", digest::digest(old::alg(), data));`; code: `digest::digest`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] [crate wrap: wrap 1.0.0] in wrap::alg; owner at wrap-1.0.0/src/lib.rs:17:7-17:10 within 17:0-19:1; line: `&digest::SHA384`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] [crate wrap: wrap 1.0.0] in wrap::alg; owner at wrap-1.0.0/src/lib.rs:17:7-17:10 within 17:0-19:1; purpose: undetermined; because its result is not followed from here; line: `&digest::SHA384`; code: `digest::SHA384`",
             "line": 18,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 5,
@@ -289,6 +297,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -315,14 +327,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] [crate wrap: wrap 1.0.0] in <wrap::LongMarkerTypeName as wrap::Marker>::alg; owner at wrap-1.0.0/src/lib.rs:28:7-28:10 within 28:4-30:5; line: `&digest::SHA512_256`; code: `digest::SHA512_256`",
+            "additionalContext": "[reachable] [static] [crate wrap: wrap 1.0.0] in <wrap::LongMarkerTypeName as wrap::Marker>::alg; owner at wrap-1.0.0/src/lib.rs:28:7-28:10 within 28:4-30:5; purpose: undetermined; because its result is not followed from here; line: `&digest::SHA512_256`; code: `digest::SHA512_256`",
             "line": 29,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 9,
             "symbol": "ring::digest::SHA512_256"
           },
           {
-            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in wrap::digest_of_the_message::<wrap::LongMarkerTypeName>; use: digest; algorithm from ring::digest::SHA512_256, reaching the call from another function; member: object, from `<wrap::LongMarkerTypeName as wrap::Marker>::alg`; owner at wrap-1.0.0/src/lib.rs:33:7-33:28 within 33:0-35:1; instantiated by analysis_204::main at src/main.rs:9:21 as `old::digest_of_the_message::<old::LongMarkerTypeName>` (call, to 9:74 as `old::digest_of_the_message::<old::LongMarkerTypeName>` line #0fe56922, caller at src/main.rs:3:3-3:7 within 3:0-15:1); line: `digest::digest(M::alg(), data)`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 1.0.0] in wrap::digest_of_the_message::<wrap::LongMarkerTypeName>; use: digest; algorithm from ring::digest::SHA512_256, reaching the call from another function; member: object, from `<wrap::LongMarkerTypeName as wrap::Marker>::alg`; owner at wrap-1.0.0/src/lib.rs:33:7-33:28 within 33:0-35:1; instantiated by analysis_204::main at src/main.rs:9:21 as `old::digest_of_the_message::<old::LongMarkerTypeName>` (call, to 9:74 as `old::digest_of_the_message::<old::LongMarkerTypeName>` line #0fe56922, caller at src/main.rs:3:3-3:7 within 3:0-15:1); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:9:4-9:81 as `println!(\"{:?}\", old::digest_of_the_message::<old::LongMarkerTypeName>(data))` line #fd7d92f8; line: `digest::digest(M::alg(), data)`; code: `digest::digest`",
             "line": 34,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 4,
@@ -353,6 +365,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -379,21 +395,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] [crate wrap: wrap 2.0.0] in wrap::make; owner at wrap-2.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; line: `Cfg { alg: &digest::SHA512 }`; code: `digest::SHA512`",
+            "additionalContext": "[present] [static] [crate wrap: wrap 2.0.0] in wrap::make; owner at wrap-2.0.0/src/lib.rs:7:9-7:13 within 7:0-9:1; purpose: undetermined; because it is not reached from the entry points; line: `Cfg { alg: &digest::SHA512 }`; code: `digest::SHA512`",
             "line": 8,
             "location": "wrap-2.0.0/src/lib.rs",
             "offset": 16,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] [crate wrap: wrap 2.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] [crate wrap: wrap 2.0.0] in wrap::made; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `wrap::make`; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:7:4-7:37 as `println!(\"{:?}\", new::made(data))` line #be6e869a; line: `digest::digest(MADE.alg, data)`; code: `digest::digest`",
             "line": 14,
             "location": "wrap-2.0.0/src/lib.rs",
             "offset": 4,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] [crate wrap: wrap 2.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA512; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; line: `digest::digest(MADE.alg, data)`; code: `MADE`",
+            "additionalContext": "[reachable] [via-static] [crate wrap: wrap 2.0.0] in wrap::made; wrap::MADE -> ring::digest::SHA512; owner at wrap-2.0.0/src/lib.rs:13:7-13:11 within 13:0-15:1; purpose: undetermined; because its result is not followed from here; line: `digest::digest(MADE.alg, data)`; code: `MADE`",
             "line": 14,
             "location": "wrap-2.0.0/src/lib.rs",
             "offset": 19,
@@ -422,6 +438,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -548,7 +568,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:9f42fa98-2135-8566-b31b-1efdc1010910",
+  "serialNumber": "urn:uuid:3c914937-6f78-8ff3-ad8b-8712e9c3e70c",
   "specVersion": "1.7",
   "version": 1
 }

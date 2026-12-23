@@ -1257,6 +1257,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -1341,6 +1345,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:param:output_bytes",
@@ -1433,6 +1441,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:param:output_bytes",
           "value": "32"
         },
@@ -1478,14 +1490,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `a.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
+            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `a.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
             "line": 110,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "argon2::Argon2::<'key>::hash_password_into"
           },
           {
-            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `b.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
+            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2d-19456-2-1; line: `b.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
             "line": 112,
             "location": "src/main.rs",
             "offset": 6,
@@ -1516,6 +1528,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:only-as-component",
           "value": "true"
         },
@@ -1541,14 +1557,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `a.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
+            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2i-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2i-19456-2-1; line: `a.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
             "line": 110,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "argon2::Argon2::<'key>::hash_password_into"
           },
           {
-            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; line: `b.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
+            "additionalContext": "[reachable] [component] in t13::n3; part of Argon2d-19456-2-1; owner at src/main.rs:107:3-107:5 within 107:0-114:1; purpose: security; because it is part of Argon2d-19456-2-1; line: `b.hash_password_into(pw, b\"saltsaltsalt\", &mut out).unwrap();`; code: `hash_password_into`",
             "line": 112,
             "location": "src/main.rs",
             "offset": 6,
@@ -1579,6 +1595,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:only-as-component",
           "value": "true"
         },
@@ -1603,21 +1623,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t13::o3; use: generate; owner at src/main.rs:30:3-30:5 within 30:0-36:1; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t13::o3; use: generate; owner at src/main.rs:30:3-30:5 within 30:0-36:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:35:4-35:29 as `Aes256Gcm::new_from_slice` line #cb4a9d3c; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t13::o7; use: generate; owner at src/main.rs:68:3-68:5 within 68:0-74:1; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t13::o7; use: generate; owner at src/main.rs:68:3-68:5 within 68:0-74:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:73:4-73:29 as `Aes256Gcm::new_from_slice` line #4e55e0ae; used: given to AES-256-GCM as its key at src/main.rs:73:45-73:70 as `Aes256Gcm::new_from_slice` line #9a701294; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`",
             "line": 72,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t13::o8; use: generate; owner at src/main.rs:77:3-77:5 within 77:0-82:1; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t13::o8; use: generate; owner at src/main.rs:77:3-77:5 within 77:0-82:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:81:4-81:29 as `Aes256Gcm::new_from_slice` line #9e0fc6ce; line: `OsRng.fill_bytes(r);`; code: `fill_bytes`",
             "line": 80,
             "location": "src/main.rs",
             "offset": 10,
@@ -1646,6 +1666,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -1702,6 +1726,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:password",
@@ -1772,6 +1800,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:password",
           "value": "hard-coded,parameter"
         },
@@ -1840,6 +1872,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:password",
           "value": "hard-coded,parameter"
         },
@@ -1905,6 +1941,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -1939,21 +1979,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t13::n1; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, ITERATIONS, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
+            "additionalContext": "[reachable] [component] in t13::n1; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; purpose: security; because it is part of PBKDF2-SHA-256-600000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, ITERATIONS, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
             "line": 92,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "pbkdf2::pbkdf2_hmac"
           },
           {
-            "additionalContext": "[reachable] [component] in t13::n1; part of PBKDF2-SHA-256-210000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, n, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
+            "additionalContext": "[reachable] [component] in t13::n1; part of PBKDF2-SHA-256-210000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; purpose: security; because it is part of PBKDF2-SHA-256-210000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, n, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
             "line": 94,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "pbkdf2::pbkdf2_hmac"
           },
           {
-            "additionalContext": "[reachable] [component] in t13::n1; part of PBKDF2-SHA-256-100000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, 100_000, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
+            "additionalContext": "[reachable] [component] in t13::n1; part of PBKDF2-SHA-256-100000-32; owner at src/main.rs:90:3-90:5 within 90:0-97:1; purpose: security; because it is part of PBKDF2-SHA-256-100000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, salt, 100_000, &mut out);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
             "line": 95,
             "location": "src/main.rs",
             "offset": 4,
@@ -1982,6 +2022,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -2388,7 +2432,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b1f368b5-a936-8dbc-bc8a-6bb06b88ed3d",
+  "serialNumber": "urn:uuid:25dcce2f-26a7-8cdd-9f73-16818d95cc4b",
   "specVersion": "1.7",
   "version": 1
 }

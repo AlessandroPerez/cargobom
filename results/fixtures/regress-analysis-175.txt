@@ -2,16 +2,16 @@
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:33:10 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in a175::main; new_from_slice: setup, not a use; key: rng (rand_core::TryRng::try_fill_bytes); owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `+ Aes256Gcm::new_from_slice(&k2).is_ok() as u8`; code: `Aes256Gcm::new_from_slice`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:34:10 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in a175::main; new_from_slice: setup, not a use; key: hard-coded (seed of rand_core::Rng::fill_bytes: 32 bytes, literal at line 25); owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `+ Aes256Gcm::new_from_slice(&k3).is_ok() as u8`; code: `Aes256Gcm::new_from_slice`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:35:10 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in a175::main; new_from_slice: setup, not a use; key: rng (getrandom::fill); owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `+ Aes256Gcm::new_from_slice(&k4).is_ok() as u8;`; code: `Aes256Gcm::new_from_slice`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:15:8 | rand_core::Rng::fill_bytes | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `rng.fill_bytes(&mut k1);`; code: `fill_bytes`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:16:21 | rand::rng::RngExt::random | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let n: u64 = rng.random();`; code: `random`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:17:16 | rand::rng::RngExt::random_range | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let r = rng.random_range(0..10u32);`; code: `random_range`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:18:17 | rand::random | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let x: u32 = rand::random();`; code: `rand::random`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:20:4 | rand::fill | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `rand::fill(&mut b);`; code: `rand::fill`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:24:16 | rand_core::Rng::next_u64 | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `let y = std.next_u64();`; code: `next_u64`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:29:6 | rand::seq::slice::SliceRandom::shuffle | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `v.shuffle(&mut rng);`; code: `shuffle`
-  occ ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | src/main.rs:27:11 | rand_core::Rng::fill_bytes | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `seeded.fill_bytes(&mut k3);`; code: `fill_bytes`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:22:11 | rand_core::TryRng::try_fill_bytes | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `SysRng.try_fill_bytes(&mut k2).unwrap();`; code: `try_fill_bytes`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:31:4 | getrandom::fill | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; line: `getrandom::fill(&mut k4).unwrap();`; code: `getrandom::fill`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:15:8 | rand_core::Rng::fill_bytes | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:32:13-32:38 as `Aes256Gcm::new_from_slice` line #96ffaabc; line: `rng.fill_bytes(&mut k1);`; code: `fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:16:21 | rand::rng::RngExt::random | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!("{n} {r} {x} {y} {} {} {ok}", b[0], v[0])` line #7e76492a; line: `let n: u64 = rng.random();`; code: `random`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:17:16 | rand::rng::RngExt::random_range | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!("{n} {r} {x} {y} {} {} {ok}", b[0], v[0])` line #7e76492a; line: `let r = rng.random_range(0..10u32);`; code: `random_range`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:18:17 | rand::random | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!("{n} {r} {x} {y} {} {} {ok}", b[0], v[0])` line #7e76492a; line: `let x: u32 = rand::random();`; code: `rand::random`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:20:4 | rand::fill | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!("{n} {r} {x} {y} {} {} {ok}", b[0], v[0])` line #7e76492a; line: `rand::fill(&mut b);`; code: `rand::fill`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:24:16 | rand_core::Rng::next_u64 | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!("{n} {r} {x} {y} {} {} {ok}", b[0], v[0])` line #7e76492a; line: `let y = std.next_u64();`; code: `next_u64`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:29:6 | rand::seq::slice::SliceRandom::shuffle | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:36:4-36:54 as `println!("{n} {r} {x} {y} {} {} {ok}", b[0], v[0])` line #7e76492a; line: `v.shuffle(&mut rng);`; code: `shuffle`
+  occ ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | src/main.rs:27:11 | rand_core::Rng::fill_bytes | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:34:10-34:35 as `Aes256Gcm::new_from_slice` line #734ffd73; line: `seeded.fill_bytes(&mut k3);`; code: `fill_bytes`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:22:11 | rand_core::TryRng::try_fill_bytes | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:33:10-33:35 as `Aes256Gcm::new_from_slice` line #0bfaf2da; line: `SysRng.try_fill_bytes(&mut k2).unwrap();`; code: `try_fill_bytes`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:31:4 | getrandom::fill | [reachable] [call] in a175::main; use: generate; owner at src/main.rs:12:3-12:7 within 12:0-37:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:35:10-35:35 as `Aes256Gcm::new_from_slice` line #6557d61d; line: `getrandom::fill(&mut k4).unwrap();`; code: `getrandom::fill`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:15:0 | aead | [manifest] locked aead 0.5.2; reached via a175 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:25:0 | aes | [manifest] locked aes 0.8.4; reached via a175 -> aes-gcm -> aes
   occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:36:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via a175 -> aes-gcm
@@ -41,6 +41,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:nonce_bytes=12
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=hard-coded,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:confidence=high
@@ -48,6 +49,7 @@
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=7
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=security
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:confidence=high
@@ -55,6 +57,7 @@
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:functions:source=observed
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:kb:version=0.2.0
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:occurrences=1
+  prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:purpose=security
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:reachability=reachable
   prop ChaCha20-RNG | crypto:algorithm:ChaCha20-RNG | rcbom:registry-name=unmatched
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
@@ -62,6 +65,7 @@
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=2
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=security
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait

@@ -148,7 +148,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in driver_39::digest_of; use: digest; owner at src/main.rs:29:3-29:12 within 29:0-31:1; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`",
+            "additionalContext": "[present] [call] in driver_39::digest_of; use: digest; owner at src/main.rs:29:3-29:12 within 29:0-31:1; purpose: undetermined; because it is not reached from the entry points; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 4,
@@ -179,6 +179,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -205,7 +209,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <driver_39::ReadOnly as driver_39::File>::write_buf; use: digest; owner at src/main.rs:41:7-41:16 within 41:4-43:5; line: `Sha384::digest(b\"refused\").len()`; code: `Sha384::digest`",
+            "additionalContext": "[reachable] [call] in <driver_39::ReadOnly as driver_39::File>::write_buf; use: digest; owner at src/main.rs:41:7-41:16 within 41:4-43:5; purpose: undetermined; because nothing is done with its content; line: `Sha384::digest(b\"refused\").len()`; code: `Sha384::digest`",
             "line": 42,
             "location": "src/main.rs",
             "offset": 8,
@@ -236,6 +240,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -262,7 +270,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <driver_39::Slice<'_> as driver_39::Buf>::checksum; use: digest; owner at src/main.rs:7:7-7:15 within 7:4-9:5; instantiated by driver_39::main at src/main.rs:49:31 as `checksum` (call, to 49:39 as `checksum` line #a17c92f6, caller at src/main.rs:46:3-46:7 within 46:0-52:1); line: `Sha512::digest(self.chunk()).to_vec()`; code: `Sha512::digest`",
+            "additionalContext": "[reachable] [call] in <driver_39::Slice<'_> as driver_39::Buf>::checksum; use: digest; owner at src/main.rs:7:7-7:15 within 7:4-9:5; instantiated by driver_39::main at src/main.rs:49:31 as `checksum` (call, to 49:39 as `checksum` line #a17c92f6, caller at src/main.rs:46:3-46:7 within 46:0-52:1); purpose: undetermined; because nothing is done with its content; line: `Sha512::digest(self.chunk()).to_vec()`; code: `Sha512::digest`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 8,
@@ -291,6 +299,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -420,7 +432,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:2e1a778a-bfa9-8e60-b399-6a3fb3e67450",
+  "serialNumber": "urn:uuid:a3ef77f6-6028-8aef-b4fd-813b4be7ff8f",
   "specVersion": "1.7",
   "version": 1
 }

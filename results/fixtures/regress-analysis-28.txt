@@ -2,10 +2,10 @@
   occ BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | src/main.rs:17:4 | digest::mac::Mac::update | [reachable] [call] in xofmac::main; use: tag; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `Mac::update(&mut m, &d);`; code: `Mac::update`
   occ BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | src/main.rs:18:14 | digest::mac::Mac::finalize | [reachable] [call] in xofmac::main; use: tag; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `let t = m.finalize().into_bytes();`; code: `finalize`
   occ BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | src/main.rs:18:25 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in xofmac::main; into_bytes: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `let t = m.finalize().into_bytes();`; code: `into_bytes`
-  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:11:16 | core::default::Default::default | [reachable] [call] in xofmac::main; default: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `let mut x = Shake256::default();`; code: `Shake256::default`
-  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:12:6 | digest::Update::update | [reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `x.update(&d);`; code: `update`
-  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:13:18 | digest::ExtendableOutput::finalize_xof | [reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `let mut r = x.finalize_xof();`; code: `finalize_xof`
-  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:15:6 | digest::XofReader::read | [reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `r.read(&mut out);`; code: `read`
+  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:11:16 | core::default::Default::default | [reachable] [call] in xofmac::main; default: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `let mut x = Shake256::default();`; code: `Shake256::default`
+  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:12:6 | digest::Update::update | [reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `x.update(&d);`; code: `update`
+  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:13:18 | digest::ExtendableOutput::finalize_xof | [reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `let mut r = x.finalize_xof();`; code: `finalize_xof`
+  occ SHAKE256 | crypto:algorithm:SHAKE256 | src/main.rs:15:6 | digest::XofReader::read | [reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `r.read(&mut out);`; code: `read`
   occ blake2 | pkg:cargo/blake2@0.10.6 | Cargo.lock:6:0 | blake2 | [manifest] locked blake2 0.10.6; reached via xofmac -> blake2
   occ blake2 | pkg:cargo/blake2@0.10.6 | Cargo.toml:10:0 | blake2 | [manifest] declared by xofmac (dependencies)
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:15:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via xofmac -> blake2 -> digest -> block-buffer
@@ -23,12 +23,14 @@
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:note=keyed BLAKE2b (RFC 7693), not an HMAC
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:occurrences=4
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:provenance:key=hard-coded
+  prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:purpose=security
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:reachability=reachable
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:confidence=high
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:detection:method=type-resolved
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:functions:source=observed
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:kb:version=0.2.0
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:occurrences=4
+  prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:purpose=undetermined
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHAKE256 with an output long enough, collision and preimage category
   prop SHAKE256 | crypto:algorithm:SHAKE256 | rcbom:reachability=reachable
   prop blake2 | pkg:cargo/blake2@0.10.6 | rcbom:crypto-role=algorithm

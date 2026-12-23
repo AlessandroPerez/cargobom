@@ -1239,6 +1239,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -1328,6 +1332,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 3: ML-DSA-44 (category 1 if its random bits come from a generator of less than 192 bits of security)"
         },
@@ -1404,6 +1412,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1484,6 +1496,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 3: ML-DSA-87"
         },
@@ -1510,14 +1526,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [component] in lupine_sign::hybrid::HybridSigningKey::<P>::sign; part of Ed25519; owner at lupine-sign-0.1.1/src/hybrid.rs:149:11-149:15 within 149:4-153:5; line: `let ed_sig = self.ed_sk.sign(message);`; code: `sign`",
+            "additionalContext": "[present] [component] in lupine_sign::hybrid::HybridSigningKey::<P>::sign; part of Ed25519; owner at lupine-sign-0.1.1/src/hybrid.rs:149:11-149:15 within 149:4-153:5; purpose: security; because it is part of Ed25519; line: `let ed_sig = self.ed_sk.sign(message);`; code: `sign`",
             "line": 150,
             "location": "lupine-sign-0.1.1/src/hybrid.rs",
             "offset": 32,
             "symbol": "signature::signer::Signer::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in lupine_sign::hybrid::HybridVerifyingKey::<..>::verify; part of Ed25519; owner at lupine-sign-0.1.1/src/hybrid.rs:220:11-220:17 within 220:4-227:5; instantiated by verify_69::both::<ml_dsa::MlDsa65> at src/main.rs:23:8 as `verify` (call, to 23:14 as `verify` line #6974cf65, caller at src/main.rs:16:3-16:7 within 16:0-24:1); instantiated by verify_69::main at src/main.rs:41:19 as `both::<ml_dsa::MlDsa65>` (call, to 41:42 as `both::<ml_dsa::MlDsa65>` line #fec1086f, caller at src/main.rs:33:3-33:7 within 33:0-43:1); `lupine_sign::hybrid::HybridVerifyingKey::<..>::verify` instantiated by verify_69::both::<ml_dsa::MlDsa87> at src/main.rs:23:8 as `verify` (call, to 23:14 as `verify` line #6974cf65, caller at src/main.rs:16:3-16:7 within 16:0-24:1); instantiated by verify_69::main at src/main.rs:42:19 as `both::<Strongest>` (call, to 42:36 as `both::<Strongest>` line #cc3cd076, caller at src/main.rs:33:3-33:7 within 33:0-43:1); `lupine_sign::hybrid::HybridVerifyingKey::<..>::verify` instantiated by verify_69::both::<ml_dsa::MlDsa44> at src/main.rs:23:8 as `verify` (call, to 23:14 as `verify` line #6974cf65, caller at src/main.rs:16:3-16:7 within 16:0-24:1); instantiated by verify_69::through::<ml_dsa::MlDsa44> at src/main.rs:28:27 as `both::<P>` (call, to 28:36 as `both::<P>` line #cfb53c48, caller at src/main.rs:27:3-27:10 within 27:0-29:1); instantiated by verify_69::main at src/main.rs:40:19 as `through::<ml_dsa::MlDsa44>` (call, to 40:45 as `through::<ml_dsa::MlDsa44>` line #e3fdb04a, caller at src/main.rs:33:3-33:7 within 33:0-43:1); line: `.verify(message, &signature.ed_sig)`; code: `verify`",
+            "additionalContext": "[reachable] [component] in lupine_sign::hybrid::HybridVerifyingKey::<..>::verify; part of Ed25519; owner at lupine-sign-0.1.1/src/hybrid.rs:220:11-220:17 within 220:4-227:5; instantiated by verify_69::both::<ml_dsa::MlDsa65> at src/main.rs:23:8 as `verify` (call, to 23:14 as `verify` line #6974cf65, caller at src/main.rs:16:3-16:7 within 16:0-24:1); instantiated by verify_69::main at src/main.rs:41:19 as `both::<ml_dsa::MlDsa65>` (call, to 41:42 as `both::<ml_dsa::MlDsa65>` line #fec1086f, caller at src/main.rs:33:3-33:7 within 33:0-43:1); `lupine_sign::hybrid::HybridVerifyingKey::<..>::verify` instantiated by verify_69::both::<ml_dsa::MlDsa87> at src/main.rs:23:8 as `verify` (call, to 23:14 as `verify` line #6974cf65, caller at src/main.rs:16:3-16:7 within 16:0-24:1); instantiated by verify_69::main at src/main.rs:42:19 as `both::<Strongest>` (call, to 42:36 as `both::<Strongest>` line #cc3cd076, caller at src/main.rs:33:3-33:7 within 33:0-43:1); `lupine_sign::hybrid::HybridVerifyingKey::<..>::verify` instantiated by verify_69::both::<ml_dsa::MlDsa44> at src/main.rs:23:8 as `verify` (call, to 23:14 as `verify` line #6974cf65, caller at src/main.rs:16:3-16:7 within 16:0-24:1); instantiated by verify_69::through::<ml_dsa::MlDsa44> at src/main.rs:28:27 as `both::<P>` (call, to 28:36 as `both::<P>` line #cfb53c48, caller at src/main.rs:27:3-27:10 within 27:0-29:1); instantiated by verify_69::main at src/main.rs:40:19 as `through::<ml_dsa::MlDsa44>` (call, to 40:45 as `through::<ml_dsa::MlDsa44>` line #e3fdb04a, caller at src/main.rs:33:3-33:7 within 33:0-43:1); purpose: security; because it is part of Ed25519; line: `.verify(message, &signature.ed_sig)`; code: `verify`",
             "line": 223,
             "location": "lupine-sign-0.1.1/src/hybrid.rs",
             "offset": 13,
@@ -1546,6 +1562,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1577,14 +1597,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in verify_69::alone::<ml_dsa::MlDsa44>; use: unknown; algorithm unresolved: `lupine_sign::mldsa::MlDsaVerifyingKey::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:5:3-5:8 within 5:0-13:1; instantiated by verify_69::main at src/main.rs:37:19 as `alone::<ml_dsa::MlDsa44>` (call, to 37:43 as `alone::<ml_dsa::MlDsa44>` line #880c57b0, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa65>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa65>` instantiated by verify_69::main at src/main.rs:38:19 as `alone::<ml_dsa::MlDsa65>` (call, to 38:43 as `alone::<ml_dsa::MlDsa65>` line #78d7dfc9, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa87>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:39:19 as `alone::<ml_dsa::MlDsa87>` (call, to 39:43 as `alone::<ml_dsa::MlDsa87>` line #75a177cd, caller at src/main.rs:33:3-33:7 within 33:0-43:1); line: `MlDsaVerifyingKey::<P>::from_bytes(key),`; code: `MlDsaVerifyingKey::<P>::from_bytes`",
+            "additionalContext": "[reachable] [call] in verify_69::alone::<ml_dsa::MlDsa44>; use: unknown; algorithm unresolved: `lupine_sign::mldsa::MlDsaVerifyingKey::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:5:3-5:8 within 5:0-13:1; instantiated by verify_69::main at src/main.rs:37:19 as `alone::<ml_dsa::MlDsa44>` (call, to 37:43 as `alone::<ml_dsa::MlDsa44>` line #880c57b0, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa65>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa65>` instantiated by verify_69::main at src/main.rs:38:19 as `alone::<ml_dsa::MlDsa65>` (call, to 38:43 as `alone::<ml_dsa::MlDsa65>` line #78d7dfc9, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa87>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:39:19 as `alone::<ml_dsa::MlDsa87>` (call, to 39:43 as `alone::<ml_dsa::MlDsa87>` line #75a177cd, caller at src/main.rs:33:3-33:7 within 33:0-43:1); purpose: undetermined; because what the operation does is not known; line: `MlDsaVerifyingKey::<P>::from_bytes(key),`; code: `MlDsaVerifyingKey::<P>::from_bytes`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 8,
             "symbol": "lupine_sign::mldsa::MlDsaVerifyingKey::<P>::from_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_69::alone::<ml_dsa::MlDsa44>; use: unknown; algorithm unresolved: `lupine_sign::mldsa::MlDsaSignature::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:5:3-5:8 within 5:0-13:1; instantiated by verify_69::main at src/main.rs:37:19 as `alone::<ml_dsa::MlDsa44>` (call, to 37:43 as `alone::<ml_dsa::MlDsa44>` line #880c57b0, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa65>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa65>` instantiated by verify_69::main at src/main.rs:38:19 as `alone::<ml_dsa::MlDsa65>` (call, to 38:43 as `alone::<ml_dsa::MlDsa65>` line #78d7dfc9, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa87>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:39:19 as `alone::<ml_dsa::MlDsa87>` (call, to 39:43 as `alone::<ml_dsa::MlDsa87>` line #75a177cd, caller at src/main.rs:33:3-33:7 within 33:0-43:1); line: `MlDsaSignature::<P>::from_bytes(signature),`; code: `MlDsaSignature::<P>::from_bytes`",
+            "additionalContext": "[reachable] [call] in verify_69::alone::<ml_dsa::MlDsa44>; use: unknown; algorithm unresolved: `lupine_sign::mldsa::MlDsaSignature::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:5:3-5:8 within 5:0-13:1; instantiated by verify_69::main at src/main.rs:37:19 as `alone::<ml_dsa::MlDsa44>` (call, to 37:43 as `alone::<ml_dsa::MlDsa44>` line #880c57b0, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa65>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa65>` instantiated by verify_69::main at src/main.rs:38:19 as `alone::<ml_dsa::MlDsa65>` (call, to 38:43 as `alone::<ml_dsa::MlDsa65>` line #78d7dfc9, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::alone::<ml_dsa::MlDsa87>` at src/main.rs:5:3-5:8 within 5:0-13:1; `verify_69::alone::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:39:19 as `alone::<ml_dsa::MlDsa87>` (call, to 39:43 as `alone::<ml_dsa::MlDsa87>` line #75a177cd, caller at src/main.rs:33:3-33:7 within 33:0-43:1); purpose: undetermined; because what the operation does is not known; line: `MlDsaSignature::<P>::from_bytes(signature),`; code: `MlDsaSignature::<P>::from_bytes`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 8,
@@ -1598,14 +1618,14 @@
             "symbol": "lupine_sign::mldsa::MlDsaVerifyingKey::<P>::verify"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_69::both::<ml_dsa::MlDsa65>; use: unknown; algorithm unresolved: `lupine_sign::hybrid::HybridVerifyingKey::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:16:3-16:7 within 16:0-24:1; instantiated by verify_69::main at src/main.rs:41:19 as `both::<ml_dsa::MlDsa65>` (call, to 41:42 as `both::<ml_dsa::MlDsa65>` line #fec1086f, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa87>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:42:19 as `both::<Strongest>` (call, to 42:36 as `both::<Strongest>` line #cc3cd076, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa44>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa44>` instantiated by verify_69::through::<ml_dsa::MlDsa44> at src/main.rs:28:27 as `both::<P>` (call, to 28:36 as `both::<P>` line #cfb53c48, caller at src/main.rs:27:3-27:10 within 27:0-29:1); instantiated by verify_69::main at src/main.rs:40:19 as `through::<ml_dsa::MlDsa44>` (call, to 40:45 as `through::<ml_dsa::MlDsa44>` line #e3fdb04a, caller at src/main.rs:33:3-33:7 within 33:0-43:1); line: `HybridVerifyingKey::<P>::from_bytes(key),`; code: `HybridVerifyingKey::<P>::from_bytes`",
+            "additionalContext": "[reachable] [call] in verify_69::both::<ml_dsa::MlDsa65>; use: unknown; algorithm unresolved: `lupine_sign::hybrid::HybridVerifyingKey::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:16:3-16:7 within 16:0-24:1; instantiated by verify_69::main at src/main.rs:41:19 as `both::<ml_dsa::MlDsa65>` (call, to 41:42 as `both::<ml_dsa::MlDsa65>` line #fec1086f, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa87>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:42:19 as `both::<Strongest>` (call, to 42:36 as `both::<Strongest>` line #cc3cd076, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa44>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa44>` instantiated by verify_69::through::<ml_dsa::MlDsa44> at src/main.rs:28:27 as `both::<P>` (call, to 28:36 as `both::<P>` line #cfb53c48, caller at src/main.rs:27:3-27:10 within 27:0-29:1); instantiated by verify_69::main at src/main.rs:40:19 as `through::<ml_dsa::MlDsa44>` (call, to 40:45 as `through::<ml_dsa::MlDsa44>` line #e3fdb04a, caller at src/main.rs:33:3-33:7 within 33:0-43:1); purpose: undetermined; because what the operation does is not known; line: `HybridVerifyingKey::<P>::from_bytes(key),`; code: `HybridVerifyingKey::<P>::from_bytes`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 8,
             "symbol": "lupine_sign::hybrid::HybridVerifyingKey::<P>::from_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_69::both::<ml_dsa::MlDsa65>; use: unknown; algorithm unresolved: `lupine_sign::hybrid::HybridSignature::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:16:3-16:7 within 16:0-24:1; instantiated by verify_69::main at src/main.rs:41:19 as `both::<ml_dsa::MlDsa65>` (call, to 41:42 as `both::<ml_dsa::MlDsa65>` line #fec1086f, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa87>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:42:19 as `both::<Strongest>` (call, to 42:36 as `both::<Strongest>` line #cc3cd076, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa44>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa44>` instantiated by verify_69::through::<ml_dsa::MlDsa44> at src/main.rs:28:27 as `both::<P>` (call, to 28:36 as `both::<P>` line #cfb53c48, caller at src/main.rs:27:3-27:10 within 27:0-29:1); instantiated by verify_69::main at src/main.rs:40:19 as `through::<ml_dsa::MlDsa44>` (call, to 40:45 as `through::<ml_dsa::MlDsa44>` line #e3fdb04a, caller at src/main.rs:33:3-33:7 within 33:0-43:1); line: `HybridSignature::<P>::from_bytes(signature),`; code: `HybridSignature::<P>::from_bytes`",
+            "additionalContext": "[reachable] [call] in verify_69::both::<ml_dsa::MlDsa65>; use: unknown; algorithm unresolved: `lupine_sign::hybrid::HybridSignature::<P>::from_bytes` of lupine-sign 0.1.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:16:3-16:7 within 16:0-24:1; instantiated by verify_69::main at src/main.rs:41:19 as `both::<ml_dsa::MlDsa65>` (call, to 41:42 as `both::<ml_dsa::MlDsa65>` line #fec1086f, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa87>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa87>` instantiated by verify_69::main at src/main.rs:42:19 as `both::<Strongest>` (call, to 42:36 as `both::<Strongest>` line #cc3cd076, caller at src/main.rs:33:3-33:7 within 33:0-43:1); owner `verify_69::both::<ml_dsa::MlDsa44>` at src/main.rs:16:3-16:7 within 16:0-24:1; `verify_69::both::<ml_dsa::MlDsa44>` instantiated by verify_69::through::<ml_dsa::MlDsa44> at src/main.rs:28:27 as `both::<P>` (call, to 28:36 as `both::<P>` line #cfb53c48, caller at src/main.rs:27:3-27:10 within 27:0-29:1); instantiated by verify_69::main at src/main.rs:40:19 as `through::<ml_dsa::MlDsa44>` (call, to 40:45 as `through::<ml_dsa::MlDsa44>` line #e3fdb04a, caller at src/main.rs:33:3-33:7 within 33:0-43:1); purpose: undetermined; because what the operation does is not known; line: `HybridSignature::<P>::from_bytes(signature),`; code: `HybridSignature::<P>::from_bytes`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 8,
@@ -1641,6 +1661,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:algorithm",
@@ -2144,7 +2168,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:88d4ff1e-e6d9-81de-9e57-0d684108f8b9",
+  "serialNumber": "urn:uuid:dbe26777-2bc3-8e43-9675-4b72b47da8bd",
   "specVersion": "1.7",
   "version": 1
 }

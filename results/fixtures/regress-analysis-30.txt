@@ -1,4 +1,4 @@
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:16:12 | digest::digest::Digest::digest | [reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let b = blake2::Blake2b512::digest(b"abc");`; code: `blake2::Blake2b512::digest`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:16:12 | digest::digest::Digest::digest | [reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:101 as `println!("{:x} {:x} {:x} {:?} {:?} {:?} {:?}", a, b, t, blk, buf, sig, shared.raw_secret_bytes())` line #67b11922; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `let b = blake2::Blake2b512::digest(b"abc");`; code: `blake2::Blake2b512::digest`
   occ BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | src/main.rs:17:16 | digest::mac::Mac::new_from_slice | [reachable] [call] in probe30::main; new_from_slice: setup, not a use; key: hard-coded (3 bytes, literal at line 17); owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let mut m = <blake2::Blake2bMac512 as Mac>::new_from_slice(b"key").unwrap();`; code: `<blake2::Blake2bMac512 as Mac>::new_from_slice`
   occ BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | src/main.rs:18:4 | digest::mac::Mac::update | [reachable] [call] in probe30::main; use: tag; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `Mac::update(&mut m, b"abc");`; code: `Mac::update`
   occ BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | src/main.rs:19:14 | digest::mac::Mac::finalize | [reachable] [call] in probe30::main; use: tag; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let t = m.finalize().into_bytes();`; code: `finalize`
@@ -8,7 +8,7 @@
   occ ECDH-P-256 | crypto:algorithm:ECDH-P-256 | src/main.rs:34:19 | elliptic_curve::ecdh::EphemeralSecret::<C>::diffie_hellman | [reachable] [call] in probe30::main; use: keyderive; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let shared = e.diffie_hellman(&pk);`; code: `diffie_hellman`
   occ ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | src/main.rs:29:13 | ecdsa::signing::SigningKey::<C>::random | [reachable] [call] in probe30::main; use: keygen; rng: rng (rand_core::os::OsRng); owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let sk = p256::ecdsa::SigningKey::random(&mut OsRng);`; code: `p256::ecdsa::SigningKey::random`
   occ ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | src/main.rs:30:41 | signature::signer::Signer::sign | [reachable] [call] in probe30::main; use: sign; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let sig: p256::ecdsa::Signature = sk.sign(b"msg");`; code: `sign`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:14:12 | digest::digest::Digest::digest | [reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; called through a function pointer to `digest::digest::Digest::digest` named at src/main.rs:13:12 as `<sha2::Sha256 as Digest>::digest` line #908c32b9; line: `let a = f(b"abc");`; code: `f`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:14:12 | digest::digest::Digest::digest | [reachable] [call] in probe30::main; use: digest; owner at src/main.rs:11:3-11:7 within 11:0-36:1; called through a function pointer to `digest::digest::Digest::digest` named at src/main.rs:13:12 as `<sha2::Sha256 as Digest>::digest` line #908c32b9; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:35:4-35:101 as `println!("{:x} {:x} {:x} {:?} {:?} {:?} {:?}", a, b, t, blk, buf, sig, shared.raw_secret_bytes())` line #67b11922; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `let a = f(b"abc");`; code: `f`
   occ base16ct | pkg:cargo/base16ct@0.2.0 | Cargo.lock:6:0 | base16ct | [manifest] locked base16ct 0.2.0; reached via probe30 -> p256 -> elliptic-curve -> base16ct
   occ base64ct | pkg:cargo/base64ct@1.8.3 | Cargo.lock:12:0 | base64ct | [manifest] locked base64ct 1.8.3; reached via probe30 -> p256 -> elliptic-curve -> pem-rfc7468 -> base64ct
   occ blake2 | pkg:cargo/blake2@0.10.6 | Cargo.lock:18:0 | blake2 | [manifest] locked blake2 0.10.6; reached via probe30 -> blake2
@@ -47,14 +47,15 @@
   occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:365:0 | subtle | [manifest] locked subtle 2.6.1; reached via probe30 -> blake2 -> digest -> subtle
   occ unknown | crypto:algorithm:unknown:block-cipher:blowfish | src/main.rs:23:7 | cipher::block::BlockEncrypt::encrypt_block | [reachable] [call] in probe30::main; use: encrypt; algorithm unresolved: the type `blowfish::Blowfish` of blowfish 0.9.1, a crypto package the knowledge base does not model; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `bf.encrypt_block(&mut blk);`; code: `encrypt_block`
   occ unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | src/main.rs:27:6 | cipher::stream::StreamCipher::apply_keystream | [reachable] [call] in probe30::main; use: encrypt or decrypt; algorithm unresolved: the type `salsa20::SalsaCore` of salsa20 0.10.2, a crypto package the knowledge base does not model; owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `s.apply_keystream(&mut buf);`; code: `apply_keystream`
-  occ unknown | crypto:algorithm:unknown:unknown:blowfish | src/main.rs:21:13 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in probe30::main; new_from_slice: setup, not a use; algorithm unresolved: the type `blowfish::Blowfish` of blowfish 0.9.1, a crypto package the knowledge base does not model; key: hard-coded (16 bytes, literal at line 21); owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let bf = blowfish::Blowfish::<byteorder::BE>::new_from_slice(b"0123456789abcdef").unwrap();`; code: `blowfish::Blowfish::<byteorder::BE>::new_from_slice`
-  occ unknown | crypto:algorithm:unknown:unknown:salsa20 | src/main.rs:25:16 | crypto_common::KeyIvInit::new | [reachable] [call] in probe30::main; new: setup, not a use; algorithm unresolved: the type `salsa20::SalsaCore` of salsa20 0.10.2, a crypto package the knowledge base does not model; key: hard-coded (32 bytes, literal at line 25); iv: hard-coded (8 bytes, literal at line 25); owner at src/main.rs:11:3-11:7 within 11:0-36:1; line: `let mut s = salsa20::Salsa20::new(&[1u8; 32].into(), &[2u8; 8].into());`; code: `salsa20::Salsa20::new`
+  occ unknown | crypto:algorithm:unknown:unknown:blowfish | src/main.rs:21:13 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in probe30::main; new_from_slice: setup, not a use; algorithm unresolved: the type `blowfish::Blowfish` of blowfish 0.9.1, a crypto package the knowledge base does not model; key: hard-coded (16 bytes, literal at line 21); owner at src/main.rs:11:3-11:7 within 11:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let bf = blowfish::Blowfish::<byteorder::BE>::new_from_slice(b"0123456789abcdef").unwrap();`; code: `blowfish::Blowfish::<byteorder::BE>::new_from_slice`
+  occ unknown | crypto:algorithm:unknown:unknown:salsa20 | src/main.rs:25:16 | crypto_common::KeyIvInit::new | [reachable] [call] in probe30::main; new: setup, not a use; algorithm unresolved: the type `salsa20::SalsaCore` of salsa20 0.10.2, a crypto package the knowledge base does not model; key: hard-coded (32 bytes, literal at line 25); iv: hard-coded (8 bytes, literal at line 25); owner at src/main.rs:11:3-11:7 within 11:0-36:1; purpose: security; used: given to an unknown algorithm at src/main.rs:27:6-27:21 as `apply_keystream` line #60732a65; line: `let mut s = salsa20::Salsa20::new(&[1u8; 32].into(), &[2u8; 8].into());`; code: `salsa20::Salsa20::new`
   occ zeroize | pkg:cargo/zeroize@1.9.1 | Cargo.lock:389:0 | zeroize | [manifest] locked zeroize 1.9.1; reached via probe30 -> p256 -> elliptic-curve -> zeroize
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:detection:method=type-resolved
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:functions:source=observed
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=1
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=undetermined
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:confidence=high
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:detection:method=type-resolved
@@ -64,6 +65,7 @@
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:note=keyed BLAKE2b (RFC 7693), not an HMAC
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:occurrences=4
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:provenance:key=hard-coded
+  prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:purpose=security
   prop BLAKE2b-512-HMAC | crypto:algorithm:BLAKE2b-512-HMAC | rcbom:reachability=reachable
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:confidence=high
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:detection:method=type-resolved
@@ -71,6 +73,7 @@
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:kb:version=0.2.0
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:occurrences=3
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:provenance:rng=rng
+  prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:purpose=security
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:quantum-level:source=quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)
   prop ECDH-P-256 | crypto:algorithm:ECDH-P-256 | rcbom:reachability=reachable
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:confidence=high
@@ -79,6 +82,7 @@
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:kb:version=0.2.0
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:occurrences=2
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:rng=rng
+  prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -86,6 +90,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=1
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop base16ct | pkg:cargo/base16ct@0.2.0 | rcbom:crypto-role=support
@@ -196,6 +201,7 @@
   prop unknown | crypto:algorithm:unknown:block-cipher:blowfish | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:block-cipher:blowfish | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:block-cipher:blowfish | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:block-cipher:blowfish | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:block-cipher:blowfish | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:confidence=high
@@ -203,6 +209,7 @@
   prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:stream-cipher:salsa20 | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:confidence=high
@@ -212,6 +219,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:provenance:key=hard-coded
+  prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:purpose=undetermined
   prop unknown | crypto:algorithm:unknown:unknown:blowfish | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:confidence=high
@@ -223,6 +231,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:provenance:iv=hard-coded
   prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:provenance:key=hard-coded
+  prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:unknown:salsa20 | rcbom:reachability=reachable
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:crypto-role=support
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:kb-coverage=unmodelled

@@ -149,6 +149,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -223,6 +227,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -301,6 +309,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -376,6 +388,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -406,14 +422,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in verify_56::verify; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 -> ring::digest::SHA256); owner at src/main.rs:21:7-21:13 within 21:0-36:1; line: `verify_with(key, msg, sig, &signature::RSA_PKCS1_2048_8192_SHA256)`; code: `signature::RSA_PKCS1_2048_8192_SHA256`",
+            "additionalContext": "[reachable] [component] in verify_56::verify; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 -> ring::digest::SHA256); owner at src/main.rs:21:7-21:13 within 21:0-36:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `verify_with(key, msg, sig, &signature::RSA_PKCS1_2048_8192_SHA256)`; code: `signature::RSA_PKCS1_2048_8192_SHA256`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 40,
             "symbol": "ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in verify_56::verify; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1 -> ring::digest::SHA256); owner at src/main.rs:21:7-21:13 within 21:0-36:1; line: `verify_with(key, msg, sig, &signature::ECDSA_P256_SHA256_ASN1)`; code: `signature::ECDSA_P256_SHA256_ASN1`",
+            "additionalContext": "[reachable] [component] in verify_56::verify; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1 -> ring::digest::SHA256); owner at src/main.rs:21:7-21:13 within 21:0-36:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `verify_with(key, msg, sig, &signature::ECDSA_P256_SHA256_ASN1)`; code: `signature::ECDSA_P256_SHA256_ASN1`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 40,
@@ -442,6 +458,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -474,7 +494,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in verify_56::verify; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:21:7-21:13 within 21:0-36:1; line: `verify_with(key, msg, sig, &signature::ECDSA_P384_SHA384_ASN1)`; code: `signature::ECDSA_P384_SHA384_ASN1`",
+            "additionalContext": "[reachable] [component] in verify_56::verify; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:21:7-21:13 within 21:0-36:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `verify_with(key, msg, sig, &signature::ECDSA_P384_SHA384_ASN1)`; code: `signature::ECDSA_P384_SHA384_ASN1`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 40,
@@ -503,6 +523,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -535,7 +559,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in verify_56::verify_with::<..>; part of Ed25519; owner at src/main.rs:10:3-10:14 within 10:0-19:1; instantiated by verify_56::verify at src/main.rs:33:12 as `verify_with` (call, to 33:23 as `verify_with` line #1769c5c6, caller at src/main.rs:21:7-21:13 within 21:0-36:1); `verify_56::verify_with::<..>` instantiated by verify_56::verify at src/main.rs:30:12 as `verify_with` (call, to 30:23 as `verify_with` line #4f76e957, caller at src/main.rs:21:7-21:13 within 21:0-36:1); owner `verify_56::verify_with::<ring::rsa::RsaParameters>` at src/main.rs:10:3-10:14 within 10:0-19:1; `verify_56::verify_with::<ring::rsa::RsaParameters>` instantiated by verify_56::verify at src/main.rs:24:12 as `verify_with` (call, to 24:23 as `verify_with` line #76221a44, caller at src/main.rs:21:7-21:13 within 21:0-36:1); line: `.verify(msg, sig)`; code: `verify`",
+            "additionalContext": "[reachable] [component] in verify_56::verify_with::<..>; part of Ed25519; owner at src/main.rs:10:3-10:14 within 10:0-19:1; instantiated by verify_56::verify at src/main.rs:33:12 as `verify_with` (call, to 33:23 as `verify_with` line #1769c5c6, caller at src/main.rs:21:7-21:13 within 21:0-36:1); `verify_56::verify_with::<..>` instantiated by verify_56::verify at src/main.rs:30:12 as `verify_with` (call, to 30:23 as `verify_with` line #4f76e957, caller at src/main.rs:21:7-21:13 within 21:0-36:1); owner `verify_56::verify_with::<ring::rsa::RsaParameters>` at src/main.rs:10:3-10:14 within 10:0-19:1; `verify_56::verify_with::<ring::rsa::RsaParameters>` instantiated by verify_56::verify at src/main.rs:24:12 as `verify_with` (call, to 24:23 as `verify_with` line #76221a44, caller at src/main.rs:21:7-21:13 within 21:0-36:1); purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `.verify(msg, sig)`; code: `verify`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 9,
@@ -564,6 +588,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -709,7 +737,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:426130b8-a48d-8c26-9c73-d73a6b43e554",
+  "serialNumber": "urn:uuid:44d3f04a-d865-826b-aa18-66edd05e71d8",
   "specVersion": "1.7",
   "version": 1
 }

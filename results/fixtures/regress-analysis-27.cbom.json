@@ -1117,6 +1117,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)"
         },
@@ -1146,28 +1150,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; new: setup, not a use; owner at src/main.rs:14:3-14:15 within 14:0-21:1; line: `\"md5\" => Box::new(Md5::new()),`; code: `Md5::new`",
+            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; new: setup, not a use; owner at src/main.rs:14:3-14:15 within 14:0-21:1; purpose: undetermined; because it is handed to a method of a trait object; because it is made a trait object; line: `\"md5\" => Box::new(Md5::new()),`; code: `Md5::new`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<md5::Md5Core>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:16:17-16:37 as `Box::new(Md5::new())` line #aab70221); owner at src/main.rs:14:3-14:15 within 14:0-21:1; line: `h.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<md5::Md5Core>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:16:17-16:37 as `Box::new(Md5::new())` line #aab70221); owner at src/main.rs:14:3-14:15 within 14:0-21:1; purpose: undetermined; because it is given to a trait object; because it is handed to a method of a trait object; line: `h.update(data);`; code: `update`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::DynDigest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<md5::Md5Core>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:16:17-16:37 as `Box::new(Md5::new())` line #aab70221); owner at src/main.rs:14:3-14:15 within 14:0-21:1; line: `h.finalize().to_vec()`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<md5::Md5Core>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:16:17-16:37 as `Box::new(Md5::new())` line #aab70221); owner at src/main.rs:14:3-14:15 within 14:0-21:1; purpose: undetermined; because it is given to a trait object; because it is handed to a method of a trait object; line: `h.finalize().to_vec()`; code: `finalize`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::DynDigest::finalize"
           },
           {
-            "additionalContext": "[reachable] [call] in unmodelled::main; use: digest; owner at src/main.rs:23:3-23:7 within 23:0-34:1; line: `let a = Md5::digest(&d);`; code: `Md5::digest`",
+            "additionalContext": "[reachable] [call] in unmodelled::main; use: digest; owner at src/main.rs:23:3-23:7 within 23:0-34:1; purpose: undetermined; used: given to `core::io::write::Write::write_all` at src/main.rs:32:8-32:17 as `write_all` line #1389afb3; used: may be given to `core::io::write::Write::write_all` at src/main.rs:32:8-32:17 as `write_all` line #1389afb3; line: `let a = Md5::digest(&d);`; code: `Md5::digest`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 12,
@@ -1198,6 +1202,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:param:output_bytes",
           "value": "16"
         },
@@ -1224,21 +1232,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; new: setup, not a use; owner at src/main.rs:14:3-14:15 within 14:0-21:1; line: `_ => Box::new(sha2::Sha256::new()),`; code: `sha2::Sha256::new`",
+            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; new: setup, not a use; owner at src/main.rs:14:3-14:15 within 14:0-21:1; purpose: undetermined; because it is handed to a method of a trait object; because it is made a trait object; line: `_ => Box::new(sha2::Sha256::new()),`; code: `sha2::Sha256::new`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32, sha2::OidSha256>>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:17:13-17:42 as `Box::new(sha2::Sha256::new())` line #cd8a432d); owner at src/main.rs:14:3-14:15 within 14:0-21:1; line: `h.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32, sha2::OidSha256>>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:17:13-17:42 as `Box::new(sha2::Sha256::new())` line #cd8a432d); owner at src/main.rs:14:3-14:15 within 14:0-21:1; purpose: undetermined; because it is given to a trait object; because it is handed to a method of a trait object; line: `h.update(data);`; code: `update`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::DynDigest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32, sha2::OidSha256>>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:17:13-17:42 as `Box::new(sha2::Sha256::new())` line #cd8a432d); owner at src/main.rs:14:3-14:15 within 14:0-21:1; line: `h.finalize().to_vec()`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in unmodelled::hash_by_name; use: digest; receiver: one of 2 types the build makes a `dyn DynDigest` of; member: dyn, possible (dyn: `digest::core_api::wrapper::CoreWrapper<digest::core_api::ct_variable::CtVariableCoreWrapper<sha2::core_api::Sha256VarCore, typenum::U32, sha2::OidSha256>>` is coerced to `dyn digest::digest::DynDigest` at src/main.rs:17:13-17:42 as `Box::new(sha2::Sha256::new())` line #cd8a432d); owner at src/main.rs:14:3-14:15 within 14:0-21:1; purpose: undetermined; because it is given to a trait object; because it is handed to a method of a trait object; line: `h.finalize().to_vec()`; code: `finalize`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 6,
@@ -1269,6 +1277,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1295,7 +1307,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in unmodelled::main; use: digest; owner at src/main.rs:23:3-23:7 within 23:0-34:1; line: `let b = Sha3_256::digest(&d);`; code: `Sha3_256::digest`",
+            "additionalContext": "[reachable] [call] in unmodelled::main; use: digest; owner at src/main.rs:23:3-23:7 within 23:0-34:1; purpose: undetermined; because nothing is done with its content; line: `let b = Sha3_256::digest(&d);`; code: `Sha3_256::digest`",
             "line": 26,
             "location": "src/main.rs",
             "offset": 12,
@@ -1324,6 +1336,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1649,7 +1665,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:c85f8459-081f-8440-8ce7-a013b2d28568",
+  "serialNumber": "urn:uuid:e01bbdd4-6215-80ff-b33e-fe10b86de269",
   "specVersion": "1.7",
   "version": 1
 }

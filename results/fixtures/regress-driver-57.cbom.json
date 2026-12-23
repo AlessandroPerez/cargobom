@@ -148,7 +148,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in driver_57::run::<driver_57::Flat>; use: digest; owner at src/main.rs:31:3-31:6 within 31:0-41:1; instantiated by driver_57::main at src/main.rs:45:21 as `run::<Flat>` (call, to 45:32 as `run::<Flat>` line #8fa3ba96, caller at src/main.rs:43:3-43:7 within 43:0-46:1); line: `Kind::Plain => sha2::Sha256::digest(d).to_vec(),`; code: `sha2::Sha256::digest`",
+            "additionalContext": "[reachable] [call] in driver_57::run::<driver_57::Flat>; use: digest; owner at src/main.rs:31:3-31:6 within 31:0-41:1; instantiated by driver_57::main at src/main.rs:45:21 as `run::<Flat>` (call, to 45:32 as `run::<Flat>` line #8fa3ba96, caller at src/main.rs:43:3-43:7 within 43:0-46:1); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:45:4-45:51 as `println!(\"{:?}\", run::<Flat>(input.as_bytes()))` line #3b2c7924; line: `Kind::Plain => sha2::Sha256::digest(d).to_vec(),`; code: `sha2::Sha256::digest`",
             "line": 39,
             "location": "src/main.rs",
             "offset": 23,
@@ -179,6 +179,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -205,28 +209,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in driver_57::stamped; new: setup, not a use; owner at src/main.rs:24:3-24:10 within 24:0-29:1; line: `let mut h = sha2::Sha512::new();`; code: `sha2::Sha512::new`",
+            "additionalContext": "[present] [call] in driver_57::stamped; new: setup, not a use; owner at src/main.rs:24:3-24:10 within 24:0-29:1; purpose: undetermined; because it is not reached from the entry points; line: `let mut h = sha2::Sha512::new();`; code: `sha2::Sha512::new`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[present] [call] in driver_57::stamped; use: digest; owner at src/main.rs:24:3-24:10 within 24:0-29:1; line: `h.update([n.unwrap_or_default()]);`; code: `update`",
+            "additionalContext": "[present] [call] in driver_57::stamped; use: digest; owner at src/main.rs:24:3-24:10 within 24:0-29:1; purpose: undetermined; because it is not reached from the entry points; line: `h.update([n.unwrap_or_default()]);`; code: `update`",
             "line": 26,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[present] [call] in driver_57::stamped; use: digest; owner at src/main.rs:24:3-24:10 within 24:0-29:1; line: `h.update(d);`; code: `update`",
+            "additionalContext": "[present] [call] in driver_57::stamped; use: digest; owner at src/main.rs:24:3-24:10 within 24:0-29:1; purpose: undetermined; because it is not reached from the entry points; line: `h.update(d);`; code: `update`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[present] [call] in driver_57::stamped; use: digest; owner at src/main.rs:24:3-24:10 within 24:0-29:1; line: `h.finalize().to_vec()`; code: `finalize`",
+            "additionalContext": "[present] [call] in driver_57::stamped; use: digest; owner at src/main.rs:24:3-24:10 within 24:0-29:1; purpose: undetermined; because it is not reached from the entry points; line: `h.finalize().to_vec()`; code: `finalize`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 6,
@@ -255,6 +259,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -379,7 +387,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:af6578ab-a17c-81d5-8f93-987722063d4a",
+  "serialNumber": "urn:uuid:406c2225-261a-8a57-8739-9bf521429899",
   "specVersion": "1.7",
   "version": 1
 }

@@ -296,6 +296,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded"
         },
@@ -326,49 +330,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let mut mac = HmacSha256::new_from_slice(b\"shared secret\").unwrap();`; code: `HmacSha256::new_from_slice`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut mac = HmacSha256::new_from_slice(b\"shared secret\").unwrap();`; code: `HmacSha256::new_from_slice`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `mac.update(b\"order=42\");`; code: `update`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.update(b\"order=42\");`; code: `update`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 8,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let tag = mac.finalize().into_bytes();`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `let tag = mac.finalize().into_bytes();`; code: `finalize`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let tag = mac.finalize().into_bytes();`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `let tag = mac.finalize().into_bytes();`; code: `into_bytes`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 29,
             "symbol": "digest::mac::CtOutput::<T>::into_bytes"
           },
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `let mut check = HmacSha256::new_from_slice(b\"shared secret\").unwrap();`; code: `HmacSha256::new_from_slice`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut check = HmacSha256::new_from_slice(b\"shared secret\").unwrap();`; code: `HmacSha256::new_from_slice`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 20,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `check.update(b\"order=42\");`; code: `update`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `check.update(b\"order=42\");`; code: `update`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; line: `println!(\"{}\", check.verify_slice(&tag).is_ok());`; code: `verify_slice`",
+            "additionalContext": "[reachable] [component] in ext_mac_basic::main; part of HMAC-SHA-256; owner at src/main.rs:6:3-6:7 within 6:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `println!(\"{}\", check.verify_slice(&tag).is_ok());`; code: `verify_slice`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 25,
@@ -397,6 +401,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -537,7 +545,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:c3ea89be-97aa-8db6-b13c-9310cf3ae1eb",
+  "serialNumber": "urn:uuid:4d8e938a-1e03-8084-950e-df9c32c93e26",
   "specVersion": "1.7",
   "version": 1
 }

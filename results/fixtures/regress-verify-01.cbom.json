@@ -148,21 +148,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in v01::feed; use: digest; owner at src/main.rs:19:3-19:7 within 19:0-24:1; line: `Sink::Sha(h) => h.update(data),`; code: `update`",
+            "additionalContext": "[reachable] [call] in v01::feed; use: digest; owner at src/main.rs:19:3-19:7 within 19:0-24:1; purpose: undetermined; because nothing is done with its content; line: `Sink::Sha(h) => h.update(data),`; code: `update`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in v01::main; new: setup, not a use; owner at src/main.rs:26:3-26:7 within 26:0-36:1; line: `let mut a = Sink::Sha(Sha256::new());`; code: `Sha256::new`",
+            "additionalContext": "[reachable] [call] in v01::main; new: setup, not a use; owner at src/main.rs:26:3-26:7 within 26:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let mut a = Sink::Sha(Sha256::new());`; code: `Sha256::new`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in v01::main; use: digest; owner at src/main.rs:26:3-26:7 within 26:0-36:1; line: `let d = Sha256::digest(b\"y\"); // the `y` input, see `feed``; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in v01::main; use: digest; owner at src/main.rs:26:3-26:7 within 26:0-36:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:34:8-34:35 as `println!(\"{:x} {}\", d, c.0)` line #23f779de; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `let d = Sha256::digest(b\"y\"); // the `y` input, see `feed``; code: `Sha256::digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 12,
@@ -191,6 +191,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -306,7 +310,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:46e2eb69-7e58-8ff1-94cf-37bc6bf39d5e",
+  "serialNumber": "urn:uuid:402e6461-942c-8450-b688-47e5a581aa0d",
   "specVersion": "1.7",
   "version": 1
 }

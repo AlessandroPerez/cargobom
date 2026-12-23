@@ -906,6 +906,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -947,14 +951,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t16::d13; use: digest; owner at src/main.rs:135:3-135:6 within 135:0-139:1; line: `let hasher = Some(blake3::hash);`; code: `blake3::hash`",
+            "additionalContext": "[reachable] [call] in t16::d13; use: digest; owner at src/main.rs:135:3-135:6 within 135:0-139:1; purpose: undetermined; because its result is not followed from here; line: `let hasher = Some(blake3::hash);`; code: `blake3::hash`",
             "line": 137,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "blake3::hash"
           },
           {
-            "additionalContext": "[reachable] [call] in t16::d14; use: digest; owner at src/main.rs:144:3-144:6 within 144:0-147:1; called through a function pointer to `blake3::hash` named at src/main.rs:142:41 as `blake3::hash` line #651580b4; line: `HASH(&d).as_bytes()[0] == 0`; code: `HASH`",
+            "additionalContext": "[reachable] [call] in t16::d14; use: digest; owner at src/main.rs:144:3-144:6 within 144:0-147:1; called through a function pointer to `blake3::hash` named at src/main.rs:142:41 as `blake3::hash` line #651580b4; purpose: undetermined; because its result is not followed from here; line: `HASH(&d).as_bytes()[0] == 0`; code: `HASH`",
             "line": 146,
             "location": "src/main.rs",
             "offset": 4,
@@ -985,6 +989,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:param:mode",
           "value": "unkeyed"
         },
@@ -1009,35 +1017,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t16::d2::{closure#0}; use: generate; owner at src/main.rs:28:22-33:1 as `{` line #4eafd244 within 28:22-33:1; instantiated by t16::main at src/main.rs:177:33 as `poll` (call of `core::future::future::Future::poll`, to 177:37 as `poll` line #9de69602, caller at src/main.rs:175:3-175:7 within 175:0-202:1); line: `rand::rngs::OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t16::d2::{closure#0}; use: generate; owner at src/main.rs:28:22-33:1 as `{` line #4eafd244 within 28:22-33:1; instantiated by t16::main at src/main.rs:177:33 as `poll` (call of `core::future::future::Future::poll`, to 177:37 as `poll` line #9de69602, caller at src/main.rs:175:3-175:7 within 175:0-202:1); purpose: security; used: given to AES-256-GCM as its key at src/main.rs:32:4-32:29 as `Aes256Gcm::new_from_slice` line #cb4a9d3c; line: `rand::rngs::OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t16::d3::{closure#0}; use: generate; owner at src/main.rs:38:19-38:21 as `||` line #932daa87 within 38:19-41:5; instantiated by t16::d3 at src/main.rs:38:19 (built, to 41:5 as `|| {` line #932daa87, caller at src/main.rs:36:3-36:5 within 36:0-43:1); line: `rand::rngs::OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t16::d3::{closure#0}; use: generate; owner at src/main.rs:38:19-38:21 as `||` line #932daa87 within 38:19-41:5; instantiated by t16::d3 at src/main.rs:38:19 (built, to 41:5 as `|| {` line #932daa87, caller at src/main.rs:36:3-36:5 within 36:0-43:1); purpose: security; used: given to AES-256-GCM as its key at src/main.rs:40:8-40:33 as `Aes256Gcm::new_from_slice` line #9306244c; line: `rand::rngs::OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
             "line": 39,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t16::d4; use: generate; owner at src/main.rs:51:3-51:5 within 51:0-58:1; line: `rand::rngs::OsRng.fill_bytes(&mut cfg.key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t16::d4; use: generate; owner at src/main.rs:51:3-51:5 within 51:0-58:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:57:4-57:29 as `Aes256Gcm::new_from_slice` line #908a2632; line: `rand::rngs::OsRng.fill_bytes(&mut cfg.key);`; code: `fill_bytes`",
             "line": 56,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t16::d5; use: generate; owner at src/main.rs:61:3-61:5 within 61:0-67:1; line: `rand::rngs::OsRng.fill_bytes(chunk);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t16::d5; use: generate; owner at src/main.rs:61:3-61:5 within 61:0-67:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:66:4-66:29 as `Aes256Gcm::new_from_slice` line #cb4a9d3c; line: `rand::rngs::OsRng.fill_bytes(chunk);`; code: `fill_bytes`",
             "line": 64,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in t16::d6; use: generate; owner at src/main.rs:70:3-70:5 within 70:0-75:1; line: `rand::rngs::OsRng.fill_bytes(&mut *key.lock().unwrap());`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t16::d6; use: generate; owner at src/main.rs:70:3-70:5 within 70:0-75:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at src/main.rs:74:4-74:29 as `Aes256Gcm::new_from_slice` line #9e0fc6ce; line: `rand::rngs::OsRng.fill_bytes(&mut *key.lock().unwrap());`; code: `fill_bytes`",
             "line": 72,
             "location": "src/main.rs",
             "offset": 22,
@@ -1066,6 +1074,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -1124,6 +1136,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:password",
           "value": "environment"
         },
@@ -1158,14 +1174,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t16::d10; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:99:3-99:6 within 99:0-110:1; line: `pbkdf2::pbkdf2_hmac::<sha2::Sha256>(pw.as_bytes(), b\"salt-salt-salt\", 600_000, out);`; code: `pbkdf2::pbkdf2_hmac::<sha2::Sha256>`",
+            "additionalContext": "[reachable] [component] in t16::d10; part of PBKDF2-SHA-256-600000-32; owner at src/main.rs:99:3-99:6 within 99:0-110:1; purpose: security; because it is part of PBKDF2-SHA-256-600000-32; line: `pbkdf2::pbkdf2_hmac::<sha2::Sha256>(pw.as_bytes(), b\"salt-salt-salt\", 600_000, out);`; code: `pbkdf2::pbkdf2_hmac::<sha2::Sha256>`",
             "line": 108,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "pbkdf2::pbkdf2_hmac"
           },
           {
-            "additionalContext": "[reachable] [call] in t16::d12; use: digest; owner at src/main.rs:125:3-125:6 within 125:0-132:1; line: `let h = sha2::Sha256::digest(b\"before\");`; code: `sha2::Sha256::digest`",
+            "additionalContext": "[reachable] [call] in t16::d12; use: digest; owner at src/main.rs:125:3-125:6 within 125:0-132:1; purpose: undetermined; because nothing is done with its content; line: `let h = sha2::Sha256::digest(b\"before\");`; code: `sha2::Sha256::digest`",
             "line": 127,
             "location": "src/main.rs",
             "offset": 12,
@@ -1194,6 +1210,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1467,7 +1487,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:7a2e66bf-4f34-8d2f-9668-34b0545a0740",
+  "serialNumber": "urn:uuid:46778562-8060-810f-920b-2269facb48d6",
   "specVersion": "1.7",
   "version": 1
 }

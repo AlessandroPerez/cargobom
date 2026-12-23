@@ -1,4 +1,4 @@
-  occ MD5 | crypto:algorithm:MD5 | src/bin/plain.rs:4:22 | digest::digest::Digest::digest | [reachable] [call] in plain::main; use: digest; owner at src/bin/plain.rs:3:3-3:7 within 3:0-5:1; line: `println!("{:x?}", Md5::digest(b"always built"));`; code: `Md5::digest`
+  occ MD5 | crypto:algorithm:MD5 | src/bin/plain.rs:4:22 | digest::digest::Digest::digest | [reachable] [call] in plain::main; use: digest; owner at src/bin/plain.rs:3:3-3:7 within 3:0-5:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/bin/plain.rs:4:4-4:51 as `println!("{:x?}", Md5::digest(b"always built"))` line #67d1632a; line: `println!("{:x?}", Md5::digest(b"always built"));`; code: `Md5::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via select-05 -> md-5 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via select-05 -> md-5 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via select-05 -> md-5 -> digest
@@ -10,6 +10,7 @@
   prop MD5 | crypto:algorithm:MD5 | rcbom:kb:version=0.2.0
   prop MD5 | crypto:algorithm:MD5 | rcbom:occurrences=1
   prop MD5 | crypto:algorithm:MD5 | rcbom:param:output_bytes=16
+  prop MD5 | crypto:algorithm:MD5 | rcbom:purpose=undetermined
   prop MD5 | crypto:algorithm:MD5 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled

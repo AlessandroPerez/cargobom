@@ -424,35 +424,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in minisign::keypair::KeyPair::generate_unencrypted_keypair; use: generate; owner at src/keypair.rs:29:11-29:39 within 29:4-57:5; line: `getrandom(&mut seed)?;`; code: `getrandom`",
+            "additionalContext": "[reachable] [call] in minisign::keypair::KeyPair::generate_unencrypted_keypair; use: generate; owner at src/keypair.rs:29:11-29:39 within 29:4-57:5; purpose: undetermined; used: may be returned to the library's users at src/keypair.rs:29:4-29:57 as `pub fn generate_unencrypted_keypair() -> Result<Self>` line #78446c11; used: may be returned to the library's users at src/keypair.rs:65:4-65:79 as `pub fn generate_encrypted_keypair(password: Option<String>) -> Result<Self>` line #6b9d5ca9; because too many values hold it; line: `getrandom(&mut seed)?;`; code: `getrandom`",
             "line": 31,
             "location": "src/keypair.rs",
             "offset": 8,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in minisign::keypair::KeyPair::generate_unencrypted_keypair; use: generate; owner at src/keypair.rs:29:11-29:39 within 29:4-57:5; line: `getrandom(&mut keynum)?;`; code: `getrandom`",
+            "additionalContext": "[reachable] [call] in minisign::keypair::KeyPair::generate_unencrypted_keypair; use: generate; owner at src/keypair.rs:29:11-29:39 within 29:4-57:5; purpose: undetermined; used: returned to the library's users at src/keypair.rs:29:4-29:57 as `pub fn generate_unencrypted_keypair() -> Result<Self>` line #78446c11; used: returned to the library's users at src/keypair.rs:65:4-65:79 as `pub fn generate_encrypted_keypair(password: Option<String>) -> Result<Self>` line #6b9d5ca9; because too many values hold it; line: `getrandom(&mut keynum)?;`; code: `getrandom`",
             "line": 34,
             "location": "src/keypair.rs",
             "offset": 8,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in minisign::keypair::KeyPair::generate_encrypted_keypair; use: generate; owner at src/keypair.rs:65:11-65:37 within 65:4-106:5; line: `getrandom(&mut kdf_salt)?;`; code: `getrandom`",
+            "additionalContext": "[reachable] [call] in minisign::keypair::KeyPair::generate_encrypted_keypair; use: generate; owner at src/keypair.rs:65:11-65:37 within 65:4-106:5; purpose: security; used: given to scrypt as its salt at src/secret_key.rs:138:8-138:22 as `scrypt::scrypt` line #7569ded0; line: `getrandom(&mut kdf_salt)?;`; code: `getrandom`",
             "line": 71,
             "location": "src/keypair.rs",
             "offset": 8,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in minisign::sign; use: generate; owner at src/lib.rs:69:7-69:11 within 69:0-128:1; line: `getrandom(&mut z)?;`; code: `getrandom`",
+            "additionalContext": "[reachable] [call] in minisign::sign; use: generate; owner at src/lib.rs:69:7-69:11 within 69:0-128:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `getrandom(&mut z)?;`; code: `getrandom`",
             "line": 99,
             "location": "src/lib.rs",
             "offset": 4,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in minisign::sign; use: generate; owner at src/lib.rs:69:7-69:11 within 69:0-128:1; line: `getrandom(&mut z)?;`; code: `getrandom`",
+            "additionalContext": "[reachable] [call] in minisign::sign; use: generate; owner at src/lib.rs:69:7-69:11 within 69:0-128:1; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `getrandom(&mut z)?;`; code: `getrandom`",
             "line": 107,
             "location": "src/lib.rs",
             "offset": 4,
@@ -481,6 +481,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -544,6 +548,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:param:dk_len",
@@ -730,7 +738,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:8ba09f8f-15a1-8d4c-9f42-be0fffb918a3",
+  "serialNumber": "urn:uuid:852e0c3c-8425-8db2-9f32-5726dc6dc7d4",
   "specVersion": "1.7",
   "version": 1
 }

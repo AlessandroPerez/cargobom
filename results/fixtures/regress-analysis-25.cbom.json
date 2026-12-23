@@ -326,6 +326,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:artifact",
           "value": "bin app"
         },
@@ -401,6 +405,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:only-as-component",
           "value": "true"
         },
@@ -435,21 +443,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin app] in app::main; use: digest; owner at app/src/main.rs:7:3-7:7 within 7:0-10:1; line: `let d = hashing::Sha256::digest(b\"x\");`; code: `hashing::Sha256::digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin app] in app::main; use: digest; owner at app/src/main.rs:7:3-7:7 within 7:0-10:1; purpose: undetermined; used: given to `std::io::stdio::_print` at app/src/main.rs:9:4-9:48 as `println!(\"{:?} {:?}\", d, lib1::derive(b\"k\"))` line #f5ae2da6; line: `let d = hashing::Sha256::digest(b\"x\");`; code: `hashing::Sha256::digest`",
             "line": 8,
             "location": "app/src/main.rs",
             "offset": 12,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] [artifacts: bin app, lib lib1] in lib1::derive; part of HKDF-SHA-256; owner at lib1/src/lib.rs:1:7-1:13 within 1:0-6:1; line: `let hk = hkdf::Hkdf::<sha2::Sha256>::new(None, ikm);`; code: `hkdf::Hkdf::<sha2::Sha256>::new`",
+            "additionalContext": "[reachable] [component] [artifacts: bin app, lib lib1] in lib1::derive; part of HKDF-SHA-256; owner at lib1/src/lib.rs:1:7-1:13 within 1:0-6:1; purpose: security; because it is part of HKDF-SHA-256; line: `let hk = hkdf::Hkdf::<sha2::Sha256>::new(None, ikm);`; code: `hkdf::Hkdf::<sha2::Sha256>::new`",
             "line": 2,
             "location": "lib1/src/lib.rs",
             "offset": 13,
             "symbol": "hkdf::Hkdf::<H, I>::new"
           },
           {
-            "additionalContext": "[reachable] [component] [artifacts: bin app, lib lib1] in lib1::derive; part of HKDF-SHA-256; owner at lib1/src/lib.rs:1:7-1:13 within 1:0-6:1; line: `hk.expand(b\"i\", &mut out).unwrap();`; code: `expand`",
+            "additionalContext": "[reachable] [component] [artifacts: bin app, lib lib1] in lib1::derive; part of HKDF-SHA-256; owner at lib1/src/lib.rs:1:7-1:13 within 1:0-6:1; purpose: security; because it is part of HKDF-SHA-256; line: `hk.expand(b\"i\", &mut out).unwrap();`; code: `expand`",
             "line": 4,
             "location": "lib1/src/lib.rs",
             "offset": 7,
@@ -478,6 +486,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -514,7 +526,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] [artifacts: lib lib1] in lib1::unused; use: digest; owner at lib1/src/lib.rs:7:7-7:13 within 7:0-10:1; line: `sha2::Sha512_256::digest(d).into()`; code: `sha2::Sha512_256::digest`",
+            "additionalContext": "[reachable] [call] [artifacts: lib lib1] in lib1::unused; use: digest; owner at lib1/src/lib.rs:7:7-7:13 within 7:0-10:1; purpose: undetermined; used: returned to the library's users at lib1/src/lib.rs:7:0-7:35 as `pub fn unused(d: &[u8]) ->` line #830a7557; line: `sha2::Sha512_256::digest(d).into()`; code: `sha2::Sha512_256::digest`",
             "line": 9,
             "location": "lib1/src/lib.rs",
             "offset": 4,
@@ -543,6 +555,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -716,7 +732,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:a7396172-e7fe-8046-87ad-ba1cc609081a",
+  "serialNumber": "urn:uuid:bc415a00-f8b5-8313-8b8d-cb2ebc96e9ed",
   "specVersion": "1.7",
   "version": 1
 }

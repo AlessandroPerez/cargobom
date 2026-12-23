@@ -1,5 +1,5 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | helper/src/lib.rs:10:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: lib helper] in helper::second; use: digest; owner at helper/src/lib.rs:9:7-9:13 within 9:0-11:1; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | helper/src/lib.rs:6:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-41, lib helper] in helper::first; use: digest; owner at helper/src/lib.rs:5:7-5:12 within 5:0-7:1; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | helper/src/lib.rs:10:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: lib helper] in helper::second; use: digest; owner at helper/src/lib.rs:9:7-9:13 within 9:0-11:1; purpose: undetermined; used: returned to the library's users at helper/src/lib.rs:9:0-9:34 as `pub fn second(d: &[u8]) -> Vec<u8>` line #03230fad; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | helper/src/lib.rs:6:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-41, lib helper] in helper::first; use: digest; owner at helper/src/lib.rs:5:7-5:12 within 5:0-7:1; purpose: undetermined; used: returned to the library's users at helper/src/lib.rs:5:0-5:33 as `pub fn first(d: &[u8]) -> Vec<u8>` line #89074583; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via helper -> sha2 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via helper -> sha2 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via helper -> sha2 -> digest
@@ -12,6 +12,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support

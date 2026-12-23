@@ -92,61 +92,61 @@
   occ RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:28:29 | ring::rsa::padding::pss::RSA_PSS_SHA512 | [present] [static] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS512 => &signature::RSA_PSS_SHA512,`; code: `signature::RSA_PSS_SHA512`
   occ RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:46:13 | ring::rsa::keypair::KeyPair::sign | [present] [call] in jsonwebtoken::crypto::rsa::sign; use: sign; algorithm ring::rsa::padding::pss::RSA_PSS_SHA512 only through code or data no entry point reaches; owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:36:14-36:18 within 36:0-49:1; line: `key_pair.sign(alg, &rng, message, &mut signature).map_err(|_| ErrorKind::RsaFailedSigning)?;`; code: `sign`
   occ RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:60:21 | ring::rsa::verification::<impl ring::rsa::public_key_components::PublicKeyComponents<B>>::verify | [present] [call] in jsonwebtoken::crypto::rsa::verify_from_components; use: verify; algorithm ring::rsa::verification::RSA_PSS_2048_8192_SHA512 only through code or data no entry point reaches; owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:52:14-52:36 within 52:0-62:1; line: `let res = pubkey.verify(alg, message, &signature_bytes);`; code: `verify`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:15:61 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in s1::set_second; owner at src/main.rs:15:3-15:13 within 15:0-15:68; line: `fn set_second(_n: u8, slot: &mut &'static Digest) { *slot = &SHA1; }`; code: `SHA1`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:39:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: object, from `s1::set_second`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(a6, &d); // SHA-1 (`set_second` writes its second argument on every path)`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:12:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED,`; code: `signature::ECDSA_P256_SHA256_FIXED`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:21:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED_SIGNING,`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/mod.rs:27:41 | ring::hmac::HMAC_SHA256 | [present] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS256 => Ok(sign_hmac(hmac::HMAC_SHA256, key.inner(), message)),`; code: `hmac::HMAC_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:10:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::RS256 => &signature::RSA_PKCS1_2048_8192_SHA256,`; code: `signature::RSA_PKCS1_2048_8192_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:13:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-256 (ring::rsa::verification::RSA_PSS_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::PS256 => &signature::RSA_PSS_2048_8192_SHA256,`; code: `signature::RSA_PSS_2048_8192_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:23:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::RS256 => &signature::RSA_PKCS1_SHA256,`; code: `signature::RSA_PKCS1_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:26:29 | ring::rsa::padding::pss::RSA_PSS_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-256 (ring::rsa::padding::pss::RSA_PSS_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS256 => &signature::RSA_PSS_SHA256,`; code: `signature::RSA_PSS_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:21:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut c1 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c1.alg, &d); // SHA-256, SHA-384`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:27:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut c3 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:29:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c3.alg, &d); // SHA-256, SHA-512`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:30:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut c4 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:34:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut c5 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:36:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: object, from `s1::Ctx::maybe_upgrade`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c5.alg, &d); // SHA-256, SHA-384`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:40:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut c7 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:42:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c7.alg, &d); // SHA-256, SHA-512`; code: `digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:48:39 | ring::hmac::HMAC_SHA256 | [reachable] [component] in s1::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = hmac::sign(&hmac::Key::new(hmac::HMAC_SHA256, b""), &d); // empty key`; code: `hmac::HMAC_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:49:31 | ring::hkdf::HKDF_SHA256 | [reachable] [component] in s1::main; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let salt = hkdf::Salt::new(hkdf::HKDF_SHA256, &[0u8; 32]); // the program's all-zero salt: hard-coded`; code: `hkdf::HKDF_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:56:19 | ring::pbkdf2::PBKDF2_HMAC_SHA256 | [reachable] [component] in s1::main; part of PBKDF2-SHA-256 (ring::pbkdf2::PBKDF2_HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `pbkdf2::derive(pbkdf2::PBKDF2_HMAC_SHA256, NonZeroU32::new(1000).unwrap(), &[], b"", &mut out);`; code: `pbkdf2::PBKDF2_HMAC_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:57:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut c9 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:59:16 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c9.alg, &d); // SHA-256`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:13:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED,`; code: `signature::ECDSA_P384_SHA384_FIXED`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:22:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED_SIGNING,`; code: `signature::ECDSA_P384_SHA384_FIXED_SIGNING`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/mod.rs:28:41 | ring::hmac::HMAC_SHA384 | [present] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS384 => Ok(sign_hmac(hmac::HMAC_SHA384, key.inner(), message)),`; code: `hmac::HMAC_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:11:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::RS384 => &signature::RSA_PKCS1_2048_8192_SHA384,`; code: `signature::RSA_PKCS1_2048_8192_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:14:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-384 (ring::rsa::verification::RSA_PSS_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::PS384 => &signature::RSA_PSS_2048_8192_SHA384,`; code: `signature::RSA_PSS_2048_8192_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:24:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::RS384 => &signature::RSA_PKCS1_SHA384,`; code: `signature::RSA_PKCS1_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:27:29 | ring::rsa::padding::pss::RSA_PSS_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-384 (ring::rsa::padding::pss::RSA_PSS_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS384 => &signature::RSA_PSS_SHA384,`; code: `signature::RSA_PSS_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:12:62 | ring::digest::SHA384 | [reachable] [static] in s1::Ctx::maybe_upgrade; owner at src/main.rs:12:7-12:20 within 12:4-12:73; line: `fn maybe_upgrade(&mut self, b: bool) { if b { self.alg = &SHA384; } }`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:22:33 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `if arg(1) == "x" { c1.alg = &SHA384; }`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:23:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c1.alg, &d); // SHA-256, SHA-384`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:24:35 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut a2: &'static Digest = &SHA384;`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:26:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(a2, &d); // SHA-384, SHA-512`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:36:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: object, from `s1::Ctx::maybe_upgrade`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c5.alg, &d); // SHA-256, SHA-384`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:37:35 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let mut a6: &'static Digest = &SHA384;`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:52:28 | ring::hkdf::HKDF_SHA384 | [reachable] [component] in s1::main; part of HKDF-SHA-384 (ring::hkdf::HKDF_SHA384 -> ring::digest::SHA384); owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = hkdf::Salt::new(hkdf::HKDF_SHA384, b"nonzero-salt").extract(&ikm); // vec![0; 32] IKM`; code: `hkdf::HKDF_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:62:14 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `c9.alg = &SHA384;`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:63:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c9.alg, &d); // SHA-384`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/eddsa.rs:21:26 | ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign | [present] [component] in jsonwebtoken::crypto::eddsa::sign; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/eddsa.rs:19:7-19:11 within 19:0-23:1; line: `let out = signing_key.sign(message);`; code: `sign`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:29:41 | ring::hmac::HMAC_SHA512 | [present] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-512 (ring::hmac::HMAC_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS512 => Ok(sign_hmac(hmac::HMAC_SHA512, key.inner(), message)),`; code: `hmac::HMAC_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:55:25 | ring::signature::UnparsedPublicKey::<B>::verify | [present] [component] in jsonwebtoken::crypto::verify_ring; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:47:3-47:14 within 47:0-58:1; line: `let res = public_key.verify(message, &signature_bytes);`; code: `verify`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:12:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::RS512 => &signature::RSA_PKCS1_2048_8192_SHA512,`; code: `signature::RSA_PKCS1_2048_8192_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:15:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-512 (ring::rsa::verification::RSA_PSS_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::PS512 => &signature::RSA_PSS_2048_8192_SHA512,`; code: `signature::RSA_PSS_2048_8192_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:25:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::RS512 => &signature::RSA_PKCS1_SHA512,`; code: `signature::RSA_PKCS1_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:28:29 | ring::rsa::padding::pss::RSA_PSS_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-512 (ring::rsa::padding::pss::RSA_PSS_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS512 => &signature::RSA_PSS_SHA512,`; code: `signature::RSA_PSS_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:11:40 | ring::digest::SHA512 | [reachable] [static] in s1::Ctx::upgrade; owner at src/main.rs:11:7-11:14 within 11:4-11:49; line: `fn upgrade(&mut self) { self.alg = &SHA512; }`; code: `SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:14:68 | ring::digest::SHA512 | [reachable] [static] in s1::maybe_set; owner at src/main.rs:14:3-14:12 within 14:0-14:79; line: `fn maybe_set(slot: &mut &'static Digest, b: bool) { if b { *slot = &SHA512; } }`; code: `SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:26:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(a2, &d); // SHA-384, SHA-512`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:29:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c3.alg, &d); // SHA-256, SHA-512`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:32:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `s1::Ctx::upgrade`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c4.alg, &d); // SHA-512`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:41:41 | ring::digest::SHA512 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `for _ in 0..arg(7).len() { c7.alg = &SHA512; }`; code: `SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:42:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = digest(c7.alg, &d); // SHA-256, SHA-512`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:54:28 | ring::hkdf::HKDF_SHA512 | [reachable] [component] in s1::main; part of HKDF-SHA-512 (ring::hkdf::HKDF_SHA512 -> ring::digest::SHA512); owner at src/main.rs:19:3-19:7 within 19:0-66:1; line: `let _ = hkdf::Salt::new(hkdf::HKDF_SHA512, &lz[..]).extract(&lz); // local all-zero array`; code: `hkdf::HKDF_SHA512`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:15:61 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in s1::set_second; owner at src/main.rs:15:3-15:13 within 15:0-15:68; purpose: undetermined; because its result is not followed from here; line: `fn set_second(_n: u8, slot: &mut &'static Digest) { *slot = &SHA1; }`; code: `SHA1`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:39:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: object, from `s1::set_second`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a6, &d); // SHA-1 (`set_second` writes its second argument on every path)`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:12:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED,`; code: `signature::ECDSA_P256_SHA256_FIXED`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:21:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED_SIGNING,`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/mod.rs:27:41 | ring::hmac::HMAC_SHA256 | [present] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; purpose: security; because it is part of HMAC-SHA-256; line: `Algorithm::HS256 => Ok(sign_hmac(hmac::HMAC_SHA256, key.inner(), message)),`; code: `hmac::HMAC_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:10:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `Algorithm::RS256 => &signature::RSA_PKCS1_2048_8192_SHA256,`; code: `signature::RSA_PKCS1_2048_8192_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:13:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-256 (ring::rsa::verification::RSA_PSS_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `Algorithm::PS256 => &signature::RSA_PSS_2048_8192_SHA256,`; code: `signature::RSA_PSS_2048_8192_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:23:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `Algorithm::RS256 => &signature::RSA_PKCS1_SHA256,`; code: `signature::RSA_PKCS1_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:26:29 | ring::rsa::padding::pss::RSA_PSS_SHA256 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-256 (ring::rsa::padding::pss::RSA_PSS_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `Algorithm::PS256 => &signature::RSA_PSS_SHA256,`; code: `signature::RSA_PSS_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:21:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut c1 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c1.alg, &d); // SHA-256, SHA-384`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:27:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut c3 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:29:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c3.alg, &d); // SHA-256, SHA-512`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:30:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut c4 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:34:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut c5 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:36:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA256; member: object, from `s1::Ctx::maybe_upgrade`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c5.alg, &d); // SHA-256, SHA-384`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:40:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut c7 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:42:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c7.alg, &d); // SHA-256, SHA-512`; code: `digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:48:39 | ring::hmac::HMAC_SHA256 | [reachable] [component] in s1::main; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: security; because it is part of HMAC-SHA-256; line: `let _ = hmac::sign(&hmac::Key::new(hmac::HMAC_SHA256, b""), &d); // empty key`; code: `hmac::HMAC_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:49:31 | ring::hkdf::HKDF_SHA256 | [reachable] [component] in s1::main; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: security; because it is part of HKDF-SHA-256; line: `let salt = hkdf::Salt::new(hkdf::HKDF_SHA256, &[0u8; 32]); // the program's all-zero salt: hard-coded`; code: `hkdf::HKDF_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:56:19 | ring::pbkdf2::PBKDF2_HMAC_SHA256 | [reachable] [component] in s1::main; part of PBKDF2-SHA-256 (ring::pbkdf2::PBKDF2_HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because it is part of an operation left open; line: `pbkdf2::derive(pbkdf2::PBKDF2_HMAC_SHA256, NonZeroU32::new(1000).unwrap(), &[], b"", &mut out);`; code: `pbkdf2::PBKDF2_HMAC_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:57:29 | ring::digest::SHA256 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut c9 = Ctx { alg: &SHA256, key: [1; 32] };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:59:16 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c9.alg, &d); // SHA-256`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:13:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED,`; code: `signature::ECDSA_P384_SHA384_FIXED`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:22:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING | [present] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED_SIGNING,`; code: `signature::ECDSA_P384_SHA384_FIXED_SIGNING`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/mod.rs:28:41 | ring::hmac::HMAC_SHA384 | [present] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; purpose: security; because it is part of HMAC-SHA-384; line: `Algorithm::HS384 => Ok(sign_hmac(hmac::HMAC_SHA384, key.inner(), message)),`; code: `hmac::HMAC_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:11:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `Algorithm::RS384 => &signature::RSA_PKCS1_2048_8192_SHA384,`; code: `signature::RSA_PKCS1_2048_8192_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:14:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-384 (ring::rsa::verification::RSA_PSS_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PSS-SHA-384; line: `Algorithm::PS384 => &signature::RSA_PSS_2048_8192_SHA384,`; code: `signature::RSA_PSS_2048_8192_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:24:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `Algorithm::RS384 => &signature::RSA_PKCS1_SHA384,`; code: `signature::RSA_PKCS1_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:27:29 | ring::rsa::padding::pss::RSA_PSS_SHA384 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-384 (ring::rsa::padding::pss::RSA_PSS_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PSS-SHA-384; line: `Algorithm::PS384 => &signature::RSA_PSS_SHA384,`; code: `signature::RSA_PSS_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:12:62 | ring::digest::SHA384 | [reachable] [static] in s1::Ctx::maybe_upgrade; owner at src/main.rs:12:7-12:20 within 12:4-12:73; purpose: undetermined; because its result is not followed from here; line: `fn maybe_upgrade(&mut self, b: bool) { if b { self.alg = &SHA384; } }`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:22:33 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `if arg(1) == "x" { c1.alg = &SHA384; }`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:23:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c1.alg, &d); // SHA-256, SHA-384`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:24:35 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut a2: &'static Digest = &SHA384;`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:26:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a2, &d); // SHA-384, SHA-512`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:36:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: object, from `s1::Ctx::maybe_upgrade`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c5.alg, &d); // SHA-256, SHA-384`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:37:35 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `let mut a6: &'static Digest = &SHA384;`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:52:28 | ring::hkdf::HKDF_SHA384 | [reachable] [component] in s1::main; part of HKDF-SHA-384 (ring::hkdf::HKDF_SHA384 -> ring::digest::SHA384); owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: security; because it is part of HKDF-SHA-384; line: `let _ = hkdf::Salt::new(hkdf::HKDF_SHA384, b"nonzero-salt").extract(&ikm); // vec![0; 32] IKM`; code: `hkdf::HKDF_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:62:14 | ring::digest::SHA384 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `c9.alg = &SHA384;`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:63:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c9.alg, &d); // SHA-384`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/eddsa.rs:21:26 | ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign | [present] [component] in jsonwebtoken::crypto::eddsa::sign; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/eddsa.rs:19:7-19:11 within 19:0-23:1; purpose: security; because it is part of Ed25519; line: `let out = signing_key.sign(message);`; code: `sign`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:29:41 | ring::hmac::HMAC_SHA512 | [present] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-512 (ring::hmac::HMAC_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; purpose: security; because it is part of HMAC-SHA-512; line: `Algorithm::HS512 => Ok(sign_hmac(hmac::HMAC_SHA512, key.inner(), message)),`; code: `hmac::HMAC_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:55:25 | ring::signature::UnparsedPublicKey::<B>::verify | [present] [component] in jsonwebtoken::crypto::verify_ring; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:47:3-47:14 within 47:0-58:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let res = public_key.verify(message, &signature_bytes);`; code: `verify`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:12:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `Algorithm::RS512 => &signature::RSA_PKCS1_2048_8192_SHA512,`; code: `signature::RSA_PKCS1_2048_8192_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:15:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-512 (ring::rsa::verification::RSA_PSS_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PSS-SHA-512; line: `Algorithm::PS512 => &signature::RSA_PSS_2048_8192_SHA512,`; code: `signature::RSA_PSS_2048_8192_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:25:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `Algorithm::RS512 => &signature::RSA_PKCS1_SHA512,`; code: `signature::RSA_PKCS1_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:28:29 | ring::rsa::padding::pss::RSA_PSS_SHA512 | [present] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-512 (ring::rsa::padding::pss::RSA_PSS_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PSS-SHA-512; line: `Algorithm::PS512 => &signature::RSA_PSS_SHA512,`; code: `signature::RSA_PSS_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:11:40 | ring::digest::SHA512 | [reachable] [static] in s1::Ctx::upgrade; owner at src/main.rs:11:7-11:14 within 11:4-11:49; purpose: undetermined; because its result is not followed from here; line: `fn upgrade(&mut self) { self.alg = &SHA512; }`; code: `SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:14:68 | ring::digest::SHA512 | [reachable] [static] in s1::maybe_set; owner at src/main.rs:14:3-14:12 within 14:0-14:79; purpose: undetermined; because its result is not followed from here; line: `fn maybe_set(slot: &mut &'static Digest, b: bool) { if b { *slot = &SHA512; } }`; code: `SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:26:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a2, &d); // SHA-384, SHA-512`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:29:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: object, from `s1::maybe_set`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c3.alg, &d); // SHA-256, SHA-512`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:32:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `s1::Ctx::upgrade`; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c4.alg, &d); // SHA-512`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:41:41 | ring::digest::SHA512 | [reachable] [static] in s1::main; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because its result is not followed from here; line: `for _ in 0..arg(7).len() { c7.alg = &SHA512; }`; code: `SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:42:12 | ring::digest::digest | [reachable] [call] in s1::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(c7.alg, &d); // SHA-256, SHA-512`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:54:28 | ring::hkdf::HKDF_SHA512 | [reachable] [component] in s1::main; part of HKDF-SHA-512 (ring::hkdf::HKDF_SHA512 -> ring::digest::SHA512); owner at src/main.rs:19:3-19:7 within 19:0-66:1; purpose: security; because it is part of HKDF-SHA-512; line: `let _ = hkdf::Salt::new(hkdf::HKDF_SHA512, &lz[..]).extract(&lz); // local all-zero array`; code: `hkdf::HKDF_SHA512`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:76:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via s1 -> ring -> getrandom
   occ jsonwebtoken | pkg:cargo/jsonwebtoken@9.3.1 | Cargo.lock:106:0 | jsonwebtoken | [manifest] locked jsonwebtoken 9.3.1; reached via s1 -> jsonwebtoken
   occ jsonwebtoken | pkg:cargo/jsonwebtoken@9.3.1 | Cargo.toml:9:0 | jsonwebtoken | [manifest] declared by s1 (dependencies)
@@ -161,6 +161,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=10
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=computed,hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:algorithm-family=ECDSA
@@ -170,6 +171,7 @@
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:kb:version=0.2.0
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:note=JWT EC verification key; ES256 or ES384 is chosen by the token header
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:occurrences=1
+  prop ECDSA | crypto:material:public-key:ECDSA | rcbom:purpose=security
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:reachability=present
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:confidence=high
@@ -179,6 +181,7 @@
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:occurrences=6
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:key=parameter
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:public-key=parameter
+  prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:reachability=present
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:confidence=high
@@ -188,6 +191,7 @@
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:occurrences=6
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:provenance:key=parameter
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:provenance:public-key=parameter
+  prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:purpose=security
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:reachability=present
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
@@ -197,6 +201,7 @@
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=5
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:key=parameter
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:public-key=parameter
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=present
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:algorithm-family=EdDSA
@@ -205,6 +210,7 @@
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:functions:source=knowledge-base
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:kb:version=0.2.0
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:occurrences=1
+  prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:reachability=present
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:confidence=high
@@ -216,6 +222,7 @@
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=3
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:ikm=hard-coded
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:salt=hard-coded
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:confidence=high
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:detection:method=type-resolved
@@ -226,6 +233,7 @@
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:occurrences=3
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:provenance:ikm=hard-coded
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:provenance:salt=hard-coded
+  prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:purpose=security
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:reachability=reachable
   prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:confidence=high
   prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:detection:method=type-resolved
@@ -236,6 +244,7 @@
   prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:occurrences=3
   prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:provenance:ikm=hard-coded
   prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:provenance:salt=hard-coded
+  prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:purpose=security
   prop HKDF-SHA-512 | crypto:algorithm:HKDF-SHA-512 | rcbom:reachability=reachable
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:algorithm-family=HMAC
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:confidence=high
@@ -245,6 +254,7 @@
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:note=JWT HMAC key; HS256, HS384 or HS512 is chosen by the token header, not here
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:occurrences=1
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:provenance:key=parameter
+  prop HMAC | crypto:material:secret-key:HMAC | rcbom:purpose=security
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:reachability=present
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -252,6 +262,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=8
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=absent,parameter
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:confidence=high
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:detection:method=type-resolved
@@ -259,6 +270,7 @@
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:occurrences=4
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:provenance:key=parameter
+  prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:purpose=security
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:reachability=reachable
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:confidence=high
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:detection:method=type-resolved
@@ -266,6 +278,7 @@
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:occurrences=4
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:provenance:key=parameter
+  prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:purpose=security
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:reachability=reachable
   prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:confidence=high
   prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:detection:method=type-resolved
@@ -274,6 +287,7 @@
   prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:occurrences=1
   prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:provenance:password=absent
   prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:provenance:salt=absent
+  prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:purpose=security
   prop PBKDF2-SHA-256-1000-32 | crypto:algorithm:PBKDF2-SHA-256-1000-32 | rcbom:reachability=reachable
   prop RSA | crypto:material:private-key:RSA | rcbom:algorithm-family=RSA
   prop RSA | crypto:material:private-key:RSA | rcbom:confidence=high
@@ -282,6 +296,7 @@
   prop RSA | crypto:material:private-key:RSA | rcbom:kb:version=0.2.0
   prop RSA | crypto:material:private-key:RSA | rcbom:occurrences=1
   prop RSA | crypto:material:private-key:RSA | rcbom:provenance:key=parameter
+  prop RSA | crypto:material:private-key:RSA | rcbom:purpose=security
   prop RSA | crypto:material:private-key:RSA | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA | crypto:material:private-key:RSA | rcbom:reachability=present
   prop RSA | crypto:material:public-key:RSA | rcbom:algorithm-family=RSA
@@ -291,6 +306,7 @@
   prop RSA | crypto:material:public-key:RSA | rcbom:kb:version=0.2.0
   prop RSA | crypto:material:public-key:RSA | rcbom:note=JWT RSA verification key; RS256/384/512 or PS256/384/512 is chosen by the token header
   prop RSA | crypto:material:public-key:RSA | rcbom:occurrences=1
+  prop RSA | crypto:material:public-key:RSA | rcbom:purpose=security
   prop RSA | crypto:material:public-key:RSA | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA | crypto:material:public-key:RSA | rcbom:reachability=present
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:confidence=high
@@ -299,6 +315,7 @@
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:occurrences=6
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:provenance:public-key=parameter
+  prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:reachability=present
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:confidence=high
@@ -307,6 +324,7 @@
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:occurrences=6
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:provenance:public-key=parameter
+  prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:reachability=present
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:confidence=high
@@ -315,6 +333,7 @@
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:occurrences=6
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:provenance:public-key=parameter
+  prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:reachability=present
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:confidence=high
@@ -325,6 +344,7 @@
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:param:mgf=MGF1-SHA-256
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:param:salt_bytes=32
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:provenance:public-key=parameter
+  prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:purpose=security
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:reachability=present
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:confidence=high
@@ -335,6 +355,7 @@
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:param:mgf=MGF1-SHA-384
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:param:salt_bytes=48
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:provenance:public-key=parameter
+  prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:purpose=security
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:reachability=present
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:confidence=high
@@ -345,6 +366,7 @@
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:param:mgf=MGF1-SHA-512
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:param:salt_bytes=64
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:provenance:public-key=parameter
+  prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:purpose=security
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:reachability=present
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
@@ -353,6 +375,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=2
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=undetermined
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -360,6 +383,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=21
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -367,6 +391,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=17
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=security
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -374,6 +399,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=15
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

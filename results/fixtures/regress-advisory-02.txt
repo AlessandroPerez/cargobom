@@ -35,11 +35,11 @@
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | cookie-0.18.1/src/secure/private.rs:85:13 | aead::Aead::decrypt | [present] [call] in cookie::secure::private::PrivateJar::<J>::unseal; use: decrypt; nonce: computed (secure::base64::decode); owner at cookie-0.18.1/src/secure/private.rs:75:7-75:13 within 75:4-88:5; line: `aead.decrypt(GenericArray::from_slice(nonce), payload)`; code: `decrypt`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:9:29 | aead::Aead::encrypt | [reachable] [call] in advisory_02::seal; use: encrypt; nonce: hard-coded (12 bytes, literal at line 25) or parameter (argument 1 of the enclosing function); owner at src/main.rs:8:3-8:7 within 8:0-10:1; line: `Aes256Gcm::new(k.into()).encrypt(n.into(), m).ok()`; code: `encrypt`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:9:4 | crypto_common::KeyInit::new | [reachable] [call] in advisory_02::seal; new: setup, not a use; key: hard-coded (32 bytes, literal at line 25) or parameter (argument 0 of the enclosing function); owner at src/main.rs:8:3-8:7 within 8:0-10:1; line: `Aes256Gcm::new(k.into()).encrypt(n.into(), m).ok()`; code: `Aes256Gcm::new`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | cookie-0.18.1/src/secure/key.rs:144:12 | rand_core::RngCore::try_fill_bytes | [reachable] [call] in cookie::secure::key::Key::try_generate; use: generate; owner at cookie-0.18.1/src/secure/key.rs:139:11-139:23 within 139:4-146:5; line: `rng.try_fill_bytes(&mut key.0).ok()?;`; code: `try_fill_bytes`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | cookie-0.18.1/src/secure/private.rs:54:12 | rand_core::RngCore::try_fill_bytes | [reachable] [call] in cookie::secure::private::PrivateJar::<..>::encrypt_cookie; use: generate; owner at cookie-0.18.1/src/secure/private.rs:42:7-42:21 within 42:4-69:5; instantiated by cookie::secure::private::PrivateJar::<..>::add::<..> at cookie-0.18.1/src/secure/private.rs:169:13 as `encrypt_cookie` (call, to 169:27 as `encrypt_cookie` line #e184e047, caller at cookie-0.18.1/src/secure/private.rs:167:11-167:14 within 167:4-171:5); instantiated by advisory_02::login at src/main.rs:14:25 as `add` (call, to 14:28 as `add` line #a93b12d0, caller at src/main.rs:12:3-12:8 within 12:0-16:1); line: `rng.try_fill_bytes(nonce).expect("couldn't random fill nonce");`; code: `try_fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | cookie-0.18.1/src/secure/key.rs:144:12 | rand_core::RngCore::try_fill_bytes | [reachable] [call] in cookie::secure::key::Key::try_generate; use: generate; owner at cookie-0.18.1/src/secure/key.rs:139:11-139:23 within 139:4-146:5; purpose: security; used: given to AES-256-GCM as its key at cookie-0.18.1/src/secure/private.rs:60:19-60:33 as `Aes256Gcm::new` line #8f5caaba; used: given to AES-256-GCM at cookie-0.18.1/src/secure/private.rs:61:27-61:52 as `encrypt_in_place_detached` line #40cbbf2d; line: `rng.try_fill_bytes(&mut key.0).ok()?;`; code: `try_fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | cookie-0.18.1/src/secure/private.rs:54:12 | rand_core::RngCore::try_fill_bytes | [reachable] [call] in cookie::secure::private::PrivateJar::<..>::encrypt_cookie; use: generate; owner at cookie-0.18.1/src/secure/private.rs:42:7-42:21 within 42:4-69:5; instantiated by cookie::secure::private::PrivateJar::<..>::add::<..> at cookie-0.18.1/src/secure/private.rs:169:13 as `encrypt_cookie` (call, to 169:27 as `encrypt_cookie` line #e184e047, caller at cookie-0.18.1/src/secure/private.rs:167:11-167:14 within 167:4-171:5); instantiated by advisory_02::login at src/main.rs:14:25 as `add` (call, to 14:28 as `add` line #a93b12d0, caller at src/main.rs:12:3-12:8 within 12:0-16:1); purpose: undetermined; used: may be given to AES-256-GCM as data at cookie-0.18.1/src/secure/private.rs:61:27-61:52 as `encrypt_in_place_detached` line #40cbbf2d; used: may be given to AES-256-GCM as its nonce at cookie-0.18.1/src/secure/private.rs:61:27-61:52 as `encrypt_in_place_detached` line #40cbbf2d; used: may be compared at cookie-0.18.1/src/delta.rs:49:8-49:35 as `self.name() == other.name()` line #07dcc62f; used: may be compared at generic-array-0.14.7/src/lib.rs:634:19-634:40 as `*position != N::USIZE` line #36ca2298; used 1 times more; because it is given to a trait object; because it is made a trait object; line: `rng.try_fill_bytes(nonce).expect("couldn't random fill nonce");`; code: `try_fill_bytes`
   occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:20:10 | signature::signer::Signer::sign | [reachable] [call] in advisory_02::sign_message; use: sign; owner at src/main.rs:19:7-19:24 as `[<sign_ message>]` line #af7acd14 (by macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165); in the input of macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165; line: `k.sign(m).to_bytes()`; code: `sign`
   occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:29:22 | ed25519_dalek::signing::SigningKey::from_bytes | [reachable] [call] in advisory_02::main; from_bytes: setup, not a use; key: hard-coded (32 bytes, literal at line 29); owner at src/main.rs:24:3-24:7 within 24:0-31:1; line: `sign_message(&SigningKey::from_bytes(&[7; 32]), b"message")`; code: `SigningKey::from_bytes`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:20:10 | signature::signer::Signer::sign | [reachable] [component] in advisory_02::sign_message; part of Ed25519; owner at src/main.rs:19:7-19:24 as `[<sign_ message>]` line #af7acd14 (by macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165); in the input of macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165; line: `k.sign(m).to_bytes()`; code: `sign`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:20:10 | signature::signer::Signer::sign | [reachable] [component] in advisory_02::sign_message; part of Ed25519; owner at src/main.rs:19:7-19:24 as `[<sign_ message>]` line #af7acd14 (by macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165); in the input of macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165; purpose: security; because it is part of Ed25519; line: `k.sign(m).to_bytes()`; code: `sign`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:18:0 | aead | [manifest] locked aead 0.5.2; reached via advisory-02 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:28:0 | aes | [manifest] locked aes 0.8.4; reached via advisory-02 -> aes-gcm -> aes
   occ aes-gcm | pkg:cargo/aes-gcm@0.10.2 | Cargo.lock:39:0 | aes-gcm | [manifest] locked aes-gcm 0.10.2; reached via advisory-02 -> aes-gcm
@@ -78,6 +78,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=hard-coded,parameter
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=computed,hard-coded,parameter,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:confidence=high
@@ -85,6 +86,7 @@
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=2
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=security
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
@@ -94,6 +96,7 @@
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:kb:version=0.2.0
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=2
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:key=hard-coded
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -102,6 +105,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=1
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:only-as-component=true
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop advisory:RUSTSEC-2023-0096:aes-gcm@0.10.2 | rcbom:advisory:asset=crypto:algorithm:AES-256-GCM

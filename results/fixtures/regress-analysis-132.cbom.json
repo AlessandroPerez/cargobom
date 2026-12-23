@@ -103,28 +103,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a132::CFG; owner at src/main.rs:6:7-6:10 within 6:0-6:52; line: `static CFG: Mutex<C> = Mutex::new(C { h: &SHA256 });`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a132::CFG; owner at src/main.rs:6:7-6:10 within 6:0-6:52; purpose: undetermined; because its result is not followed from here; line: `static CFG: Mutex<C> = Mutex::new(C { h: &SHA256 });`; code: `SHA256`",
             "line": 6,
             "location": "src/main.rs",
             "offset": 42,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a132::main; a132::CFG -> ring::digest::SHA256; owner at src/main.rs:9:3-9:7 within 9:0-15:1; line: `if arg(1).is_empty() { set(&CFG); }`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a132::main; a132::CFG -> ring::digest::SHA256; owner at src/main.rs:9:3-9:7 within 9:0-15:1; purpose: undetermined; because its result is not followed from here; line: `if arg(1).is_empty() { set(&CFG); }`; code: `CFG`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 32,
             "symbol": "a132::CFG"
           },
           {
-            "additionalContext": "[reachable] [call] in a132::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: static, possible (the value `static a132::CFG` holds); owner at src/main.rs:9:3-9:7 within 9:0-15:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a132::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: static, possible (the value `static a132::CFG` holds); owner at src/main.rs:9:3-9:7 within 9:0-15:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a132::main; a132::CFG -> ring::digest::SHA256; owner at src/main.rs:9:3-9:7 within 9:0-15:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a132::main; a132::CFG -> ring::digest::SHA256; owner at src/main.rs:9:3-9:7 within 9:0-15:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `CFG`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 19,
@@ -155,6 +155,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -181,14 +185,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a132::set; owner at src/main.rs:7:3-7:6 within 7:0-7:55; line: `fn set(m: &Mutex<C>) { m.lock().unwrap().h = &SHA512; }`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a132::set; owner at src/main.rs:7:3-7:6 within 7:0-7:55; purpose: undetermined; because its result is not followed from here; line: `fn set(m: &Mutex<C>) { m.lock().unwrap().h = &SHA512; }`; code: `SHA512`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 46,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a132::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: type-join, possible (a value `a132::set` stores in the field); owner at src/main.rs:9:3-9:7 within 9:0-15:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a132::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: type-join, possible (a value `a132::set` stores in the field); owner at src/main.rs:9:3-9:7 within 9:0-15:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
@@ -219,6 +223,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -243,7 +251,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a132::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:9:3-9:7 within 9:0-15:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a132::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:9:3-9:7 within 9:0-15:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
@@ -272,6 +280,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -386,7 +398,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:1df84bdb-a004-8c76-b5d4-1a5f698657e3",
+  "serialNumber": "urn:uuid:d5ef1faf-c152-829d-a8af-03791f18a22a",
   "specVersion": "1.7",
   "version": 1
 }

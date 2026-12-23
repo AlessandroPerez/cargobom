@@ -234,35 +234,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] [derive Default] in <v44::Wrap as core::default::Default>::default; default: setup, not a use; owner at src/main.rs:9:9-9:16 as `Default` line #826d713f (by derive Default at src/main.rs:9:9-9:16 line #826d713f defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); expanded from src/main.rs:11:4-11:18 as `hasher: Sha256` line #233adf6f (by derive Default at src/main.rs:9:9-9:16 line #826d713f defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); line: `#[derive(Default)]`",
+            "additionalContext": "[reachable] [call] [derive Default] in <v44::Wrap as core::default::Default>::default; default: setup, not a use; owner at src/main.rs:9:9-9:16 as `Default` line #826d713f (by derive Default at src/main.rs:9:9-9:16 line #826d713f defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); expanded from src/main.rs:11:4-11:18 as `hasher: Sha256` line #233adf6f (by derive Default at src/main.rs:9:9-9:16 line #826d713f defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/default.rs:146-146); purpose: undetermined; because nothing is done with its content; line: `#[derive(Default)]`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 9,
             "symbol": "core::default::Default::default"
           },
           {
-            "additionalContext": "[reachable] [static] in v44::main; owner at src/main.rs:14:3-14:7 within 14:0-22:1; line: `let pair = (&SHA256 as &Algorithm, &SHA512 as &Algorithm);`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in v44::main; owner at src/main.rs:14:3-14:7 within 14:0-22:1; purpose: undetermined; because its result is not followed from here; line: `let pair = (&SHA256 as &Algorithm, &SHA512 as &Algorithm);`; code: `SHA256`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 17,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in v44::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:14:3-14:7 within 14:0-22:1; line: `let d = digest::digest(if args.len() > 4 { p } else { q }, b\"x\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in v44::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:14:3-14:7 within 14:0-22:1; purpose: undetermined; because nothing is done with its content; line: `let d = digest::digest(if args.len() > 4 { p } else { q }, b\"x\");`; code: `digest::digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in v44::main; use: digest; owner at src/main.rs:14:3-14:7 within 14:0-22:1; line: `let h = w.hasher.chain_update(b\"y\").finalize();`; code: `chain_update`",
+            "additionalContext": "[reachable] [call] in v44::main; use: digest; owner at src/main.rs:14:3-14:7 within 14:0-22:1; purpose: undetermined; because nothing is done with its content; line: `let h = w.hasher.chain_update(b\"y\").finalize();`; code: `chain_update`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "digest::digest::Digest::chain_update"
           },
           {
-            "additionalContext": "[reachable] [call] in v44::main; use: digest; owner at src/main.rs:14:3-14:7 within 14:0-22:1; line: `let h = w.hasher.chain_update(b\"y\").finalize();`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in v44::main; use: digest; owner at src/main.rs:14:3-14:7 within 14:0-22:1; purpose: undetermined; because nothing is done with its content; line: `let h = w.hasher.chain_update(b\"y\").finalize();`; code: `finalize`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 40,
@@ -293,6 +293,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -319,14 +323,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in v44::main; owner at src/main.rs:14:3-14:7 within 14:0-22:1; line: `let pair = (&SHA256 as &Algorithm, &SHA512 as &Algorithm);`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in v44::main; owner at src/main.rs:14:3-14:7 within 14:0-22:1; purpose: undetermined; because its result is not followed from here; line: `let pair = (&SHA256 as &Algorithm, &SHA512 as &Algorithm);`; code: `SHA512`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 40,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in v44::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:14:3-14:7 within 14:0-22:1; line: `let d = digest::digest(if args.len() > 4 { p } else { q }, b\"x\");`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in v44::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:14:3-14:7 within 14:0-22:1; purpose: undetermined; because nothing is done with its content; line: `let d = digest::digest(if args.len() > 4 { p } else { q }, b\"x\");`; code: `digest::digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
@@ -355,6 +359,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -489,7 +497,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:13465adb-99a8-8a66-9519-5faad8ee337d",
+  "serialNumber": "urn:uuid:229cf80b-6e1d-85e4-ab24-bef31a09d48b",
   "specVersion": "1.7",
   "version": 1
 }

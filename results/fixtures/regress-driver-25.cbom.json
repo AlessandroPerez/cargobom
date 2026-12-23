@@ -103,14 +103,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t25::Ctx::finish; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: object, from `t25::Ctx::start`; owner at src/main.rs:222:7-222:13 within 222:4-224:5; line: `self.d.finish().as_ref().len() // SHA-1, no unknown`; code: `finish`",
+            "additionalContext": "[reachable] [call] in t25::Ctx::finish; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, reaching the call from another function; member: object, from `t25::Ctx::start`; owner at src/main.rs:222:7-222:13 within 222:4-224:5; purpose: undetermined; because nothing is done with its content; line: `self.d.finish().as_ref().len() // SHA-1, no unknown`; code: `finish`",
             "line": 223,
             "location": "src/main.rs",
             "offset": 15,
             "symbol": "ring::digest::Context::finish"
           },
           {
-            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let mut x = Ctx::start(&digest::SHA1_FOR_LEGACY_USE_ONLY);`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
+            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because its result is not followed from here; line: `let mut x = Ctx::start(&digest::SHA1_FOR_LEGACY_USE_ONLY);`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
             "line": 237,
             "location": "src/main.rs",
             "offset": 28,
@@ -139,6 +139,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -171,14 +175,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let mut a = S { alg: &digest::SHA256, n: 0 };`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because its result is not followed from here; line: `let mut a = S { alg: &digest::SHA256, n: 0 };`; code: `digest::SHA256`",
             "line": 228,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in t25::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `t25::S::s0`; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let _ = digest::digest(a.alg, b\"a\"); // SHA-256`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in t25::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `t25::S::s0`; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(a.alg, b\"a\"); // SHA-256`; code: `digest::digest`",
             "line": 230,
             "location": "src/main.rs",
             "offset": 12,
@@ -209,6 +213,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -235,7 +243,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let mut b = S { alg: &digest::SHA384, n: 0 };`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because its result is not followed from here; line: `let mut b = S { alg: &digest::SHA384, n: 0 };`; code: `digest::SHA384`",
             "line": 231,
             "location": "src/main.rs",
             "offset": 26,
@@ -266,6 +274,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -292,7 +304,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let mut c = S { alg: &digest::SHA512, n: 0 };`; code: `digest::SHA512`",
+            "additionalContext": "[reachable] [static] in t25::main; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because its result is not followed from here; line: `let mut c = S { alg: &digest::SHA512, n: 0 };`; code: `digest::SHA512`",
             "line": 234,
             "location": "src/main.rs",
             "offset": 26,
@@ -323,6 +335,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -347,14 +363,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t25::main; use: digest; algorithm unresolved: a field of `t25::S`; the search for the value hit its bound; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let _ = digest::digest(b.alg, b\"b\"); // unknown: the search hit its bound`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in t25::main; use: digest; algorithm unresolved: a field of `t25::S`; the search for the value hit its bound; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(b.alg, b\"b\"); // unknown: the search hit its bound`; code: `digest::digest`",
             "line": 233,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in t25::main; use: digest; algorithm unresolved: a field of `t25::S`; the search for the value hit its bound; owner at src/main.rs:227:3-227:7 within 227:0-242:1; line: `let _ = digest::digest(c.alg, b\"c\"); // unknown: the search hit its bound`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in t25::main; use: digest; algorithm unresolved: a field of `t25::S`; the search for the value hit its bound; owner at src/main.rs:227:3-227:7 within 227:0-242:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest::digest(c.alg, b\"c\"); // unknown: the search hit its bound`; code: `digest::digest`",
             "line": 236,
             "location": "src/main.rs",
             "offset": 12,
@@ -383,6 +399,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -507,7 +527,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e634afc0-ad61-8769-a5b2-a7633ab0ca15",
+  "serialNumber": "urn:uuid:8c70f810-eaf0-816f-bafc-d27369f812e8",
   "specVersion": "1.7",
   "version": 1
 }

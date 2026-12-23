@@ -1,0 +1,106 @@
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:139:18 | digest::mac::Mac::new_from_slice | [reachable] [call] in purpose_05::tag; new_from_slice: setup, not a use; key: computed (changes with each iteration of a loop) or computed (purpose_05::hex) or computed (purpose_05::wrong) or computed (purpose_05::wrong2) or environment (std::env::args) or parameter (argument 0 of purpose_05::come_back) or parameter (argument 0 of purpose_05::replaced) or parameter (argument 0 of the enclosing function) or unknown (origin search bound reached); owner at src/main.rs:138:3-138:6 within 138:0-142:1; line: `let mut mac = Hmac::<Sha1>::new_from_slice(key).unwrap();`; code: `Hmac::<Sha1>::new_from_slice`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:140:8 | digest::mac::Mac::update | [reachable] [call] in purpose_05::tag; use: tag; owner at src/main.rs:138:3-138:6 within 138:0-142:1; line: `mac.update(text);`; code: `update`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:141:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in purpose_05::tag; into_bytes: setup, not a use; owner at src/main.rs:138:3-138:6 within 138:0-142:1; line: `mac.finalize().into_bytes()[0]`; code: `into_bytes`
+  occ HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | src/main.rs:141:8 | digest::mac::Mac::finalize | [reachable] [call] in purpose_05::tag; use: tag; owner at src/main.rs:138:3-138:6 within 138:0-142:1; line: `mac.finalize().into_bytes()[0]`; code: `finalize`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:100:24 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::tabled; use: digest; owner at src/main.rs:99:3-99:9 within 99:0-104:1; purpose: non-security; used: may be a file's name, given to `std::fs::read_to_string` at src/main.rs:102:56-102:74 as `fs::read_to_string` line #fa927e37; line: `let key = by_table(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:108:19 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::told; use: digest; owner at src/main.rs:107:3-107:7 within 107:0-112:1; purpose: non-security; used: a file's name, given to `std::fs::File::open` at src/main.rs:115:15-115:29 as `fs::File::open` line #26d4a721; line: `let key = hex(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:139:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in purpose_05::tag; part of HMAC-SHA-1; owner at src/main.rs:138:3-138:6 within 138:0-142:1; purpose: security; because it is part of HMAC-SHA-1; line: `let mut mac = Hmac::<Sha1>::new_from_slice(key).unwrap();`; code: `Hmac::<Sha1>::new_from_slice`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:140:8 | digest::mac::Mac::update | [reachable] [component] in purpose_05::tag; part of HMAC-SHA-1; owner at src/main.rs:138:3-138:6 within 138:0-142:1; purpose: security; because it is part of HMAC-SHA-1; line: `mac.update(text);`; code: `update`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:141:19 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in purpose_05::tag; part of HMAC-SHA-1; owner at src/main.rs:138:3-138:6 within 138:0-142:1; purpose: security; because it is part of HMAC-SHA-1; line: `mac.finalize().into_bytes()[0]`; code: `into_bytes`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:141:8 | digest::mac::Mac::finalize | [reachable] [component] in purpose_05::tag; part of HMAC-SHA-1; owner at src/main.rs:138:3-138:6 within 138:0-142:1; purpose: security; because it is part of HMAC-SHA-1; line: `mac.finalize().into_bytes()[0]`; code: `finalize`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:146:12 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::wrong; use: digest; owner at src/main.rs:144:3-144:8 within 144:0-150:1; purpose: security; used: given to HMAC-SHA-1 as its key at src/main.rs:139:18-139:46 as `Hmac::<Sha1>::new_from_slice` line #de19e8c9; used: given to HMAC-SHA-1 at src/main.rs:140:8-140:14 as `update` line #be3bcc6a; used: given to HMAC-SHA-1 at src/main.rs:141:8-141:16 as `finalize` line #c117c538; used: given to HMAC-SHA-1 at src/main.rs:141:19-141:29 as `into_bytes` line #2c3edcce; line: `Err(Sha1::digest(text).into())`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:167:12 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::wrong2; use: digest; owner at src/main.rs:165:3-165:9 within 165:0-171:1; purpose: security; used: given to HMAC-SHA-1 as its key at src/main.rs:139:18-139:46 as `Hmac::<Sha1>::new_from_slice` line #de19e8c9; used: given to HMAC-SHA-1 at src/main.rs:140:8-140:14 as `update` line #be3bcc6a; used: given to HMAC-SHA-1 at src/main.rs:141:8-141:16 as `finalize` line #c117c538; used: given to HMAC-SHA-1 at src/main.rs:141:19-141:29 as `into_bytes` line #2c3edcce; line: `Err(Sha1::digest(text).into())`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:177:17 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::replaced; use: digest; owner at src/main.rs:175:3-175:11 within 175:0-181:1; purpose: undetermined; used: may be given to HMAC-SHA-1 as its key at src/main.rs:139:18-139:46 as `Hmac::<Sha1>::new_from_slice` line #de19e8c9; used: may be given to HMAC-SHA-1 at src/main.rs:140:8-140:14 as `update` line #be3bcc6a; used: may be given to HMAC-SHA-1 at src/main.rs:141:8-141:16 as `finalize` line #c117c538; used: may be given to HMAC-SHA-1 at src/main.rs:141:19-141:29 as `into_bytes` line #2c3edcce; used 1 times more; line: `let id: Id = Sha1::digest(text).into();`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:187:30 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::through::{closure#0}; use: digest; owner at src/main.rs:187:21-187:24 as `|k|` line #bf122f8f within 187:21-187:55; instantiated by purpose_05::through at src/main.rs:187:21 (built, to 187:55 as `|k| *k = Sha1::digest(text).into()` line #bf122f8f, caller at src/main.rs:184:3-184:10 within 184:0-190:1); purpose: undetermined; used: may be given to HMAC-SHA-1 as its key at src/main.rs:139:18-139:46 as `Hmac::<Sha1>::new_from_slice` line #de19e8c9; used: may be given to HMAC-SHA-1 at src/main.rs:140:8-140:14 as `update` line #be3bcc6a; used: may be given to HMAC-SHA-1 at src/main.rs:141:8-141:16 as `finalize` line #c117c538; used: may be given to HMAC-SHA-1 at src/main.rs:141:19-141:29 as `into_bytes` line #2c3edcce; used 1 times more; line: `let _ = slot.map(|k| *k = Sha1::digest(text).into());`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:194:18 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::in_error; use: digest; owner at src/main.rs:193:3-193:11 within 193:0-198:1; purpose: undetermined; used: may be given to HMAC-SHA-1 as its key at src/main.rs:139:18-139:46 as `Hmac::<Sha1>::new_from_slice` line #de19e8c9; used: may be given to HMAC-SHA-1 at src/main.rs:140:8-140:14 as `update` line #be3bcc6a; used: may be given to HMAC-SHA-1 at src/main.rs:141:8-141:16 as `finalize` line #c117c538; used: may be given to HMAC-SHA-1 at src/main.rs:141:19-141:29 as `into_bytes` line #2c3edcce; used 1 times more; line: `let id = hex(&Sha1::digest(text));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:22:19 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::cached; use: digest; owner at src/main.rs:21:3-21:9 within 21:0-27:1; purpose: non-security; used: a file's name, given to `std::fs::read_to_string` at src/main.rs:25:56-25:74 as `fs::read_to_string` line #fa927e37; line: `let key = hex(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:31:19 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::opened; use: digest; owner at src/main.rs:30:3-30:9 within 30:0-36:1; purpose: non-security; used: a file's name, given to `std::fs::OpenOptions::open` at src/main.rs:41:27-41:31 as `open` line #8535e831; line: `let key = hex(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:49:19 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::logged; use: digest; owner at src/main.rs:48:3-48:9 within 48:0-54:1; purpose: undetermined; used: given to `log::Log::log` at log-0.4.35/src/__private_api.rs:49:17-49:20 as `log` line #c2673072; because it is handed to a method of a trait object; line: `let key = hex(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:58:30 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::renamed; use: digest; owner at src/main.rs:57:3-57:10 within 57:0-63:1; purpose: non-security; used: a file's name, given to `std::path::Path::exists` at src/main.rs:59:12-59:18 as `exists` line #91430d9d; used: a file's name, given to `std::fs::rename` at src/main.rs:62:50-62:60 as `fs::rename` line #da7e3477; line: `let path = home.join(hex(&Sha1::digest(start.as_bytes())));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:67:30 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::come_back; use: digest; owner at src/main.rs:66:3-66:12 within 66:0-71:1; purpose: security; used: given to HMAC-SHA-1 as its key at src/main.rs:139:18-139:46 as `Hmac::<Sha1>::new_from_slice` line #de19e8c9; used: given to HMAC-SHA-1 at src/main.rs:140:8-140:14 as `update` line #be3bcc6a; used: given to HMAC-SHA-1 at src/main.rs:141:8-141:16 as `finalize` line #c117c538; used: given to HMAC-SHA-1 at src/main.rs:141:19-141:29 as `into_bytes` line #2c3edcce; line: `let path = home.join(hex(&Sha1::digest(start.as_bytes())));`; code: `Sha1::digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:75:30 | digest::digest::Digest::digest | [reachable] [call] in purpose_05::listed; use: digest; owner at src/main.rs:74:3-74:9 within 74:0-82:1; purpose: undetermined; used: may be given to `std::fs::DirEntry::path` at src/main.rs:79:25-79:29 as `path` line #e138b4a5; line: `let path = home.join(hex(&Sha1::digest(start.as_bytes())));`; code: `Sha1::digest`
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via purpose-05 -> hmac -> digest -> block-buffer
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via purpose-05 -> hmac -> digest -> crypto-common
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via purpose-05 -> hmac -> digest
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.lock:61:0 | hmac | [manifest] locked hmac 0.12.1; reached via purpose-05 -> hmac
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.toml:7:0 | hmac | [manifest] declared by purpose-05 (dependencies)
+  occ sha1 | pkg:cargo/sha1@0.10.7 | Cargo.lock:164:0 | sha1 | [manifest] locked sha1 0.10.7; reached via purpose-05 -> sha1
+  occ sha1 | pkg:cargo/sha1@0.10.7 | Cargo.toml:10:0 | sha1 | [manifest] declared by purpose-05 (dependencies)
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:175:0 | subtle | [manifest] locked subtle 2.6.1; reached via purpose-05 -> hmac -> digest -> subtle
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:confidence=high
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:functions:source=observed
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:occurrences=4
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:provenance:key=computed,environment,parameter,unknown
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:purpose=security
+  prop HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | rcbom:reachability=reachable
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:detection:method=type-resolved
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:functions:source=observed
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=17
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=security
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:crypto-role=algorithm
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:usage=reachable
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:crypto-role=algorithm
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:scope=required
+  prop sha1 | pkg:cargo/sha1@0.10.7 | rcbom:usage=reachable
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=present
+asset HMAC-SHA-1 | crypto:algorithm:HMAC-SHA-1 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
+asset SHA-1 | crypto:algorithm:SHA-1 | {"algorithmProperties": {"algorithmFamily": "SHA-1", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 0, "primitive": "hash"}, "assetType": "algorithm"}
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library hmac 0.12.1 | pkg:cargo/hmac@0.12.1 | purl pkg:cargo/hmac@0.12.1
+component library sha1 0.10.7 | pkg:cargo/sha1@0.10.7 | purl pkg:cargo/sha1@0.10.7
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+dep crypto:algorithm:HMAC-SHA-1 -> crypto:algorithm:SHA-1
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/hmac@0.12.1 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/purpose-05@0.1.0 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/purpose-05@0.1.0 -> pkg:cargo/sha1@0.10.7
+dep pkg:cargo/sha1@0.10.7 -> pkg:cargo/digest@0.10.7
+dependency crypto:algorithm:HMAC-SHA-1
+dependency crypto:algorithm:SHA-1
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/hmac@0.12.1
+dependency pkg:cargo/purpose-05@0.1.0
+dependency pkg:cargo/sha1@0.10.7
+dependency pkg:cargo/subtle@2.6.1
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/hmac@0.12.1 -> crypto:algorithm:HMAC-SHA-1
+provides pkg:cargo/sha1@0.10.7 -> crypto:algorithm:SHA-1
+root {"bom-ref": "pkg:cargo/purpose-05@0.1.0", "name": "purpose-05", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/purpose-05@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin purpose-05
+run rcbom:run:boundary-check=18 calls into crypto packages: 17 cited, 0 cited by the check as unknown, 1 excused (format 1)
+run rcbom:run:features=
+run rcbom:run:packages=18
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=960
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

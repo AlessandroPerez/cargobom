@@ -103,84 +103,84 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in a82::dead; owner at src/main.rs:9:3-9:7 within 9:0-9:44; line: `fn dead() { *ALG.write().unwrap() = &SHA1; }`; code: `SHA1`",
+            "additionalContext": "[present] [static] in a82::dead; owner at src/main.rs:9:3-9:7 within 9:0-9:44; purpose: undetermined; because it is not reached from the entry points; line: `fn dead() { *ALG.write().unwrap() = &SHA1; }`; code: `SHA1`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 37,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [static] in a82::CFG; owner at src/main.rs:12:7-12:10 within 12:0-12:71; line: `static CFG: Mutex<Cfg> = Mutex::new(Cfg { h: &SHA384, legacy: &SHA1 });`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in a82::CFG; owner at src/main.rs:12:7-12:10 within 12:0-12:71; purpose: undetermined; because its result is not followed from here; line: `static CFG: Mutex<Cfg> = Mutex::new(Cfg { h: &SHA384, legacy: &SHA1 });`; code: `SHA1`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 63,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [static] in a82::FIX; owner at src/main.rs:13:7-13:10 within 13:0-13:52; line: `static FIX: Cfg = Cfg { h: &SHA512, legacy: &SHA1 };`; code: `SHA1`",
+            "additionalContext": "[reachable] [static] in a82::FIX; owner at src/main.rs:13:7-13:10 within 13:0-13:52; purpose: undetermined; because its result is not followed from here; line: `static FIX: Cfg = Cfg { h: &SHA512, legacy: &SHA1 };`; code: `SHA1`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 45,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::REF; a82::FIX -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:14:7-14:10 within 14:0-14:24; line: `static REF: &Cfg = &FIX;`; code: `FIX`",
+            "additionalContext": "[reachable] [via-static] in a82::REF; a82::FIX -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:14:7-14:10 within 14:0-14:24; purpose: undetermined; because its result is not followed from here; line: `static REF: &Cfg = &FIX;`; code: `FIX`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 20,
             "symbol": "a82::FIX"
           },
           {
-            "additionalContext": "[present] [call] in a82::main; use: digest; algorithm ring::digest::SHA1_FOR_LEGACY_USE_ONLY only through code or data no entry point reaches; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[present] [call] in a82::main; use: digest; algorithm ring::digest::SHA1_FOR_LEGACY_USE_ONLY only through code or data no entry point reaches; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because it is not reached from the entry points; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `if arg(1).is_empty() { CFG.lock().unwrap().h = &SHA512; }`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `if arg(1).is_empty() { CFG.lock().unwrap().h = &SHA512; }`; code: `CFG`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 27,
             "symbol": "a82::CFG"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `CFG`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "a82::CFG"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: static, possible (the value `static a82::CFG` starts with, which the program may replace); owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: static, possible (the value `static a82::CFG` starts with, which the program may replace); owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `digest`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `CFG`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "a82::CFG"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(REF.h, &d);`; code: `REF`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(REF.h, &d);`; code: `REF`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "a82::REF"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, stored in `static a82::FIX`; member: table, stored by `static a82::FIX`; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(REF.legacy, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY, stored in `static a82::FIX`; member: table, stored by `static a82::FIX`; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(REF.legacy, &d);`; code: `digest`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(REF.legacy, &d);`; code: `REF`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA1_FOR_LEGACY_USE_ONLY; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(REF.legacy, &d);`; code: `REF`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 19,
@@ -209,6 +209,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -241,28 +245,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a82::ALG; owner at src/main.rs:7:7-7:10 within 7:0-7:59; line: `static ALG: RwLock<&'static Digest> = RwLock::new(&SHA256);`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a82::ALG; owner at src/main.rs:7:7-7:10 within 7:0-7:59; purpose: undetermined; because its result is not followed from here; line: `static ALG: RwLock<&'static Digest> = RwLock::new(&SHA256);`; code: `SHA256`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 51,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[present] [via-static] in a82::dead; a82::ALG -> ring::digest::SHA256; owner at src/main.rs:9:3-9:7 within 9:0-9:44; line: `fn dead() { *ALG.write().unwrap() = &SHA1; }`; code: `ALG`",
+            "additionalContext": "[present] [via-static] in a82::dead; a82::ALG -> ring::digest::SHA256; owner at src/main.rs:9:3-9:7 within 9:0-9:44; purpose: undetermined; because it is not reached from the entry points; line: `fn dead() { *ALG.write().unwrap() = &SHA1; }`; code: `ALG`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "a82::ALG"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: static, possible (the value `static a82::ALG` starts with, which the program may replace); owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA256; member: static, possible (the value `static a82::ALG` starts with, which the program may replace); owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::ALG -> ring::digest::SHA256; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `ALG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::ALG -> ring::digest::SHA256; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `ALG`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 20,
@@ -293,6 +297,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -319,49 +327,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a82::CFG; owner at src/main.rs:12:7-12:10 within 12:0-12:71; line: `static CFG: Mutex<Cfg> = Mutex::new(Cfg { h: &SHA384, legacy: &SHA1 });`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a82::CFG; owner at src/main.rs:12:7-12:10 within 12:0-12:71; purpose: undetermined; because its result is not followed from here; line: `static CFG: Mutex<Cfg> = Mutex::new(Cfg { h: &SHA384, legacy: &SHA1 });`; code: `SHA384`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 46,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [static] in a82::main::{closure#0}; owner at src/main.rs:19:21-19:23 as `||` line #eaf35334 within 19:21-19:31; instantiated by a82::main at src/main.rs:19:21 as `|| &SHA384` (built, to 19:31 as `|| &SHA384` line #eaf35334, caller at src/main.rs:16:3-16:7 within 16:0-26:1); line: `ONCE.get_or_init(|| &SHA384);`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a82::main::{closure#0}; owner at src/main.rs:19:21-19:23 as `||` line #eaf35334 within 19:21-19:31; instantiated by a82::main at src/main.rs:19:21 as `|| &SHA384` (built, to 19:31 as `|| &SHA384` line #eaf35334, caller at src/main.rs:16:3-16:7 within 16:0-26:1); purpose: undetermined; because its result is not followed from here; line: `ONCE.get_or_init(|| &SHA384);`; code: `SHA384`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 25,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA384; member: static, possible (a value `a82::main` puts in `static a82::ONCE`); owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(ONCE.get().unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 1 that may reach the call from other functions, beside others not followed: ring::digest::SHA384; member: static, possible (a value `a82::main` puts in `static a82::ONCE`); owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(ONCE.get().unwrap(), &d);`; code: `digest`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA384; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `if arg(1).is_empty() { CFG.lock().unwrap().h = &SHA512; }`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA384; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `if arg(1).is_empty() { CFG.lock().unwrap().h = &SHA512; }`; code: `CFG`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 27,
             "symbol": "a82::CFG"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA384; member: static, possible (the value `static a82::CFG` starts with, which the program may replace); owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA384; member: static, possible (the value `static a82::CFG` starts with, which the program may replace); owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA384; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA384; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `CFG`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "a82::CFG"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA384; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `CFG`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::CFG -> ring::digest::SHA384; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `CFG`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 19,
@@ -392,6 +400,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -418,49 +430,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a82::FIX; owner at src/main.rs:13:7-13:10 within 13:0-13:52; line: `static FIX: Cfg = Cfg { h: &SHA512, legacy: &SHA1 };`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a82::FIX; owner at src/main.rs:13:7-13:10 within 13:0-13:52; purpose: undetermined; because its result is not followed from here; line: `static FIX: Cfg = Cfg { h: &SHA512, legacy: &SHA1 };`; code: `SHA512`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::REF; a82::FIX -> ring::digest::SHA512; owner at src/main.rs:14:7-14:10 within 14:0-14:24; line: `static REF: &Cfg = &FIX;`; code: `FIX`",
+            "additionalContext": "[reachable] [via-static] in a82::REF; a82::FIX -> ring::digest::SHA512; owner at src/main.rs:14:7-14:10 within 14:0-14:24; purpose: undetermined; because its result is not followed from here; line: `static REF: &Cfg = &FIX;`; code: `FIX`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 20,
             "symbol": "a82::FIX"
           },
           {
-            "additionalContext": "[reachable] [static] in a82::main; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `if arg(1).is_empty() { CFG.lock().unwrap().h = &SHA512; }`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a82::main; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `if arg(1).is_empty() { CFG.lock().unwrap().h = &SHA512; }`; code: `SHA512`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 52,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: static, possible (a value `a82::main` puts in `static a82::CFG`); owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm one of 2 that may reach the call from other functions, beside others not followed: ring::digest::SHA512; member: static, possible (a value `a82::main` puts in `static a82::CFG`); owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm from ring::digest::SHA512, stored in `static a82::FIX`; member: table, stored by `static a82::FIX`; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(REF.h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm from ring::digest::SHA512, stored in `static a82::FIX`; member: table, stored by `static a82::FIX`; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(REF.h, &d);`; code: `digest`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA512; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(REF.h, &d);`; code: `REF`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA512; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(REF.h, &d);`; code: `REF`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "a82::REF"
           },
           {
-            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA512; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(REF.legacy, &d);`; code: `REF`",
+            "additionalContext": "[reachable] [via-static] in a82::main; a82::REF -> ring::digest::SHA512; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(REF.legacy, &d);`; code: `REF`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 19,
@@ -491,6 +503,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -515,28 +531,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(*ALG.read().unwrap(), &d);`; code: `digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(ONCE.get().unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(ONCE.get().unwrap(), &d);`; code: `digest`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().h, &d);`; code: `digest`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a82::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: a value written into a static with interior mutability through a borrow of it is not followed; owner at src/main.rs:16:3-16:7 within 16:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(CFG.lock().unwrap().legacy, &d);`; code: `digest`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 12,
@@ -565,6 +581,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -689,7 +709,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:cbf658bb-b5cf-8648-b73f-9e1b9c8184ac",
+  "serialNumber": "urn:uuid:89353ee5-febf-8812-a673-ee2e38bc49f9",
   "specVersion": "1.7",
   "version": 1
 }

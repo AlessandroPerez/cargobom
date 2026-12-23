@@ -103,14 +103,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <v20::Slow as v20::Pick>::alg; owner at src/main.rs:12:24-12:27 within 12:21-12:68; line: `impl Pick for Slow { fn alg(&self) -> &'static Algorithm { &SHA384 } }`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in <v20::Slow as v20::Pick>::alg; owner at src/main.rs:12:24-12:27 within 12:21-12:68; purpose: undetermined; because its result is not followed from here; line: `impl Pick for Slow { fn alg(&self) -> &'static Algorithm { &SHA384 } }`; code: `SHA384`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 60,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in v20::run; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `v20::Slow` is coerced to `dyn v20::Pick` at src/main.rs:32:27-32:41 as `Arc::new(Slow)` line #e6358edf); owner at src/main.rs:15:3-15:6 within 15:0-15:77; line: `fn run(p: &dyn Pick, d: &[u8]) -> usize { digest(p.alg(), d).as_ref().len() }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in v20::run; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `v20::Slow` is coerced to `dyn v20::Pick` at src/main.rs:32:27-32:41 as `Arc::new(Slow)` line #e6358edf); owner at src/main.rs:15:3-15:6 within 15:0-15:77; purpose: undetermined; because nothing is done with its content; line: `fn run(p: &dyn Pick, d: &[u8]) -> usize { digest(p.alg(), d).as_ref().len() }`; code: `digest`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 42,
@@ -141,6 +141,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -167,14 +171,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <v20::Fast as v20::Pick>::alg; owner at src/main.rs:11:24-11:27 within 11:21-11:68; line: `impl Pick for Fast { fn alg(&self) -> &'static Algorithm { &SHA512 } }`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in <v20::Fast as v20::Pick>::alg; owner at src/main.rs:11:24-11:27 within 11:21-11:68; purpose: undetermined; because its result is not followed from here; line: `impl Pick for Fast { fn alg(&self) -> &'static Algorithm { &SHA512 } }`; code: `SHA512`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 60,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in v20::run; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: dyn, possible (dyn: `v20::Fast` is coerced to `dyn v20::Pick` at src/main.rs:28:16-28:21 as `&Fast` line #9a18d6bc); owner at src/main.rs:15:3-15:6 within 15:0-15:77; line: `fn run(p: &dyn Pick, d: &[u8]) -> usize { digest(p.alg(), d).as_ref().len() }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in v20::run; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: dyn, possible (dyn: `v20::Fast` is coerced to `dyn v20::Pick` at src/main.rs:28:16-28:21 as `&Fast` line #9a18d6bc); owner at src/main.rs:15:3-15:6 within 15:0-15:77; purpose: undetermined; because nothing is done with its content; line: `fn run(p: &dyn Pick, d: &[u8]) -> usize { digest(p.alg(), d).as_ref().len() }`; code: `digest`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 42,
@@ -203,6 +207,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -312,7 +320,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:4ac0576a-30eb-816b-9913-049b77231a04",
+  "serialNumber": "urn:uuid:780bc13a-e34d-8b12-ad4d-7bf181b9d7a4",
   "specVersion": "1.7",
   "version": 1
 }

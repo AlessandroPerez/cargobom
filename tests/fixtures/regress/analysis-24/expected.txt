@@ -8,10 +8,10 @@
   occ Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | src/main.rs:32:25 | core::default::Default::default | [reachable] [call] in a24::k2; default: setup, not a use; owner at src/main.rs:31:3-31:5 within 31:0-34:1; from: setup, not a use; line: `let r = Argon2::from(Params::default()).verify_password(pw, h);`; code: `Params::default`
   occ Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | src/main.rs:25:17 | argon2::params::Params::new | [reachable] [call] in a24::k1; new: setup, not a use; owner at src/main.rs:22:3-22:5 within 22:0-27:1; line: `let params = Params::new(65536, 3, 4, None).unwrap();`; code: `Params::new`
   occ Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | src/main.rs:26:6 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [call] in a24::k1; use: keyderive; hash_password_customized: its own parameters, not its receiver's; password: environment (std::env::args) or parameter (argument 0 of the enclosing function); salt: rng (salt::SaltString::generate); owner at src/main.rs:22:3-22:5 within 22:0-27:1; line: `a.hash_password_customized(pw, None, None, params, &salt).unwrap().to_string()`; code: `hash_password_customized`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:26:6 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a24::k1; part of Argon2id-65536-3-4; owner at src/main.rs:22:3-22:5 within 22:0-27:1; line: `a.hash_password_customized(pw, None, None, params, &salt).unwrap().to_string()`; code: `hash_password_customized`
-  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:32:44 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a24::k2; part of Argon2; owner at src/main.rs:31:3-31:5 within 31:0-34:1; line: `let r = Argon2::from(Params::default()).verify_password(pw, h);`; code: `verify_password`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:26:6 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a24::k1; part of Argon2id-65536-3-4; owner at src/main.rs:22:3-22:5 within 22:0-27:1; line: `a.hash_password_customized(pw, None, None, params, &salt).unwrap().to_string()`; code: `hash_password_customized`
-  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:32:44 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a24::k2; part of Argon2; owner at src/main.rs:31:3-31:5 within 31:0-34:1; line: `let r = Argon2::from(Params::default()).verify_password(pw, h);`; code: `verify_password`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:26:6 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a24::k1; part of Argon2id-65536-3-4; owner at src/main.rs:22:3-22:5 within 22:0-27:1; purpose: security; because it is part of Argon2id-65536-3-4; line: `a.hash_password_customized(pw, None, None, params, &salt).unwrap().to_string()`; code: `hash_password_customized`
+  occ BLAKE2b | crypto:algorithm:BLAKE2b | src/main.rs:32:44 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a24::k2; part of Argon2; owner at src/main.rs:31:3-31:5 within 31:0-34:1; purpose: security; because it is part of Argon2; line: `let r = Argon2::from(Params::default()).verify_password(pw, h);`; code: `verify_password`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:26:6 | password_hash::traits::PasswordHasher::hash_password_customized | [reachable] [component] in a24::k1; part of Argon2id-65536-3-4; owner at src/main.rs:22:3-22:5 within 22:0-27:1; purpose: security; because it is part of Argon2id-65536-3-4; line: `a.hash_password_customized(pw, None, None, params, &salt).unwrap().to_string()`; code: `hash_password_customized`
+  occ BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | src/main.rs:32:44 | password_hash::traits::PasswordVerifier::verify_password | [reachable] [component] in a24::k2; part of Argon2; owner at src/main.rs:31:3-31:5 within 31:0-34:1; purpose: security; because it is part of Argon2; line: `let r = Argon2::from(Params::default()).verify_password(pw, h);`; code: `verify_password`
   occ ECDSA | crypto:material:public-key:ECDSA | jsonwebtoken-9.3.1/src/decoding.rs:183:16 | jsonwebtoken::decoding::DecodingKey::from_ec_components | [present] [call] in jsonwebtoken::decoding::DecodingKey::from_jwk; from_ec_components: setup, not a use; owner at jsonwebtoken-9.3.1/src/decoding.rs:177:11-177:19 within 177:4-194:5; line: `DecodingKey::from_ec_components(&params.x, &params.y)`; code: `DecodingKey::from_ec_components`
   occ ECDSA | crypto:material:public-key:ECDSA | src/main.rs:92:13 | jsonwebtoken::decoding::DecodingKey::from_ec_pem | [reachable] [call] in a24::k7; from_ec_pem: setup, not a use; owner at src/main.rs:90:3-90:5 within 90:0-95:1; line: `let ec = jsonwebtoken::DecodingKey::from_ec_pem(pem).unwrap();`; code: `jsonwebtoken::DecodingKey::from_ec_pem`
   occ ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:12:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED | [reachable] [static] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED,`; code: `signature::ECDSA_P256_SHA256_FIXED`
@@ -54,7 +54,7 @@
   occ HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:17:17 | ring::hmac::sign | [reachable] [call] in jsonwebtoken::crypto::sign_hmac; use: tag; algorithm one of 3 that may reach the call from other functions: ring::hmac::HMAC_SHA512; member: caller, passed by `jsonwebtoken::crypto::sign`; owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:16:14-16:23 within 16:0-19:1; line: `let digest = hmac::sign(&hmac::Key::new(alg, key), message);`; code: `hmac::sign`
   occ HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:17:29 | ring::hmac::Key::new | [reachable] [call] in jsonwebtoken::crypto::sign_hmac; new: setup, not a use; algorithm one of 3 that may reach the call from other functions: ring::hmac::HMAC_SHA512; member: caller, passed by `jsonwebtoken::crypto::sign`; key: parameter (argument 1 of a24::k7) or parameter (argument 1 of decoding::decode::) or parameter (argument 1 of jsonwebtoken::crypto::sign) or parameter (argument 1 of jsonwebtoken::decoding::decode) or parameter (argument 1 of jsonwebtoken::decoding::verify_signature) or parameter (argument 1 of the enclosing function) or parameter (argument 2 of jsonwebtoken::crypto::verify) or parameter (argument 2 of jsonwebtoken::encoding::encode) or unknown (too deep); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:16:14-16:23 within 16:0-19:1; line: `let digest = hmac::sign(&hmac::Key::new(alg, key), message);`; code: `hmac::Key::new`
   occ HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:29:41 | ring::hmac::HMAC_SHA512 | [reachable] [static] in jsonwebtoken::crypto::sign; owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS512 => Ok(sign_hmac(hmac::HMAC_SHA512, key.inner(), message)),`; code: `hmac::HMAC_SHA512`
-  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:23:15 | password_hash::salt::SaltString::generate | [reachable] [call] in a24::k1; use: generate; owner at src/main.rs:22:3-22:5 within 22:0-27:1; line: `let salt = SaltString::generate(&mut OsRng);`; code: `SaltString::generate`
+  occ OS-RNG | crypto:algorithm:OS-RNG | src/main.rs:23:15 | password_hash::salt::SaltString::generate | [reachable] [call] in a24::k1; use: generate; owner at src/main.rs:22:3-22:5 within 22:0-27:1; purpose: undetermined; because its result is not followed from here; line: `let salt = SaltString::generate(&mut OsRng);`; code: `SaltString::generate`
   occ RSA | crypto:material:private-key:RSA | jsonwebtoken-9.3.1/src/crypto/rsa.rs:41:19 | ring::rsa::keypair::KeyPair::from_der | [reachable] [call] in jsonwebtoken::crypto::rsa::sign; from_der: setup, not a use; key: parameter (argument 1 of a24::k7) or parameter (argument 1 of decoding::decode::) or parameter (argument 1 of jsonwebtoken::crypto::sign) or parameter (argument 1 of jsonwebtoken::decoding::decode) or parameter (argument 1 of jsonwebtoken::decoding::verify_signature) or parameter (argument 1 of the enclosing function) or parameter (argument 2 of jsonwebtoken::crypto::verify) or parameter (argument 2 of jsonwebtoken::encoding::encode) or unknown (too deep); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:36:14-36:18 within 36:0-49:1; line: `let key_pair = signature::RsaKeyPair::from_der(key)`; code: `signature::RsaKeyPair::from_der`
   occ RSA | crypto:material:private-key:RSA | src/main.rs:49:14 | rsa::key::RsaPrivateKey::from_p_q | [reachable] [call] in a24::k4; from_p_q: setup, not a use; key: computed (biguint::BigUint::from_bytes_be); owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let key = RsaPrivateKey::from_p_q(BigUint::from_bytes_be(p), BigUint::from_bytes_be(q), BigUint::from(65537u32)).unwrap();`; code: `RsaPrivateKey::from_p_q`
   occ RSA | crypto:material:private-key:RSA | src/main.rs:65:12 | rsa::key::RsaPrivateKey::new | [reachable] [call] in a24::k5; use: keygen; rng: rng (rngs::thread::thread_rng); owner at src/main.rs:64:3-64:5 within 64:0-68:1; line: `let k = RsaPrivateKey::new(&mut rand::thread_rng(), bits).unwrap();`; code: `RsaPrivateKey::new`
@@ -106,38 +106,38 @@
   occ RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:28:29 | ring::rsa::padding::pss::RSA_PSS_SHA512 | [reachable] [static] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS512 => &signature::RSA_PSS_SHA512,`; code: `signature::RSA_PSS_SHA512`
   occ RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:46:13 | ring::rsa::keypair::KeyPair::sign | [reachable] [call] in jsonwebtoken::crypto::rsa::sign; use: sign; algorithm one of 6 that may reach the call from other functions: ring::rsa::padding::pss::RSA_PSS_SHA512; member: object, from `jsonwebtoken::crypto::rsa::alg_to_rsa_signing`; owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:36:14-36:18 within 36:0-49:1; line: `key_pair.sign(alg, &rng, message, &mut signature).map_err(|_| ErrorKind::RsaFailedSigning)?;`; code: `sign`
   occ RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:60:21 | ring::rsa::verification::<impl ring::rsa::public_key_components::PublicKeyComponents<B>>::verify | [reachable] [call] in jsonwebtoken::crypto::rsa::verify_from_components; use: verify; algorithm one of 6 that may reach the call from other functions: ring::rsa::verification::RSA_PSS_2048_8192_SHA512; member: object, from `jsonwebtoken::crypto::rsa::alg_to_rsa_parameters`; owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:52:14-52:36 within 52:0-62:1; line: `let res = pubkey.verify(alg, message, &signature_bytes);`; code: `verify`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:56:18 | rsa::pkcs1v15::signing_key::SigningKey::<D>::new | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5-SHA-1; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let std_key = rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new(key.clone());`; code: `rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:57:20 | signature::signer::RandomizedSigner::sign_with_rng | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5-SHA-1; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let a = std_key.sign_with_rng(&mut OsRng, msg);`; code: `sign_with_rng`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:58:18 | rsa::pkcs1v15::signing_key::SigningKey::<D>::new_unprefixed | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let raw_key = rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new_unprefixed(key);`; code: `rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new_unprefixed`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:59:20 | signature::signer::RandomizedSigner::sign_with_rng | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let b = raw_key.sign_with_rng(&mut OsRng, msg);`; code: `sign_with_rng`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:12:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED,`; code: `signature::ECDSA_P256_SHA256_FIXED`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:21:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED_SIGNING,`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/mod.rs:27:41 | ring::hmac::HMAC_SHA256 | [reachable] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS256 => Ok(sign_hmac(hmac::HMAC_SHA256, key.inner(), message)),`; code: `hmac::HMAC_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:10:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::RS256 => &signature::RSA_PKCS1_2048_8192_SHA256,`; code: `signature::RSA_PKCS1_2048_8192_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:13:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-256 (ring::rsa::verification::RSA_PSS_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::PS256 => &signature::RSA_PSS_2048_8192_SHA256,`; code: `signature::RSA_PSS_2048_8192_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:23:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::RS256 => &signature::RSA_PKCS1_SHA256,`; code: `signature::RSA_PKCS1_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:26:29 | ring::rsa::padding::pss::RSA_PSS_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-256 (ring::rsa::padding::pss::RSA_PSS_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS256 => &signature::RSA_PSS_SHA256,`; code: `signature::RSA_PSS_SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:50:12 | digest::digest::Digest::digest | [reachable] [call] in a24::k4; use: digest; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let h = Sha256::digest(msg);`; code: `Sha256::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:52:40 | rsa::pss::Pss::new | [reachable] [component] in a24::k4; part of RSA-PSS-SHA-256; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let s = key.sign_with_rng(&mut rng, Pss::new::<Sha256>(), &h).unwrap();`; code: `Pss::new::<Sha256>`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:53:13 | rsa::oaep::encrypting_key::EncryptingKey::<D, MGD>::new | [reachable] [component] in a24::k4; part of RSA-OAEP-SHA-256; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let ek = rsa::oaep::EncryptingKey::<Sha256>::new(key.to_public_key());`; code: `rsa::oaep::EncryptingKey::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:55:15 | rsa::traits::encryption::RandomizedEncryptor::encrypt_with_rng | [reachable] [component] in a24::k4; part of RSA-OAEP-SHA-256; owner at src/main.rs:48:3-48:5 within 48:0-61:1; line: `let c = ek.encrypt_with_rng(&mut rng2, msg).unwrap();`; code: `encrypt_with_rng`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:82:27 | ring::hkdf::HKDF_SHA256 | [reachable] [component] in a24::k6; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:79:3-79:5 within 79:0-87:1; line: `prk.expand(&[b"info"], hkdf::HKDF_SHA256).unwrap().fill(&mut out).unwrap();`; code: `hkdf::HKDF_SHA256`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:13:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED,`; code: `signature::ECDSA_P384_SHA384_FIXED`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:22:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED_SIGNING,`; code: `signature::ECDSA_P384_SHA384_FIXED_SIGNING`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/mod.rs:28:41 | ring::hmac::HMAC_SHA384 | [reachable] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS384 => Ok(sign_hmac(hmac::HMAC_SHA384, key.inner(), message)),`; code: `hmac::HMAC_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:11:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::RS384 => &signature::RSA_PKCS1_2048_8192_SHA384,`; code: `signature::RSA_PKCS1_2048_8192_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:14:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-384 (ring::rsa::verification::RSA_PSS_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::PS384 => &signature::RSA_PSS_2048_8192_SHA384,`; code: `signature::RSA_PSS_2048_8192_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:24:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::RS384 => &signature::RSA_PKCS1_SHA384,`; code: `signature::RSA_PKCS1_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:27:29 | ring::rsa::padding::pss::RSA_PSS_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-384 (ring::rsa::padding::pss::RSA_PSS_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS384 => &signature::RSA_PSS_SHA384,`; code: `signature::RSA_PSS_SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:80:30 | ring::hkdf::HKDF_SHA384 | [reachable] [component] in a24::k6; part of HKDF-SHA-384 (ring::hkdf::HKDF_SHA384 -> ring::digest::SHA384); owner at src/main.rs:79:3-79:5 within 79:0-87:1; line: `let prk = hkdf::Salt::new(hkdf::HKDF_SHA384, ikm).extract(ikm);`; code: `hkdf::HKDF_SHA384`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/eddsa.rs:21:26 | ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign | [reachable] [component] in jsonwebtoken::crypto::eddsa::sign; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/eddsa.rs:19:7-19:11 within 19:0-23:1; line: `let out = signing_key.sign(message);`; code: `sign`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:29:41 | ring::hmac::HMAC_SHA512 | [reachable] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-512 (ring::hmac::HMAC_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; line: `Algorithm::HS512 => Ok(sign_hmac(hmac::HMAC_SHA512, key.inner(), message)),`; code: `hmac::HMAC_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:55:25 | ring::signature::UnparsedPublicKey::<B>::verify | [reachable] [component] in jsonwebtoken::crypto::verify_ring; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:47:3-47:14 within 47:0-58:1; line: `let res = public_key.verify(message, &signature_bytes);`; code: `verify`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:12:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::RS512 => &signature::RSA_PKCS1_2048_8192_SHA512,`; code: `signature::RSA_PKCS1_2048_8192_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:15:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-512 (ring::rsa::verification::RSA_PSS_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; line: `Algorithm::PS512 => &signature::RSA_PSS_2048_8192_SHA512,`; code: `signature::RSA_PSS_2048_8192_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:25:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::RS512 => &signature::RSA_PKCS1_SHA512,`; code: `signature::RSA_PKCS1_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:28:29 | ring::rsa::padding::pss::RSA_PSS_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-512 (ring::rsa::padding::pss::RSA_PSS_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; line: `Algorithm::PS512 => &signature::RSA_PSS_SHA512,`; code: `signature::RSA_PSS_SHA512`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:86:41 | ring::signature::UnparsedPublicKey::<B>::verify | [reachable] [component] in a24::k6; part of Ed25519; owner at src/main.rs:79:3-79:5 within 79:0-87:1; line: `UnparsedPublicKey::new(&ED25519, pk).verify(&buf, sig).is_ok()`; code: `verify`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:56:18 | rsa::pkcs1v15::signing_key::SigningKey::<D>::new | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5-SHA-1; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-1; line: `let std_key = rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new(key.clone());`; code: `rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:57:20 | signature::signer::RandomizedSigner::sign_with_rng | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5-SHA-1; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-1; line: `let a = std_key.sign_with_rng(&mut OsRng, msg);`; code: `sign_with_rng`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:58:18 | rsa::pkcs1v15::signing_key::SigningKey::<D>::new_unprefixed | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-PKCS1-1.5; line: `let raw_key = rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new_unprefixed(key);`; code: `rsa::pkcs1v15::SigningKey::<sha1::Sha1>::new_unprefixed`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:59:20 | signature::signer::RandomizedSigner::sign_with_rng | [reachable] [component] in a24::k4; part of RSA-PKCS1-1.5; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-PKCS1-1.5; line: `let b = raw_key.sign_with_rng(&mut OsRng, msg);`; code: `sign_with_rng`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:12:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_FIXED -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED,`; code: `signature::ECDSA_P256_SHA256_FIXED`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:21:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_FIXED_SIGNING -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `Algorithm::ES256 => &signature::ECDSA_P256_SHA256_FIXED_SIGNING,`; code: `signature::ECDSA_P256_SHA256_FIXED_SIGNING`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/mod.rs:27:41 | ring::hmac::HMAC_SHA256 | [reachable] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; purpose: security; because it is part of HMAC-SHA-256; line: `Algorithm::HS256 => Ok(sign_hmac(hmac::HMAC_SHA256, key.inner(), message)),`; code: `hmac::HMAC_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:10:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `Algorithm::RS256 => &signature::RSA_PKCS1_2048_8192_SHA256,`; code: `signature::RSA_PKCS1_2048_8192_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:13:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-256 (ring::rsa::verification::RSA_PSS_2048_8192_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `Algorithm::PS256 => &signature::RSA_PSS_2048_8192_SHA256,`; code: `signature::RSA_PSS_2048_8192_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:23:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `Algorithm::RS256 => &signature::RSA_PKCS1_SHA256,`; code: `signature::RSA_PKCS1_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:26:29 | ring::rsa::padding::pss::RSA_PSS_SHA256 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-256 (ring::rsa::padding::pss::RSA_PSS_SHA256 -> ring::digest::SHA256); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `Algorithm::PS256 => &signature::RSA_PSS_SHA256,`; code: `signature::RSA_PSS_SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:50:12 | digest::digest::Digest::digest | [reachable] [call] in a24::k4; use: digest; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; used: given to RSA-PSS-SHA-256 at src/main.rs:52:16-52:29 as `sign_with_rng` line #5bc8992a; line: `let h = Sha256::digest(msg);`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:52:40 | rsa::pss::Pss::new | [reachable] [component] in a24::k4; part of RSA-PSS-SHA-256; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `let s = key.sign_with_rng(&mut rng, Pss::new::<Sha256>(), &h).unwrap();`; code: `Pss::new::<Sha256>`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:53:13 | rsa::oaep::encrypting_key::EncryptingKey::<D, MGD>::new | [reachable] [component] in a24::k4; part of RSA-OAEP-SHA-256; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let ek = rsa::oaep::EncryptingKey::<Sha256>::new(key.to_public_key());`; code: `rsa::oaep::EncryptingKey::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:55:15 | rsa::traits::encryption::RandomizedEncryptor::encrypt_with_rng | [reachable] [component] in a24::k4; part of RSA-OAEP-SHA-256; owner at src/main.rs:48:3-48:5 within 48:0-61:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let c = ek.encrypt_with_rng(&mut rng2, msg).unwrap();`; code: `encrypt_with_rng`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:82:27 | ring::hkdf::HKDF_SHA256 | [reachable] [component] in a24::k6; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:79:3-79:5 within 79:0-87:1; purpose: security; because it is part of HKDF-SHA-256; line: `prk.expand(&[b"info"], hkdf::HKDF_SHA256).unwrap().fill(&mut out).unwrap();`; code: `hkdf::HKDF_SHA256`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:13:29 | ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_verification; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_FIXED -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:8:14-8:36 within 8:0-16:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED,`; code: `signature::ECDSA_P384_SHA384_FIXED`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:22:29 | ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING | [reachable] [component] in jsonwebtoken::crypto::ecdsa::alg_to_ec_signing; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/ecdsa.rs:19:14-19:31 within 19:0-25:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `Algorithm::ES384 => &signature::ECDSA_P384_SHA384_FIXED_SIGNING,`; code: `signature::ECDSA_P384_SHA384_FIXED_SIGNING`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/mod.rs:28:41 | ring::hmac::HMAC_SHA384 | [reachable] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; purpose: security; because it is part of HMAC-SHA-384; line: `Algorithm::HS384 => Ok(sign_hmac(hmac::HMAC_SHA384, key.inner(), message)),`; code: `hmac::HMAC_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:11:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `Algorithm::RS384 => &signature::RSA_PKCS1_2048_8192_SHA384,`; code: `signature::RSA_PKCS1_2048_8192_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:14:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-384 (ring::rsa::verification::RSA_PSS_2048_8192_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PSS-SHA-384; line: `Algorithm::PS384 => &signature::RSA_PSS_2048_8192_SHA384,`; code: `signature::RSA_PSS_2048_8192_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:24:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-384 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `Algorithm::RS384 => &signature::RSA_PKCS1_SHA384,`; code: `signature::RSA_PKCS1_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:27:29 | ring::rsa::padding::pss::RSA_PSS_SHA384 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-384 (ring::rsa::padding::pss::RSA_PSS_SHA384 -> ring::digest::SHA384); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PSS-SHA-384; line: `Algorithm::PS384 => &signature::RSA_PSS_SHA384,`; code: `signature::RSA_PSS_SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:80:30 | ring::hkdf::HKDF_SHA384 | [reachable] [component] in a24::k6; part of HKDF-SHA-384 (ring::hkdf::HKDF_SHA384 -> ring::digest::SHA384); owner at src/main.rs:79:3-79:5 within 79:0-87:1; purpose: security; because it is part of HKDF-SHA-384; line: `let prk = hkdf::Salt::new(hkdf::HKDF_SHA384, ikm).extract(ikm);`; code: `hkdf::HKDF_SHA384`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/eddsa.rs:21:26 | ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign | [reachable] [component] in jsonwebtoken::crypto::eddsa::sign; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/eddsa.rs:19:7-19:11 within 19:0-23:1; purpose: security; because it is part of Ed25519; line: `let out = signing_key.sign(message);`; code: `sign`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:29:41 | ring::hmac::HMAC_SHA512 | [reachable] [component] in jsonwebtoken::crypto::sign; part of HMAC-SHA-512 (ring::hmac::HMAC_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:25:7-25:11 within 25:0-44:1; purpose: security; because it is part of HMAC-SHA-512; line: `Algorithm::HS512 => Ok(sign_hmac(hmac::HMAC_SHA512, key.inner(), message)),`; code: `hmac::HMAC_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/mod.rs:55:25 | ring::signature::UnparsedPublicKey::<B>::verify | [reachable] [component] in jsonwebtoken::crypto::verify_ring; part of Ed25519; owner at jsonwebtoken-9.3.1/src/crypto/mod.rs:47:3-47:14 within 47:0-58:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let res = public_key.verify(message, &signature_bytes);`; code: `verify`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:12:29 | ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::verification::RSA_PKCS1_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `Algorithm::RS512 => &signature::RSA_PKCS1_2048_8192_SHA512,`; code: `signature::RSA_PKCS1_2048_8192_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:15:29 | ring::rsa::verification::RSA_PSS_2048_8192_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_parameters; part of RSA-PSS-SHA-512 (ring::rsa::verification::RSA_PSS_2048_8192_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:8:14-8:35 within 8:0-18:1; purpose: security; because it is part of RSA-PSS-SHA-512; line: `Algorithm::PS512 => &signature::RSA_PSS_2048_8192_SHA512,`; code: `signature::RSA_PSS_2048_8192_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:25:29 | ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PKCS1-1.5-SHA-512 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-512; line: `Algorithm::RS512 => &signature::RSA_PKCS1_SHA512,`; code: `signature::RSA_PKCS1_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | jsonwebtoken-9.3.1/src/crypto/rsa.rs:28:29 | ring::rsa::padding::pss::RSA_PSS_SHA512 | [reachable] [component] in jsonwebtoken::crypto::rsa::alg_to_rsa_signing; part of RSA-PSS-SHA-512 (ring::rsa::padding::pss::RSA_PSS_SHA512 -> ring::digest::SHA512); owner at jsonwebtoken-9.3.1/src/crypto/rsa.rs:21:14-21:32 within 21:0-31:1; purpose: security; because it is part of RSA-PSS-SHA-512; line: `Algorithm::PS512 => &signature::RSA_PSS_SHA512,`; code: `signature::RSA_PSS_SHA512`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:86:41 | ring::signature::UnparsedPublicKey::<B>::verify | [reachable] [component] in a24::k6; part of Ed25519; owner at src/main.rs:79:3-79:5 within 79:0-87:1; purpose: security; because it is part of Ed25519; line: `UnparsedPublicKey::new(&ED25519, pk).verify(&buf, sig).is_ok()`; code: `verify`
   occ XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | src/main.rs:39:14 | aead::stream::Encryptor::<A, S>::from_aead | [reachable] [call] in a24::k3; from_aead: setup, not a use; nonce: hard-coded (all zero, 19 bytes, literal at line 39); owner at src/main.rs:38:3-38:5 within 38:0-43:1; line: `let enc = EncryptorBE32::from_aead(XChaCha20Poly1305::new_from_slice(key).unwrap(), (&[0u8; 19]).into());`; code: `EncryptorBE32::from_aead`
   occ XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | src/main.rs:39:39 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in a24::k3; new_from_slice: setup, not a use; key: environment (std::env::args) or parameter (argument 0 of the enclosing function); owner at src/main.rs:38:3-38:5 within 38:0-43:1; line: `let enc = EncryptorBE32::from_aead(XChaCha20Poly1305::new_from_slice(key).unwrap(), (&[0u8; 19]).into());`; code: `XChaCha20Poly1305::new_from_slice`
   occ XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | src/main.rs:40:16 | aead::stream::Encryptor::<A, S>::encrypt_last | [reachable] [call] in a24::k3; use: encrypt; owner at src/main.rs:38:3-38:5 within 38:0-43:1; line: `let c = enc.encrypt_last(msg).unwrap();`; code: `encrypt_last`
@@ -195,6 +195,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=4
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=environment,parameter
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:confidence=high
@@ -203,6 +204,7 @@
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:kb:version=0.2.0
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:occurrences=1
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:provenance:password=environment,parameter
+  prop Argon2 | crypto:algorithm:Argon2 | rcbom:purpose=security
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:reachability=reachable
   prop Argon2 | crypto:algorithm:Argon2 | rcbom:registry-name=unmatched
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:confidence=high
@@ -212,6 +214,7 @@
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:occurrences=2
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:param:output_bytes=32
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:param:version=19
+  prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:purpose=security
   prop Argon2i-19456-2-1 | crypto:algorithm:Argon2i-19456-2-1 | rcbom:reachability=reachable
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:confidence=high
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:detection:method=type-resolved
@@ -220,6 +223,7 @@
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:occurrences=1
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:output_bytes=32
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:param:version=19
+  prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:purpose=security
   prop Argon2id-19456-2-1 | crypto:algorithm:Argon2id-19456-2-1 | rcbom:reachability=reachable
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:confidence=high
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:detection:method=type-resolved
@@ -228,6 +232,7 @@
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:occurrences=2
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:provenance:password=environment,parameter
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:provenance:salt=rng
+  prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:purpose=security
   prop Argon2id-65536-3-4 | crypto:algorithm:Argon2id-65536-3-4 | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:confidence=high
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:detection:method=type-resolved
@@ -236,6 +241,7 @@
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:occurrences=2
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:only-as-component=true
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:param:unresolved=digest length: not resolved to a registry length (the Argon2 tag's when it is at most 64 bytes)
+  prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:purpose=security
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:reachability=reachable
   prop BLAKE2b | crypto:algorithm:BLAKE2b | rcbom:registry-name=unmatched
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:confidence=high
@@ -244,6 +250,7 @@
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:kb:version=0.2.0
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:occurrences=2
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:only-as-component=true
+  prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:purpose=security
   prop BLAKE2b-512 | crypto:algorithm:BLAKE2b-512 | rcbom:reachability=reachable
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:algorithm-family=ECDSA
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:confidence=high
@@ -252,6 +259,7 @@
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:kb:version=0.2.0
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:note=JWT EC verification key; ES256 or ES384 is chosen by the token header
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:occurrences=2
+  prop ECDSA | crypto:material:public-key:ECDSA | rcbom:purpose=security
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA | crypto:material:public-key:ECDSA | rcbom:reachability=reachable
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:confidence=high
@@ -261,6 +269,7 @@
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:occurrences=7
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:key=parameter,unknown
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:reachability=reachable
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:confidence=high
@@ -270,6 +279,7 @@
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:occurrences=6
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:provenance:key=parameter,unknown
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:purpose=security
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-384-SHA-384 | crypto:algorithm:ECDSA-P-384-SHA-384 | rcbom:reachability=reachable
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
@@ -279,6 +289,7 @@
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=8
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:key=parameter
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=reachable
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:algorithm-family=EdDSA
@@ -287,6 +298,7 @@
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:functions:source=knowledge-base
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:kb:version=0.2.0
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:occurrences=1
+  prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:purpose=security
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop Ed25519 | crypto:material:public-key:Ed25519 | rcbom:reachability=present
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:confidence=high
@@ -294,6 +306,7 @@
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:functions:source=knowledge-base
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:kb:version=0.2.0
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=1
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
   prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:confidence=high
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:detection:method=type-resolved
@@ -302,6 +315,7 @@
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:occurrences=5
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:provenance:ikm=environment,parameter
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:provenance:salt=environment,parameter
+  prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:purpose=security
   prop HKDF-SHA-384 | crypto:algorithm:HKDF-SHA-384 | rcbom:reachability=reachable
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:algorithm-family=HMAC
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:confidence=high
@@ -311,6 +325,7 @@
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:note=JWT HMAC key; HS256, HS384 or HS512 is chosen by the token header, not here
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:occurrences=1
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:provenance:key=environment,parameter,unknown
+  prop HMAC | crypto:material:secret-key:HMAC | rcbom:purpose=security
   prop HMAC | crypto:material:secret-key:HMAC | rcbom:reachability=reachable
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
@@ -318,6 +333,7 @@
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=4
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=parameter,unknown
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
   prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:confidence=high
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:detection:method=type-resolved
@@ -325,6 +341,7 @@
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:occurrences=4
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:provenance:key=parameter,unknown
+  prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:purpose=security
   prop HMAC-SHA-384 | crypto:algorithm:HMAC-SHA-384 | rcbom:reachability=reachable
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:confidence=high
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:detection:method=type-resolved
@@ -332,12 +349,14 @@
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:kb:version=0.2.0
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:occurrences=3
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:provenance:key=parameter,unknown
+  prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:purpose=security
   prop HMAC-SHA-512 | crypto:algorithm:HMAC-SHA-512 | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:detection:method=type-resolved
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=1
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=undetermined
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop RSA | crypto:material:private-key:RSA | rcbom:algorithm-family=RSA
@@ -348,6 +367,7 @@
   prop RSA | crypto:material:private-key:RSA | rcbom:occurrences=4
   prop RSA | crypto:material:private-key:RSA | rcbom:provenance:key=computed,environment,parameter,unknown
   prop RSA | crypto:material:private-key:RSA | rcbom:provenance:rng=rng
+  prop RSA | crypto:material:private-key:RSA | rcbom:purpose=security
   prop RSA | crypto:material:private-key:RSA | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA | crypto:material:private-key:RSA | rcbom:reachability=reachable
   prop RSA | crypto:material:public-key:RSA | rcbom:algorithm-family=RSA
@@ -357,6 +377,7 @@
   prop RSA | crypto:material:public-key:RSA | rcbom:kb:version=0.2.0
   prop RSA | crypto:material:public-key:RSA | rcbom:note=JWT RSA verification key; RS256/384/512 or PS256/384/512 is chosen by the token header
   prop RSA | crypto:material:public-key:RSA | rcbom:occurrences=2
+  prop RSA | crypto:material:public-key:RSA | rcbom:purpose=security
   prop RSA | crypto:material:public-key:RSA | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA | crypto:material:public-key:RSA | rcbom:reachability=reachable
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:confidence=high
@@ -366,6 +387,7 @@
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:occurrences=2
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:provenance:rng=hard-coded
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:purpose=security
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:confidence=high
@@ -375,6 +397,7 @@
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:note=RSASSA-PKCS1-v1_5 of the message's digest without the DigestInfo prefix
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:occurrences=2
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:provenance:rng=rng
+  prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:purpose=security
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5 | crypto:algorithm:RSA-PKCS1-1.5 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:confidence=high
@@ -383,6 +406,7 @@
   prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:occurrences=2
   prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:provenance:rng=rng
+  prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-1 | crypto:algorithm:RSA-PKCS1-1.5-SHA-1 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:confidence=high
@@ -391,6 +415,7 @@
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:occurrences=7
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:confidence=high
@@ -399,6 +424,7 @@
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:occurrences=6
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-384 | crypto:algorithm:RSA-PKCS1-1.5-SHA-384 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:confidence=high
@@ -407,6 +433,7 @@
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:occurrences=6
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-512 | crypto:algorithm:RSA-PKCS1-1.5-SHA-512 | rcbom:reachability=reachable
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:confidence=high
@@ -419,6 +446,7 @@
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:param:salt_bytes=32
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:provenance:public-key=environment,parameter,unknown
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:provenance:rng=hard-coded
+  prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:purpose=security
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:reachability=reachable
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:confidence=high
@@ -429,6 +457,7 @@
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:param:mgf=MGF1-SHA-384
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:param:salt_bytes=48
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:purpose=security
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:reachability=reachable
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:confidence=high
@@ -439,6 +468,7 @@
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:param:mgf=MGF1-SHA-512
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:param:salt_bytes=64
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:provenance:public-key=environment,parameter,unknown
+  prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:purpose=security
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-512 | crypto:algorithm:RSA-PSS-SHA-512 | rcbom:reachability=reachable
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
@@ -448,6 +478,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=4
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:only-as-component=true
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=security
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -455,6 +486,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=12
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -463,6 +495,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=8
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:only-as-component=true
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=security
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -471,6 +504,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=8
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:only-as-component=true
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:confidence=high
@@ -482,6 +516,7 @@
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:param:nonce_bytes=24
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:provenance:key=environment,parameter
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:provenance:nonce=hard-coded
+  prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:purpose=security
   prop XChaCha20-Poly1305 | crypto:algorithm:XChaCha20-Poly1305 | rcbom:reachability=reachable
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:scope=required

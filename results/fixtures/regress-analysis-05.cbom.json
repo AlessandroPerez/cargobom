@@ -402,6 +402,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -481,6 +485,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "environment,hard-coded"
         },
@@ -539,6 +547,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:password",
@@ -609,6 +621,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:password",
           "value": "hard-coded,parameter"
         },
@@ -647,28 +663,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t5::formatted; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:12 within 13:0-17:1; line: `let _m = Hmac::<Sha256>::new_from_slice(key.as_bytes());`; code: `Hmac::<Sha256>::new_from_slice`",
+            "additionalContext": "[reachable] [component] in t5::formatted; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:12 within 13:0-17:1; purpose: security; because it is part of HMAC-SHA-256; line: `let _m = Hmac::<Sha256>::new_from_slice(key.as_bytes());`; code: `Hmac::<Sha256>::new_from_slice`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in t5::pushed; part of HMAC-SHA-256; owner at src/main.rs:19:3-19:9 within 19:0-23:1; line: `let _m = Hmac::<Sha256>::new_from_slice(key.as_bytes());`; code: `Hmac::<Sha256>::new_from_slice`",
+            "additionalContext": "[reachable] [component] in t5::pushed; part of HMAC-SHA-256; owner at src/main.rs:19:3-19:9 within 19:0-23:1; purpose: security; because it is part of HMAC-SHA-256; line: `let _m = Hmac::<Sha256>::new_from_slice(key.as_bytes());`; code: `Hmac::<Sha256>::new_from_slice`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in t5::two_iters; part of PBKDF2-SHA-256-10000-32; owner at src/main.rs:25:3-25:12 within 25:0-29:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, b\"s\", 10000, &mut a); let c: [u8; 32] = pbkdf2::pbkdf2_hmac_array::<Sha256, 32>(pw, b\"s\", 1000); b.copy_from_slice(&c);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
+            "additionalContext": "[reachable] [component] in t5::two_iters; part of PBKDF2-SHA-256-10000-32; owner at src/main.rs:25:3-25:12 within 25:0-29:1; purpose: security; because it is part of PBKDF2-SHA-256-10000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, b\"s\", 10000, &mut a); let c: [u8; 32] = pbkdf2::pbkdf2_hmac_array::<Sha256, 32>(pw, b\"s\", 1000); b.copy_from_slice(&c);`; code: `pbkdf2::pbkdf2_hmac::<Sha256>`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "pbkdf2::pbkdf2_hmac"
           },
           {
-            "additionalContext": "[reachable] [component] in t5::two_iters; part of PBKDF2-SHA-256-1000-32; owner at src/main.rs:25:3-25:12 within 25:0-29:1; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, b\"s\", 10000, &mut a); let c: [u8; 32] = pbkdf2::pbkdf2_hmac_array::<Sha256, 32>(pw, b\"s\", 1000); b.copy_from_slice(&c);`; code: `pbkdf2::pbkdf2_hmac_array::<Sha256, 32>`",
+            "additionalContext": "[reachable] [component] in t5::two_iters; part of PBKDF2-SHA-256-1000-32; owner at src/main.rs:25:3-25:12 within 25:0-29:1; purpose: security; because it is part of PBKDF2-SHA-256-1000-32; line: `pbkdf2::pbkdf2_hmac::<Sha256>(pw, b\"s\", 10000, &mut a); let c: [u8; 32] = pbkdf2::pbkdf2_hmac_array::<Sha256, 32>(pw, b\"s\", 1000); b.copy_from_slice(&c);`; code: `pbkdf2::pbkdf2_hmac_array::<Sha256, 32>`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 78,
@@ -697,6 +713,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -879,7 +899,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d5894816-036a-8307-8264-2f369a9b133b",
+  "serialNumber": "urn:uuid:4409e6d4-7f83-863e-817f-35fd1f4da6d2",
   "specVersion": "1.7",
   "version": 1
 }

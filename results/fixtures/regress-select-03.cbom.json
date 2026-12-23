@@ -297,7 +297,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in select_03::checksum; use: digest; owner at src/main.rs:2:3-2:11 within 2:0-4:1; line: `blake3::hash(data).as_bytes().to_vec()`; code: `blake3::hash`",
+            "additionalContext": "[reachable] [call] in select_03::checksum; use: digest; owner at src/main.rs:2:3-2:11 within 2:0-4:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:22:4-22:49 as `println!(\"{:x?}\", checksum(input.as_bytes()))` line #b227a049; line: `blake3::hash(data).as_bytes().to_vec()`; code: `blake3::hash`",
             "line": 3,
             "location": "src/main.rs",
             "offset": 4,
@@ -326,6 +326,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:param:mode",
@@ -405,6 +409,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded,parameter"
         },
@@ -435,28 +443,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `let mut m = Hmac::<sha2::Sha256>::new_from_slice(key).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`",
+            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = Hmac::<sha2::Sha256>::new_from_slice(key).unwrap();`; code: `Hmac::<sha2::Sha256>::new_from_slice`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.update(data);`; code: `update`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in select_03::tag; part of HMAC-SHA-256; owner at src/main.rs:13:3-13:6 within 13:0-18:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 17,
@@ -485,6 +493,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -647,7 +659,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e2e55010-2639-879e-ad44-ddcb7c317cff",
+  "serialNumber": "urn:uuid:47172294-14a5-81ab-a6f7-2fea11ce14aa",
   "specVersion": "1.7",
   "version": 1
 }

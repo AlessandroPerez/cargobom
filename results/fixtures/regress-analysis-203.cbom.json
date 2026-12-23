@@ -103,7 +103,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in wrap::kept; owner at wrap-1.0.0/src/lib.rs:15:7-15:11 within 15:0-17:1; line: `Kept { alg: &digest::SHA1_FOR_LEGACY_USE_ONLY }`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
+            "additionalContext": "[present] [static] in wrap::kept; owner at wrap-1.0.0/src/lib.rs:15:7-15:11 within 15:0-17:1; purpose: undetermined; because it is not reached from the entry points; line: `Kept { alg: &digest::SHA1_FOR_LEGACY_USE_ONLY }`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
             "line": 16,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 17,
@@ -132,6 +132,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -164,14 +168,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in wrap::alg; owner at wrap-1.0.0/src/lib.rs:3:7-3:10 within 3:0-5:1; line: `&digest::SHA256`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in wrap::alg; owner at wrap-1.0.0/src/lib.rs:3:7-3:10 within 3:0-5:1; purpose: undetermined; because its result is not followed from here; line: `&digest::SHA256`; code: `digest::SHA256`",
             "line": 4,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 5,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[present] [call] in wrap::only_old; use: digest; algorithm ring::digest::SHA256 only through code or data no entry point reaches; owner at wrap-1.0.0/src/lib.rs:19:7-19:15 within 19:0-21:1; line: `digest::digest(alg(), data)`; code: `digest::digest`",
+            "additionalContext": "[present] [call] in wrap::only_old; use: digest; algorithm ring::digest::SHA256 only through code or data no entry point reaches; owner at wrap-1.0.0/src/lib.rs:19:7-19:15 within 19:0-21:1; purpose: undetermined; because it is not reached from the entry points; line: `digest::digest(alg(), data)`; code: `digest::digest`",
             "line": 20,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 4,
@@ -202,6 +206,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -228,7 +236,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in wrap::kept; owner at wrap-2.0.0/src/lib.rs:15:7-15:11 within 15:0-17:1; line: `Kept { alg: &digest::SHA512_256 }`; code: `digest::SHA512_256`",
+            "additionalContext": "[present] [static] in wrap::kept; owner at wrap-2.0.0/src/lib.rs:15:7-15:11 within 15:0-17:1; purpose: undetermined; because it is not reached from the entry points; line: `Kept { alg: &digest::SHA512_256 }`; code: `digest::SHA512_256`",
             "line": 16,
             "location": "wrap-2.0.0/src/lib.rs",
             "offset": 17,
@@ -259,6 +267,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -285,14 +297,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in wrap::only_old; use: digest; algorithm ring::digest::SHA512 only through code or data no entry point reaches; owner at wrap-1.0.0/src/lib.rs:19:7-19:15 within 19:0-21:1; line: `digest::digest(alg(), data)`; code: `digest::digest`",
+            "additionalContext": "[present] [call] in wrap::only_old; use: digest; algorithm ring::digest::SHA512 only through code or data no entry point reaches; owner at wrap-1.0.0/src/lib.rs:19:7-19:15 within 19:0-21:1; purpose: undetermined; because it is not reached from the entry points; line: `digest::digest(alg(), data)`; code: `digest::digest`",
             "line": 20,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 4,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in wrap::alg; owner at wrap-2.0.0/src/lib.rs:3:7-3:10 within 3:0-5:1; line: `&digest::SHA512`; code: `digest::SHA512`",
+            "additionalContext": "[reachable] [static] in wrap::alg; owner at wrap-2.0.0/src/lib.rs:3:7-3:10 within 3:0-5:1; purpose: undetermined; because its result is not followed from here; line: `&digest::SHA512`; code: `digest::SHA512`",
             "line": 4,
             "location": "wrap-2.0.0/src/lib.rs",
             "offset": 5,
@@ -323,6 +335,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -347,28 +363,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in analysis_203::both::<..>; use: digest; algorithm unresolved: the result of `core::ops::function::Fn::call`; owner at src/main.rs:5:3-5:7 within 5:0-8:1; instantiated by analysis_203::main at src/main.rs:11:4 as `both` (call, to 11:8 as `both` line #cf24aadf, caller at src/main.rs:10:3-10:7 within 10:0-12:1); line: `println!(\"{:?}\", digest::digest(a(), data));`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in analysis_203::both::<..>; use: digest; algorithm unresolved: the result of `core::ops::function::Fn::call`; owner at src/main.rs:5:3-5:7 within 5:0-8:1; instantiated by analysis_203::main at src/main.rs:11:4 as `both` (call, to 11:8 as `both` line #cf24aadf, caller at src/main.rs:10:3-10:7 within 10:0-12:1); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:6:4-6:47 as `println!(\"{:?}\", digest::digest(a(), data))` line #4c3f495d; line: `println!(\"{:?}\", digest::digest(a(), data));`; code: `digest::digest`",
             "line": 6,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in analysis_203::both::<..>; use: digest; algorithm unresolved: the result of `core::ops::function::Fn::call`; owner at src/main.rs:5:3-5:7 within 5:0-8:1; instantiated by analysis_203::main at src/main.rs:11:4 as `both` (call, to 11:8 as `both` line #cf24aadf, caller at src/main.rs:10:3-10:7 within 10:0-12:1); line: `println!(\"{:?}\", digest::digest(b(), data));`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in analysis_203::both::<..>; use: digest; algorithm unresolved: the result of `core::ops::function::Fn::call`; owner at src/main.rs:5:3-5:7 within 5:0-8:1; instantiated by analysis_203::main at src/main.rs:11:4 as `both` (call, to 11:8 as `both` line #cf24aadf, caller at src/main.rs:10:3-10:7 within 10:0-12:1); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:7:4-7:47 as `println!(\"{:?}\", digest::digest(b(), data))` line #19de6b12; line: `println!(\"{:?}\", digest::digest(b(), data));`; code: `digest::digest`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[present] [call] in wrap::with; use: digest; algorithm unresolved: a parameter, whose arguments (where a recorded call passes one) name no algorithm; owner at wrap-1.0.0/src/lib.rs:7:7-7:11 within 7:0-9:1; line: `digest::digest(alg, data)`; code: `digest::digest`",
+            "additionalContext": "[present] [call] in wrap::with; use: digest; algorithm unresolved: a parameter, whose arguments (where a recorded call passes one) name no algorithm; owner at wrap-1.0.0/src/lib.rs:7:7-7:11 within 7:0-9:1; purpose: undetermined; because it is not reached from the entry points; line: `digest::digest(alg, data)`; code: `digest::digest`",
             "line": 8,
             "location": "wrap-1.0.0/src/lib.rs",
             "offset": 4,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[present] [call] in wrap::with; use: digest; algorithm unresolved: a parameter, whose arguments (where a recorded call passes one) name no algorithm; owner at wrap-2.0.0/src/lib.rs:7:7-7:11 within 7:0-9:1; line: `digest::digest(alg, data)`; code: `digest::digest`",
+            "additionalContext": "[present] [call] in wrap::with; use: digest; algorithm unresolved: a parameter, whose arguments (where a recorded call passes one) name no algorithm; owner at wrap-2.0.0/src/lib.rs:7:7-7:11 within 7:0-9:1; purpose: undetermined; because it is not reached from the entry points; line: `digest::digest(alg, data)`; code: `digest::digest`",
             "line": 8,
             "location": "wrap-2.0.0/src/lib.rs",
             "offset": 4,
@@ -397,6 +413,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -521,7 +541,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:987969b0-eeb3-805f-8ef3-2481274205c7",
+  "serialNumber": "urn:uuid:2b831943-5241-8822-9a50-a97da31c793b",
   "specVersion": "1.7",
   "version": 1
 }

@@ -5,7 +5,7 @@
   occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:10:13 | pqcrypto_mlkem::mlkem768::decapsulate | [reachable] [call] in a196::main; use: decapsulate; owner at src/main.rs:7:3-7:7 within 7:0-16:1; line: `let k2 = mlkem768::decapsulate(&ct, &sk);`; code: `mlkem768::decapsulate`
   occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:8:19 | pqcrypto_mlkem::mlkem768::keypair | [reachable] [call] in a196::main; use: keygen; owner at src/main.rs:7:3-7:7 within 7:0-16:1; line: `let (pk, sk) = mlkem768::keypair();`; code: `mlkem768::keypair`
   occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:9:19 | pqcrypto_mlkem::mlkem768::encapsulate | [reachable] [call] in a196::main; use: encapsulate; owner at src/main.rs:7:3-7:7 within 7:0-16:1; line: `let (k1, ct) = mlkem768::encapsulate(&pk);`; code: `mlkem768::encapsulate`
-  occ OS-RNG | crypto:algorithm:OS-RNG | pqcrypto-internals-0.2.11/src/lib.rs:21:4 | getrandom::fill | [reachable] [call] in pqcrypto_internals::PQCRYPTO_RUST_randombytes; use: generate; owner at pqcrypto-internals-0.2.11/src/lib.rs:19:25-19:50 within 19:0-23:1; line: `getrandom::fill(buf).expect("RNG Failed");`; code: `getrandom::fill`
+  occ OS-RNG | crypto:algorithm:OS-RNG | pqcrypto-internals-0.2.11/src/lib.rs:21:4 | getrandom::fill | [reachable] [call] in pqcrypto_internals::PQCRYPTO_RUST_randombytes; use: generate; owner at pqcrypto-internals-0.2.11/src/lib.rs:19:25-19:50 within 19:0-23:1; purpose: undetermined; because code that is not Rust's calls the function that makes it; line: `getrandom::fill(buf).expect("RNG Failed");`; code: `getrandom::fill`
   occ getrandom | pkg:cargo/getrandom@0.3.4 | Cargo.lock:44:0 | getrandom | [manifest] locked getrandom 0.3.4; reached via a196 -> pqcrypto-mlkem -> pqcrypto-internals -> getrandom
   occ pqcrypto-internals | pkg:cargo/pqcrypto-internals@0.2.11 | pqcrypto-internals-0.2.11/Cargo.toml:17:0 | links | [manifest] native library `pqcrypto_internals`; code behind the FFI boundary is not analysed
   occ pqcrypto-mlkem | pkg:cargo/pqcrypto-mlkem@0.1.1 | Cargo.lock:101:0 | pqcrypto-mlkem | [manifest] locked pqcrypto-mlkem 0.1.1; reached via a196 -> pqcrypto-mlkem
@@ -17,6 +17,7 @@
   prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:functions:source=observed
   prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:kb:version=0.2.0
   prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:occurrences=4
+  prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:purpose=security
   prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-1024
   prop ML-KEM-1024 | crypto:algorithm:ML-KEM-1024 | rcbom:reachability=reachable
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:confidence=high
@@ -24,6 +25,7 @@
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:functions:source=observed
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:kb:version=0.2.0
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:occurrences=3
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:purpose=security
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-768
   prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:confidence=high
@@ -31,6 +33,7 @@
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:functions:source=observed
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:kb:version=0.2.0
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:occurrences=1
+  prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:purpose=undetermined
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:reachability=reachable
   prop OS-RNG | crypto:algorithm:OS-RNG | rcbom:registry-name=unmatched
   prop getrandom | pkg:cargo/getrandom@0.3.4 | rcbom:crypto-role=algorithm

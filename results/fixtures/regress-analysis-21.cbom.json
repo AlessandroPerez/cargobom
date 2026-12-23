@@ -157,6 +157,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -225,6 +229,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -277,6 +285,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -315,28 +327,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a21::pick; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: caller, passed by `a21::main`; owner at src/main.rs:54:3-54:7 within 54:0-59:1; line: `Some(a) => digest::digest(a, m).as_ref().to_vec(),`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a21::pick; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: caller, passed by `a21::main`; owner at src/main.rs:54:3-54:7 within 54:0-59:1; purpose: undetermined; because nothing is done with its content; line: `Some(a) => digest::digest(a, m).as_ref().to_vec(),`; code: `digest::digest`",
             "line": 56,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in a21::sign_rsa; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/main.rs:65:3-65:11 within 65:0-71:1; line: `kp.sign(&signature::RSA_PKCS1_SHA256, &SystemRandom::new(), msg, &mut sig)`; code: `signature::RSA_PKCS1_SHA256`",
+            "additionalContext": "[reachable] [component] in a21::sign_rsa; part of RSA-PKCS1-1.5-SHA-256 (ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256 -> ring::digest::SHA256); owner at src/main.rs:65:3-65:11 within 65:0-71:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `kp.sign(&signature::RSA_PKCS1_SHA256, &SystemRandom::new(), msg, &mut sig)`; code: `signature::RSA_PKCS1_SHA256`",
             "line": 68,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::rsa::padding::pkcs1::RSA_PKCS1_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in a21::main; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/main.rs:73:3-73:7 within 73:0-79:1; line: `let h = Holder::ec(&signature::ECDSA_P256_SHA256_ASN1_SIGNING).unwrap();`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in a21::main; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/main.rs:73:3-73:7 within 73:0-79:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let h = Holder::ec(&signature::ECDSA_P256_SHA256_ASN1_SIGNING).unwrap();`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
             "line": 75,
             "location": "src/main.rs",
             "offset": 24,
             "symbol": "ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING"
           },
           {
-            "additionalContext": "[reachable] [static] in a21::main; owner at src/main.rs:73:3-73:7 within 73:0-79:1; line: `println!(\"{}\", pick(Some(&digest::SHA256), b\"m\").len());`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in a21::main; owner at src/main.rs:73:3-73:7 within 73:0-79:1; purpose: undetermined; because its result is not followed from here; line: `println!(\"{}\", pick(Some(&digest::SHA256), b\"m\").len());`; code: `digest::SHA256`",
             "line": 78,
             "location": "src/main.rs",
             "offset": 30,
@@ -367,6 +379,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -393,14 +409,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a21::Holder::hash; owner at src/main.rs:37:7-37:11 within 37:4-41:5; line: `kind: Kind::Hash(&digest::SHA384, 0),`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in a21::Holder::hash; owner at src/main.rs:37:7-37:11 within 37:4-41:5; purpose: undetermined; because its result is not followed from here; line: `kind: Kind::Hash(&digest::SHA384, 0),`; code: `digest::SHA384`",
             "line": 39,
             "location": "src/main.rs",
             "offset": 30,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a21::Holder::run; use: digest; algorithm possibly from ring::digest::SHA384, the only one found reaching the call from another function; member: type-join, possible (a value `a21::Holder::hash` stores in the field); owner at src/main.rs:43:7-43:10 within 43:4-50:5; line: `Kind::Hash(alg, _) => digest::digest(alg, msg).as_ref().to_vec(),`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a21::Holder::run; use: digest; algorithm possibly from ring::digest::SHA384, the only one found reaching the call from another function; member: type-join, possible (a value `a21::Holder::hash` stores in the field); owner at src/main.rs:43:7-43:10 within 43:4-50:5; purpose: undetermined; because nothing is done with its content; line: `Kind::Hash(alg, _) => digest::digest(alg, msg).as_ref().to_vec(),`; code: `digest::digest`",
             "line": 48,
             "location": "src/main.rs",
             "offset": 34,
@@ -429,6 +445,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -557,7 +577,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:0538cc2b-486d-8788-b92f-b6e023b27813",
+  "serialNumber": "urn:uuid:bf7f0b1a-b2ed-827d-8d50-7a185575087f",
   "specVersion": "1.7",
   "version": 1
 }

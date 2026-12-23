@@ -1,9 +1,9 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:12 | ring::digest::digest | [reachable] [call] in v18::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-25:1; called through a function pointer to `ring::digest::digest` named at src/main.rs:15:20 as `digest` line #b73b0f17; line: `let _ = f(&SHA256, &d);`; code: `f`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:15 | ring::digest::SHA256 | [reachable] [static] in v18::main; owner at src/main.rs:12:3-12:7 within 12:0-25:1; line: `let _ = f(&SHA256, &d);`; code: `SHA256`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:21:12 | ring::digest::digest | [reachable] [call] in v18::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-25:1; called through a function pointer to `ring::digest::digest` named at src/main.rs:19:11 as `digest` line #b90a4cfd; line: `let _ = g(&SHA384, &d);`; code: `g`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:21:15 | ring::digest::SHA384 | [reachable] [static] in v18::main; owner at src/main.rs:12:3-12:7 within 12:0-25:1; line: `let _ = g(&SHA384, &d);`; code: `SHA384`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in v18::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-25:1; called through a function pointer to `ring::digest::digest` named at src/main.rs:23:28 as `digest` line #7e92f6ee; called through a function pointer to `ring::digest::digest` named at src/main.rs:23:44 as `digest` line #63035198; line: `let _ = h(&SHA512, &d);`; code: `h`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:24:15 | ring::digest::SHA512 | [reachable] [static] in v18::main; owner at src/main.rs:12:3-12:7 within 12:0-25:1; line: `let _ = h(&SHA512, &d);`; code: `SHA512`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:12 | ring::digest::digest | [reachable] [call] in v18::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-25:1; called through a function pointer to `ring::digest::digest` named at src/main.rs:15:20 as `digest` line #b73b0f17; purpose: undetermined; because its result is not followed from here; line: `let _ = f(&SHA256, &d);`; code: `f`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:15 | ring::digest::SHA256 | [reachable] [static] in v18::main; owner at src/main.rs:12:3-12:7 within 12:0-25:1; purpose: undetermined; because its result is not followed from here; line: `let _ = f(&SHA256, &d);`; code: `SHA256`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:21:12 | ring::digest::digest | [reachable] [call] in v18::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-25:1; called through a function pointer to `ring::digest::digest` named at src/main.rs:19:11 as `digest` line #b90a4cfd; purpose: undetermined; because its result is not followed from here; line: `let _ = g(&SHA384, &d);`; code: `g`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:21:15 | ring::digest::SHA384 | [reachable] [static] in v18::main; owner at src/main.rs:12:3-12:7 within 12:0-25:1; purpose: undetermined; because its result is not followed from here; line: `let _ = g(&SHA384, &d);`; code: `SHA384`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in v18::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:12:3-12:7 within 12:0-25:1; called through a function pointer to `ring::digest::digest` named at src/main.rs:23:28 as `digest` line #7e92f6ee; called through a function pointer to `ring::digest::digest` named at src/main.rs:23:44 as `digest` line #63035198; purpose: undetermined; because its result is not followed from here; line: `let _ = h(&SHA512, &d);`; code: `h`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:24:15 | ring::digest::SHA512 | [reachable] [static] in v18::main; owner at src/main.rs:12:3-12:7 within 12:0-25:1; purpose: undetermined; because its result is not followed from here; line: `let _ = h(&SHA512, &d);`; code: `SHA512`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:28:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via v18 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:45:0 | ring | [manifest] locked ring 0.17.14; reached via v18 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by v18 (dependencies)
@@ -13,6 +13,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -20,6 +21,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=2
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -27,6 +29,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=2
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=undetermined
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

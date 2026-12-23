@@ -917,6 +917,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -965,14 +969,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in cookie::secure::key::Key::try_generate; use: generate; owner at cookie-0.18.1/src/secure/key.rs:139:11-139:23 within 139:4-146:5; line: `rng.try_fill_bytes(&mut key.0).ok()?;`; code: `try_fill_bytes`",
+            "additionalContext": "[reachable] [call] in cookie::secure::key::Key::try_generate; use: generate; owner at cookie-0.18.1/src/secure/key.rs:139:11-139:23 within 139:4-146:5; purpose: security; used: given to AES-256-GCM as its key at cookie-0.18.1/src/secure/private.rs:60:19-60:33 as `Aes256Gcm::new` line #8f5caaba; used: given to AES-256-GCM at cookie-0.18.1/src/secure/private.rs:61:27-61:52 as `encrypt_in_place_detached` line #40cbbf2d; line: `rng.try_fill_bytes(&mut key.0).ok()?;`; code: `try_fill_bytes`",
             "line": 144,
             "location": "cookie-0.18.1/src/secure/key.rs",
             "offset": 12,
             "symbol": "rand_core::RngCore::try_fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in cookie::secure::private::PrivateJar::<..>::encrypt_cookie; use: generate; owner at cookie-0.18.1/src/secure/private.rs:42:7-42:21 within 42:4-69:5; instantiated by cookie::secure::private::PrivateJar::<..>::add::<..> at cookie-0.18.1/src/secure/private.rs:169:13 as `encrypt_cookie` (call, to 169:27 as `encrypt_cookie` line #e184e047, caller at cookie-0.18.1/src/secure/private.rs:167:11-167:14 within 167:4-171:5); instantiated by advisory_02::login at src/main.rs:14:25 as `add` (call, to 14:28 as `add` line #a93b12d0, caller at src/main.rs:12:3-12:8 within 12:0-16:1); line: `rng.try_fill_bytes(nonce).expect(\"couldn't random fill nonce\");`; code: `try_fill_bytes`",
+            "additionalContext": "[reachable] [call] in cookie::secure::private::PrivateJar::<..>::encrypt_cookie; use: generate; owner at cookie-0.18.1/src/secure/private.rs:42:7-42:21 within 42:4-69:5; instantiated by cookie::secure::private::PrivateJar::<..>::add::<..> at cookie-0.18.1/src/secure/private.rs:169:13 as `encrypt_cookie` (call, to 169:27 as `encrypt_cookie` line #e184e047, caller at cookie-0.18.1/src/secure/private.rs:167:11-167:14 within 167:4-171:5); instantiated by advisory_02::login at src/main.rs:14:25 as `add` (call, to 14:28 as `add` line #a93b12d0, caller at src/main.rs:12:3-12:8 within 12:0-16:1); purpose: undetermined; used: may be given to AES-256-GCM as data at cookie-0.18.1/src/secure/private.rs:61:27-61:52 as `encrypt_in_place_detached` line #40cbbf2d; used: may be given to AES-256-GCM as its nonce at cookie-0.18.1/src/secure/private.rs:61:27-61:52 as `encrypt_in_place_detached` line #40cbbf2d; used: may be compared at cookie-0.18.1/src/delta.rs:49:8-49:35 as `self.name() == other.name()` line #07dcc62f; used: may be compared at generic-array-0.14.7/src/lib.rs:634:19-634:40 as `*position != N::USIZE` line #36ca2298; used 1 times more; because it is given to a trait object; because it is made a trait object; line: `rng.try_fill_bytes(nonce).expect(\"couldn't random fill nonce\");`; code: `try_fill_bytes`",
             "line": 54,
             "location": "cookie-0.18.1/src/secure/private.rs",
             "offset": 12,
@@ -1001,6 +1005,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -1068,6 +1076,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -1102,7 +1114,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in advisory_02::sign_message; part of Ed25519; owner at src/main.rs:19:7-19:24 as `[<sign_ message>]` line #af7acd14 (by macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165); in the input of macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165; line: `k.sign(m).to_bytes()`; code: `sign`",
+            "additionalContext": "[reachable] [component] in advisory_02::sign_message; part of Ed25519; owner at src/main.rs:19:7-19:24 as `[<sign_ message>]` line #af7acd14 (by macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165); in the input of macro paste::paste! at src/main.rs:18:0-22:1 line #4e2f5f21 defined paste-1.0.15/src/lib.rs:165-165; purpose: security; because it is part of Ed25519; line: `k.sign(m).to_bytes()`; code: `sign`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 10,
@@ -1131,6 +1143,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1431,7 +1447,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:577ec45a-b86a-8400-98eb-e32b72e73ceb",
+  "serialNumber": "urn:uuid:e75c4b9e-3646-82c6-ac90-6286f5e63b3d",
   "specVersion": "1.7",
   "version": 1,
   "vulnerabilities": [

@@ -164,6 +164,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -244,6 +248,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:key",
@@ -329,6 +337,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)"
         },
@@ -408,6 +420,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -482,6 +498,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -559,6 +579,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -640,6 +664,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:ikm",
@@ -756,6 +784,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "environment,hard-coded,parameter"
         },
@@ -830,6 +862,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "environment,parameter"
         },
@@ -893,6 +929,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:only-as-component",
           "value": "true"
         },
@@ -917,7 +957,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a16::seal_chacha; use: generate; owner at src/main.rs:18:3-18:14 within 18:0-23:1; line: `SystemRandom::new().fill(&mut n).unwrap();`; code: `fill`",
+            "additionalContext": "[reachable] [call] in a16::seal_chacha; use: generate; owner at src/main.rs:18:3-18:14 within 18:0-23:1; purpose: security; used: given to ChaCha20-Poly1305 as its nonce at src/main.rs:22:6-22:30 as `seal_in_place_append_tag` line #00c97f1d; line: `SystemRandom::new().fill(&mut n).unwrap();`; code: `fill`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 24,
@@ -946,6 +986,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -1010,6 +1054,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:password",
@@ -1088,6 +1136,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -1148,6 +1200,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -1182,21 +1238,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a16::ring_digest; owner at src/main.rs:44:3-44:14 within 44:0-48:1; line: `let mut c = digest::Context::new(&digest::SHA1_FOR_LEGACY_USE_ONLY);`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
+            "additionalContext": "[reachable] [static] in a16::ring_digest; owner at src/main.rs:44:3-44:14 within 44:0-48:1; purpose: undetermined; because its result is not followed from here; line: `let mut c = digest::Context::new(&digest::SHA1_FOR_LEGACY_USE_ONLY);`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
             "line": 45,
             "location": "src/main.rs",
             "offset": 38,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [call] in a16::ring_digest; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:44:3-44:14 within 44:0-48:1; line: `c.update(d);`; code: `update`",
+            "additionalContext": "[reachable] [call] in a16::ring_digest; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:44:3-44:14 within 44:0-48:1; purpose: undetermined; because nothing is done with its content; line: `c.update(d);`; code: `update`",
             "line": 46,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "ring::digest::Context::update"
           },
           {
-            "additionalContext": "[reachable] [call] in a16::ring_digest; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:44:3-44:14 within 44:0-48:1; line: `c.finish().as_ref().len() + digest::digest(&digest::SHA384, d).as_ref().len()`; code: `finish`",
+            "additionalContext": "[reachable] [call] in a16::ring_digest; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:44:3-44:14 within 44:0-48:1; purpose: undetermined; because nothing is done with its content; line: `c.finish().as_ref().len() + digest::digest(&digest::SHA384, d).as_ref().len()`; code: `finish`",
             "line": 47,
             "location": "src/main.rs",
             "offset": 6,
@@ -1225,6 +1281,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1257,35 +1317,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a16::named_only; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1 -> ring::digest::SHA256); owner at src/main.rs:26:3-26:13 within 26:0-29:1; line: `let v = signature::UnparsedPublicKey::new(&signature::ECDSA_P256_SHA256_ASN1, pk.to_vec());`; code: `signature::ECDSA_P256_SHA256_ASN1`",
+            "additionalContext": "[reachable] [component] in a16::named_only; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1 -> ring::digest::SHA256); owner at src/main.rs:26:3-26:13 within 26:0-29:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let v = signature::UnparsedPublicKey::new(&signature::ECDSA_P256_SHA256_ASN1, pk.to_vec());`; code: `signature::ECDSA_P256_SHA256_ASN1`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 47,
             "symbol": "ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_hkdf; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:51:3-51:12 within 51:0-60:1; line: `let salt = hkdf::Salt::new(hkdf::HKDF_SHA256, b\"fixed salt\");`; code: `hkdf::HKDF_SHA256`",
+            "additionalContext": "[reachable] [component] in a16::ring_hkdf; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:51:3-51:12 within 51:0-60:1; purpose: security; because it is part of HKDF-SHA-256; line: `let salt = hkdf::Salt::new(hkdf::HKDF_SHA256, b\"fixed salt\");`; code: `hkdf::HKDF_SHA256`",
             "line": 52,
             "location": "src/main.rs",
             "offset": 31,
             "symbol": "ring::hkdf::HKDF_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_hkdf; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:51:3-51:12 within 51:0-60:1; line: `let k2 = hmac::Key::new(hmac::HMAC_SHA256, b\"literal hmac key\");`; code: `hmac::HMAC_SHA256`",
+            "additionalContext": "[reachable] [component] in a16::ring_hkdf; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:51:3-51:12 within 51:0-60:1; purpose: security; because it is part of HMAC-SHA-256; line: `let k2 = hmac::Key::new(hmac::HMAC_SHA256, b\"literal hmac key\");`; code: `hmac::HMAC_SHA256`",
             "line": 56,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "ring::hmac::HMAC_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::keep; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1 -> ring::digest::SHA256); owner at src/main.rs:88:3-88:7 within 88:0-93:1; line: `let v = signature::UnparsedPublicKey::new(&signature::ECDSA_P256_SHA256_ASN1, pk.to_vec());`; code: `signature::ECDSA_P256_SHA256_ASN1`",
+            "additionalContext": "[reachable] [component] in a16::keep; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1 -> ring::digest::SHA256); owner at src/main.rs:88:3-88:7 within 88:0-93:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let v = signature::UnparsedPublicKey::new(&signature::ECDSA_P256_SHA256_ASN1, pk.to_vec());`; code: `signature::ECDSA_P256_SHA256_ASN1`",
             "line": 89,
             "location": "src/main.rs",
             "offset": 47,
             "symbol": "ring::ec::suite_b::ecdsa::verification::ECDSA_P256_SHA256_ASN1"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::other; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:96:3-96:8 within 96:0-103:1; line: `let k = hmac::Key::new(hmac::HMAC_SHA256, key);`; code: `hmac::HMAC_SHA256`",
+            "additionalContext": "[reachable] [component] in a16::other; part of HMAC-SHA-256 (ring::hmac::HMAC_SHA256 -> ring::digest::SHA256); owner at src/main.rs:96:3-96:8 within 96:0-103:1; purpose: security; because it is part of HMAC-SHA-256; line: `let k = hmac::Key::new(hmac::HMAC_SHA256, key);`; code: `hmac::HMAC_SHA256`",
             "line": 97,
             "location": "src/main.rs",
             "offset": 27,
@@ -1314,6 +1374,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1346,28 +1410,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a16::hmac_verify; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at src/main.rs:30:3-30:14 within 30:0-33:1; line: `let k = hmac::Key::new(hmac::HMAC_SHA384, key);`; code: `hmac::HMAC_SHA384`",
+            "additionalContext": "[reachable] [component] in a16::hmac_verify; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at src/main.rs:30:3-30:14 within 30:0-33:1; purpose: security; because it is part of HMAC-SHA-384; line: `let k = hmac::Key::new(hmac::HMAC_SHA384, key);`; code: `hmac::HMAC_SHA384`",
             "line": 31,
             "location": "src/main.rs",
             "offset": 27,
             "symbol": "ring::hmac::HMAC_SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a16::ring_digest; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:44:3-44:14 within 44:0-48:1; line: `c.finish().as_ref().len() + digest::digest(&digest::SHA384, d).as_ref().len()`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a16::ring_digest; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:44:3-44:14 within 44:0-48:1; purpose: undetermined; because nothing is done with its content; line: `c.finish().as_ref().len() + digest::digest(&digest::SHA384, d).as_ref().len()`; code: `digest::digest`",
             "line": 47,
             "location": "src/main.rs",
             "offset": 32,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a16::ring_digest; owner at src/main.rs:44:3-44:14 within 44:0-48:1; line: `c.finish().as_ref().len() + digest::digest(&digest::SHA384, d).as_ref().len()`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in a16::ring_digest; owner at src/main.rs:44:3-44:14 within 44:0-48:1; purpose: undetermined; because its result is not followed from here; line: `c.finish().as_ref().len() + digest::digest(&digest::SHA384, d).as_ref().len()`; code: `digest::SHA384`",
             "line": 47,
             "location": "src/main.rs",
             "offset": 48,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_sign; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING -> ring::digest::SHA384); owner at src/main.rs:73:3-73:12 within 73:0-84:1; line: `let ek = signature::EcdsaKeyPair::from_pkcs8(&signature::ECDSA_P384_SHA384_FIXED_SIGNING, der, &rng).unwrap();`; code: `signature::ECDSA_P384_SHA384_FIXED_SIGNING`",
+            "additionalContext": "[reachable] [component] in a16::ring_sign; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::signing::ECDSA_P384_SHA384_FIXED_SIGNING -> ring::digest::SHA384); owner at src/main.rs:73:3-73:12 within 73:0-84:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `let ek = signature::EcdsaKeyPair::from_pkcs8(&signature::ECDSA_P384_SHA384_FIXED_SIGNING, der, &rng).unwrap();`; code: `signature::ECDSA_P384_SHA384_FIXED_SIGNING`",
             "line": 78,
             "location": "src/main.rs",
             "offset": 50,
@@ -1398,6 +1462,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -1424,35 +1492,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a16::ring_pbkdf2; part of PBKDF2-SHA-512 (ring::pbkdf2::PBKDF2_HMAC_SHA512 -> ring::digest::SHA512); owner at src/main.rs:36:3-36:14 within 36:0-41:1; line: `pbkdf2::derive(pbkdf2::PBKDF2_HMAC_SHA512, n, b\"salt-salt\", pw, &mut out);`; code: `pbkdf2::PBKDF2_HMAC_SHA512`",
+            "additionalContext": "[reachable] [component] in a16::ring_pbkdf2; part of PBKDF2-SHA-512 (ring::pbkdf2::PBKDF2_HMAC_SHA512 -> ring::digest::SHA512); owner at src/main.rs:36:3-36:14 within 36:0-41:1; purpose: undetermined; because it is part of an operation left open; line: `pbkdf2::derive(pbkdf2::PBKDF2_HMAC_SHA512, n, b\"salt-salt\", pw, &mut out);`; code: `pbkdf2::PBKDF2_HMAC_SHA512`",
             "line": 39,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "ring::pbkdf2::PBKDF2_HMAC_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_pbkdf2; part of PBKDF2-SHA-512 (ring::pbkdf2::PBKDF2_HMAC_SHA512 -> ring::digest::SHA512); owner at src/main.rs:36:3-36:14 within 36:0-41:1; line: `pbkdf2::verify(pbkdf2::PBKDF2_HMAC_SHA512, n, b\"other-salt\", b\"hunter2\", &out).is_ok()`; code: `pbkdf2::PBKDF2_HMAC_SHA512`",
+            "additionalContext": "[reachable] [component] in a16::ring_pbkdf2; part of PBKDF2-SHA-512 (ring::pbkdf2::PBKDF2_HMAC_SHA512 -> ring::digest::SHA512); owner at src/main.rs:36:3-36:14 within 36:0-41:1; purpose: undetermined; because it is part of an operation left open; line: `pbkdf2::verify(pbkdf2::PBKDF2_HMAC_SHA512, n, b\"other-salt\", b\"hunter2\", &out).is_ok()`; code: `pbkdf2::PBKDF2_HMAC_SHA512`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "ring::pbkdf2::PBKDF2_HMAC_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_sign; part of Ed25519; owner at src/main.rs:73:3-73:12 within 73:0-84:1; line: `let pkcs8 = signature::Ed25519KeyPair::generate_pkcs8(&rng).unwrap();`; code: `signature::Ed25519KeyPair::generate_pkcs8`",
+            "additionalContext": "[reachable] [component] in a16::ring_sign; part of Ed25519; owner at src/main.rs:73:3-73:12 within 73:0-84:1; purpose: security; because it is part of Ed25519; line: `let pkcs8 = signature::Ed25519KeyPair::generate_pkcs8(&rng).unwrap();`; code: `signature::Ed25519KeyPair::generate_pkcs8`",
             "line": 75,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::generate_pkcs8"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_sign; part of Ed25519; owner at src/main.rs:73:3-73:12 within 73:0-84:1; line: `let s1 = kp.sign(msg);`; code: `sign`",
+            "additionalContext": "[reachable] [component] in a16::ring_sign; part of Ed25519; owner at src/main.rs:73:3-73:12 within 73:0-84:1; purpose: security; because it is part of Ed25519; line: `let s1 = kp.sign(msg);`; code: `sign`",
             "line": 77,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in a16::ring_sign; part of RSA-PSS-SHA-512 (ring::rsa::padding::pss::RSA_PSS_SHA512 -> ring::digest::SHA512); owner at src/main.rs:73:3-73:12 within 73:0-84:1; line: `rk.sign(&signature::RSA_PSS_SHA512, &rng, msg, &mut sig).unwrap();`; code: `signature::RSA_PSS_SHA512`",
+            "additionalContext": "[reachable] [component] in a16::ring_sign; part of RSA-PSS-SHA-512 (ring::rsa::padding::pss::RSA_PSS_SHA512 -> ring::digest::SHA512); owner at src/main.rs:73:3-73:12 within 73:0-84:1; purpose: security; because it is part of RSA-PSS-SHA-512; line: `rk.sign(&signature::RSA_PSS_SHA512, &rng, msg, &mut sig).unwrap();`; code: `signature::RSA_PSS_SHA512`",
             "line": 82,
             "location": "src/main.rs",
             "offset": 13,
@@ -1481,6 +1549,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1593,6 +1665,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1807,7 +1883,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:0c69a5bc-d621-8c41-bdf1-589779b04c69",
+  "serialNumber": "urn:uuid:8320183a-82bc-8e3e-a903-874c445c4e3b",
   "specVersion": "1.7",
   "version": 1
 }

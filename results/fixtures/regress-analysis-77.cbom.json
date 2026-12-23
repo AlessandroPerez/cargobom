@@ -123,7 +123,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in a77::Local::alg; owner at src/main.rs:9:17-9:20 within 9:14-9:56; line: `trait Local { fn alg(&self) -> &'static Digest { &SHA1 } }`; code: `SHA1`",
+            "additionalContext": "[present] [static] in a77::Local::alg; owner at src/main.rs:9:17-9:20 within 9:14-9:56; purpose: undetermined; because it is not reached from the entry points; line: `trait Local { fn alg(&self) -> &'static Digest { &SHA1 } }`; code: `SHA1`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 50,
@@ -152,6 +152,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -184,35 +188,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] [artifacts: bin a77] in <a77::Over as a77::Local>::alg; owner at src/main.rs:11:25-11:28 within 11:22-11:66; line: `impl Local for Over { fn alg(&self) -> &'static Digest { &SHA256 } }`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] [artifacts: bin a77] in <a77::Over as a77::Local>::alg; owner at src/main.rs:11:25-11:28 within 11:22-11:66; purpose: undetermined; because its result is not followed from here; line: `impl Local for Over { fn alg(&self) -> &'static Digest { &SHA256 } }`; code: `SHA256`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 58,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `<a77::Over as a77::Local>::alg`; owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest((h.f)(&Over), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `<a77::Over as a77::Local>::alg`; owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest((h.f)(&Over), &d);`; code: `digest`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `<a77::Over as a77::Local>::alg`; owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(v[0], &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `<a77::Over as a77::Local>::alg`; owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v[0], &d);`; code: `digest`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: dyn (dyn: `a77::Over`, the only type coerced to `dyn a77::Local` at src/main.rs:28:29-28:43 as `Box::new(Over)` line #48ec52d8); owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(lo.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: dyn (dyn: `a77::Over`, the only type coerced to `dyn a77::Local` at src/main.rs:28:29-28:43 as `Box::new(Over)` line #48ec52d8); owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(lo.alg(), &d);`; code: `digest`",
             "line": 29,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] [artifacts: lib picklib] in picklib::Pick::alg; owner at picklib/src/lib.rs:2:20-2:23 within 2:17-2:64; line: `pub trait Pick { fn alg(&self) -> &'static Algorithm { &SHA256 } }`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] [artifacts: lib picklib] in picklib::Pick::alg; owner at picklib/src/lib.rs:2:20-2:23 within 2:17-2:64; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `pub trait Pick { fn alg(&self) -> &'static Algorithm { &SHA256 } }`; code: `SHA256`",
             "line": 2,
             "location": "picklib/src/lib.rs",
             "offset": 56,
@@ -241,6 +245,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -277,21 +285,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `picklib::W<picklib::L384>` is coerced to `dyn picklib::Gen` at picklib/src/lib.rs:6:56-6:70 as `Box::new(W(t))` line #51c54efb); owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(g.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `picklib::W<picklib::L384>` is coerced to `dyn picklib::Gen` at picklib/src/lib.rs:6:56-6:70 as `Box::new(W(t))` line #51c54efb); owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(g.alg(), &d);`; code: `digest`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `picklib::W<picklib::L384>` is coerced to `dyn picklib::Gen` at picklib/src/lib.rs:6:56-6:70 as `Box::new(W(t))` line #51c54efb); owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(b.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA384; member: dyn, possible (dyn: `picklib::W<picklib::L384>` is coerced to `dyn picklib::Gen` at picklib/src/lib.rs:6:56-6:70 as `Box::new(W(t))` line #51c54efb); owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(b.alg(), &d);`; code: `digest`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] [artifacts: bin a77, lib picklib] in <picklib::L384 as picklib::Pick>::alg; owner at picklib/src/lib.rs:8:24-8:27 within 8:21-8:68; line: `impl Pick for L384 { fn alg(&self) -> &'static Algorithm { &SHA384 } }`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] [artifacts: bin a77, lib picklib] in <picklib::L384 as picklib::Pick>::alg; owner at picklib/src/lib.rs:8:24-8:27 within 8:21-8:68; purpose: undetermined; because its result is not followed from here; line: `impl Pick for L384 { fn alg(&self) -> &'static Algorithm { &SHA384 } }`; code: `SHA384`",
             "line": 8,
             "location": "picklib/src/lib.rs",
             "offset": 60,
@@ -320,6 +328,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -356,28 +368,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] [artifacts: bin a77] in <a77::Fast as picklib::Pick>::alg; owner at src/main.rs:8:24-8:27 within 8:21-8:65; line: `impl Pick for Fast { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] [artifacts: bin a77] in <a77::Fast as picklib::Pick>::alg; owner at src/main.rs:8:24-8:27 within 8:21-8:65; purpose: undetermined; because its result is not followed from here; line: `impl Pick for Fast { fn alg(&self) -> &'static Digest { &SHA512 } }`; code: `SHA512`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 57,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: dyn, possible (dyn: `picklib::W<a77::Fast>` is coerced to `dyn picklib::Gen` at src/main.rs:18:22-18:30 as `&W(Fast)` line #6e3af1e8); owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(g.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: dyn, possible (dyn: `picklib::W<a77::Fast>` is coerced to `dyn picklib::Gen` at src/main.rs:18:22-18:30 as `&W(Fast)` line #6e3af1e8); owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(g.alg(), &d);`; code: `digest`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: dyn, possible (dyn: `picklib::W<a77::Fast>` is coerced to `dyn picklib::Gen` at src/main.rs:18:22-18:30 as `&W(Fast)` line #6e3af1e8); owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(b.alg(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm one of 2 that may reach the call from other functions: ring::digest::SHA512; member: dyn, possible (dyn: `picklib::W<a77::Fast>` is coerced to `dyn picklib::Gen` at src/main.rs:18:22-18:30 as `&W(Fast)` line #6e3af1e8); owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(b.alg(), &d);`; code: `digest`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `<a77::Fast as picklib::Pick>::alg`; owner at src/main.rs:16:3-16:7 within 16:0-30:1; line: `let _ = digest(f(&Fast), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] [artifacts: bin a77] in a77::main; use: digest; algorithm from ring::digest::SHA512, reaching the call from another function; member: object, from `<a77::Fast as picklib::Pick>::alg`; owner at src/main.rs:16:3-16:7 within 16:0-30:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(f(&Fast), &d);`; code: `digest`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 12,
@@ -406,6 +418,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -540,7 +556,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:2ea2af83-785c-846c-8a2c-e22c78e09a80",
+  "serialNumber": "urn:uuid:dd56f6ca-cc1e-830d-ab91-b339b26b9193",
   "specVersion": "1.7",
   "version": 1
 }

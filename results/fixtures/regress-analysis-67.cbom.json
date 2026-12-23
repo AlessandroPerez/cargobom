@@ -150,6 +150,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -242,6 +246,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -321,6 +329,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded"
         },
@@ -351,98 +363,98 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let arr = [&SHA256, &SHA384];`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let arr = [&SHA256, &SHA384];`; code: `SHA256`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(*arr.get(i % 2).unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(*arr.get(i % 2).unwrap(), &d);`; code: `digest`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let v = vec![&SHA256, &SHA384];`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let v = vec![&SHA256, &SHA384];`; code: `SHA256`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(m.get(arg(2).as_str()).copied().unwrap_or(&SHA256), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(m.get(arg(2).as_str()).copied().unwrap_or(&SHA256), &d);`; code: `digest`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(m.get(arg(2).as_str()).copied().unwrap_or(&SHA256), &d);`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(m.get(arg(2).as_str()).copied().unwrap_or(&SHA256), &d);`; code: `SHA256`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 62,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let a7: &'static Digest = if arg(3).is_empty() { &SHA256 } else { k.algorithm().digest_algorithm() };`; code: `SHA256`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let a7: &'static Digest = if arg(3).is_empty() { &SHA256 } else { k.algorithm().digest_algorithm() };`; code: `SHA256`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 54,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 1 that may reach the call, beside others not followed: ring::digest::SHA256 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(a7, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 1 that may reach the call, beside others not followed: ring::digest::SHA256 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a7, &d);`; code: `digest`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `for a in v.iter() { let _ = digest(a, &d); }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `for a in v.iter() { let _ = digest(a, &d); }`; code: `digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 32,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `for a in &arr { let _ = digest(a, &d); }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `for a in &arr { let _ = digest(a, &d); }`; code: `digest`",
             "line": 33,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `while let Some(a) = it.next() { let _ = digest(a, &d); }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `while let Some(a) = it.next() { let _ = digest(a, &d); }`; code: `digest`",
             "line": 35,
             "location": "src/main.rs",
             "offset": 44,
@@ -473,6 +485,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -499,91 +515,91 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let arr = [&SHA256, &SHA384];`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let arr = [&SHA256, &SHA384];`; code: `SHA384`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 25,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(*arr.get(i % 2).unwrap(), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(*arr.get(i % 2).unwrap(), &d);`; code: `digest`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let v = vec![&SHA256, &SHA384];`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let v = vec![&SHA256, &SHA384];`; code: `SHA384`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 27,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `m.insert(\"k\", &SHA384);`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `m.insert(\"k\", &SHA384);`; code: `SHA384`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(m.get(arg(2).as_str()).copied().unwrap_or(&SHA256), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(m.get(arg(2).as_str()).copied().unwrap_or(&SHA256), &d);`; code: `digest`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in a67::main; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let k = hmac::Key::new(hmac::HMAC_SHA384, b\"placeholder-not-a-key\");`; code: `hmac::HMAC_SHA384`",
+            "additionalContext": "[reachable] [component] in a67::main; part of HMAC-SHA-384 (ring::hmac::HMAC_SHA384 -> ring::digest::SHA384); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: security; because it is part of HMAC-SHA-384; line: `let k = hmac::Key::new(hmac::HMAC_SHA384, b\"placeholder-not-a-key\");`; code: `hmac::HMAC_SHA384`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 27,
             "symbol": "ring::hmac::HMAC_SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `for a in v.iter() { let _ = digest(a, &d); }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `for a in v.iter() { let _ = digest(a, &d); }`; code: `digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 32,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `for a in &arr { let _ = digest(a, &d); }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `for a in &arr { let _ = digest(a, &d); }`; code: `digest`",
             "line": 33,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `while let Some(a) = it.next() { let _ = digest(a, &d); }`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; member: container, possible (an element of the container the call reads); owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `while let Some(a) = it.next() { let _ = digest(a, &d); }`; code: `digest`",
             "line": 35,
             "location": "src/main.rs",
             "offset": 44,
@@ -614,6 +630,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -640,56 +660,56 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(arr.get(i).copied().unwrap_or(&SHA512), &d);`; code: `SHA512`",
             "line": 14,
             "location": "src/main.rs",
             "offset": 50,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(arr.iter().copied().nth(i).unwrap_or(&SHA512), &d);`; code: `SHA512`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 57,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(v.get(i).copied().unwrap_or(&SHA512), &d);`; code: `SHA512`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 48,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm one of 3 that may reach the call: ring::digest::SHA512 in the arguments; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `digest`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `SHA512`",
+            "additionalContext": "[reachable] [static] in a67::main; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because its result is not followed from here; line: `let _ = digest(v.first().copied().unwrap_or(&SHA512), &d);`; code: `SHA512`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 49,
@@ -720,6 +740,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-512, collision and preimage category"
         },
@@ -744,7 +768,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: the result of `ring::hmac::Algorithm::digest_algorithm` is not followed; owner at src/main.rs:10:3-10:7 within 10:0-36:1; line: `let _ = digest(a7, &d);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in a67::main; use: digest; algorithm unresolved: other algorithms than these may reach the call: the result of `ring::hmac::Algorithm::digest_algorithm` is not followed; owner at src/main.rs:10:3-10:7 within 10:0-36:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a7, &d);`; code: `digest`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 12,
@@ -773,6 +797,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -909,7 +937,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:80c01351-10c6-85ca-9e77-e2fcc504ae4f",
+  "serialNumber": "urn:uuid:3401337c-3e8e-84b1-8613-753acd833bd7",
   "specVersion": "1.7",
   "version": 1
 }

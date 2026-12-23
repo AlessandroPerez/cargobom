@@ -761,6 +761,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "computed,parameter"
         },
@@ -839,6 +843,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "parameter"
         },
@@ -872,77 +880,77 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; new: setup, not a use; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; line: `let mut hash = Blake2s256::new();`; code: `Blake2s256::new`",
+            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; new: setup, not a use; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; purpose: security; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::seal_in_place_separate_tag` at src/noise/handshake.rs:111:9-111:35 as `seal_in_place_separate_tag` line #2e9ebeb1; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::open_in_place` at src/noise/handshake.rs:150:24-150:37 as `open_in_place` line #7b824251; used: given to XChaCha20-Poly1305 as its key at src/noise/handshake.rs:669:24-669:57 as `XChaCha20Poly1305::new_from_slice` line #eb9fa57b; used: given to XChaCha20-Poly1305 at src/noise/handshake.rs:671:13-671:20 as `decrypt` line #3f1f16b1; line: `let mut hash = Blake2s256::new();`; code: `Blake2s256::new`",
             "line": 41,
             "location": "src/noise/handshake.rs",
             "offset": 19,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; use: digest; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; line: `hash.update(data1);`; code: `update`",
+            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; use: digest; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; purpose: security; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::seal_in_place_separate_tag` at src/noise/handshake.rs:111:9-111:35 as `seal_in_place_separate_tag` line #2e9ebeb1; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::open_in_place` at src/noise/handshake.rs:150:24-150:37 as `open_in_place` line #7b824251; used: given to XChaCha20-Poly1305 as its key at src/noise/handshake.rs:669:24-669:57 as `XChaCha20Poly1305::new_from_slice` line #eb9fa57b; used: given to XChaCha20-Poly1305 at src/noise/handshake.rs:671:13-671:20 as `decrypt` line #3f1f16b1; line: `hash.update(data1);`; code: `update`",
             "line": 42,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; use: digest; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; line: `hash.update(data2);`; code: `update`",
+            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; use: digest; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; purpose: security; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::seal_in_place_separate_tag` at src/noise/handshake.rs:111:9-111:35 as `seal_in_place_separate_tag` line #2e9ebeb1; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::open_in_place` at src/noise/handshake.rs:150:24-150:37 as `open_in_place` line #7b824251; used: given to XChaCha20-Poly1305 as its key at src/noise/handshake.rs:669:24-669:57 as `XChaCha20Poly1305::new_from_slice` line #eb9fa57b; used: given to XChaCha20-Poly1305 at src/noise/handshake.rs:671:13-671:20 as `decrypt` line #3f1f16b1; line: `hash.update(data2);`; code: `update`",
             "line": 43,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; use: digest; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; line: `hash.finalize().into()`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in boringtun::noise::handshake::b2s_hash; use: digest; owner at src/noise/handshake.rs:40:14-40:22 within 40:0-45:1; purpose: security; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::seal_in_place_separate_tag` at src/noise/handshake.rs:111:9-111:35 as `seal_in_place_separate_tag` line #2e9ebeb1; used: authenticated beside a message, given to `ring::aead::less_safe_key::LessSafeKey::open_in_place` at src/noise/handshake.rs:150:24-150:37 as `open_in_place` line #7b824251; used: given to XChaCha20-Poly1305 as its key at src/noise/handshake.rs:669:24-669:57 as `XChaCha20Poly1305::new_from_slice` line #eb9fa57b; used: given to XChaCha20-Poly1305 at src/noise/handshake.rs:671:13-671:20 as `decrypt` line #3f1f16b1; line: `hash.finalize().into()`; code: `finalize`",
             "line": 44,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::digest::Digest::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:49:14-49:22 within 49:0-55:1; line: `let mut hmac = HmacBlake2s::new_from_slice(key).unwrap();`; code: `HmacBlake2s::new_from_slice`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:49:14-49:22 within 49:0-55:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `let mut hmac = HmacBlake2s::new_from_slice(key).unwrap();`; code: `HmacBlake2s::new_from_slice`",
             "line": 52,
             "location": "src/noise/handshake.rs",
             "offset": 19,
             "symbol": "crypto_common::KeyInit::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:49:14-49:22 within 49:0-55:1; line: `hmac.update(data1);`; code: `update`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:49:14-49:22 within 49:0-55:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `hmac.update(data1);`; code: `update`",
             "line": 53,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::Update::update"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:49:14-49:22 within 49:0-55:1; line: `hmac.finalize_fixed().into()`; code: `finalize_fixed`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:49:14-49:22 within 49:0-55:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `hmac.finalize_fixed().into()`; code: `finalize_fixed`",
             "line": 54,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::FixedOutput::finalize_fixed"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; line: `let mut hmac = HmacBlake2s::new_from_slice(key).unwrap();`; code: `HmacBlake2s::new_from_slice`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `let mut hmac = HmacBlake2s::new_from_slice(key).unwrap();`; code: `HmacBlake2s::new_from_slice`",
             "line": 62,
             "location": "src/noise/handshake.rs",
             "offset": 19,
             "symbol": "crypto_common::KeyInit::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; line: `hmac.update(data1);`; code: `update`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `hmac.update(data1);`; code: `update`",
             "line": 63,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::Update::update"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; line: `hmac.update(data2);`; code: `update`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `hmac.update(data2);`; code: `update`",
             "line": 64,
             "location": "src/noise/handshake.rs",
             "offset": 9,
             "symbol": "digest::Update::update"
           },
           {
-            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; line: `hmac.finalize_fixed().into()`; code: `finalize_fixed`",
+            "additionalContext": "[reachable] [component] in boringtun::noise::handshake::b2s_hmac2; part of HMAC-BLAKE2s-256; owner at src/noise/handshake.rs:59:14-59:23 within 59:0-66:1; purpose: security; because it is part of HMAC-BLAKE2s-256; line: `hmac.finalize_fixed().into()`; code: `finalize_fixed`",
             "line": 65,
             "location": "src/noise/handshake.rs",
             "offset": 9,
@@ -971,6 +979,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:occurrences",
@@ -1103,6 +1115,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "computed,parameter"
         },
@@ -1209,6 +1225,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "computed,hard-coded,parameter"
         },
@@ -1237,14 +1257,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in boringtun::noise::rate_limiter::RateLimiter::new; use: generate; owner at src/noise/rate_limiter.rs:55:11-55:14 within 55:4-69:5; line: `OsRng.fill_bytes(&mut secret_key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in boringtun::noise::rate_limiter::RateLimiter::new; use: generate; owner at src/noise/rate_limiter.rs:55:11-55:14 within 55:4-69:5; purpose: undetermined; used: returned to the library's users at src/noise/mod.rs:194:4-201:13 as `pub fn new` line #e9a2a4f4; used: returned to the library's users at src/noise/mod.rs:227:4-232:5 as `pub fn set_static_private` line #2b95249f; used: returned to the library's users at src/noise/rate_limiter.rs:55:4-55:73 as `pub fn new(public_key: &crate::x25519::PublicKey, limit: u64) -> Self` line #772a3b8b; line: `OsRng.fill_bytes(&mut secret_key);`; code: `fill_bytes`",
             "line": 57,
             "location": "src/noise/rate_limiter.rs",
             "offset": 14,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in boringtun::noise::rate_limiter::RateLimiter::rand_bytes; use: generate; owner at src/noise/rate_limiter.rs:71:7-71:17 within 71:4-75:5; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in boringtun::noise::rate_limiter::RateLimiter::rand_bytes; use: generate; owner at src/noise/rate_limiter.rs:71:7-71:17 within 71:4-75:5; purpose: undetermined; used: returned to the library's users at src/noise/mod.rs:194:4-201:13 as `pub fn new` line #e9a2a4f4; used: returned to the library's users at src/noise/mod.rs:227:4-232:5 as `pub fn set_static_private` line #2b95249f; used: returned to the library's users at src/noise/rate_limiter.rs:55:4-55:73 as `pub fn new(public_key: &crate::x25519::PublicKey, limit: u64) -> Self` line #772a3b8b; line: `OsRng.fill_bytes(&mut key);`; code: `fill_bytes`",
             "line": 73,
             "location": "src/noise/rate_limiter.rs",
             "offset": 14,
@@ -1273,6 +1293,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:registry-name",
@@ -1351,6 +1375,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:param:nonce_bytes",
@@ -1672,6 +1700,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)"
         },
@@ -1943,7 +1975,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d635a12e-8faf-862f-a4b1-df55920fe2e6",
+  "serialNumber": "urn:uuid:fcb59e64-0121-85f1-97d2-7aadf674739b",
   "specVersion": "1.7",
   "version": 1
 }

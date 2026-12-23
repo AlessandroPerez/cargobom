@@ -83,28 +83,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <uuid::rng::imp::RngImp as uuid::rng::Rng>::u128; use: generate; owner at uuid-1.29.2/src/rng.rs:54:11-54:15 within 54:8-63:9; line: `getrandom::fill(&mut bytes).unwrap_or_else(|err| {`; code: `getrandom::fill`",
+            "additionalContext": "[reachable] [call] in <uuid::rng::imp::RngImp as uuid::rng::Rng>::u128; use: generate; owner at uuid-1.29.2/src/rng.rs:54:11-54:15 within 54:8-63:9; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:19:4-19:27 as `println!(\"{a} {b} {c}\")` line #fbec5955; used: may be compared at uuid-1.29.2/src/fmt.rs:186:23-186:33 as `nibble` line #376bb4a6; line: `getrandom::fill(&mut bytes).unwrap_or_else(|err| {`; code: `getrandom::fill`",
             "line": 57,
             "location": "uuid-1.29.2/src/rng.rs",
             "offset": 12,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[present] [call] in <uuid::rng::imp::RngImp as uuid::rng::Rng>::u64; use: generate; owner at uuid-1.29.2/src/rng.rs:65:11-65:14 within 65:8-74:9; line: `getrandom::fill(&mut bytes).unwrap_or_else(|err| {`; code: `getrandom::fill`",
+            "additionalContext": "[present] [call] in <uuid::rng::imp::RngImp as uuid::rng::Rng>::u64; use: generate; owner at uuid-1.29.2/src/rng.rs:65:11-65:14 within 65:8-74:9; purpose: undetermined; because it is not reached from the entry points; line: `getrandom::fill(&mut bytes).unwrap_or_else(|err| {`; code: `getrandom::fill`",
             "line": 68,
             "location": "uuid-1.29.2/src/rng.rs",
             "offset": 12,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[present] [call] in <uuid::rng::imp::RngImp as uuid::rng::Rng>::u16; use: generate; owner at uuid-1.29.2/src/rng.rs:76:11-76:14 within 76:8-85:9; line: `getrandom::fill(&mut bytes).unwrap_or_else(|err| {`; code: `getrandom::fill`",
+            "additionalContext": "[present] [call] in <uuid::rng::imp::RngImp as uuid::rng::Rng>::u16; use: generate; owner at uuid-1.29.2/src/rng.rs:76:11-76:14 within 76:8-85:9; purpose: undetermined; because it is not reached from the entry points; line: `getrandom::fill(&mut bytes).unwrap_or_else(|err| {`; code: `getrandom::fill`",
             "line": 79,
             "location": "uuid-1.29.2/src/rng.rs",
             "offset": 12,
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in d34::token; use: generate; run for this call by `uuid::v4::<impl uuid::Uuid>::new_v4`: `getrandom::fill` of getrandom 0.4.3; owner at src/main.rs:10:3-10:8 within 10:0-12:1; line: `Uuid::new_v4()`; code: `Uuid::new_v4`",
+            "additionalContext": "[reachable] [call] in d34::token; use: generate; run for this call by `uuid::v4::<impl uuid::Uuid>::new_v4`: `getrandom::fill` of getrandom 0.4.3; owner at src/main.rs:10:3-10:8 within 10:0-12:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:19:4-19:27 as `println!(\"{a} {b} {c}\")` line #fbec5955; used: may be compared at uuid-1.29.2/src/fmt.rs:186:23-186:33 as `nibble` line #376bb4a6; line: `Uuid::new_v4()`; code: `Uuid::new_v4`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 4,
@@ -135,6 +135,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -160,28 +164,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in uuid::sha1::hash; use: unknown; algorithm unresolved: `sha1_smol::Sha1::new` of sha1_smol 1.0.1, a crypto package the knowledge base does not model: what the call does is not known; owner at uuid-1.29.2/src/sha1.rs:2:14-2:18 within 2:0-14:1; line: `let mut hasher = Sha1::new();`; code: `Sha1::new`",
+            "additionalContext": "[reachable] [call] in uuid::sha1::hash; use: unknown; algorithm unresolved: `sha1_smol::Sha1::new` of sha1_smol 1.0.1, a crypto package the knowledge base does not model: what the call does is not known; owner at uuid-1.29.2/src/sha1.rs:2:14-2:18 within 2:0-14:1; purpose: undetermined; used: compared at sha1_smol-1.0.1/src/lib.rs:167:11-167:24 as `blocklen` line #de32b638; used: compared at sha1_smol-1.0.1/src/lib.rs:222:11-222:23 as `self.len` line #906d7882; used: compared at sha1_smol-1.0.1/src/lib.rs:226:15-226:44 as `len + amt == self.block.len()` line #a37c1d96; used: compared at sha1_smol-1.0.1/src/lib.rs:235:8-235:31 as `assert_eq!(self.len, 0)` line #6d396b0e; used 4 times more; because too many uses; because too many values hold it; line: `let mut hasher = Sha1::new();`; code: `Sha1::new`",
             "line": 5,
             "location": "uuid-1.29.2/src/sha1.rs",
             "offset": 21,
             "symbol": "sha1_smol::Sha1::new"
           },
           {
-            "additionalContext": "[reachable] [call] in uuid::sha1::hash; use: digest; algorithm unresolved: `sha1_smol::Sha1::digest` of sha1_smol 1.0.1, a crypto package the knowledge base does not model; owner at uuid-1.29.2/src/sha1.rs:2:14-2:18 within 2:0-14:1; line: `bytes.copy_from_slice(&hasher.digest().bytes()[..16]);`; code: `digest`",
+            "additionalContext": "[reachable] [call] in uuid::sha1::hash; use: digest; algorithm unresolved: `sha1_smol::Sha1::digest` of sha1_smol 1.0.1, a crypto package the knowledge base does not model; owner at uuid-1.29.2/src/sha1.rs:2:14-2:18 within 2:0-14:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:19:4-19:27 as `println!(\"{a} {b} {c}\")` line #fbec5955; used: given to `sha1_smol::Digest::bytes`, of unknown algorithm, at uuid-1.29.2/src/sha1.rs:11:43-11:48 as `bytes` line #510e7fe0; used: may be compared at uuid-1.29.2/src/fmt.rs:186:23-186:33 as `nibble` line #376bb4a6; line: `bytes.copy_from_slice(&hasher.digest().bytes()[..16]);`; code: `digest`",
             "line": 11,
             "location": "uuid-1.29.2/src/sha1.rs",
             "offset": 34,
             "symbol": "sha1_smol::Sha1::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in uuid::sha1::hash; use: unknown; algorithm unresolved: `sha1_smol::Digest::bytes` of sha1_smol 1.0.1, a crypto package the knowledge base does not model: what the call does is not known; owner at uuid-1.29.2/src/sha1.rs:2:14-2:18 within 2:0-14:1; line: `bytes.copy_from_slice(&hasher.digest().bytes()[..16]);`; code: `bytes`",
+            "additionalContext": "[reachable] [call] in uuid::sha1::hash; use: unknown; algorithm unresolved: `sha1_smol::Digest::bytes` of sha1_smol 1.0.1, a crypto package the knowledge base does not model: what the call does is not known; owner at uuid-1.29.2/src/sha1.rs:2:14-2:18 within 2:0-14:1; purpose: undetermined; because what the operation does is not known; line: `bytes.copy_from_slice(&hasher.digest().bytes()[..16]);`; code: `bytes`",
             "line": 11,
             "location": "uuid-1.29.2/src/sha1.rs",
             "offset": 43,
             "symbol": "sha1_smol::Digest::bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in d34::main; use: unknown; algorithm unresolved: the boundary check: `uuid::v5::<impl uuid::Uuid>::new_v5` runs `sha1_smol::Digest::bytes` of sha1_smol 1.0.1 here, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/main.rs:14:3-14:7 within 14:0-20:1; algorithm unresolved: the boundary check: `uuid::v5::<impl uuid::Uuid>::new_v5` runs `sha1_smol::Sha1::digest` of sha1_smol 1.0.1 here, a call nothing else in the CBOM accounts for: what it does is not known; algorithm unresolved: the boundary check: `uuid::v5::<impl uuid::Uuid>::new_v5` runs `sha1_smol::Sha1::new` of sha1_smol 1.0.1 here, a call nothing else in the CBOM accounts for: what it does is not known; line: `let b = Uuid::new_v5(&Uuid::NAMESPACE_DNS, name.as_bytes());`; code: `Uuid::new_v5`",
+            "additionalContext": "[reachable] [call] in d34::main; use: unknown; algorithm unresolved: the boundary check: `uuid::v5::<impl uuid::Uuid>::new_v5` runs `sha1_smol::Digest::bytes` of sha1_smol 1.0.1 here, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/main.rs:14:3-14:7 within 14:0-20:1; algorithm unresolved: the boundary check: `uuid::v5::<impl uuid::Uuid>::new_v5` runs `sha1_smol::Sha1::digest` of sha1_smol 1.0.1 here, a call nothing else in the CBOM accounts for: what it does is not known; algorithm unresolved: the boundary check: `uuid::v5::<impl uuid::Uuid>::new_v5` runs `sha1_smol::Sha1::new` of sha1_smol 1.0.1 here, a call nothing else in the CBOM accounts for: what it does is not known; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:19:4-19:27 as `println!(\"{a} {b} {c}\")` line #fbec5955; used: may be compared at uuid-1.29.2/src/fmt.rs:186:23-186:33 as `nibble` line #376bb4a6; line: `let b = Uuid::new_v5(&Uuid::NAMESPACE_DNS, name.as_bytes());`; code: `Uuid::new_v5`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 12,
@@ -210,6 +214,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:algorithm",
@@ -320,7 +328,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b1539cfb-8932-8311-981d-d542d2d1332e",
+  "serialNumber": "urn:uuid:f4a5db43-b786-8d7f-871d-db0277a33df8",
   "specVersion": "1.7",
   "version": 1
 }

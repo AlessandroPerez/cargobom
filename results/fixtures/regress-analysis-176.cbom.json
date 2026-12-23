@@ -648,6 +648,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -685,28 +689,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a176::main; new: setup, not a use; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let mut ctx = md5::Context::new();`; code: `md5::Context::new`",
+            "additionalContext": "[reachable] [call] in a176::main; new: setup, not a use; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:30:4-30:51 as `println!(\"{ok1} {ok2} {ok3} {:x} {:x}\", m1, m2)` line #599c2a36; line: `let mut ctx = md5::Context::new();`; code: `md5::Context::new`",
             "line": 26,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "md5::Context::new"
           },
           {
-            "additionalContext": "[reachable] [call] in a176::main; use: digest; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `ctx.consume(msg.as_bytes());`; code: `consume`",
+            "additionalContext": "[reachable] [call] in a176::main; use: digest; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:30:4-30:51 as `println!(\"{ok1} {ok2} {ok3} {:x} {:x}\", m1, m2)` line #599c2a36; line: `ctx.consume(msg.as_bytes());`; code: `consume`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 8,
             "symbol": "md5::Context::consume"
           },
           {
-            "additionalContext": "[reachable] [call] in a176::main; use: digest; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let m1 = ctx.finalize();`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in a176::main; use: digest; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:30:4-30:51 as `println!(\"{ok1} {ok2} {ok3} {:x} {:x}\", m1, m2)` line #599c2a36; line: `let m1 = ctx.finalize();`; code: `finalize`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 17,
             "symbol": "md5::Context::finalize"
           },
           {
-            "additionalContext": "[reachable] [call] in a176::main; use: digest; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let m2 = md5::compute(msg.as_bytes());`; code: `md5::compute`",
+            "additionalContext": "[reachable] [call] in a176::main; use: digest; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:30:4-30:51 as `println!(\"{ok1} {ok2} {ok3} {:x} {:x}\", m1, m2)` line #599c2a36; line: `let m2 = md5::compute(msg.as_bytes());`; code: `md5::compute`",
             "line": 29,
             "location": "src/main.rs",
             "offset": 13,
@@ -737,6 +741,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:param:output_bytes",
           "value": "16"
         },
@@ -763,21 +771,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a176::derived; new: setup, not a use; owner at src/main.rs:9:3-9:10 within 9:0-14:1; line: `let mut h = Sha256::new();`; code: `Sha256::new`",
+            "additionalContext": "[reachable] [call] in a176::derived; new: setup, not a use; owner at src/main.rs:9:3-9:10 within 9:0-14:1; purpose: security; used: given to Ed25519 as its key at src/main.rs:13:4-13:26 as `SigningKey::from_bytes` line #d6905e91; used: given to Ed25519 at src/main.rs:24:17-24:31 as `multipart_sign` line #11a0441f; used: given to Ed25519 at src/main.rs:25:16-25:22 as `verify` line #d2b6c17a; line: `let mut h = Sha256::new();`; code: `Sha256::new`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::digest::Digest::new"
           },
           {
-            "additionalContext": "[reachable] [call] in a176::derived; use: digest; owner at src/main.rs:9:3-9:10 within 9:0-14:1; line: `h.update(user.as_bytes());`; code: `update`",
+            "additionalContext": "[reachable] [call] in a176::derived; use: digest; owner at src/main.rs:9:3-9:10 within 9:0-14:1; purpose: security; used: given to Ed25519 as its key at src/main.rs:13:4-13:26 as `SigningKey::from_bytes` line #d6905e91; used: given to Ed25519 at src/main.rs:24:17-24:31 as `multipart_sign` line #11a0441f; used: given to Ed25519 at src/main.rs:25:16-25:22 as `verify` line #d2b6c17a; line: `h.update(user.as_bytes());`; code: `update`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::digest::Digest::update"
           },
           {
-            "additionalContext": "[reachable] [call] in a176::derived; use: digest; owner at src/main.rs:9:3-9:10 within 9:0-14:1; line: `let hash = h.finalize();`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in a176::derived; use: digest; owner at src/main.rs:9:3-9:10 within 9:0-14:1; purpose: security; used: given to Ed25519 as its key at src/main.rs:13:4-13:26 as `SigningKey::from_bytes` line #d6905e91; used: given to Ed25519 at src/main.rs:24:17-24:31 as `multipart_sign` line #11a0441f; used: given to Ed25519 at src/main.rs:25:16-25:22 as `verify` line #d2b6c17a; line: `let hash = h.finalize();`; code: `finalize`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 17,
@@ -808,6 +816,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -834,42 +846,42 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let key = SigningKey::generate(&mut rand::rng());`; code: `SigningKey::generate`",
+            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: security; because it is part of Ed25519; line: `let key = SigningKey::generate(&mut rand::rng());`; code: `SigningKey::generate`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 14,
             "symbol": "ed25519_dalek::signing::SigningKey::generate"
           },
           {
-            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let sig: Signature = key.sign(msg.as_bytes());`; code: `sign`",
+            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: security; because it is part of Ed25519; line: `let sig: Signature = key.sign(msg.as_bytes());`; code: `sign`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 29,
             "symbol": "signature::signer::Signer::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let ok1 = public.verify(msg.as_bytes(), &sig).is_ok();`; code: `verify`",
+            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: security; because it is part of Ed25519; line: `let ok1 = public.verify(msg.as_bytes(), &sig).is_ok();`; code: `verify`",
             "line": 21,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "signature::verifier::Verifier::verify"
           },
           {
-            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let ok2 = public.verify_strict(msg.as_bytes(), &sig).is_ok();`; code: `verify_strict`",
+            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: security; because it is part of Ed25519; line: `let ok2 = public.verify_strict(msg.as_bytes(), &sig).is_ok();`; code: `verify_strict`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 21,
             "symbol": "ed25519_dalek::verifying::VerifyingKey::verify_strict"
           },
           {
-            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let sig2 = d.multipart_sign(&[b\"a\", msg.as_bytes()]);`; code: `multipart_sign`",
+            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: security; because it is part of Ed25519; line: `let sig2 = d.multipart_sign(&[b\"a\", msg.as_bytes()]);`; code: `multipart_sign`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 17,
             "symbol": "signature::signer::MultipartSigner::multipart_sign"
           },
           {
-            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; line: `let ok3 = d.verify(msg.as_bytes(), &sig2).is_ok();`; code: `verify`",
+            "additionalContext": "[reachable] [component] in a176::main; part of Ed25519; owner at src/main.rs:16:3-16:7 within 16:0-31:1; purpose: security; because it is part of Ed25519; line: `let ok3 = d.verify(msg.as_bytes(), &sig2).is_ok();`; code: `verify`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 16,
@@ -898,6 +910,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1117,7 +1133,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:73a8a365-a19d-8a93-9c7f-8c7096760f6a",
+  "serialNumber": "urn:uuid:df7a6e18-960c-84fa-ac25-f2291db3b462",
   "specVersion": "1.7",
   "version": 1
 }

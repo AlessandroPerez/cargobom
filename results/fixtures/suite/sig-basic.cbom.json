@@ -474,6 +474,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -504,21 +508,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_basic::main; part of Ed25519; owner at src/main.rs:4:3-4:7 within 4:0-10:1; line: `let signing_key = SigningKey::generate(&mut OsRng);`; code: `SigningKey::generate`",
+            "additionalContext": "[reachable] [component] in pilot_sig_basic::main; part of Ed25519; owner at src/main.rs:4:3-4:7 within 4:0-10:1; purpose: security; because it is part of Ed25519; line: `let signing_key = SigningKey::generate(&mut OsRng);`; code: `SigningKey::generate`",
             "line": 5,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "ed25519_dalek::signing::SigningKey::generate"
           },
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_basic::main; part of Ed25519; owner at src/main.rs:4:3-4:7 within 4:0-10:1; line: `let sig = signing_key.sign(msg);`; code: `sign`",
+            "additionalContext": "[reachable] [component] in pilot_sig_basic::main; part of Ed25519; owner at src/main.rs:4:3-4:7 within 4:0-10:1; purpose: security; because it is part of Ed25519; line: `let sig = signing_key.sign(msg);`; code: `sign`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "signature::signer::Signer::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_basic::main; part of Ed25519; owner at src/main.rs:4:3-4:7 within 4:0-10:1; line: `let ok = signing_key.verifying_key().verify(msg, &sig).is_ok();`; code: `verify`",
+            "additionalContext": "[reachable] [component] in pilot_sig_basic::main; part of Ed25519; owner at src/main.rs:4:3-4:7 within 4:0-10:1; purpose: security; because it is part of Ed25519; line: `let ok = signing_key.verifying_key().verify(msg, &sig).is_ok();`; code: `verify`",
             "line": 8,
             "location": "src/main.rs",
             "offset": 41,
@@ -547,6 +551,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -723,7 +731,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:36c248f5-ab23-8ae0-b9f2-077390b0c734",
+  "serialNumber": "urn:uuid:50ad947c-8b3a-8f9b-91fc-fdd03b560aa4",
   "specVersion": "1.7",
   "version": 1
 }

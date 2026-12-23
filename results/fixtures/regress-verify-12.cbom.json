@@ -147,6 +147,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:ikm",
           "value": "environment"
         },
@@ -221,6 +225,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:ikm",
           "value": "environment"
         },
@@ -281,6 +289,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:only-as-component",
           "value": "true"
         },
@@ -337,6 +349,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:only-as-component",
           "value": "true"
         },
@@ -363,14 +379,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let p = if d.is_empty() { Pick::A(&digest::SHA384) } else { Pick::B(&digest::SHA1_FOR_LEGACY_USE_ONLY) };`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let p = if d.is_empty() { Pick::A(&digest::SHA384) } else { Pick::B(&digest::SHA1_FOR_LEGACY_USE_ONLY) };`; code: `digest::SHA1_FOR_LEGACY_USE_ONLY`",
             "line": 39,
             "location": "src/main.rs",
             "offset": 73,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `Pick::B(y) => digest::digest(y, &d),`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `Pick::B(y) => digest::digest(y, &d),`; code: `digest::digest`",
             "line": 42,
             "location": "src/main.rs",
             "offset": 22,
@@ -399,6 +415,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -431,49 +451,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let a = &digest::SHA256;`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let a = &digest::SHA256;`; code: `digest::SHA256`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x1 = digest::digest(a, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x1 = digest::digest(a, &d);`; code: `digest::digest`",
             "line": 26,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x3 = digest::digest(&H256, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x3 = digest::digest(&H256, &d);`; code: `digest::digest`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x3 = digest::digest(&H256, &d);`; code: `H256`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let x3 = digest::digest(&H256, &d);`; code: `H256`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 29,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let mut c = Ctx { alg: &digest::SHA256 };`; code: `digest::SHA256`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let mut c = Ctx { alg: &digest::SHA256 };`; code: `digest::SHA256`",
             "line": 34,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x8 = digest::digest(c.alg, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x8 = digest::digest(c.alg, &d);`; code: `digest::digest`",
             "line": 35,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in vp5::main; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let _prk2 = hkdf::Salt::new(hkdf::HKDF_SHA256, &d).extract(&d);`; code: `hkdf::HKDF_SHA256`",
+            "additionalContext": "[reachable] [component] in vp5::main; part of HKDF-SHA-256 (ring::hkdf::HKDF_SHA256 -> ring::digest::SHA256); owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: security; because it is part of HKDF-SHA-256; line: `let _prk2 = hkdf::Salt::new(hkdf::HKDF_SHA256, &d).extract(&d);`; code: `hkdf::HKDF_SHA256`",
             "line": 47,
             "location": "src/main.rs",
             "offset": 32,
@@ -504,6 +524,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -530,70 +554,70 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in vp5::C384; owner at src/main.rs:10:6-10:10 within 10:0-10:49; line: `const C384: &digest::Algorithm = &digest::SHA384;`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in vp5::C384; owner at src/main.rs:10:6-10:10 within 10:0-10:49; purpose: undetermined; because its result is not followed from here; line: `const C384: &digest::Algorithm = &digest::SHA384;`; code: `digest::SHA384`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 34,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let b = &digest::SHA384;`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let b = &digest::SHA384;`; code: `digest::SHA384`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x2 = digest::digest(b, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x2 = digest::digest(b, &d);`; code: `digest::digest`",
             "line": 27,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x4 = digest::digest(&SHA384, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x4 = digest::digest(&SHA384, &d);`; code: `digest::digest`",
             "line": 29,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x4 = digest::digest(&SHA384, &d);`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let x4 = digest::digest(&SHA384, &d);`; code: `SHA384`",
             "line": 29,
             "location": "src/main.rs",
             "offset": 29,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x5 = digest::digest(C384, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x5 = digest::digest(C384, &d);`; code: `digest::digest`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in vp5::main; vp5::C384 -> ring::digest::SHA384; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x5 = digest::digest(C384, &d);`; code: `C384`",
+            "additionalContext": "[reachable] [via-static] in vp5::main; vp5::C384 -> ring::digest::SHA384; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let x5 = digest::digest(C384, &d);`; code: `C384`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "vp5::C384"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let p = if d.is_empty() { Pick::A(&digest::SHA384) } else { Pick::B(&digest::SHA1_FOR_LEGACY_USE_ONLY) };`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let p = if d.is_empty() { Pick::A(&digest::SHA384) } else { Pick::B(&digest::SHA1_FOR_LEGACY_USE_ONLY) };`; code: `digest::SHA384`",
             "line": 39,
             "location": "src/main.rs",
             "offset": 39,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `Pick::A(x) => digest::digest(x, &d),`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `Pick::A(x) => digest::digest(x, &d),`; code: `digest::digest`",
             "line": 41,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in vp5::main; part of HKDF-SHA-384 (ring::hkdf::HKDF_SHA384 -> ring::digest::SHA384); owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let salt = hkdf::Salt::new(hkdf::HKDF_SHA384, &d);`; code: `hkdf::HKDF_SHA384`",
+            "additionalContext": "[reachable] [component] in vp5::main; part of HKDF-SHA-384 (ring::hkdf::HKDF_SHA384 -> ring::digest::SHA384); owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: security; because it is part of HKDF-SHA-384; line: `let salt = hkdf::Salt::new(hkdf::HKDF_SHA384, &d);`; code: `hkdf::HKDF_SHA384`",
             "line": 45,
             "location": "src/main.rs",
             "offset": 31,
@@ -624,6 +648,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -650,49 +678,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in vp5::S512; owner at src/main.rs:11:7-11:11 within 11:0-11:50; line: `static S512: &digest::Algorithm = &digest::SHA512;`; code: `digest::SHA512`",
+            "additionalContext": "[reachable] [static] in vp5::S512; owner at src/main.rs:11:7-11:11 within 11:0-11:50; purpose: undetermined; because its result is not followed from here; line: `static S512: &digest::Algorithm = &digest::SHA512;`; code: `digest::SHA512`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 35,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x6 = digest::digest(&BIG, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x6 = digest::digest(&BIG, &d);`; code: `digest::digest`",
             "line": 31,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x6 = digest::digest(&BIG, &d);`; code: `BIG`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let x6 = digest::digest(&BIG, &d);`; code: `BIG`",
             "line": 31,
             "location": "src/main.rs",
             "offset": 29,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x7 = digest::digest(S512, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x7 = digest::digest(S512, &d);`; code: `digest::digest`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in vp5::main; vp5::S512 -> ring::digest::SHA512; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x7 = digest::digest(S512, &d);`; code: `S512`",
+            "additionalContext": "[reachable] [via-static] in vp5::main; vp5::S512 -> ring::digest::SHA512; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `let x7 = digest::digest(S512, &d);`; code: `S512`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 28,
             "symbol": "vp5::S512"
           },
           {
-            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `c.alg = &digest::SHA512;`; code: `digest::SHA512`",
+            "additionalContext": "[reachable] [static] in vp5::main; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because its result is not followed from here; line: `c.alg = &digest::SHA512;`; code: `digest::SHA512`",
             "line": 36,
             "location": "src/main.rs",
             "offset": 13,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; line: `let x9 = digest::digest(c.alg, &d);`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in vp5::main; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:22:3-22:7 within 22:0-61:1; purpose: undetermined; because nothing is done with its content; line: `let x9 = digest::digest(c.alg, &d);`; code: `digest::digest`",
             "line": 37,
             "location": "src/main.rs",
             "offset": 13,
@@ -721,6 +749,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -870,7 +902,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:ac2cefcc-46ca-8459-be2c-f7849c284444",
+  "serialNumber": "urn:uuid:efa0eb6a-62ae-801a-a041-d2b24cf51c3c",
   "specVersion": "1.7",
   "version": 1
 }

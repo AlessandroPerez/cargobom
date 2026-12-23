@@ -1,0 +1,339 @@
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:156:4 | crypto_common::KeyInit::new | [reachable] [call] in purpose_01::both; new: setup, not a use; key: rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:151:3-151:7 within 151:0-157:1; line: `Aes256Gcm::new(&key.into())`; code: `Aes256Gcm::new`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:165:17 | crypto_common::KeyInit::new | [reachable] [call] in purpose_01::encrypted; new: setup, not a use; key: rng (rand_core::RngCore::fill_bytes); owner at src/main.rs:160:3-160:12 within 160:0-167:1; line: `let cipher = Aes256Gcm::new(&key.into());`; code: `Aes256Gcm::new`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:166:11 | aead::Aead::encrypt | [reachable] [call] in purpose_01::encrypted; use: encrypt; nonce: rng (rng::Rng::fill); owner at src/main.rs:160:3-160:12 within 160:0-167:1; line: `cipher.encrypt(&nonce.into(), data).unwrap()`; code: `encrypt`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:213:24 | aead::Aead::encrypt | [reachable] [call] in purpose_01::main; use: encrypt; nonce: hard-coded (12 bytes, literal at line 213); owner at src/main.rs:192:3-192:7 within 192:0-217:1; line: `let sealed = cipher.encrypt(&[1u8; 12].into(), &data[..]);`; code: `encrypt`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:153:10 | rand::seq::SliceRandom::shuffle | [reachable] [call] in purpose_01::both; use: generate; owner at src/main.rs:151:3-151:7 within 151:0-157:1; purpose: undetermined; because nothing is done with its content; line: `items.shuffle(&mut rng);`; code: `shuffle`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:155:8 | rand_core::RngCore::fill_bytes | [reachable] [call] in purpose_01::both; use: generate; owner at src/main.rs:151:3-151:7 within 151:0-157:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:156:4-156:18 as `Aes256Gcm::new` line #e2ee8535; used: given to AES-256-GCM at src/main.rs:213:24-213:31 as `encrypt` line #9bd4ebb4; line: `rng.fill_bytes(&mut key);`; code: `fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:162:23 | rand_core::RngCore::fill_bytes | [reachable] [call] in purpose_01::encrypted; use: generate; owner at src/main.rs:160:3-160:12 within 160:0-167:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:165:17-165:31 as `Aes256Gcm::new` line #67902293; used: given to AES-256-GCM at src/main.rs:166:11-166:18 as `encrypt` line #da48cb62; line: `rand::thread_rng().fill_bytes(&mut key);`; code: `fill_bytes`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:164:23 | rand::rng::Rng::fill | [reachable] [call] in purpose_01::encrypted; use: generate; owner at src/main.rs:160:3-160:12 within 160:0-167:1; purpose: security; used: given to AES-256-GCM as its nonce at src/main.rs:166:11-166:18 as `encrypt` line #da48cb62; line: `rand::thread_rng().fill(&mut nonce);`; code: `fill`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:170:10 | rand::seq::SliceRandom::shuffle | [reachable] [call] in purpose_01::shuffled; use: generate; owner at src/main.rs:169:3-169:11 within 169:0-172:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:208:4-208:58 as `println!("{:?} {}", shuffled(vec![1, 2, 3]), chosen())` line #4d39863a; line: `items.shuffle(&mut rand::thread_rng());`; code: `shuffle`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:175:35 | rand::rng::Rng::gen_range | [reachable] [call] in purpose_01::paused; use: generate; owner at src/main.rs:174:3-174:9 within 174:0-177:1; purpose: non-security; used: how long a thread sleeps, given to `std::thread::functions::sleep` at src/main.rs:176:4-176:22 as `std::thread::sleep` line #9d21953b; line: `let extra = rand::thread_rng().gen_range(0..100);`; code: `gen_range`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:180:26 | rand::rng::Rng::gen_bool | [reachable] [call] in purpose_01::chosen; use: generate; owner at src/main.rs:179:3-179:9 within 179:0-185:1; purpose: undetermined; used: branched on at src/main.rs:180:7-180:39 as `rand::thread_rng().gen_bool(0.5)` line #ad2430b6; line: `if rand::thread_rng().gen_bool(0.5) {`; code: `gen_bool`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:188:26 | rand::random | [reachable] [call] in purpose_01::token; use: generate; owner at src/main.rs:187:3-187:8 within 187:0-190:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:210:4-210:27 as `println!("{}", token())` line #1e5a3505; line: `let bytes: [u8; 16] = rand::random();`; code: `rand::random`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:41:23 | rand_core::RngCore::fill_bytes | [reachable] [call] in purpose_01::session; use: generate; owner at src/main.rs:39:3-39:10 within 39:0-44:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:216:4-216:50 as `println!("{:?}", session(&mut HashMap::new()))` line #467487b4; line: `rand::thread_rng().fill_bytes(&mut token);`; code: `fill_bytes`
+  occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:198:28 | ed25519_dalek::signing::SigningKey::from_bytes | [reachable] [call] in purpose_01::main; from_bytes: setup, not a use; key: hard-coded (32 bytes, literal at line 198); owner at src/main.rs:192:3-192:7 within 192:0-217:1; line: `let signature = signed(&SigningKey::from_bytes(&[7; 32]), &data);`; code: `SigningKey::from_bytes`
+  occ Ed25519 | crypto:algorithm:Ed25519 | src/main.rs:81:8 | signature::signer::Signer::sign | [reachable] [call] in purpose_01::signed; use: sign; owner at src/main.rs:79:3-79:9 within 79:0-82:1; line: `key.sign(&digest).to_vec()`; code: `sign`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:139:15 | digest::mac::Mac::update | [reachable] [call] in <purpose_01::IntoMac as core::fmt::Write>::write_str; use: tag; owner at src/main.rs:138:7-138:16 within 138:4-141:5; line: `self.0.update(s.as_bytes());`; code: `update`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:145:25 | digest::mac::Mac::new_from_slice | [reachable] [call] in purpose_01::written; new_from_slice: setup, not a use; key: computed (purpose_01::Keyed::tag) or parameter (argument 1 of the enclosing function); owner at src/main.rs:144:3-144:10 within 144:0-148:1; line: `let mut to = IntoMac(<Hmac<Sha256> as Mac>::new_from_slice(key).unwrap());`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:147:9 | digest::mac::Mac::verify_slice | [reachable] [call] in purpose_01::written; use: verify; owner at src/main.rs:144:3-144:10 within 144:0-148:1; line: `to.0.verify_slice(data).is_ok()`; code: `verify_slice`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:72:22 | digest::mac::Mac::new_from_slice | [reachable] [call] in purpose_01::Keyed::tag; new_from_slice: setup, not a use; key: computed (purpose_01::Keyed::new) or parameter (argument 0 of the enclosing function); owner at src/main.rs:71:7-71:10 within 71:4-75:5; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&self.key).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:73:12 | digest::mac::Mac::update | [reachable] [call] in purpose_01::Keyed::tag; use: tag; owner at src/main.rs:71:7-71:10 within 71:4-75:5; line: `mac.update(message);`; code: `update`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:74:12 | digest::mac::Mac::finalize | [reachable] [call] in purpose_01::Keyed::tag; use: tag; owner at src/main.rs:71:7-71:10 within 71:4-75:5; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:74:23 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in purpose_01::Keyed::tag; into_bytes: setup, not a use; owner at src/main.rs:71:7-71:10 within 71:4-75:5; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:103:28 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::kept; use: digest; owner at src/main.rs:101:3-101:7 within 101:0-104:1; purpose: undetermined; because it is kept in a static; line: `*last.lock().unwrap() = Sha256::digest(data).to_vec();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:108:12 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::sent; use: digest; owner at src/main.rs:106:3-106:7 within 106:0-110:1; purpose: undetermined; used: given to `std::sync::mpsc::Sender::<T>::send` at src/main.rs:108:7-108:11 as `send` line #def0bf97; line: `to.send(Sha256::digest(data).to_vec()).unwrap();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:121:8 | digest::digest::Digest::digest | [reachable] [call] in <purpose_01::ByHash as purpose_01::Name>::name; use: digest; owner at src/main.rs:120:7-120:11 within 120:4-122:5; purpose: undetermined; because the function that makes it is called through a pointer or a trait object; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:131:35 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::listed; use: digest; owner at src/main.rs:130:3-130:9 within 130:0-133:1; purpose: undetermined; because its result is not followed from here; line: `let digests = items.iter().map(Sha256::digest);`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:139:15 | digest::mac::Mac::update | [reachable] [component] in <purpose_01::IntoMac as core::fmt::Write>::write_str; part of HMAC-SHA-256; owner at src/main.rs:138:7-138:16 within 138:4-141:5; purpose: security; because it is part of HMAC-SHA-256; line: `self.0.update(s.as_bytes());`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:145:25 | digest::mac::Mac::new_from_slice | [reachable] [component] in purpose_01::written; part of HMAC-SHA-256; owner at src/main.rs:144:3-144:10 within 144:0-148:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut to = IntoMac(<Hmac<Sha256> as Mac>::new_from_slice(key).unwrap());`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:146:23 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::written; use: digest; owner at src/main.rs:144:3-144:10 within 144:0-148:1; purpose: security; used: given to HMAC-SHA-256 at src/main.rs:139:15-139:21 as `update` line #8f409544; line: `write!(to, "{:x}", Sha256::digest(data)).unwrap();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:147:9 | digest::mac::Mac::verify_slice | [reachable] [component] in purpose_01::written; part of HMAC-SHA-256; owner at src/main.rs:144:3-144:10 within 144:0-148:1; purpose: security; because it is part of HMAC-SHA-256; line: `to.0.verify_slice(data).is_ok()`; code: `verify_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:20:23 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::map_key; use: digest; owner at src/main.rs:19:3-19:10 within 19:0-23:1; purpose: non-security; used: what a container finds an element by at src/main.rs:21:10-21:15 as `entry` line #e739f16c; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:27:53 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::set_of::{closure#0}; use: digest; owner at src/main.rs:27:49-27:52 as `|i|` line #f066a05f within 27:49-27:79; instantiated by purpose_01::set_of at src/main.rs:27:49 (built, to 27:79 as `|i| Sha256::digest(i).to_vec()` line #f066a05f, caller at src/main.rs:26:3-26:9 within 26:0-29:1); purpose: non-security; used: what a container finds an element by at src/main.rs:27:81-27:88 as `collect` line #a625df4b; line: `let ids: HashSet<Vec<u8>> = items.iter().map(|i| Sha256::digest(i).to_vec()).collect();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:33:13 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::key_and_shown; use: digest; owner at src/main.rs:32:3-32:16 within 32:0-36:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:34:4-34:22 as `println!("{id:?}")` line #2c189eb7; line: `let id = Sha256::digest(data).to_vec();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:42:20 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::session; use: digest; owner at src/main.rs:39:3-39:10 within 39:0-44:1; purpose: undetermined; because what it digests was drawn at random; line: `sessions.insert(Sha256::digest(token).into(), 1);`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:48:16 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::name_of; use: digest; owner at src/main.rs:47:3-47:10 within 47:0-49:1; purpose: non-security; used: a file's name, given to `std::fs::write` at src/main.rs:53:4-53:18 as `std::fs::write` line #9c93cf15; line: `hex::encode(Sha256::digest(data))`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:72:22 | digest::mac::Mac::new_from_slice | [reachable] [component] in purpose_01::Keyed::tag; part of HMAC-SHA-256; owner at src/main.rs:71:7-71:10 within 71:4-75:5; purpose: security; because it is part of HMAC-SHA-256; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&self.key).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:73:12 | digest::mac::Mac::update | [reachable] [component] in purpose_01::Keyed::tag; part of HMAC-SHA-256; owner at src/main.rs:71:7-71:10 within 71:4-75:5; purpose: security; because it is part of HMAC-SHA-256; line: `mac.update(message);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:74:12 | digest::mac::Mac::finalize | [reachable] [component] in purpose_01::Keyed::tag; part of HMAC-SHA-256; owner at src/main.rs:71:7-71:10 within 71:4-75:5; purpose: security; because it is part of HMAC-SHA-256; line: `mac.finalize().into_bytes().to_vec()`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:74:23 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in purpose_01::Keyed::tag; part of HMAC-SHA-256; owner at src/main.rs:71:7-71:10 within 71:4-75:5; purpose: security; because it is part of HMAC-SHA-256; line: `mac.finalize().into_bytes().to_vec()`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:80:17 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::signed; use: digest; owner at src/main.rs:79:3-79:9 within 79:0-82:1; purpose: security; used: given to Ed25519 at src/main.rs:81:8-81:12 as `sign` line #8564847d; line: `let digest = Sha256::digest(data);`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:86:4 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::checked; use: digest; owner at src/main.rs:85:3-85:10 within 85:0-87:1; purpose: undetermined; used: compared at src/main.rs:86:4-86:47 as `Sha256::digest(data).as_slice() == expected` line #4c3168ab; line: `Sha256::digest(data).as_slice() == expected`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:90:4 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::authenticated; use: digest; owner at src/main.rs:89:3-89:16 within 89:0-91:1; purpose: security; used: compared in constant time, given to `subtle::ConstantTimeEq::ct_eq` at src/main.rs:90:36-90:41 as `ct_eq` line #b4c44135; line: `Sha256::digest(data).as_slice().ct_eq(expected).into()`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:95:21 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::shown; use: digest; owner at src/main.rs:94:3-94:8 within 94:0-96:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:95:4-95:42 as `println!("{:x}", Sha256::digest(data))` line #97cdeefb; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:41:50-41:58 as `for_each` line #dc62242e; used: may be given to `core::iter::traits::iterator::Iterator::for_each` at generic-array-0.14.7/src/hex.rs:53:41-53:49 as `for_each` line #b8b812ef; line: `println!("{:x}", Sha256::digest(data));`; code: `Sha256::digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:132:20 | digest::digest::Digest::digest | [reachable] [call] in purpose_01::listed::{closure#0}; use: digest; owner at src/main.rs:132:16-132:19 as `|d|` line #ac8062bc within 132:16-132:46; instantiated by purpose_01::listed at src/main.rs:132:16 (built, to 132:46 as `|d| Sha512::digest(d).to_vec()` line #ac8062bc, caller at src/main.rs:130:3-130:9 within 130:0-133:1); purpose: undetermined; because nothing is done with its content; line: `digests.map(|d| Sha512::digest(d).to_vec()).collect()`; code: `Sha512::digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:64:25 | digest::digest::Digest::new | [reachable] [call] in purpose_01::Keyed::new; new: setup, not a use; owner at src/main.rs:63:7-63:10 within 63:4-69:5; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:72:22-72:59 as `<Hmac<Sha256> as Mac>::new_from_slice` line #ea9259ec; used: given to HMAC-SHA-256 at src/main.rs:73:12-73:18 as `update` line #651e45f4; used: given to HMAC-SHA-256 at src/main.rs:74:12-74:20 as `finalize` line #f22a7f73; used: given to HMAC-SHA-256 at src/main.rs:74:23-74:33 as `into_bytes` line #210ffaf1; used 3 times more; line: `let mut hasher = Sha512::new();`; code: `Sha512::new`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:65:15 | digest::digest::Digest::update | [reachable] [call] in purpose_01::Keyed::new; use: digest; owner at src/main.rs:63:7-63:10 within 63:4-69:5; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:72:22-72:59 as `<Hmac<Sha256> as Mac>::new_from_slice` line #ea9259ec; used: given to HMAC-SHA-256 at src/main.rs:73:12-73:18 as `update` line #651e45f4; used: given to HMAC-SHA-256 at src/main.rs:74:12-74:20 as `finalize` line #f22a7f73; used: given to HMAC-SHA-256 at src/main.rs:74:23-74:33 as `into_bytes` line #210ffaf1; used 3 times more; line: `hasher.update(secret);`; code: `update`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:67:24 | digest::digest::Digest::finalize | [reachable] [call] in purpose_01::Keyed::new; use: digest; owner at src/main.rs:63:7-63:10 within 63:4-69:5; purpose: security; used: given to HMAC-SHA-256 as its key at src/main.rs:72:22-72:59 as `<Hmac<Sha256> as Mac>::new_from_slice` line #ea9259ec; used: given to HMAC-SHA-256 at src/main.rs:73:12-73:18 as `update` line #651e45f4; used: given to HMAC-SHA-256 at src/main.rs:74:12-74:20 as `finalize` line #f22a7f73; used: given to HMAC-SHA-256 at src/main.rs:74:23-74:33 as `into_bytes` line #210ffaf1; used 3 times more; line: `key: hasher.finalize().into(),`; code: `finalize`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:81:8 | signature::signer::Signer::sign | [reachable] [component] in purpose_01::signed; part of Ed25519; owner at src/main.rs:79:3-79:9 within 79:0-82:1; purpose: security; because it is part of Ed25519; line: `key.sign(&digest).to_vec()`; code: `sign`
+  occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via purpose-01 -> aes-gcm -> aead
+  occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via purpose-01 -> aes-gcm -> aes
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:27:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via purpose-01 -> aes-gcm
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.toml:7:0 | aes-gcm | [manifest] declared by purpose-01 (dependencies)
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:47:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via purpose-01 -> hmac -> digest -> block-buffer
+  occ cipher | pkg:cargo/cipher@0.4.4 | Cargo.lock:62:0 | cipher | [manifest] locked cipher 0.4.4; reached via purpose-01 -> aes-gcm -> cipher
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:87:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via purpose-01 -> aes-gcm -> aead -> crypto-common
+  occ ctr | pkg:cargo/ctr@0.9.2 | Cargo.lock:98:0 | ctr | [manifest] locked ctr 0.9.2; reached via purpose-01 -> aes-gcm -> ctr
+  occ curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | Cargo.lock:107:0 | curve25519-dalek | [manifest] locked curve25519-dalek 4.1.3; reached via purpose-01 -> ed25519-dalek -> curve25519-dalek
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:144:0 | digest | [manifest] locked digest 0.10.7; reached via purpose-01 -> hmac -> digest
+  occ ed25519 | pkg:cargo/ed25519@2.2.3 | Cargo.lock:155:0 | ed25519 | [manifest] locked ed25519 2.2.3; reached via purpose-01 -> ed25519-dalek -> ed25519
+  occ ed25519-dalek | pkg:cargo/ed25519-dalek@2.2.0 | Cargo.lock:165:0 | ed25519-dalek | [manifest] locked ed25519-dalek 2.2.0; reached via purpose-01 -> ed25519-dalek
+  occ ed25519-dalek | pkg:cargo/ed25519-dalek@2.2.0 | Cargo.toml:8:0 | ed25519-dalek | [manifest] declared by purpose-01 (dependencies)
+  occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:195:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via purpose-01 -> rand -> rand_core -> getrandom
+  occ ghash | pkg:cargo/ghash@0.5.1 | Cargo.lock:206:0 | ghash | [manifest] locked ghash 0.5.1; reached via purpose-01 -> aes-gcm -> ghash
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.lock:222:0 | hmac | [manifest] locked hmac 0.12.1; reached via purpose-01 -> hmac
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.toml:10:0 | hmac | [manifest] declared by purpose-01 (dependencies)
+  occ opaque-debug | pkg:cargo/opaque-debug@0.3.1 | Cargo.lock:246:0 | opaque-debug | [manifest] locked opaque-debug 0.3.1; reached via purpose-01 -> aes-gcm -> ghash -> opaque-debug
+  occ polyval | pkg:cargo/polyval@0.6.2 | Cargo.lock:262:0 | polyval | [manifest] locked polyval 0.6.2; reached via purpose-01 -> aes-gcm -> ghash -> polyval
+  occ ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | Cargo.lock:274:0 | ppv-lite86 | [manifest] locked ppv-lite86 0.2.21; reached via purpose-01 -> rand -> rand_chacha -> ppv-lite86
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.lock:314:0 | rand | [manifest] locked rand 0.8.8; reached via purpose-01 -> rand
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.toml:11:0 | rand | [manifest] declared by purpose-01 (dependencies)
+  occ rand_chacha | pkg:cargo/rand_chacha@0.3.1 | Cargo.lock:325:0 | rand_chacha | [manifest] locked rand_chacha 0.3.1; reached via purpose-01 -> rand -> rand_chacha
+  occ rand_core | pkg:cargo/rand_core@0.6.4 | Cargo.lock:335:0 | rand_core | [manifest] locked rand_core 0.6.4; reached via purpose-01 -> rand -> rand_core
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.lock:388:0 | sha2 | [manifest] locked sha2 0.10.9; reached via purpose-01 -> sha2
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.toml:12:0 | sha2 | [manifest] declared by purpose-01 (dependencies)
+  occ signature | pkg:cargo/signature@2.2.0 | Cargo.lock:399:0 | signature | [manifest] locked signature 2.2.0; reached via purpose-01 -> ed25519-dalek -> ed25519 -> signature
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:418:0 | subtle | [manifest] locked subtle 2.6.1; reached via purpose-01 -> subtle
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.toml:13:0 | subtle | [manifest] declared by purpose-01 (dependencies)
+  occ universal-hash | pkg:cargo/universal-hash@0.5.1 | Cargo.lock:458:0 | universal-hash | [manifest] locked universal-hash 0.5.1; reached via purpose-01 -> aes-gcm -> ghash -> polyval -> universal-hash
+  occ zeroize | pkg:cargo/zeroize@1.9.2 | Cargo.lock:500:0 | zeroize | [manifest] locked zeroize 1.9.2; reached via purpose-01 -> ed25519-dalek -> zeroize
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:detection:method=type-resolved
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:finding=hard-coded-nonce
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:functions:source=observed
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=4
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:nonce_bytes=12
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded,rng
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:confidence=high
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:detection:method=type-resolved
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=9
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=security
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:confidence=high
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:detection:method=type-resolved
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:finding=hard-coded-key
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:functions:source=observed
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:kb:version=0.2.0
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:occurrences=2
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:provenance:key=hard-coded
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:purpose=security
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:quantum-level:source=quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
+  prop Ed25519 | crypto:algorithm:Ed25519 | rcbom:reachability=reachable
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:functions:source=observed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=7
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=computed,parameter
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=21
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:detection:method=type-resolved
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=5
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=security
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:crypto-role=algorithm
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:usage=reachable
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:crypto-role=algorithm
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:scope=required
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:usage=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:crypto-role=trait
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:scope=required
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:crypto-role=algorithm
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:usage=reachable
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:crypto-role=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:kb-coverage=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:scope=required
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:usage=reachable
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop ed25519 | pkg:cargo/ed25519@2.2.3 | rcbom:crypto-role=unmodelled
+  prop ed25519 | pkg:cargo/ed25519@2.2.3 | rcbom:kb-coverage=unmodelled
+  prop ed25519 | pkg:cargo/ed25519@2.2.3 | rcbom:scope=required
+  prop ed25519 | pkg:cargo/ed25519@2.2.3 | rcbom:usage=reachable
+  prop ed25519-dalek | pkg:cargo/ed25519-dalek@2.2.0 | rcbom:crypto-role=algorithm
+  prop ed25519-dalek | pkg:cargo/ed25519-dalek@2.2.0 | rcbom:scope=required
+  prop ed25519-dalek | pkg:cargo/ed25519-dalek@2.2.0 | rcbom:usage=reachable
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:usage=reachable
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:crypto-role=algorithm
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:scope=required
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:usage=reachable
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:crypto-role=algorithm
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:usage=reachable
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:crypto-role=support
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:kb-coverage=unmodelled
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:scope=required
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:usage=present
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:crypto-role=algorithm
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:scope=required
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:usage=reachable
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:crypto-role=support
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:kb-coverage=unmodelled
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:scope=required
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:usage=reachable
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:crypto-role=algorithm
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:scope=required
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:usage=reachable
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:crypto-role=algorithm
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:scope=required
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:usage=reachable
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:crypto-role=trait
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:usage=reachable
+  prop signature | pkg:cargo/signature@2.2.0 | rcbom:crypto-role=trait
+  prop signature | pkg:cargo/signature@2.2.0 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=reachable
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:crypto-role=trait
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:scope=required
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:crypto-role=support
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:kb-coverage=unmodelled
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:scope=required
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:usage=reachable
+asset AES-256-GCM | crypto:algorithm:AES-256-GCM | {"algorithmProperties": {"algorithmFamily": "AES", "cryptoFunctions": ["encrypt"], "mode": "gcm", "nistQuantumSecurityLevel": 5, "parameterSetIdentifier": "256", "primitive": "ae"}, "assetType": "algorithm"}
+asset ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | {"algorithmProperties": {"cryptoFunctions": ["generate"], "primitive": "drbg"}, "assetType": "algorithm"}
+asset Ed25519 | crypto:algorithm:Ed25519 | {"algorithmProperties": {"algorithmFamily": "EdDSA", "cryptoFunctions": ["sign"], "ellipticCurve": "other/Ed25519", "nistQuantumSecurityLevel": 0, "primitive": "signature"}, "assetType": "algorithm"}
+asset HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag", "verify"], "primitive": "mac"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA-512 | crypto:algorithm:SHA-512 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 5, "primitive": "hash"}, "assetType": "algorithm"}
+component library aead 0.5.2 | pkg:cargo/aead@0.5.2 | purl pkg:cargo/aead@0.5.2
+component library aes 0.8.4 | pkg:cargo/aes@0.8.4 | purl pkg:cargo/aes@0.8.4
+component library aes-gcm 0.10.3 | pkg:cargo/aes-gcm@0.10.3 | purl pkg:cargo/aes-gcm@0.10.3
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library cipher 0.4.4 | pkg:cargo/cipher@0.4.4 | purl pkg:cargo/cipher@0.4.4
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library ctr 0.9.2 | pkg:cargo/ctr@0.9.2 | purl pkg:cargo/ctr@0.9.2
+component library curve25519-dalek 4.1.3 | pkg:cargo/curve25519-dalek@4.1.3 | purl pkg:cargo/curve25519-dalek@4.1.3
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library ed25519 2.2.3 | pkg:cargo/ed25519@2.2.3 | purl pkg:cargo/ed25519@2.2.3
+component library ed25519-dalek 2.2.0 | pkg:cargo/ed25519-dalek@2.2.0 | purl pkg:cargo/ed25519-dalek@2.2.0
+component library getrandom 0.2.17 | pkg:cargo/getrandom@0.2.17 | purl pkg:cargo/getrandom@0.2.17
+component library ghash 0.5.1 | pkg:cargo/ghash@0.5.1 | purl pkg:cargo/ghash@0.5.1
+component library hmac 0.12.1 | pkg:cargo/hmac@0.12.1 | purl pkg:cargo/hmac@0.12.1
+component library opaque-debug 0.3.1 | pkg:cargo/opaque-debug@0.3.1 | purl pkg:cargo/opaque-debug@0.3.1
+component library polyval 0.6.2 | pkg:cargo/polyval@0.6.2 | purl pkg:cargo/polyval@0.6.2
+component library ppv-lite86 0.2.21 | pkg:cargo/ppv-lite86@0.2.21 | purl pkg:cargo/ppv-lite86@0.2.21
+component library rand 0.8.8 | pkg:cargo/rand@0.8.8 | purl pkg:cargo/rand@0.8.8
+component library rand_chacha 0.3.1 | pkg:cargo/rand_chacha@0.3.1 | purl pkg:cargo/rand_chacha@0.3.1
+component library rand_core 0.6.4 | pkg:cargo/rand_core@0.6.4 | purl pkg:cargo/rand_core@0.6.4
+component library sha2 0.10.9 | pkg:cargo/sha2@0.10.9 | purl pkg:cargo/sha2@0.10.9
+component library signature 2.2.0 | pkg:cargo/signature@2.2.0 | purl pkg:cargo/signature@2.2.0
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+component library universal-hash 0.5.1 | pkg:cargo/universal-hash@0.5.1 | purl pkg:cargo/universal-hash@0.5.1
+component library zeroize 1.9.2 | pkg:cargo/zeroize@1.9.2 | purl pkg:cargo/zeroize@1.9.2
+dep crypto:algorithm:Ed25519 -> crypto:algorithm:SHA-512
+dep crypto:algorithm:HMAC-SHA-256 -> crypto:algorithm:SHA-256
+dep pkg:cargo/aead@0.5.2 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aead@0.5.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aes@0.8.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ctr@0.9.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ghash@0.5.1
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/aes@0.8.4 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/cipher@0.4.4 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/crypto-common@0.1.7 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ctr@0.9.2 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/ed25519-dalek@2.2.0 -> pkg:cargo/curve25519-dalek@4.1.3
+dep pkg:cargo/ed25519-dalek@2.2.0 -> pkg:cargo/ed25519@2.2.3
+dep pkg:cargo/ed25519-dalek@2.2.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/ed25519-dalek@2.2.0 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/ed25519-dalek@2.2.0 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/ed25519@2.2.3 -> pkg:cargo/signature@2.2.0
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/polyval@0.6.2
+dep pkg:cargo/hmac@0.12.1 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/universal-hash@0.5.1
+dep pkg:cargo/purpose-01@0.1.0 -> pkg:cargo/aes-gcm@0.10.3
+dep pkg:cargo/purpose-01@0.1.0 -> pkg:cargo/ed25519-dalek@2.2.0
+dep pkg:cargo/purpose-01@0.1.0 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/purpose-01@0.1.0 -> pkg:cargo/rand@0.8.8
+dep pkg:cargo/purpose-01@0.1.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/purpose-01@0.1.0 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_chacha@0.3.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/ppv-lite86@0.2.21
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_core@0.6.4 -> pkg:cargo/getrandom@0.2.17
+dep pkg:cargo/sha2@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/subtle@2.6.1
+dependency crypto:algorithm:AES-256-GCM
+dependency crypto:algorithm:ChaCha12-RNG
+dependency crypto:algorithm:Ed25519
+dependency crypto:algorithm:HMAC-SHA-256
+dependency crypto:algorithm:SHA-256
+dependency crypto:algorithm:SHA-512
+dependency pkg:cargo/aead@0.5.2
+dependency pkg:cargo/aes-gcm@0.10.3
+dependency pkg:cargo/aes@0.8.4
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/cipher@0.4.4
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/ctr@0.9.2
+dependency pkg:cargo/curve25519-dalek@4.1.3
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/ed25519-dalek@2.2.0
+dependency pkg:cargo/ed25519@2.2.3
+dependency pkg:cargo/getrandom@0.2.17
+dependency pkg:cargo/ghash@0.5.1
+dependency pkg:cargo/hmac@0.12.1
+dependency pkg:cargo/opaque-debug@0.3.1
+dependency pkg:cargo/polyval@0.6.2
+dependency pkg:cargo/ppv-lite86@0.2.21
+dependency pkg:cargo/purpose-01@0.1.0
+dependency pkg:cargo/rand@0.8.8
+dependency pkg:cargo/rand_chacha@0.3.1
+dependency pkg:cargo/rand_core@0.6.4
+dependency pkg:cargo/sha2@0.10.9
+dependency pkg:cargo/signature@2.2.0
+dependency pkg:cargo/subtle@2.6.1
+dependency pkg:cargo/universal-hash@0.5.1
+dependency pkg:cargo/zeroize@1.9.2
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/aes-gcm@0.10.3 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/aes@0.8.4 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/ed25519-dalek@2.2.0 -> crypto:algorithm:Ed25519
+provides pkg:cargo/hmac@0.12.1 -> crypto:algorithm:HMAC-SHA-256
+provides pkg:cargo/rand@0.8.8 -> crypto:algorithm:ChaCha12-RNG
+provides pkg:cargo/rand_chacha@0.3.1 -> crypto:algorithm:ChaCha12-RNG
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-256
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-512
+root {"bom-ref": "pkg:cargo/purpose-01@0.1.0", "name": "purpose-01", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/purpose-01@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin purpose-01
+run rcbom:run:boundary-check=51 calls into crypto packages: 39 cited, 0 cited by the check as unknown, 12 excused (encoding 1, format 3, generator setup 7, named 1)
+run rcbom:run:features=
+run rcbom:run:packages=42
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=999
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

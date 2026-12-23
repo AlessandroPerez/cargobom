@@ -594,6 +594,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -634,28 +638,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; line: `OsRng.fill_bytes(&mut k1[..16]);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:26:12-26:37 as `Aes256Gcm::new_from_slice` line #71e47494; line: `OsRng.fill_bytes(&mut k1[..16]);`; code: `fill_bytes`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; line: `OsRng.fill_bytes(a);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at src/main.rs:27:10-27:35 as `Aes256Gcm::new_from_slice` line #0bfaf2da; line: `OsRng.fill_bytes(a);`; code: `fill_bytes`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 14,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; line: `OsRng.fill_bytes(&mut k3);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:28:10-28:35 as `Aes256Gcm::new_from_slice` line #734ffd73; line: `OsRng.fill_bytes(&mut k3);`; code: `fill_bytes`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; line: `OsRng.fill_bytes(&mut k4);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in a173::main; use: generate; owner at src/main.rs:10:3-10:7 within 10:0-31:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:29:10-29:35 as `Aes256Gcm::new_from_slice` line #6557d61d; line: `OsRng.fill_bytes(&mut k4);`; code: `fill_bytes`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 10,
@@ -684,6 +688,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:registry-name",
@@ -890,7 +898,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:f5539ca4-33f9-8a91-a680-cfd79c7ec3c2",
+  "serialNumber": "urn:uuid:f89fcd18-19b3-86dc-86b7-ca9d4266efd9",
   "specVersion": "1.7",
   "version": 1
 }

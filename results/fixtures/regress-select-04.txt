@@ -1,5 +1,5 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:49 | digest::digest::Digest::digest | [reachable] [call] in select_04::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-16:1; line: `println!("{} {:x?} {:x?}", env!("BUILD_ID"), Sha256::digest(input.as_bytes()), platform(input.as_bytes()));`; code: `Sha256::digest`
-  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:5:4 | digest::digest::Digest::digest | [reachable] [call] in select_04::platform; use: digest; owner at src/main.rs:4:3-4:11 within 4:0-6:1; line: `sha3::Sha3_256::digest(data).to_vec()`; code: `sha3::Sha3_256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:15:49 | digest::digest::Digest::digest | [reachable] [call] in select_04::main; use: digest; owner at src/main.rs:13:3-13:7 within 13:0-16:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:15:4-15:110 as `println!("{} {:x?} {:x?}", env!("BUILD_ID"), Sha256::digest(input.as_bytes()), platform(input.as_bytes()))` line #a0b4a2b8; line: `println!("{} {:x?} {:x?}", env!("BUILD_ID"), Sha256::digest(input.as_bytes()), platform(input.as_bytes()));`; code: `Sha256::digest`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:5:4 | digest::digest::Digest::digest | [reachable] [call] in select_04::platform; use: digest; owner at src/main.rs:4:3-4:11 within 4:0-6:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:15:4-15:110 as `println!("{} {:x?} {:x?}", env!("BUILD_ID"), Sha256::digest(input.as_bytes()), platform(input.as_bytes()))` line #a0b4a2b8; line: `sha3::Sha3_256::digest(data).to_vec()`; code: `sha3::Sha3_256::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via select-04 -> sha2 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via select-04 -> sha2 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via select-04 -> sha2 -> digest
@@ -15,6 +15,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=1
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:confidence=high
@@ -22,6 +23,7 @@
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:functions:source=observed
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:kb:version=0.2.0
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:occurrences=1
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:purpose=undetermined
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA3-256, collision category (preimage: 5)
   prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support

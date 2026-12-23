@@ -1,9 +1,9 @@
-  occ SHA-224 | crypto:algorithm:SHA-224 | src/main.rs:6:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42] in driver_42::tagged; use: digest; owner at src/main.rs:5:3-5:9 within 5:0-7:1; line: `sha2::Sha224::digest(d).len()`; code: `sha2::Sha224::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | checked/src/lib.rs:5:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42, lib checked] in checked::second; use: digest; owner at checked/src/lib.rs:3:7-3:13 within 3:0-6:1; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | quiet/src/lib.rs:5:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42, lib quiet] in quiet::first; use: digest; owner at quiet/src/lib.rs:3:7-3:12 within 3:0-6:1; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | checked/src/lib.rs:11:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42, lib checked] in checked::known; use: digest; owner at checked/src/lib.rs:10:7-10:12 within 10:0-12:1; line: `Sha384::digest(d).len() == 48`; code: `Sha384::digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | quiet/src/lib.rs:11:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: lib quiet] in quiet::sane; use: digest; owner at quiet/src/lib.rs:10:7-10:11 within 10:0-12:1; line: `Sha512::digest(d).len() == 64`; code: `Sha512::digest`
-  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:16:4 | digest::digest::Digest::digest | [present] [call] in driver_42::plain; use: digest; owner at src/main.rs:15:7-15:12 within 15:0-17:1; line: `sha2::Sha512_256::digest(d).len()`; code: `sha2::Sha512_256::digest`
+  occ SHA-224 | crypto:algorithm:SHA-224 | src/main.rs:6:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42] in driver_42::tagged; use: digest; owner at src/main.rs:5:3-5:9 within 5:0-7:1; purpose: undetermined; because nothing is done with its content; line: `sha2::Sha224::digest(d).len()`; code: `sha2::Sha224::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | checked/src/lib.rs:5:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42, lib checked] in checked::second; use: digest; owner at checked/src/lib.rs:3:7-3:13 within 3:0-6:1; purpose: undetermined; used: returned to the library's users at checked/src/lib.rs:3:0-3:34 as `pub fn second(d: &[u8]) -> Vec<u8>` line #03230fad; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | quiet/src/lib.rs:5:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42, lib quiet] in quiet::first; use: digest; owner at quiet/src/lib.rs:3:7-3:12 within 3:0-6:1; purpose: undetermined; used: returned to the library's users at quiet/src/lib.rs:3:0-3:33 as `pub fn first(d: &[u8]) -> Vec<u8>` line #89074583; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | checked/src/lib.rs:11:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: bin driver-42, lib checked] in checked::known; use: digest; owner at checked/src/lib.rs:10:7-10:12 within 10:0-12:1; purpose: undetermined; because nothing is done with its content; line: `Sha384::digest(d).len() == 48`; code: `Sha384::digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | quiet/src/lib.rs:11:4 | digest::digest::Digest::digest | [reachable] [call] [artifacts: lib quiet] in quiet::sane; use: digest; owner at quiet/src/lib.rs:10:7-10:11 within 10:0-12:1; purpose: undetermined; because nothing is done with its content; line: `Sha512::digest(d).len() == 64`; code: `Sha512::digest`
+  occ SHA-512/256 | crypto:algorithm:SHA-512/256 | src/main.rs:16:4 | digest::digest::Digest::digest | [present] [call] in driver_42::plain; use: digest; owner at src/main.rs:15:7-15:12 within 15:0-17:1; purpose: undetermined; because it is not reached from the entry points; line: `sha2::Sha512_256::digest(d).len()`; code: `sha2::Sha512_256::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via quiet -> sha2 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:37:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via quiet -> sha2 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:47:0 | digest | [manifest] locked digest 0.10.7; reached via quiet -> sha2 -> digest
@@ -17,6 +17,7 @@
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:functions:source=observed
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:kb:version=0.2.0
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:occurrences=1
+  prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:purpose=undetermined
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-224 and SHA-512/224, collision category below 1 (preimage: 3)
   prop SHA-224 | crypto:algorithm:SHA-224 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:artifact=bin driver-42
@@ -27,6 +28,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:artifact=bin driver-42
@@ -36,6 +38,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=1
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:artifact=lib quiet
@@ -44,6 +47,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=1
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=undetermined
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:confidence=high
@@ -51,6 +55,7 @@
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:functions:source=observed
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:kb:version=0.2.0
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:occurrences=1
+  prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:purpose=undetermined
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-512/256 | crypto:algorithm:SHA-512/256 | rcbom:reachability=present
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support

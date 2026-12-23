@@ -103,14 +103,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in driver_44::nested::{closure#0}; owner at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5; instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); line: `let algs = &[&ring::digest::SHA512_256, &ring::digest::SHA1_FOR_LEGACY_USE_ONLY];`; code: `ring::digest::SHA1_FOR_LEGACY_USE_ONLY`",
+            "additionalContext": "[reachable] [static] in driver_44::nested::{closure#0}; owner at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5; instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); purpose: undetermined; because its result is not followed from here; line: `let algs = &[&ring::digest::SHA512_256, &ring::digest::SHA1_FOR_LEGACY_USE_ONLY];`; code: `ring::digest::SHA1_FOR_LEGACY_USE_ONLY`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 49,
             "symbol": "ring::digest::SHA1_FOR_LEGACY_USE_ONLY"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::nested::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:41:19-41:34 as `move |d: &[u8]|` line #a78f34fd within 41:19-41:85; instantiated by driver_44::nested::{closure#0} at src/main.rs:41:19 (built, to 41:85 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #a78f34fd, caller at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5); instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
+            "additionalContext": "[reachable] [call] in driver_44::nested::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA1_FOR_LEGACY_USE_ONLY in the arguments; owner at src/main.rs:41:19-41:34 as `move |d: &[u8]|` line #a78f34fd within 41:19-41:85; instantiated by driver_44::nested::{closure#0} at src/main.rs:41:19 (built, to 41:85 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #a78f34fd, caller at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5); instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); purpose: undetermined; because nothing is done with its content; line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
             "line": 41,
             "location": "src/main.rs",
             "offset": 35,
@@ -139,6 +139,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -171,42 +175,42 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in driver_44::fed::{closure#0}; owner at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1; instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); line: `let alg = &ring::digest::SHA256;`; code: `ring::digest::SHA256`",
+            "additionalContext": "[reachable] [static] in driver_44::fed::{closure#0}; owner at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1; instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); purpose: undetermined; because its result is not followed from here; line: `let alg = &ring::digest::SHA256;`; code: `ring::digest::SHA256`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 15,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::fed::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:21:15-21:22 as `move ||` line #40b46731 within 21:15-26:5; instantiated by driver_44::fed::{closure#0} at src/main.rs:21:15 (built, to 26:5 as `move || {` line #40b46731, caller at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1); instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); line: `c.update(d);`; code: `update`",
+            "additionalContext": "[reachable] [call] in driver_44::fed::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:21:15-21:22 as `move ||` line #40b46731 within 21:15-26:5; instantiated by driver_44::fed::{closure#0} at src/main.rs:21:15 (built, to 26:5 as `move || {` line #40b46731, caller at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1); instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); purpose: undetermined; because nothing is done with its content; line: `c.update(d);`; code: `update`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "ring::digest::Context::update"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::fed::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:21:15-21:22 as `move ||` line #40b46731 within 21:15-26:5; instantiated by driver_44::fed::{closure#0} at src/main.rs:21:15 (built, to 26:5 as `move || {` line #40b46731, caller at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1); instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); line: `c.update(extra);`; code: `update`",
+            "additionalContext": "[reachable] [call] in driver_44::fed::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:21:15-21:22 as `move ||` line #40b46731 within 21:15-26:5; instantiated by driver_44::fed::{closure#0} at src/main.rs:21:15 (built, to 26:5 as `move || {` line #40b46731, caller at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1); instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); purpose: undetermined; because nothing is done with its content; line: `c.update(extra);`; code: `update`",
             "line": 24,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "ring::digest::Context::update"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::fed::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:21:15-21:22 as `move ||` line #40b46731 within 21:15-26:5; instantiated by driver_44::fed::{closure#0} at src/main.rs:21:15 (built, to 26:5 as `move || {` line #40b46731, caller at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1); instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); line: `c.finish().as_ref().to_vec()`; code: `finish`",
+            "additionalContext": "[reachable] [call] in driver_44::fed::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA256 in the arguments; owner at src/main.rs:21:15-21:22 as `move ||` line #40b46731 within 21:15-26:5; instantiated by driver_44::fed::{closure#0} at src/main.rs:21:15 (built, to 26:5 as `move || {` line #40b46731, caller at src/main.rs:18:34-28:1 as `{` line #0b145b79 within 18:34-28:1); instantiated by driver_44::fed at src/main.rs:18:34 (built, to 28:1 as `{` line #0b145b79, caller at src/main.rs:18:9-18:12 within 18:0-28:1); purpose: undetermined; because nothing is done with its content; line: `c.finish().as_ref().to_vec()`; code: `finish`",
             "line": 25,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "ring::digest::Context::finish"
           },
           {
-            "additionalContext": "[reachable] [static] in driver_44::pick::{closure#0}; owner at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1; instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); line: `let algs = &[&ring::digest::SHA256, &ring::digest::SHA384];`; code: `ring::digest::SHA256`",
+            "additionalContext": "[reachable] [static] in driver_44::pick::{closure#0}; owner at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1; instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); purpose: undetermined; because its result is not followed from here; line: `let algs = &[&ring::digest::SHA256, &ring::digest::SHA384];`; code: `ring::digest::SHA256`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::pick::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:33:15-33:30 as `move |d: &[u8]|` line #bc47704d within 33:15-33:81; instantiated by driver_44::pick::{closure#0} at src/main.rs:33:15 (built, to 33:81 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #bc47704d, caller at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1); instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
+            "additionalContext": "[reachable] [call] in driver_44::pick::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:33:15-33:30 as `move |d: &[u8]|` line #bc47704d within 33:15-33:81; instantiated by driver_44::pick::{closure#0} at src/main.rs:33:15 (built, to 33:81 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #bc47704d, caller at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1); instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); purpose: undetermined; because nothing is done with its content; line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
             "line": 33,
             "location": "src/main.rs",
             "offset": 31,
@@ -237,6 +241,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -263,14 +271,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in driver_44::pick::{closure#0}; owner at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1; instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); line: `let algs = &[&ring::digest::SHA256, &ring::digest::SHA384];`; code: `ring::digest::SHA384`",
+            "additionalContext": "[reachable] [static] in driver_44::pick::{closure#0}; owner at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1; instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); purpose: undetermined; because its result is not followed from here; line: `let algs = &[&ring::digest::SHA256, &ring::digest::SHA384];`; code: `ring::digest::SHA384`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 41,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::pick::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; owner at src/main.rs:33:15-33:30 as `move |d: &[u8]|` line #bc47704d within 33:15-33:81; instantiated by driver_44::pick::{closure#0} at src/main.rs:33:15 (built, to 33:81 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #bc47704d, caller at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1); instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
+            "additionalContext": "[reachable] [call] in driver_44::pick::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA384 in the arguments; owner at src/main.rs:33:15-33:30 as `move |d: &[u8]|` line #bc47704d within 33:15-33:81; instantiated by driver_44::pick::{closure#0} at src/main.rs:33:15 (built, to 33:81 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #bc47704d, caller at src/main.rs:31:45-35:1 as `{` line #9f229e52 within 31:45-35:1); instantiated by driver_44::pick at src/main.rs:31:45 (built, to 35:1 as `{` line #9f229e52, caller at src/main.rs:31:9-31:13 within 31:0-35:1); purpose: undetermined; because nothing is done with its content; line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
             "line": 33,
             "location": "src/main.rs",
             "offset": 31,
@@ -301,6 +309,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -327,14 +339,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in driver_44::nested::{closure#0}; owner at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5; instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); line: `let algs = &[&ring::digest::SHA512_256, &ring::digest::SHA1_FOR_LEGACY_USE_ONLY];`; code: `ring::digest::SHA512_256`",
+            "additionalContext": "[reachable] [static] in driver_44::nested::{closure#0}; owner at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5; instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); purpose: undetermined; because its result is not followed from here; line: `let algs = &[&ring::digest::SHA512_256, &ring::digest::SHA1_FOR_LEGACY_USE_ONLY];`; code: `ring::digest::SHA512_256`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "ring::digest::SHA512_256"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::nested::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA512_256 in the arguments; owner at src/main.rs:41:19-41:34 as `move |d: &[u8]|` line #a78f34fd within 41:19-41:85; instantiated by driver_44::nested::{closure#0} at src/main.rs:41:19 (built, to 41:85 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #a78f34fd, caller at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5); instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
+            "additionalContext": "[reachable] [call] in driver_44::nested::{closure#0}::{closure#0}; use: digest; algorithm one of 2 that may reach the call: ring::digest::SHA512_256 in the arguments; owner at src/main.rs:41:19-41:34 as `move |d: &[u8]|` line #a78f34fd within 41:19-41:85; instantiated by driver_44::nested::{closure#0} at src/main.rs:41:19 (built, to 41:85 as `move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to` line #a78f34fd, caller at src/main.rs:39:16-39:23 as `move ||` line #ac000550 within 39:16-43:5); instantiated by driver_44::nested at src/main.rs:39:16 (built, to 43:5 as `move || {` line #ac000550, caller at src/main.rs:38:3-38:9 within 38:0-45:1); purpose: undetermined; because nothing is done with its content; line: `let hash = move |d: &[u8]| ring::digest::digest(algs[i], d).as_ref().to_vec();`; code: `ring::digest::digest`",
             "line": 41,
             "location": "src/main.rs",
             "offset": 35,
@@ -365,6 +377,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -391,21 +407,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in <driver_44::Long as driver_44::HasAlg>::ALG; owner at src/main.rs:12:10-12:13 within 12:4-12:72; line: `const ALG: &'static ring::digest::Algorithm = &ring::digest::SHA512;`; code: `ring::digest::SHA512`",
+            "additionalContext": "[reachable] [static] in <driver_44::Long as driver_44::HasAlg>::ALG; owner at src/main.rs:12:10-12:13 within 12:4-12:72; purpose: undetermined; because its result is not followed from here; line: `const ALG: &'static ring::digest::Algorithm = &ring::digest::SHA512;`; code: `ring::digest::SHA512`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 51,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [via-static] in driver_44::typed::<driver_44::Long>::{closure#0}; <driver_44::Long as driver_44::HasAlg>::ALG -> ring::digest::SHA512; owner at src/main.rs:48:47-52:1 as `{` line #6d840f8e within 48:47-52:1; instantiated by driver_44::typed::<driver_44::Long> at src/main.rs:48:47 (built, to 52:1 as `{` line #6d840f8e, caller at src/main.rs:48:9-48:14 within 48:0-52:1); instantiated by driver_44::main at src/main.rs:70:19 as `typed::<Long>` (call, to 70:32 as `typed::<Long>` line #bb1c4f5c, caller at src/main.rs:64:3-64:7 within 64:0-72:1); line: `let alg = T::ALG;`; code: `T::ALG`",
+            "additionalContext": "[reachable] [via-static] in driver_44::typed::<driver_44::Long>::{closure#0}; <driver_44::Long as driver_44::HasAlg>::ALG -> ring::digest::SHA512; owner at src/main.rs:48:47-52:1 as `{` line #6d840f8e within 48:47-52:1; instantiated by driver_44::typed::<driver_44::Long> at src/main.rs:48:47 (built, to 52:1 as `{` line #6d840f8e, caller at src/main.rs:48:9-48:14 within 48:0-52:1); instantiated by driver_44::main at src/main.rs:70:19 as `typed::<Long>` (call, to 70:32 as `typed::<Long>` line #bb1c4f5c, caller at src/main.rs:64:3-64:7 within 64:0-72:1); purpose: undetermined; because its result is not followed from here; line: `let alg = T::ALG;`; code: `T::ALG`",
             "line": 49,
             "location": "src/main.rs",
             "offset": 14,
             "symbol": "<driver_44::Long as driver_44::HasAlg>::ALG"
           },
           {
-            "additionalContext": "[reachable] [call] in driver_44::typed::<..>::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:50:15-50:30 as `move |d: &[u8]|` line #1cd31b41 within 50:15-50:77; instantiated by driver_44::typed::<driver_44::Long>::{closure#0} at src/main.rs:50:15 (built, to 50:77 as `move |d: &[u8]| ring::digest::digest(alg, d).as_ref().to_vec` line #1cd31b41, caller at src/main.rs:48:47-52:1 as `{` line #6d840f8e within 48:47-52:1); instantiated by driver_44::typed::<driver_44::Long> at src/main.rs:48:47 (built, to 52:1 as `{` line #6d840f8e, caller at src/main.rs:48:9-48:14 within 48:0-52:1); instantiated by driver_44::main at src/main.rs:70:19 as `typed::<Long>` (call, to 70:32 as `typed::<Long>` line #bb1c4f5c, caller at src/main.rs:64:3-64:7 within 64:0-72:1); line: `let hash = move |d: &[u8]| ring::digest::digest(alg, d).as_ref().to_vec();`; code: `ring::digest::digest`",
+            "additionalContext": "[reachable] [call] in driver_44::typed::<..>::{closure#0}::{closure#0}; use: digest; algorithm from ring::digest::SHA512 in the arguments; owner at src/main.rs:50:15-50:30 as `move |d: &[u8]|` line #1cd31b41 within 50:15-50:77; instantiated by driver_44::typed::<driver_44::Long>::{closure#0} at src/main.rs:50:15 (built, to 50:77 as `move |d: &[u8]| ring::digest::digest(alg, d).as_ref().to_vec` line #1cd31b41, caller at src/main.rs:48:47-52:1 as `{` line #6d840f8e within 48:47-52:1); instantiated by driver_44::typed::<driver_44::Long> at src/main.rs:48:47 (built, to 52:1 as `{` line #6d840f8e, caller at src/main.rs:48:9-48:14 within 48:0-52:1); instantiated by driver_44::main at src/main.rs:70:19 as `typed::<Long>` (call, to 70:32 as `typed::<Long>` line #bb1c4f5c, caller at src/main.rs:64:3-64:7 within 64:0-72:1); purpose: undetermined; because nothing is done with its content; line: `let hash = move |d: &[u8]| ring::digest::digest(alg, d).as_ref().to_vec();`; code: `ring::digest::digest`",
             "line": 50,
             "location": "src/main.rs",
             "offset": 31,
@@ -434,6 +450,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -558,7 +578,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:c7526021-4c67-8e69-bdd2-92eb3edf98f7",
+  "serialNumber": "urn:uuid:93d0a95c-a20b-8b7b-ab64-601d18bfe6d8",
   "specVersion": "1.7",
   "version": 1
 }

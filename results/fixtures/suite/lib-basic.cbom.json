@@ -571,6 +571,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -613,7 +617,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in ext_lib_basic::hash_block; use: digest; owner at src/lib.rs:14:3-14:13 within 14:0-16:1; line: `Sha256::digest(data).into()`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in ext_lib_basic::hash_block; use: digest; owner at src/lib.rs:14:3-14:13 within 14:0-16:1; purpose: undetermined; used: returned to the library's users at src/lib.rs:10:0-10:42 as `pub fn content_id(data: &[u8]) ->` line #de4cea8c; line: `Sha256::digest(data).into()`; code: `Sha256::digest`",
             "line": 15,
             "location": "src/lib.rs",
             "offset": 4,
@@ -644,6 +648,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -670,7 +678,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in ext_lib_basic::legacy_id; use: digest; owner at src/lib.rs:19:3-19:12 within 19:0-21:1; line: `Sha512::digest(data).to_vec()`; code: `Sha512::digest`",
+            "additionalContext": "[present] [call] in ext_lib_basic::legacy_id; use: digest; owner at src/lib.rs:19:3-19:12 within 19:0-21:1; purpose: undetermined; because it is not reached from the entry points; line: `Sha512::digest(data).to_vec()`; code: `Sha512::digest`",
             "line": 20,
             "location": "src/lib.rs",
             "offset": 4,
@@ -699,6 +707,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -906,7 +918,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:831ffdf5-10b1-8125-ab60-2fbb2e743ca3",
+  "serialNumber": "urn:uuid:a1da71b7-0e37-8861-85fb-cf4bb8c14ecb",
   "specVersion": "1.7",
   "version": 1
 }

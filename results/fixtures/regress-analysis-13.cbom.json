@@ -157,6 +157,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -224,6 +228,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -327,6 +335,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -357,7 +369,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t13::sign_ecdsa; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/main.rs:30:3-30:13 within 30:0-36:1; line: `let alg = &signature::ECDSA_P256_SHA256_ASN1_SIGNING;`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
+            "additionalContext": "[reachable] [component] in t13::sign_ecdsa; part of ECDSA-P-256-SHA-256 (ring::ec::suite_b::ecdsa::signing::ECDSA_P256_SHA256_ASN1_SIGNING -> ring::digest::SHA256); owner at src/main.rs:30:3-30:13 within 30:0-36:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let alg = &signature::ECDSA_P256_SHA256_ASN1_SIGNING;`; code: `signature::ECDSA_P256_SHA256_ASN1_SIGNING`",
             "line": 32,
             "location": "src/main.rs",
             "offset": 15,
@@ -386,6 +398,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -418,14 +434,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t13::ACCEPTED; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:40:7-40:15 within 40:0-40:100; line: `static ACCEPTED: [&signature::EcdsaVerificationAlgorithm; 1] = [&signature::ECDSA_P384_SHA384_ASN1];`; code: `signature::ECDSA_P384_SHA384_ASN1`",
+            "additionalContext": "[reachable] [component] in t13::ACCEPTED; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:40:7-40:15 within 40:0-40:100; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `static ACCEPTED: [&signature::EcdsaVerificationAlgorithm; 1] = [&signature::ECDSA_P384_SHA384_ASN1];`; code: `signature::ECDSA_P384_SHA384_ASN1`",
             "line": 40,
             "location": "src/main.rs",
             "offset": 65,
             "symbol": "ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1"
           },
           {
-            "additionalContext": "[reachable] [component] in t13::main; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:42:3-42:7 within 42:0-46:1; line: `println!(\"{} {} {}\", a.len(), b.len(), ACCEPTED.len());`; code: `ACCEPTED`",
+            "additionalContext": "[reachable] [component] in t13::main; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:42:3-42:7 within 42:0-46:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `println!(\"{} {} {}\", a.len(), b.len(), ACCEPTED.len());`; code: `ACCEPTED`",
             "line": 45,
             "location": "src/main.rs",
             "offset": 43,
@@ -454,6 +470,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -486,14 +506,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in t13::sign_tagged; part of Ed25519; owner at src/main.rs:18:3-18:14 within 18:0-27:1; line: `let pkcs8 = Ed25519KeyPair::generate_pkcs8(&rng).unwrap();`; code: `Ed25519KeyPair::generate_pkcs8`",
+            "additionalContext": "[reachable] [component] in t13::sign_tagged; part of Ed25519; owner at src/main.rs:18:3-18:14 within 18:0-27:1; purpose: security; because it is part of Ed25519; line: `let pkcs8 = Ed25519KeyPair::generate_pkcs8(&rng).unwrap();`; code: `Ed25519KeyPair::generate_pkcs8`",
             "line": 20,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::generate_pkcs8"
           },
           {
-            "additionalContext": "[reachable] [component] in t13::sign_tagged; part of Ed25519; owner at src/main.rs:18:3-18:14 within 18:0-27:1; line: `kp.sign(msg).as_ref().to_vec()`; code: `sign`",
+            "additionalContext": "[reachable] [component] in t13::sign_tagged; part of Ed25519; owner at src/main.rs:18:3-18:14 within 18:0-27:1; purpose: security; because it is part of Ed25519; line: `kp.sign(msg).as_ref().to_vec()`; code: `sign`",
             "line": 23,
             "location": "src/main.rs",
             "offset": 11,
@@ -522,6 +542,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -660,7 +684,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:bd243efd-0ace-8379-9c22-f13c0543fabd",
+  "serialNumber": "urn:uuid:e6198006-49c8-8b50-b42a-ea135c0dcf7e",
   "specVersion": "1.7",
   "version": 1
 }

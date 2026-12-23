@@ -149,6 +149,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -243,6 +247,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -277,7 +285,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_container::main; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:3:3-3:7 within 3:0-13:1; line: `vec![&signature::ECDSA_P384_SHA384_ASN1, &signature::ED25519];`; code: `signature::ECDSA_P384_SHA384_ASN1`",
+            "additionalContext": "[reachable] [component] in pilot_sig_container::main; part of ECDSA-P-384-SHA-384 (ring::ec::suite_b::ecdsa::verification::ECDSA_P384_SHA384_ASN1 -> ring::digest::SHA384); owner at src/main.rs:3:3-3:7 within 3:0-13:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `vec![&signature::ECDSA_P384_SHA384_ASN1, &signature::ED25519];`; code: `signature::ECDSA_P384_SHA384_ASN1`",
             "line": 5,
             "location": "src/main.rs",
             "offset": 14,
@@ -306,6 +314,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -338,14 +350,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_container::main; part of Ed25519; owner at src/main.rs:3:3-3:7 within 3:0-13:1; line: `let sig = keys[1].sign(msg);`; code: `sign`",
+            "additionalContext": "[reachable] [component] in pilot_sig_container::main; part of Ed25519; owner at src/main.rs:3:3-3:7 within 3:0-13:1; purpose: security; because it is part of Ed25519; line: `let sig = keys[1].sign(msg);`; code: `sign`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "ring::ec::curve25519::ed25519::signing::Ed25519KeyPair::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_container::main; part of Ed25519; owner at src/main.rs:3:3-3:7 within 3:0-13:1; line: `println!(\"{}\", pk.verify(msg, sig.as_ref()).is_ok());`; code: `verify`",
+            "additionalContext": "[reachable] [component] in pilot_sig_container::main; part of Ed25519; owner at src/main.rs:3:3-3:7 within 3:0-13:1; purpose: security; because it is part of ECDSA-P-384-SHA-384; line: `println!(\"{}\", pk.verify(msg, sig.as_ref()).is_ok());`; code: `verify`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 22,
@@ -374,6 +386,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -500,7 +516,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d88d575c-3ea1-874a-82d9-a9a38fd722a3",
+  "serialNumber": "urn:uuid:f6fbd299-98d4-86f7-aaf9-17c595e81dff",
   "specVersion": "1.7",
   "version": 1
 }

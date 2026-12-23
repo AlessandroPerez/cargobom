@@ -31,7 +31,7 @@
   occ signature | pkg:cargo/signature@2.2.0 | Cargo.lock:364:0 | signature | [manifest] locked signature 2.2.0; reached via a182 -> rsa -> signature
   occ spki | pkg:cargo/spki@0.6.0 | Cargo.lock:386:0 | spki | [manifest] locked spki 0.6.0; reached via a182 -> rsa -> pkcs1 -> spki
   occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:396:0 | subtle | [manifest] locked subtle 2.6.1; reached via a182 -> rsa -> subtle
-  occ unknown | crypto:algorithm:unknown:hash:ripemd | src/main.rs:16:12 | digest::digest::Digest::digest | [reachable] [call] in a182::main; use: digest; algorithm unresolved: the type `ripemd::Ripemd160Core` of ripemd 0.1.3, a crypto package the knowledge base does not model; owner at src/main.rs:13:3-13:7 within 13:0-25:1; line: `let d = Ripemd160::digest(data);`; code: `Ripemd160::digest`
+  occ unknown | crypto:algorithm:unknown:hash:ripemd | src/main.rs:16:12 | digest::digest::Digest::digest | [reachable] [call] in a182::main; use: digest; algorithm unresolved: the type `ripemd::Ripemd160Core` of ripemd 0.1.3, a crypto package the knowledge base does not model; owner at src/main.rs:13:3-13:7 within 13:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let d = Ripemd160::digest(data);`; code: `Ripemd160::digest`
   occ unknown | crypto:algorithm:unknown:mac:aes+cmac | src/main.rs:17:16 | digest::mac::Mac::new_from_slice | [reachable] [call] in a182::main; new_from_slice: setup, not a use; algorithm unresolved: the type `cmac::CmacCore` of cmac 0.7.2, a crypto package the knowledge base does not model; key: hard-coded (16 bytes, literal at line 17); owner at src/main.rs:13:3-13:7 within 13:0-25:1; line: `let mut m = Cmac::<aes::Aes128>::new_from_slice(b"0123456789abcdef").unwrap();`; code: `Cmac::<aes::Aes128>::new_from_slice`
   occ unknown | crypto:algorithm:unknown:mac:aes+cmac | src/main.rs:18:6 | digest::mac::Mac::update | [reachable] [call] in a182::main; use: tag; algorithm unresolved: the type `cmac::CmacCore` of cmac 0.7.2, a crypto package the knowledge base does not model; owner at src/main.rs:13:3-13:7 within 13:0-25:1; line: `m.update(data);`; code: `update`
   occ unknown | crypto:algorithm:unknown:mac:aes+cmac | src/main.rs:19:16 | digest::mac::Mac::finalize | [reachable] [call] in a182::main; use: tag; algorithm unresolved: the type `cmac::CmacCore` of cmac 0.7.2, a crypto package the knowledge base does not model; owner at src/main.rs:13:3-13:7 within 13:0-25:1; line: `let tag = m.finalize().into_bytes();`; code: `finalize`
@@ -43,6 +43,7 @@
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:functions:source=observed
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:kb:version=0.2.0
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:occurrences=3
+  prop AES-128 | crypto:algorithm:AES-128 | rcbom:purpose=security
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128 | crypto:algorithm:AES-128 | rcbom:reachability=reachable
   prop aes | pkg:cargo/aes@0.8.4 | rcbom:crypto-role=algorithm
@@ -132,6 +133,7 @@
   prop unknown | crypto:algorithm:unknown:hash:ripemd | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:hash:ripemd | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:hash:ripemd | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:hash:ripemd | rcbom:purpose=undetermined
   prop unknown | crypto:algorithm:unknown:hash:ripemd | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:confidence=high
@@ -141,6 +143,7 @@
   prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:occurrences=3
   prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:provenance:key=hard-coded
+  prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:mac:aes+cmac | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:confidence=high
@@ -149,6 +152,7 @@
   prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:provenance:rng=rng
+  prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:pke:rsa | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:confidence=high
@@ -157,6 +161,7 @@
   prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:occurrences=1
   prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:provenance:rng=rng
+  prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:signature:rsa+sha2 | rcbom:reachability=reachable
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:crypto-role=support
   prop zeroize | pkg:cargo/zeroize@1.9.1 | rcbom:kb-coverage=unmodelled

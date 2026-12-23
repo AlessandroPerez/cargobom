@@ -745,6 +745,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -771,21 +775,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in pilot_sig_field::load; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:10:3-10:7 within 10:0-13:1; line: `Signer { key, scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`",
+            "additionalContext": "[reachable] [component] in pilot_sig_field::load; part of RSA-PKCS1-1.5-SHA-384; owner at src/main.rs:10:3-10:7 within 10:0-13:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-384; line: `Signer { key, scheme: Pkcs1v15Sign::new::<Sha384>() }`; code: `Pkcs1v15Sign::new::<Sha384>`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "rsa::pkcs1v15::Pkcs1v15Sign::new"
           },
           {
-            "additionalContext": "[reachable] [call] in pilot_sig_field::sign; use: digest; owner at src/main.rs:15:3-15:7 within 15:0-18:1; line: `let hashed = Sha384::digest(msg);`; code: `Sha384::digest`",
+            "additionalContext": "[reachable] [call] in pilot_sig_field::sign; use: digest; owner at src/main.rs:15:3-15:7 within 15:0-18:1; purpose: security; used: given to RSA-PKCS1-1.5-SHA-384 at src/main.rs:17:10-17:14 as `sign` line #50d65e7e; line: `let hashed = Sha384::digest(msg);`; code: `Sha384::digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 17,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in pilot_sig_field::check; use: digest; owner at src/main.rs:20:3-20:8 within 20:0-24:1; line: `let expected = Sha384::digest(msg);`; code: `Sha384::digest`",
+            "additionalContext": "[reachable] [call] in pilot_sig_field::check; use: digest; owner at src/main.rs:20:3-20:8 within 20:0-24:1; purpose: security; used: given to RSA-PKCS1-1.5-SHA-384 at src/main.rs:23:11-23:17 as `verify` line #771bd58d; line: `let expected = Sha384::digest(msg);`; code: `Sha384::digest`",
             "line": 22,
             "location": "src/main.rs",
             "offset": 19,
@@ -814,6 +818,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1041,7 +1049,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:458aa30c-761b-8e4c-bc21-48a5ea8da340",
+  "serialNumber": "urn:uuid:1665c2a0-8436-8514-9480-e49bc0993107",
   "specVersion": "1.7",
   "version": 1
 }

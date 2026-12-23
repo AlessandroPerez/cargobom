@@ -1,4 +1,4 @@
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:19:19 | digest::digest::Digest::digest | [reachable] [call] in driver_60::hashed; use: digest; owner at src/main.rs:18:3-18:9 within 18:0-20:1; line: `out.write_all(&Sha256::digest(data))`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:19:19 | digest::digest::Digest::digest | [reachable] [call] in driver_60::hashed; use: digest; owner at src/main.rs:18:3-18:9 within 18:0-20:1; purpose: undetermined; used: given to `core::io::write::Write::write_all` at src/main.rs:19:8-19:17 as `write_all` line #6286dbb5; used: may be given to `core::io::write::Write::write_all` at src/main.rs:19:8-19:17 as `write_all` line #6286dbb5; because it is given to a trait object; because the function that makes it is called through a pointer or a trait object; line: `out.write_all(&Sha256::digest(data))`; code: `Sha256::digest`
   occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via driver-60 -> sha2 -> digest -> block-buffer
   occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via driver-60 -> sha2 -> digest -> crypto-common
   occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:40:0 | digest | [manifest] locked digest 0.10.7; reached via driver-60 -> sha2 -> digest
@@ -9,6 +9,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=1
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support

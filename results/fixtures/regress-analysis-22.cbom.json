@@ -197,6 +197,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -260,6 +264,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -335,6 +343,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 3: ML-DSA-44 (category 1 if its random bits come from a generator of less than 192 bits of security)"
         },
@@ -406,6 +418,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)"
         },
@@ -444,14 +460,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a22::main; part of ECDSA-P-256-SHA-256 (aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:7:3-7:7 within 7:0-26:1; line: `let p = ParsedPublicKey::new(&signature::ECDSA_P256_SHA256_ASN1, &a).unwrap();`; code: `signature::ECDSA_P256_SHA256_ASN1`",
+            "additionalContext": "[reachable] [component] in a22::main; part of ECDSA-P-256-SHA-256 (aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:7:3-7:7 within 7:0-26:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `let p = ParsedPublicKey::new(&signature::ECDSA_P256_SHA256_ASN1, &a).unwrap();`; code: `signature::ECDSA_P256_SHA256_ASN1`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 34,
             "symbol": "aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1"
           },
           {
-            "additionalContext": "[reachable] [component] in a22::main; part of RSA-PSS-SHA-256 (aws_lc_rs::signature::RSA_PSS_2048_8192_SHA256 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:7:3-7:7 within 7:0-26:1; line: `let u = UnparsedPublicKey::new(&signature::RSA_PSS_2048_8192_SHA256, &a);`; code: `signature::RSA_PSS_2048_8192_SHA256`",
+            "additionalContext": "[reachable] [component] in a22::main; part of RSA-PSS-SHA-256 (aws_lc_rs::signature::RSA_PSS_2048_8192_SHA256 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:7:3-7:7 within 7:0-26:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `let u = UnparsedPublicKey::new(&signature::RSA_PSS_2048_8192_SHA256, &a);`; code: `signature::RSA_PSS_2048_8192_SHA256`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 36,
@@ -480,6 +496,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -512,14 +532,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in a22::main; owner at src/main.rs:7:3-7:7 within 7:0-26:1; line: `let ctx = digest::Context::new(&digest::SHA384);`; code: `digest::SHA384`",
+            "additionalContext": "[reachable] [static] in a22::main; owner at src/main.rs:7:3-7:7 within 7:0-26:1; purpose: undetermined; because its result is not followed from here; line: `let ctx = digest::Context::new(&digest::SHA384);`; code: `digest::SHA384`",
             "line": 18,
             "location": "src/main.rs",
             "offset": 36,
             "symbol": "aws_lc_rs::digest::sha::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in a22::main; use: digest; algorithm from aws_lc_rs::digest::sha::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-26:1; line: `let d = ctx.finish();`; code: `finish`",
+            "additionalContext": "[reachable] [call] in a22::main; use: digest; algorithm from aws_lc_rs::digest::sha::SHA384 in the arguments; owner at src/main.rs:7:3-7:7 within 7:0-26:1; purpose: undetermined; because nothing is done with its content; line: `let d = ctx.finish();`; code: `finish`",
             "line": 19,
             "location": "src/main.rs",
             "offset": 16,
@@ -550,6 +570,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -576,7 +600,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a22::main; part of Ed25519; owner at src/main.rs:7:3-7:7 within 7:0-26:1; line: `let _ = signature::ED25519.verify_sig(&a, b\"msg\", &a);`; code: `verify_sig`",
+            "additionalContext": "[reachable] [component] in a22::main; part of Ed25519; owner at src/main.rs:7:3-7:7 within 7:0-26:1; purpose: security; because it is part of Ed25519; line: `let _ = signature::ED25519.verify_sig(&a, b\"msg\", &a);`; code: `verify_sig`",
             "line": 10,
             "location": "src/main.rs",
             "offset": 31,
@@ -605,6 +629,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -753,7 +781,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e43061fc-d01b-8969-b627-5d8e656effd3",
+  "serialNumber": "urn:uuid:75c21f19-f831-8822-adc7-2bf3509c0b8e",
   "specVersion": "1.7",
   "version": 1
 }

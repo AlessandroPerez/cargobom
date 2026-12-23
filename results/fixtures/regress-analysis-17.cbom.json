@@ -220,6 +220,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -302,6 +306,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -393,6 +401,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -493,6 +505,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "quantum-vulnerable: EdDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)"
         },
@@ -559,6 +575,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:only-as-component",
@@ -629,6 +649,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:provenance:key",
@@ -712,6 +736,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 5: ML-KEM-1024"
         },
@@ -768,6 +796,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:password",
           "value": "environment,parameter"
         },
@@ -802,21 +834,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a17::mac_kdf; part of PBKDF2-SHA-256 (aws_lc_rs::pbkdf2::PBKDF2_HMAC_SHA256 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:32:3-32:10 within 32:0-38:1; line: `pbkdf2::derive(pbkdf2::PBKDF2_HMAC_SHA256, NonZeroU32::new(600_000).unwrap(), b\"fixed-salt\", pw, &mut out);`; code: `pbkdf2::PBKDF2_HMAC_SHA256`",
+            "additionalContext": "[reachable] [component] in a17::mac_kdf; part of PBKDF2-SHA-256 (aws_lc_rs::pbkdf2::PBKDF2_HMAC_SHA256 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:32:3-32:10 within 32:0-38:1; purpose: undetermined; because it is part of an operation left open; line: `pbkdf2::derive(pbkdf2::PBKDF2_HMAC_SHA256, NonZeroU32::new(600_000).unwrap(), b\"fixed-salt\", pw, &mut out);`; code: `pbkdf2::PBKDF2_HMAC_SHA256`",
             "line": 36,
             "location": "src/main.rs",
             "offset": 19,
             "symbol": "aws_lc_rs::pbkdf2::PBKDF2_HMAC_SHA256"
           },
           {
-            "additionalContext": "[reachable] [component] in a17::P256; part of ECDSA-P-256-SHA-256 (aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:64:7-64:11 within 64:0-66:2; line: `alg: &signature::ECDSA_P256_SHA256_ASN1,`; code: `signature::ECDSA_P256_SHA256_ASN1`",
+            "additionalContext": "[reachable] [component] in a17::P256; part of ECDSA-P-256-SHA-256 (aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:64:7-64:11 within 64:0-66:2; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `alg: &signature::ECDSA_P256_SHA256_ASN1,`; code: `signature::ECDSA_P256_SHA256_ASN1`",
             "line": 65,
             "location": "src/main.rs",
             "offset": 10,
             "symbol": "aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1"
           },
           {
-            "additionalContext": "[reachable] [component] in a17::main; part of ECDSA-P-256-SHA-256 (aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:76:3-76:7 within 76:0-86:1; line: `println!(\"{} {}\", ED.verify(k, k, k), P256.verify(k, k, k));`; code: `P256`",
+            "additionalContext": "[reachable] [component] in a17::main; part of ECDSA-P-256-SHA-256 (aws_lc_rs::signature::ECDSA_P256_SHA256_ASN1 -> aws_lc_rs::digest::sha::SHA256); owner at src/main.rs:76:3-76:7 within 76:0-86:1; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `println!(\"{} {}\", ED.verify(k, k, k), P256.verify(k, k, k));`; code: `P256`",
             "line": 85,
             "location": "src/main.rs",
             "offset": 42,
@@ -845,6 +877,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -877,14 +913,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in a17::mac_kdf; use: digest; algorithm from aws_lc_rs::digest::sha::SHA512_256 in the arguments; owner at src/main.rs:32:3-32:10 within 32:0-38:1; line: `t.as_ref().len() + digest::digest(&digest::SHA512_256, pw).as_ref().len()`; code: `digest::digest`",
+            "additionalContext": "[reachable] [call] in a17::mac_kdf; use: digest; algorithm from aws_lc_rs::digest::sha::SHA512_256 in the arguments; owner at src/main.rs:32:3-32:10 within 32:0-38:1; purpose: undetermined; because nothing is done with its content; line: `t.as_ref().len() + digest::digest(&digest::SHA512_256, pw).as_ref().len()`; code: `digest::digest`",
             "line": 37,
             "location": "src/main.rs",
             "offset": 23,
             "symbol": "aws_lc_rs::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] in a17::mac_kdf; owner at src/main.rs:32:3-32:10 within 32:0-38:1; line: `t.as_ref().len() + digest::digest(&digest::SHA512_256, pw).as_ref().len()`; code: `digest::SHA512_256`",
+            "additionalContext": "[reachable] [static] in a17::mac_kdf; owner at src/main.rs:32:3-32:10 within 32:0-38:1; purpose: undetermined; because its result is not followed from here; line: `t.as_ref().len() + digest::digest(&digest::SHA512_256, pw).as_ref().len()`; code: `digest::SHA512_256`",
             "line": 37,
             "location": "src/main.rs",
             "offset": 39,
@@ -915,6 +951,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -941,21 +981,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in a17::mac_kdf; part of HMAC-SHA-512 (aws_lc_rs::hmac::HMAC_SHA512 -> aws_lc_rs::digest::sha::SHA512); owner at src/main.rs:32:3-32:10 within 32:0-38:1; line: `let k = hmac::Key::new(hmac::HMAC_SHA512, key);`; code: `hmac::HMAC_SHA512`",
+            "additionalContext": "[reachable] [component] in a17::mac_kdf; part of HMAC-SHA-512 (aws_lc_rs::hmac::HMAC_SHA512 -> aws_lc_rs::digest::sha::SHA512); owner at src/main.rs:32:3-32:10 within 32:0-38:1; purpose: security; because it is part of HMAC-SHA-512; line: `let k = hmac::Key::new(hmac::HMAC_SHA512, key);`; code: `hmac::HMAC_SHA512`",
             "line": 33,
             "location": "src/main.rs",
             "offset": 27,
             "symbol": "aws_lc_rs::hmac::HMAC_SHA512"
           },
           {
-            "additionalContext": "[reachable] [component] in a17::ed_seed; part of Ed25519; owner at src/main.rs:49:3-49:10 within 49:0-52:1; line: `kp.sign(msg).as_ref().len()`; code: `sign`",
+            "additionalContext": "[reachable] [component] in a17::ed_seed; part of Ed25519; owner at src/main.rs:49:3-49:10 within 49:0-52:1; purpose: security; because it is part of Ed25519; line: `kp.sign(msg).as_ref().len()`; code: `sign`",
             "line": 51,
             "location": "src/main.rs",
             "offset": 7,
             "symbol": "aws_lc_rs::ed25519::Ed25519KeyPair::sign"
           },
           {
-            "additionalContext": "[reachable] [component] in a17::Verifier::verify; part of Ed25519; owner at src/main.rs:69:7-69:13 within 69:4-73:5; line: `.verify(msg, sig)`; code: `verify`",
+            "additionalContext": "[reachable] [component] in a17::Verifier::verify; part of Ed25519; owner at src/main.rs:69:7-69:13 within 69:4-73:5; purpose: security; because it is part of ECDSA-P-256-SHA-256; line: `.verify(msg, sig)`; code: `verify`",
             "line": 71,
             "location": "src/main.rs",
             "offset": 13,
@@ -984,6 +1024,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1158,7 +1202,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:36e9c7f9-2690-893c-9d3b-522fe02350fe",
+  "serialNumber": "urn:uuid:45a50955-475d-8f8b-9eac-35ed7c5cca10",
   "specVersion": "1.7",
   "version": 1
 }

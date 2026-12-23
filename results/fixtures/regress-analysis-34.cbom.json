@@ -243,14 +243,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `let r = t.gen_ratio(1, 3);`; code: `gen_ratio`",
+            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:13:4-13:47 as `println!(\"{:?} {} {:?} {:?}\", k, r, buf, v)` line #3e6a36e4; line: `let r = t.gen_ratio(1, 3);`; code: `gen_ratio`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 14,
             "symbol": "rand::rng::Rng::gen_ratio"
           },
           {
-            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `let v: Vec<u8> = (&mut t).sample_iter(rand::distributions::Standard).take(4).collect();`; code: `sample_iter`",
+            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:13:4-13:47 as `println!(\"{:?} {} {:?} {:?}\", k, r, buf, v)` line #3e6a36e4; line: `let v: Vec<u8> = (&mut t).sample_iter(rand::distributions::Standard).take(4).collect();`; code: `sample_iter`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 30,
@@ -281,6 +281,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -305,14 +309,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `let k: [u8; 32] = ring::rand::generate(&rng).unwrap().expose();`; code: `ring::rand::generate`",
+            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; because its result is not followed from here; line: `let k: [u8; 32] = ring::rand::generate(&rng).unwrap().expose();`; code: `ring::rand::generate`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 22,
             "symbol": "ring::rand::generate"
           },
           {
-            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `getrandom::getrandom(&mut buf).unwrap();`; code: `getrandom::getrandom`",
+            "additionalContext": "[reachable] [call] in probe34::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; because its result is not followed from here; line: `getrandom::getrandom(&mut buf).unwrap();`; code: `getrandom::getrandom`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 4,
@@ -341,6 +345,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:registry-name",
@@ -484,7 +492,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:630bfac6-8987-8017-94f5-2920c8618912",
+  "serialNumber": "urn:uuid:2d6c942e-3ebf-86ab-a74d-5afcb64c9e6a",
   "specVersion": "1.7",
   "version": 1
 }

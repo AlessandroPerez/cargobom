@@ -320,6 +320,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "parameter"
         },
@@ -345,7 +349,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [call] in libonly::legacy; use: digest; owner at src/lib.rs:25:3-25:9 within 25:0-27:1; line: `md5::compute(data).0`; code: `md5::compute`",
+            "additionalContext": "[present] [call] in libonly::legacy; use: digest; owner at src/lib.rs:25:3-25:9 within 25:0-27:1; purpose: undetermined; because it is not reached from the entry points; line: `md5::compute(data).0`; code: `md5::compute`",
             "line": 26,
             "location": "src/lib.rs",
             "offset": 4,
@@ -376,6 +380,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:param:output_bytes",
           "value": "16"
         },
@@ -402,42 +410,42 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in libonly::fingerprint; use: digest; owner at src/lib.rs:7:7-7:18 within 7:0-9:1; line: `Sha256::digest(data).into()`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in libonly::fingerprint; use: digest; owner at src/lib.rs:7:7-7:18 within 7:0-9:1; purpose: undetermined; used: returned to the library's users at src/lib.rs:7:0-7:43 as `pub fn fingerprint(data: &[u8]) ->` line #73976d89; line: `Sha256::digest(data).into()`; code: `Sha256::digest`",
             "line": 8,
             "location": "src/lib.rs",
             "offset": 4,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); line: `let mut m = <M as Mac>::new_from_slice(key).unwrap();`; code: `<M as Mac>::new_from_slice`",
+            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = <M as Mac>::new_from_slice(key).unwrap();`; code: `<M as Mac>::new_from_slice`",
             "line": 13,
             "location": "src/lib.rs",
             "offset": 16,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); line: `m.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); purpose: security; because it is part of HMAC-SHA-256; line: `m.update(data);`; code: `update`",
             "line": 14,
             "location": "src/lib.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); line: `m.finalize().into_bytes().to_vec()`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`",
             "line": 15,
             "location": "src/lib.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in libonly::tag::<..>; part of HMAC-SHA-256; owner at src/lib.rs:12:7-12:10 within 12:0-16:1; instantiated by libonly::tag_sha256 at src/lib.rs:20:4 as `tag::<Hmac<Sha256>>` (call, to 20:23 as `tag::<Hmac<Sha256>>` line #59f115e3, caller at src/lib.rs:19:7-19:17 within 19:0-21:1); purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`",
             "line": 15,
             "location": "src/lib.rs",
             "offset": 17,
             "symbol": "digest::mac::CtOutput::<T>::into_bytes"
           },
           {
-            "additionalContext": "[reachable] [component] in libonly::tag_sha256; part of HMAC-SHA-256; owner at src/lib.rs:19:7-19:17 within 19:0-21:1; line: `tag::<Hmac<Sha256>>(key, data)`; code: `tag::<Hmac<Sha256>>`",
+            "additionalContext": "[reachable] [component] in libonly::tag_sha256; part of HMAC-SHA-256; owner at src/lib.rs:19:7-19:17 within 19:0-21:1; purpose: security; because it is part of HMAC-SHA-256; line: `tag::<Hmac<Sha256>>(key, data)`; code: `tag::<Hmac<Sha256>>`",
             "line": 20,
             "location": "src/lib.rs",
             "offset": 4,
@@ -466,6 +474,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -614,7 +626,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:ed40ff6c-546e-8cb2-9783-7e8ac6acf74a",
+  "serialNumber": "urn:uuid:e9c50e07-ac77-8a56-9090-d92e06cbe777",
   "specVersion": "1.7",
   "version": 1
 }

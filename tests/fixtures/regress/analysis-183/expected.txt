@@ -13,21 +13,21 @@
   occ RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | src/main.rs:21:28 | rsa::pss::Pss::<D>::new | [reachable] [call] in a183::main; new: setup, not a use; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok2 = public.verify(Pss::<Sha256>::new(), &digest, &s2).is_ok();`; code: `Pss::<Sha256>::new`
   occ RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | src/main.rs:24:17 | rsa::pss::<impl rsa::private_key::PrivateKey>::pss_sign_with_rng | [reachable] [call] in a183::main; use: sign; rng: rng (rngs::thread::rng); owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let s3 = key.pss_sign_with_rng::<Sha384, _>(&mut rng, msg).unwrap();`; code: `pss_sign_with_rng`
   occ RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | src/main.rs:25:21 | rsa::pss::<impl rsa::public_key::PublicKey>::pss_verify | [reachable] [call] in a183::main; use: verify; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok3 = public.pss_verify::<Sha384>(msg, &s3).is_ok();`; code: `pss_verify`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:17 | rsa::pkcs1v15::signing_key::SigningKey::<D>::new | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let signer = SigningKey::<Sha256>::new(key.clone());`; code: `SigningKey::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:21 | signature::signer::RandomizedSigner::sign_with_rng | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let sig = signer.sign_with_rng(&mut rng, msg);`; code: `sign_with_rng`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:18:14 | rsa::pkcs1v15::verifying_key::VerifyingKey::<D>::new | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok1 = VerifyingKey::<Sha256>::new(public.clone()).verify(msg, &sig).is_ok();`; code: `VerifyingKey::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:18:58 | signature::verifier::Verifier::verify | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok1 = VerifyingKey::<Sha256>::new(public.clone()).verify(msg, &sig).is_ok();`; code: `verify`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:19:17 | digest::digest::Digest::digest | [reachable] [call] in a183::main; use: digest; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let digest = Sha256::digest(msg);`; code: `Sha256::digest`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:20:17 | rsa::private_key::PrivateKey::sign_with_rng | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let s2 = key.sign_with_rng(&mut rng, Pss::<Sha256>::new_with_salt(20), &digest).unwrap();`; code: `sign_with_rng`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:20:41 | rsa::pss::Pss::<D>::new_with_salt | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let s2 = key.sign_with_rng(&mut rng, Pss::<Sha256>::new_with_salt(20), &digest).unwrap();`; code: `Pss::<Sha256>::new_with_salt`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:21:21 | rsa::public_key::PublicKey::verify | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok2 = public.verify(Pss::<Sha256>::new(), &digest, &s2).is_ok();`; code: `verify`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:21:28 | rsa::pss::Pss::<D>::new | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok2 = public.verify(Pss::<Sha256>::new(), &digest, &s2).is_ok();`; code: `Pss::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:22:20 | rsa::public_key::PublicKey::encrypt | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ct = public.encrypt(&mut rng, Oaep::<Sha256>::new(), msg).unwrap();`; code: `encrypt`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:22:38 | rsa::oaep::Oaep::<D>::new | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ct = public.encrypt(&mut rng, Oaep::<Sha256>::new(), msg).unwrap();`; code: `Oaep::<Sha256>::new`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:17 | rsa::private_key::PrivateKey::decrypt | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let pt = key.decrypt(Oaep::<Sha256>::new(), &ct).unwrap();`; code: `decrypt`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:25 | rsa::oaep::Oaep::<D>::new | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let pt = key.decrypt(Oaep::<Sha256>::new(), &ct).unwrap();`; code: `Oaep::<Sha256>::new`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:24:17 | rsa::pss::<impl rsa::private_key::PrivateKey>::pss_sign_with_rng | [reachable] [component] in a183::main; part of RSA-PSS-SHA-384; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let s3 = key.pss_sign_with_rng::<Sha384, _>(&mut rng, msg).unwrap();`; code: `pss_sign_with_rng`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:25:21 | rsa::pss::<impl rsa::public_key::PublicKey>::pss_verify | [reachable] [component] in a183::main; part of RSA-PSS-SHA-384; owner at src/main.rs:10:3-10:7 within 10:0-27:1; line: `let ok3 = public.pss_verify::<Sha384>(msg, &s3).is_ok();`; code: `pss_verify`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:16:17 | rsa::pkcs1v15::signing_key::SigningKey::<D>::new | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `let signer = SigningKey::<Sha256>::new(key.clone());`; code: `SigningKey::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:17:21 | signature::signer::RandomizedSigner::sign_with_rng | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `let sig = signer.sign_with_rng(&mut rng, msg);`; code: `sign_with_rng`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:18:14 | rsa::pkcs1v15::verifying_key::VerifyingKey::<D>::new | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `let ok1 = VerifyingKey::<Sha256>::new(public.clone()).verify(msg, &sig).is_ok();`; code: `VerifyingKey::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:18:58 | signature::verifier::Verifier::verify | [reachable] [component] in a183::main; part of RSA-PKCS1-1.5-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PKCS1-1.5-SHA-256; line: `let ok1 = VerifyingKey::<Sha256>::new(public.clone()).verify(msg, &sig).is_ok();`; code: `verify`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:19:17 | digest::digest::Digest::digest | [reachable] [call] in a183::main; use: digest; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; used: given to RSA-PSS-SHA-256 at src/main.rs:20:17-20:30 as `sign_with_rng` line #85d6644c; used: given to RSA-PSS-SHA-256 at src/main.rs:21:21-21:27 as `verify` line #8077d116; line: `let digest = Sha256::digest(msg);`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:20:17 | rsa::private_key::PrivateKey::sign_with_rng | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `let s2 = key.sign_with_rng(&mut rng, Pss::<Sha256>::new_with_salt(20), &digest).unwrap();`; code: `sign_with_rng`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:20:41 | rsa::pss::Pss::<D>::new_with_salt | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `let s2 = key.sign_with_rng(&mut rng, Pss::<Sha256>::new_with_salt(20), &digest).unwrap();`; code: `Pss::<Sha256>::new_with_salt`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:21:21 | rsa::public_key::PublicKey::verify | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `let ok2 = public.verify(Pss::<Sha256>::new(), &digest, &s2).is_ok();`; code: `verify`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:21:28 | rsa::pss::Pss::<D>::new | [reachable] [component] in a183::main; part of RSA-PSS-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PSS-SHA-256; line: `let ok2 = public.verify(Pss::<Sha256>::new(), &digest, &s2).is_ok();`; code: `Pss::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:22:20 | rsa::public_key::PublicKey::encrypt | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let ct = public.encrypt(&mut rng, Oaep::<Sha256>::new(), msg).unwrap();`; code: `encrypt`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:22:38 | rsa::oaep::Oaep::<D>::new | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let ct = public.encrypt(&mut rng, Oaep::<Sha256>::new(), msg).unwrap();`; code: `Oaep::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:17 | rsa::private_key::PrivateKey::decrypt | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let pt = key.decrypt(Oaep::<Sha256>::new(), &ct).unwrap();`; code: `decrypt`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:25 | rsa::oaep::Oaep::<D>::new | [reachable] [component] in a183::main; part of RSA-OAEP-SHA-256; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-OAEP-SHA-256; line: `let pt = key.decrypt(Oaep::<Sha256>::new(), &ct).unwrap();`; code: `Oaep::<Sha256>::new`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:24:17 | rsa::pss::<impl rsa::private_key::PrivateKey>::pss_sign_with_rng | [reachable] [component] in a183::main; part of RSA-PSS-SHA-384; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PSS-SHA-384; line: `let s3 = key.pss_sign_with_rng::<Sha384, _>(&mut rng, msg).unwrap();`; code: `pss_sign_with_rng`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:25:21 | rsa::pss::<impl rsa::public_key::PublicKey>::pss_verify | [reachable] [component] in a183::main; part of RSA-PSS-SHA-384; owner at src/main.rs:10:3-10:7 within 10:0-27:1; purpose: security; because it is part of RSA-PSS-SHA-384; line: `let ok3 = public.pss_verify::<Sha384>(msg, &s3).is_ok();`; code: `pss_verify`
   occ base64ct | pkg:cargo/base64ct@1.8.3 | Cargo.lock:26:0 | base64ct | [manifest] locked base64ct 1.8.3; reached via a183 -> rsa -> pkcs1 -> der -> pem-rfc7468 -> base64ct
   occ block-buffer | pkg:cargo/block-buffer@0.12.1 | Cargo.lock:32:0 | block-buffer | [manifest] locked block-buffer 0.12.1; reached via a183 -> rsa -> digest -> block-buffer
   occ chacha20 | pkg:cargo/chacha20@0.10.2 | Cargo.lock:48:0 | chacha20 | [manifest] locked chacha20 0.10.2; reached via a183 -> rand -> chacha20
@@ -60,6 +60,7 @@
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:kb:version=0.2.0
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:occurrences=1
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:provenance:rng=rng
+  prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:purpose=security
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-2048 | crypto:material:private-key:RSA-2048 | rcbom:reachability=reachable
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:confidence=high
@@ -68,6 +69,7 @@
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:occurrences=4
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:purpose=security
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-OAEP-SHA-256 | crypto:algorithm:RSA-OAEP-SHA-256 | rcbom:reachability=reachable
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:confidence=high
@@ -76,6 +78,7 @@
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:kb:version=0.2.0
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:occurrences=4
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:purpose=security
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PKCS1-1.5-SHA-256 | crypto:algorithm:RSA-PKCS1-1.5-SHA-256 | rcbom:reachability=reachable
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:confidence=high
@@ -85,6 +88,7 @@
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:occurrences=4
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:param:salt_len=20
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:provenance:rng=rng
+  prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:purpose=security
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-256 | crypto:algorithm:RSA-PSS-SHA-256 | rcbom:reachability=reachable
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:confidence=high
@@ -93,6 +97,7 @@
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:kb:version=0.2.0
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:occurrences=2
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:provenance:rng=rng
+  prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:purpose=security
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:quantum-level:source=quantum-vulnerable: RSA, broken by Shor's algorithm (NIST IR 8547, Tables 2 and 4)
   prop RSA-PSS-SHA-384 | crypto:algorithm:RSA-PSS-SHA-384 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -100,6 +105,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=13
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -108,6 +114,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=2
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:only-as-component=true
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=security
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop base64ct | pkg:cargo/base64ct@1.8.3 | rcbom:crypto-role=support

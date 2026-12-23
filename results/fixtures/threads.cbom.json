@@ -274,6 +274,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded,parameter"
         },
@@ -304,35 +308,35 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in threads::hash; use: digest; owner at src/main.rs:6:3-6:7 within 6:0-8:1; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in threads::hash; use: digest; owner at src/main.rs:6:3-6:7 within 6:0-8:1; purpose: undetermined; because the function that makes it is called through a pointer or a trait object; line: `Sha256::digest(data).to_vec()`; code: `Sha256::digest`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 4,
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; line: `let mut m = <Hmac<Sha256> as Mac>::new_from_slice(key).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`",
+            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = <Hmac<Sha256> as Mac>::new_from_slice(key).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; line: `m.update(data);`; code: `update`",
+            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.update(data);`; code: `update`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `finalize`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in threads::mac; part of HMAC-SHA-256; owner at src/main.rs:10:3-10:6 within 10:0-14:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.finalize().into_bytes().to_vec()`; code: `into_bytes`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 17,
@@ -361,6 +365,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "security"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -497,7 +505,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:7f3a622f-b3d3-8bc7-b774-099b4086de1e",
+  "serialNumber": "urn:uuid:a9e5c700-2258-83d5-8bc9-e864f0bb4ed9",
   "specVersion": "1.7",
   "version": 1
 }

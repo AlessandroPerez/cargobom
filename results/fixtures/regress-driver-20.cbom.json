@@ -1070,6 +1070,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)"
         },
@@ -1156,6 +1160,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -1198,7 +1206,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <t20::Pub as t20::Hashy>::other; use: digest; owner at src/lib.rs:33:7-33:12 within 33:4-35:5; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`",
+            "additionalContext": "[reachable] [call] in <t20::Pub as t20::Hashy>::other; use: digest; owner at src/lib.rs:33:7-33:12 within 33:4-35:5; purpose: undetermined; used: returned to the library's users at src/lib.rs:33:4-33:40 as `fn other(&self, d: &[u8]) -> Vec<u8>` line #74be1f4a; line: `Sha256::digest(d).to_vec()`; code: `Sha256::digest`",
             "line": 34,
             "location": "src/lib.rs",
             "offset": 8,
@@ -1229,6 +1237,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1255,7 +1267,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t20::Hashy::hashy; use: digest; owner at src/lib.rs:24:7-24:12 within 24:4-26:5; line: `Sha384::digest(d).to_vec()`; code: `Sha384::digest`",
+            "additionalContext": "[reachable] [call] in t20::Hashy::hashy; use: digest; owner at src/lib.rs:24:7-24:12 within 24:4-26:5; purpose: undetermined; because it is in generic code of the library's, which its users complete; line: `Sha384::digest(d).to_vec()`; code: `Sha384::digest`",
             "line": 25,
             "location": "src/lib.rs",
             "offset": 8,
@@ -1284,6 +1296,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1862,7 +1878,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:036b8ffe-3dbd-87df-a402-8db161e49bcd",
+  "serialNumber": "urn:uuid:d09fe1be-1262-8201-a167-e49257d4b107",
   "specVersion": "1.7",
   "version": 1
 }

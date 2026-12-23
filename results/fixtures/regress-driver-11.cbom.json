@@ -103,21 +103,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[present] [static] in t11::sha256_table; owner at src/main.rs:6:9-6:21 within 6:0-8:1; line: `Table { alg: &SHA256 }`; code: `SHA256`",
+            "additionalContext": "[present] [static] in t11::sha256_table; owner at src/main.rs:6:9-6:21 within 6:0-8:1; purpose: undetermined; because it is not reached from the entry points; line: `Table { alg: &SHA256 }`; code: `SHA256`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `t11::sha256_table`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `digest`",
+            "additionalContext": "[reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA256, reaching the call from another function; member: object, from `t11::sha256_table`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:16:4-16:76 as `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"))` line #abf4c524; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 26,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in t11::main; t11::TABLE -> ring::digest::SHA256; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `TABLE`",
+            "additionalContext": "[reachable] [via-static] in t11::main; t11::TABLE -> ring::digest::SHA256; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; because its result is not followed from here; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `TABLE`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 33,
@@ -148,6 +148,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -174,21 +178,21 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in t11::TABLE2; owner at src/main.rs:13:7-13:13 within 13:0-13:46; line: `static TABLE2: Table = Table { alg: &SHA384 };`; code: `SHA384`",
+            "additionalContext": "[reachable] [static] in t11::TABLE2; owner at src/main.rs:13:7-13:13 within 13:0-13:46; purpose: undetermined; because its result is not followed from here; line: `static TABLE2: Table = Table { alg: &SHA384 };`; code: `SHA384`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 37,
             "symbol": "ring::digest::SHA384"
           },
           {
-            "additionalContext": "[reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA384, stored in `static t11::TABLE2`; member: table, stored by `static t11::TABLE2`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `digest`",
+            "additionalContext": "[reachable] [call] in t11::main; use: digest; algorithm from ring::digest::SHA384, stored in `static t11::TABLE2`; member: table, stored by `static t11::TABLE2`; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:16:4-16:76 as `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"))` line #abf4c524; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `digest`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 51,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in t11::main; t11::TABLE2 -> ring::digest::SHA384; owner at src/main.rs:15:3-15:7 within 15:0-17:1; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `TABLE2`",
+            "additionalContext": "[reachable] [via-static] in t11::main; t11::TABLE2 -> ring::digest::SHA384; owner at src/main.rs:15:3-15:7 within 15:0-17:1; purpose: undetermined; because its result is not followed from here; line: `println!(\"{:?} {:?}\", digest(TABLE.alg, b\"a\"), digest(TABLE2.alg, b\"b\"));`; code: `TABLE2`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 58,
@@ -217,6 +221,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -326,7 +334,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:871132ae-7582-8cab-af9c-1adaa4a91bed",
+  "serialNumber": "urn:uuid:c38c4f51-9fad-8def-9778-03e306c45bb7",
   "specVersion": "1.7",
   "version": 1
 }

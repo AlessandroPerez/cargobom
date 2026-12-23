@@ -877,6 +877,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)"
         },
@@ -982,6 +986,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:param:nonce_bytes",
           "value": "12"
         },
@@ -1071,6 +1079,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded,parameter"
         },
@@ -1101,49 +1113,49 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; line: `let mut m = <Hmac<Sha256> as Mac>::new_from_slice(key) // trailing comment`; code: `<Hmac<Sha256> as Mac>::new_from_slice`",
+            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut m = <Hmac<Sha256> as Mac>::new_from_slice(key) // trailing comment`; code: `<Hmac<Sha256> as Mac>::new_from_slice`",
             "line": 49,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "digest::mac::Mac::new_from_slice"
           },
           {
-            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; line: `m.update(msg);`; code: `update`",
+            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; purpose: security; because it is part of HMAC-SHA-256; line: `m.update(msg);`; code: `update`",
             "line": 52,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::mac::Mac::update"
           },
           {
-            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; line: `.finalize()`; code: `finalize`",
+            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; purpose: security; because it is part of HMAC-SHA-256; line: `.finalize()`; code: `finalize`",
             "line": 55,
             "location": "src/main.rs",
             "offset": 9,
             "symbol": "digest::mac::Mac::finalize"
           },
           {
-            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; line: `.into_bytes()`; code: `into_bytes`",
+            "additionalContext": "[reachable] [component] in micro::mac; part of HMAC-SHA-256; owner at src/main.rs:46:3-46:6 within 46:0-58:1; purpose: security; because it is part of HMAC-SHA-256; line: `.into_bytes()`; code: `into_bytes`",
             "line": 56,
             "location": "src/main.rs",
             "offset": 9,
             "symbol": "digest::mac::CtOutput::<T>::into_bytes"
           },
           {
-            "additionalContext": "[reachable] [static] in micro::DIGESTS; owner at src/main.rs:68:7-68:14 within 68:0-68:86; line: `static DIGESTS: [&ring::digest::Algorithm; 2] = [&RING_SHA256, &ring::digest::SHA512];`; code: `RING_SHA256`",
+            "additionalContext": "[reachable] [static] in micro::DIGESTS; owner at src/main.rs:68:7-68:14 within 68:0-68:86; purpose: undetermined; because its result is not followed from here; line: `static DIGESTS: [&ring::digest::Algorithm; 2] = [&RING_SHA256, &ring::digest::SHA512];`; code: `RING_SHA256`",
             "line": 68,
             "location": "src/main.rs",
             "offset": 50,
             "symbol": "ring::digest::SHA256"
           },
           {
-            "additionalContext": "[reachable] [call] in micro::digests; use: digest; algorithm one of the 2 in `micro::DIGESTS`, the element read by an index or a field the analysis does not follow: ring::digest::SHA256; owner at src/main.rs:70:3-70:10 within 70:0-74:1; line: `let a = ring_digest(DIGESTS[0], data);`; code: `ring_digest`",
+            "additionalContext": "[reachable] [call] in micro::digests; use: digest; algorithm one of the 2 in `micro::DIGESTS`, the element read by an index or a field the analysis does not follow: ring::digest::SHA256; owner at src/main.rs:70:3-70:10 within 70:0-74:1; purpose: undetermined; because nothing is done with its content; line: `let a = ring_digest(DIGESTS[0], data);`; code: `ring_digest`",
             "line": 71,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in micro::digests; micro::DIGESTS -> ring::digest::SHA256; owner at src/main.rs:70:3-70:10 within 70:0-74:1; line: `let a = ring_digest(DIGESTS[0], data);`; code: `DIGESTS`",
+            "additionalContext": "[reachable] [via-static] in micro::digests; micro::DIGESTS -> ring::digest::SHA256; owner at src/main.rs:70:3-70:10 within 70:0-74:1; purpose: undetermined; because its result is not followed from here; line: `let a = ring_digest(DIGESTS[0], data);`; code: `DIGESTS`",
             "line": 71,
             "location": "src/main.rs",
             "offset": 24,
@@ -1174,6 +1186,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)"
         },
@@ -1200,14 +1216,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] [macro hash_all!] in micro::digests; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:70:3-70:10 within 70:0-74:1; expanded from src/main.rs:63:15-63:35 as `ring::digest::digest` line #94532251 (by macro hash_all! at src/main.rs:72:12-72:33 line #68aa9dc8 defined src/main.rs:61-65); line: `let b = hash_all!(data, b\"x\");`",
+            "additionalContext": "[reachable] [call] [macro hash_all!] in micro::digests; use: digest; algorithm from ring::digest::SHA384 in the arguments; owner at src/main.rs:70:3-70:10 within 70:0-74:1; expanded from src/main.rs:63:15-63:35 as `ring::digest::digest` line #94532251 (by macro hash_all! at src/main.rs:72:12-72:33 line #68aa9dc8 defined src/main.rs:61-65); purpose: undetermined; because nothing is done with its content; line: `let b = hash_all!(data, b\"x\");`",
             "line": 72,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [static] [macro hash_all!] in micro::digests; owner at src/main.rs:70:3-70:10 within 70:0-74:1; expanded from src/main.rs:63:37-63:57 as `ring::digest::SHA384` line #fd20ef31 (by macro hash_all! at src/main.rs:72:12-72:33 line #68aa9dc8 defined src/main.rs:61-65); line: `let b = hash_all!(data, b\"x\");`",
+            "additionalContext": "[reachable] [static] [macro hash_all!] in micro::digests; owner at src/main.rs:70:3-70:10 within 70:0-74:1; expanded from src/main.rs:63:37-63:57 as `ring::digest::SHA384` line #fd20ef31 (by macro hash_all! at src/main.rs:72:12-72:33 line #68aa9dc8 defined src/main.rs:61-65); purpose: undetermined; because its result is not followed from here; line: `let b = hash_all!(data, b\"x\");`",
             "line": 72,
             "location": "src/main.rs",
             "offset": 12,
@@ -1238,6 +1254,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:quantum-level:source",
           "value": "NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)"
         },
@@ -1264,28 +1284,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [static] in micro::DIGESTS; owner at src/main.rs:68:7-68:14 within 68:0-68:86; line: `static DIGESTS: [&ring::digest::Algorithm; 2] = [&RING_SHA256, &ring::digest::SHA512];`; code: `ring::digest::SHA512`",
+            "additionalContext": "[reachable] [static] in micro::DIGESTS; owner at src/main.rs:68:7-68:14 within 68:0-68:86; purpose: undetermined; because its result is not followed from here; line: `static DIGESTS: [&ring::digest::Algorithm; 2] = [&RING_SHA256, &ring::digest::SHA512];`; code: `ring::digest::SHA512`",
             "line": 68,
             "location": "src/main.rs",
             "offset": 64,
             "symbol": "ring::digest::SHA512"
           },
           {
-            "additionalContext": "[reachable] [call] in micro::digests; use: digest; algorithm one of the 2 in `micro::DIGESTS`, the element read by an index or a field the analysis does not follow: ring::digest::SHA512; owner at src/main.rs:70:3-70:10 within 70:0-74:1; line: `let a = ring_digest(DIGESTS[0], data);`; code: `ring_digest`",
+            "additionalContext": "[reachable] [call] in micro::digests; use: digest; algorithm one of the 2 in `micro::DIGESTS`, the element read by an index or a field the analysis does not follow: ring::digest::SHA512; owner at src/main.rs:70:3-70:10 within 70:0-74:1; purpose: undetermined; because nothing is done with its content; line: `let a = ring_digest(DIGESTS[0], data);`; code: `ring_digest`",
             "line": 71,
             "location": "src/main.rs",
             "offset": 12,
             "symbol": "ring::digest::digest"
           },
           {
-            "additionalContext": "[reachable] [via-static] in micro::digests; micro::DIGESTS -> ring::digest::SHA512; owner at src/main.rs:70:3-70:10 within 70:0-74:1; line: `let a = ring_digest(DIGESTS[0], data);`; code: `DIGESTS`",
+            "additionalContext": "[reachable] [via-static] in micro::digests; micro::DIGESTS -> ring::digest::SHA512; owner at src/main.rs:70:3-70:10 within 70:0-74:1; purpose: undetermined; because its result is not followed from here; line: `let a = ring_digest(DIGESTS[0], data);`; code: `DIGESTS`",
             "line": 71,
             "location": "src/main.rs",
             "offset": 24,
             "symbol": "micro::DIGESTS"
           },
           {
-            "additionalContext": "[present] [call] in micro::unused_sha512; use: digest; owner at src/main.rs:78:3-78:16 within 78:0-81:1; line: `Sha512::digest(data).to_vec()`; code: `Sha512::digest`",
+            "additionalContext": "[present] [call] in micro::unused_sha512; use: digest; owner at src/main.rs:78:3-78:16 within 78:0-81:1; purpose: undetermined; because it is not reached from the entry points; line: `Sha512::digest(data).to_vec()`; code: `Sha512::digest`",
             "line": 80,
             "location": "src/main.rs",
             "offset": 4,
@@ -1314,6 +1334,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -1661,7 +1685,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:1311f44d-858f-8d44-b00e-082d765bd1a7",
+  "serialNumber": "urn:uuid:46e85bf9-d8f7-841e-b2f9-c170d9fa2b9b",
   "specVersion": "1.7",
   "version": 1
 }

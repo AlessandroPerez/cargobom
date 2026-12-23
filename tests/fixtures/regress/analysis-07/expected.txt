@@ -1,7 +1,7 @@
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:15:12 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in t7::seeded; new_from_slice: setup, not a use; key: hard-coded (seed of rng::Rng::gen: literal at line 13); owner at src/main.rs:12:3-12:9 within 12:0-17:1; line: `let c = Aes256Gcm::new_from_slice(&key).unwrap();`; code: `Aes256Gcm::new_from_slice`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:16:14 | aead::Aead::encrypt | [reachable] [call] in t7::seeded; use: encrypt; nonce: hard-coded (default value); owner at src/main.rs:12:3-12:9 within 12:0-17:1; line: `let _ = c.encrypt(&Default::default(), &b"x"[..]);`; code: `encrypt`
   occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:9:13 | crypto_common::KeyInit::new_from_slice | [reachable] [call] in t7::b64_env; new_from_slice: setup, not a use; key: environment (std::env::var); owner at src/main.rs:6:3-6:10 within 6:0-10:1; line: `let _c = Aes256Gcm::new_from_slice(&key);`; code: `Aes256Gcm::new_from_slice`
-  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:14:28 | rand::rng::Rng::gen | [reachable] [call] in t7::seeded; use: generate; owner at src/main.rs:12:3-12:9 within 12:0-17:1; line: `let key: [u8; 32] = rng.gen();`; code: `gen`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:14:28 | rand::rng::Rng::gen | [reachable] [call] in t7::seeded; use: generate; owner at src/main.rs:12:3-12:9 within 12:0-17:1; purpose: security; used: given to AES-256-GCM as its key at src/main.rs:15:12-15:37 as `Aes256Gcm::new_from_slice` line #61794254; used: given to AES-256-GCM at src/main.rs:16:14-16:21 as `encrypt` line #d6e8426d; line: `let key: [u8; 32] = rng.gen();`; code: `gen`
   occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via t7 -> aes-gcm -> aead
   occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via t7 -> aes-gcm -> aes
   occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:27:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via t7 -> aes-gcm
@@ -31,6 +31,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=environment,hard-coded
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:confidence=high
@@ -38,6 +39,7 @@
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=1
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=security
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
   prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
   prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait

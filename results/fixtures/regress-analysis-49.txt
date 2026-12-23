@@ -11,14 +11,14 @@
   occ ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | src/main.rs:32:16 | ring::aead::less_safe_key::LessSafeKey::seal_in_place_append_tag | [reachable] [call] in m3::main; use: encrypt; algorithm from ring::aead::algorithm::CHACHA20_POLY1305, reaching the call from another function; member: object, from `<m3::K as m3::Rekey>::rekey`; nonce: hard-coded (all zero, 12 bytes, literal at line 32); owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `let _ = lk1.seal_in_place_append_tag(Nonce::assume_unique_for_key([0; 12]), Aad::empty(), &mut buf); // ChaCha20-Poly1305`; code: `seal_in_place_append_tag`
   occ ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | src/main.rs:35:31 | ring::aead::unbound_key::UnboundKey::new | [reachable] [call] in m3::main; new: setup, not a use; algorithm from ring::aead::algorithm::CHACHA20_POLY1305, reaching the call from another function; member: object, from `m3::K::rekey_inherent`; key: computed (m3::arg); owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `let lk2 = LessSafeKey::new(UnboundKey::new(k2.alg, &k2.key).unwrap()); // key computed (args), ChaCha20-Poly1305`; code: `UnboundKey::new`
   occ ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | src/main.rs:36:16 | ring::aead::less_safe_key::LessSafeKey::seal_in_place_append_tag | [reachable] [call] in m3::main; use: encrypt; algorithm from ring::aead::algorithm::CHACHA20_POLY1305, reaching the call from another function; member: object, from `m3::K::rekey_inherent`; nonce: hard-coded (all zero, 12 bytes, literal at line 36); owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `let _ = lk2.seal_in_place_append_tag(Nonce::assume_unique_for_key([0; 12]), Aad::empty(), &mut buf); // ChaCha20-Poly1305`; code: `seal_in_place_append_tag`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
-  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:41:15 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `mixed(&s, &SHA1, arg(2).len(), &buf);`; code: `SHA1`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:28 | ring::digest::SHA256 | [reachable] [static] in m3::mixed; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let a = match n { 0 => &SHA256, 1 => p, 2 => s.alg, _ => pick() };`; code: `SHA256`
-  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:20:32 | ring::digest::SHA384 | [reachable] [static] in m3::pick; owner at src/main.rs:20:3-20:7 within 20:0-20:40; line: `fn pick() -> &'static Digest { &SHA384 }`; code: `SHA384`
-  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA384; member: object, from `m3::pick`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA512; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
-  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:40:22 | ring::digest::SHA512 | [reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; line: `let s = S { alg: &SHA512 };`; code: `SHA512`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA1_FOR_LEGACY_USE_ONLY; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
+  occ SHA-1 | crypto:algorithm:SHA-1 | src/main.rs:41:15 | ring::digest::SHA1_FOR_LEGACY_USE_ONLY | [reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; purpose: undetermined; because its result is not followed from here; line: `mixed(&s, &SHA1, arg(2).len(), &buf);`; code: `SHA1`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:28 | ring::digest::SHA256 | [reachable] [static] in m3::mixed; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because its result is not followed from here; line: `let a = match n { 0 => &SHA256, 1 => p, 2 => s.alg, _ => pick() };`; code: `SHA256`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call: ring::digest::SHA256 in the arguments; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:20:32 | ring::digest::SHA384 | [reachable] [static] in m3::pick; owner at src/main.rs:20:3-20:7 within 20:0-20:40; purpose: undetermined; because its result is not followed from here; line: `fn pick() -> &'static Digest { &SHA384 }`; code: `SHA384`
+  occ SHA-384 | crypto:algorithm:SHA-384 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA384; member: object, from `m3::pick`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:24:12 | ring::digest::digest | [reachable] [call] in m3::mixed; use: digest; algorithm one of 4 that may reach the call from other functions: ring::digest::SHA512; member: caller, passed by `m3::main`; owner at src/main.rs:22:3-22:8 within 22:0-25:1; purpose: undetermined; because nothing is done with its content; line: `let _ = digest(a, d); // SHA-256, SHA-1 (p), SHA-512 (s.alg), SHA-384 (pick)`; code: `digest`
+  occ SHA-512 | crypto:algorithm:SHA-512 | src/main.rs:40:22 | ring::digest::SHA512 | [reachable] [static] in m3::main; owner at src/main.rs:27:3-27:7 within 27:0-42:1; purpose: undetermined; because its result is not followed from here; line: `let s = S { alg: &SHA512 };`; code: `SHA512`
   occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:28:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via m3 -> ring -> getrandom
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.lock:52:0 | ring | [manifest] locked ring 0.17.14; reached via m3 -> ring
   occ ring | pkg:cargo/ring@0.17.14 | Cargo.toml:9:0 | ring | [manifest] declared by m3 (dependencies)
@@ -32,6 +32,7 @@
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=5
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=computed,hard-coded,parameter
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
   prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:confidence=high
@@ -43,6 +44,7 @@
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:occurrences=8
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:provenance:key=computed,hard-coded,parameter
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:provenance:nonce=hard-coded
+  prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:purpose=security
   prop ChaCha20-Poly1305 | crypto:algorithm:ChaCha20-Poly1305 | rcbom:reachability=reachable
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:confidence=high
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:detection:method=type-resolved
@@ -50,6 +52,7 @@
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:kb:version=0.2.0
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:occurrences=2
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:param:output_bytes=20
+  prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:purpose=undetermined
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-1, collision category below 1 (preimage: 1)
   prop SHA-1 | crypto:algorithm:SHA-1 | rcbom:reachability=reachable
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
@@ -57,6 +60,7 @@
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=2
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
   prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:confidence=high
@@ -64,6 +68,7 @@
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:functions:source=observed
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:kb:version=0.2.0
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:occurrences=2
+  prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:purpose=undetermined
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-384, collision category (preimage: 5)
   prop SHA-384 | crypto:algorithm:SHA-384 | rcbom:reachability=reachable
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:confidence=high
@@ -71,6 +76,7 @@
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:functions:source=observed
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:kb:version=0.2.0
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:occurrences=2
+  prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:purpose=undetermined
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-512, collision and preimage category
   prop SHA-512 | crypto:algorithm:SHA-512 | rcbom:reachability=reachable
   prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm

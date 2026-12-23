@@ -56,7 +56,7 @@
   occ sponge-cursor | pkg:cargo/sponge-cursor@0.1.0 | Cargo.lock:536:0 | sponge-cursor | [manifest] locked sponge-cursor 0.1.0; reached via a200 -> ml-dsa -> shake -> sponge-cursor
   occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:542:0 | subtle | [manifest] locked subtle 2.6.1; reached via a200 -> ecdsa -> digest -> subtle
   occ unknown | crypto:algorithm:unknown:block-cipher:cipher | src/lib.rs:49:9 | cipher::block::BlockEncryptMut::encrypt_padded_vec_mut | [reachable] [call] in a200::cbc_encrypt; use: encrypt; algorithm unresolved: the boundary check: `cipher::block::BlockEncryptMut::encrypt_padded_vec_mut` of cipher 0.4.4, a call nothing else in the CBOM accounts for; owner at src/lib.rs:43:7-43:18 within 43:0-50:1; line: `.encrypt_padded_vec_mut::<Pkcs7>(data)`; code: `encrypt_padded_vec_mut`
-  occ unknown | crypto:algorithm:unknown:unknown:crypto-common | src/lib.rs:47:4 | <T as crypto_common::KeyIvInit>::new_from_slices | [reachable] [call] in a200::cbc_encrypt; use: unknown; algorithm unresolved: the boundary check: `<T as crypto_common::KeyIvInit>::new_from_slices` of crypto-common 0.1.7, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:43:7-43:18 within 43:0-50:1; line: `cbc::Encryptor::<C>::new_from_slices(key, iv)`; code: `cbc::Encryptor::<C>::new_from_slices`
+  occ unknown | crypto:algorithm:unknown:unknown:crypto-common | src/lib.rs:47:4 | <T as crypto_common::KeyIvInit>::new_from_slices | [reachable] [call] in a200::cbc_encrypt; use: unknown; algorithm unresolved: the boundary check: `<T as crypto_common::KeyIvInit>::new_from_slices` of crypto-common 0.1.7, a call nothing else in the CBOM accounts for: what it does is not known; owner at src/lib.rs:43:7-43:18 within 43:0-50:1; purpose: undetermined; because what the operation does is not known; line: `cbc::Encryptor::<C>::new_from_slices(key, iv)`; code: `cbc::Encryptor::<C>::new_from_slices`
   occ zeroize | pkg:cargo/zeroize@1.9.2 | Cargo.lock:566:0 | zeroize | [manifest] locked zeroize 1.9.2; reached via a200 -> ecdsa -> der -> zeroize
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:confidence=high
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:detection:method=type-resolved
@@ -65,6 +65,7 @@
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:occurrences=2
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:provenance:iv=parameter
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:provenance:key=parameter
+  prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:purpose=security
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-128 (the block cipher's key, whatever the mode)
   prop AES-128-CBC | crypto:algorithm:AES-128-CBC | rcbom:reachability=reachable
   prop ECDSA | crypto:algorithm:ECDSA | rcbom:confidence=high
@@ -72,6 +73,7 @@
   prop ECDSA | crypto:algorithm:ECDSA | rcbom:functions:source=observed
   prop ECDSA | crypto:algorithm:ECDSA | rcbom:kb:version=0.2.0
   prop ECDSA | crypto:algorithm:ECDSA | rcbom:occurrences=1
+  prop ECDSA | crypto:algorithm:ECDSA | rcbom:purpose=security
   prop ECDSA | crypto:algorithm:ECDSA | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA | crypto:algorithm:ECDSA | rcbom:reachability=reachable
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:confidence=high
@@ -79,6 +81,7 @@
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:functions:source=observed
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:kb:version=0.2.0
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:occurrences=1
+  prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:purpose=security
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:quantum-level:source=quantum-vulnerable: ECDSA, broken by Shor's algorithm (NIST IR 8547, Table 2)
   prop ECDSA-P-256-SHA-256 | crypto:algorithm:ECDSA-P-256-SHA-256 | rcbom:reachability=reachable
   prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:confidence=high
@@ -86,6 +89,7 @@
   prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:functions:source=observed
   prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:kb:version=0.2.0
   prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:occurrences=2
+  prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:purpose=security
   prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:reachability=reachable
   prop ML-DSA | crypto:algorithm:ML-DSA | rcbom:registry-name=unmatched
   prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:confidence=high
@@ -93,6 +97,7 @@
   prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:functions:source=observed
   prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:kb:version=0.2.0
   prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:occurrences=1
+  prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:purpose=security
   prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:quantum-level:source=NIST IR 8547, Table 3: ML-DSA-65
   prop ML-DSA-65 | crypto:algorithm:ML-DSA-65 | rcbom:reachability=reachable
   prop aes | pkg:cargo/aes@0.8.4 | rcbom:crypto-role=algorithm
@@ -255,6 +260,7 @@
   prop unknown | crypto:algorithm:unknown:block-cipher:cipher | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:block-cipher:cipher | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:block-cipher:cipher | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:block-cipher:cipher | rcbom:purpose=security
   prop unknown | crypto:algorithm:unknown:block-cipher:cipher | rcbom:reachability=reachable
   prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:algorithm=unresolved
   prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:confidence=high
@@ -262,6 +268,7 @@
   prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:functions:source=observed
   prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:kb:version=0.2.0
   prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:occurrences=1
+  prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:purpose=undetermined
   prop unknown | crypto:algorithm:unknown:unknown:crypto-common | rcbom:reachability=reachable
   prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:crypto-role=support
   prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:kb-coverage=unmodelled

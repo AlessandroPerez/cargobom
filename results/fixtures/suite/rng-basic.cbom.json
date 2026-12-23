@@ -240,14 +240,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `rand::thread_rng().fill_bytes(&mut token);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; because nothing is done with its content; line: `rand::thread_rng().fill_bytes(&mut token);`; code: `fill_bytes`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 23,
             "symbol": "rand_core::RngCore::fill_bytes"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `let jitter: u32 = rand::thread_rng().gen_range(0..100);`; code: `gen_range`",
+            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; used: compared at src/main.rs:13:66-13:78 as `jitter` line #9b9fdcd0; line: `let jitter: u32 = rand::thread_rng().gen_range(0..100);`; code: `gen_range`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 41,
@@ -278,6 +278,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
+        },
+        {
           "name": "rcbom:registry-name",
           "value": "unmatched"
         },
@@ -302,14 +306,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `SystemRandom::new().fill(&mut nonce).unwrap();`; code: `fill`",
+            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; because nothing is done with its content; line: `SystemRandom::new().fill(&mut nonce).unwrap();`; code: `fill`",
             "line": 7,
             "location": "src/main.rs",
             "offset": 24,
             "symbol": "ring::rand::SecureRandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; line: `OsRng.fill_bytes(&mut salt);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in ext_rng_basic::main; use: generate; owner at src/main.rs:5:3-5:7 within 5:0-14:1; purpose: undetermined; because nothing is done with its content; line: `OsRng.fill_bytes(&mut salt);`; code: `fill_bytes`",
             "line": 9,
             "location": "src/main.rs",
             "offset": 10,
@@ -338,6 +342,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:registry-name",
@@ -480,7 +488,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:9e2571f4-233c-8592-bc27-5be2100f40de",
+  "serialNumber": "urn:uuid:a115acdd-c8b3-8867-8aa8-8d1180f61bcc",
   "specVersion": "1.7",
   "version": 1
 }

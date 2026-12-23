@@ -310,6 +310,10 @@
           "value": "0.2.0"
         },
         {
+          "name": "rcbom:purpose",
+          "value": "security"
+        },
+        {
           "name": "rcbom:provenance:key",
           "value": "hard-coded"
         },
@@ -344,28 +348,28 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in xofmac::main; default: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `let mut x = Shake256::default();`; code: `Shake256::default`",
+            "additionalContext": "[reachable] [call] in xofmac::main; default: setup, not a use; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `let mut x = Shake256::default();`; code: `Shake256::default`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 16,
             "symbol": "core::default::Default::default"
           },
           {
-            "additionalContext": "[reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `x.update(&d);`; code: `update`",
+            "additionalContext": "[reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `x.update(&d);`; code: `update`",
             "line": 12,
             "location": "src/main.rs",
             "offset": 6,
             "symbol": "digest::Update::update"
           },
           {
-            "additionalContext": "[reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `let mut r = x.finalize_xof();`; code: `finalize_xof`",
+            "additionalContext": "[reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `let mut r = x.finalize_xof();`; code: `finalize_xof`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 18,
             "symbol": "digest::ExtendableOutput::finalize_xof"
           },
           {
-            "additionalContext": "[reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; line: `r.read(&mut out);`; code: `read`",
+            "additionalContext": "[reachable] [call] in xofmac::main; use: digest; owner at src/main.rs:9:3-9:7 within 9:0-20:1; purpose: undetermined; because nothing is done with its content; line: `r.read(&mut out);`; code: `read`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 6,
@@ -394,6 +398,10 @@
         {
           "name": "rcbom:kb:version",
           "value": "0.2.0"
+        },
+        {
+          "name": "rcbom:purpose",
+          "value": "undetermined"
         },
         {
           "name": "rcbom:quantum-level:source",
@@ -533,7 +541,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:ecfe6865-20a7-84f8-9df4-dace173be00b",
+  "serialNumber": "urn:uuid:48d9bfb6-159a-8542-b11f-769ce57ab50f",
   "specVersion": "1.7",
   "version": 1
 }
