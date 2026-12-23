@@ -188,6 +188,8 @@ struct ResultsRaw {
     finds: Vec<String>,
     /// Functions of other crates that are a use by themselves, and are not entered.
     named: Vec<String>,
+    /// Traits all of whose functions are `named`.
+    objects: Vec<String>,
     /// Functions that say nothing of the value's content.
     reads: Vec<String>,
     /// The functions of `[[use]]` that give back what hides the value.
@@ -1724,7 +1726,8 @@ impl Kb {
              results_effects={}\nresults_ends={}\nresults_keyed={}\nresults_named={}\n\
              results_reads={}\nresults_containers={}\nresults_sets={}\nresults_keys={}\n\
              results_finds={}\nresults_apart={}\nresults_errors={}\nresults_hides={}\n\
-             results_carries={}\nresults_texts={}\nresults_passes={}\nresults_encodes={}\n",
+             results_carries={}\nresults_texts={}\nresults_passes={}\nresults_encodes={}\n\
+             results_objects={}\n",
             self.buffer_fills.join(","),
             self.generator_suffixes.join(","),
             wrappers.join(","),
@@ -1745,7 +1748,8 @@ impl Kb {
             self.results.carries.join(","),
             self.results.texts.join(","),
             self.results.passes.join(","),
-            self.results.encodes.join(",")
+            self.results.encodes.join(","),
+            self.results.objects.join(",")
         )
     }
 

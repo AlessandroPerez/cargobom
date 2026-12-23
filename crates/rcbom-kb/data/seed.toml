@@ -3501,7 +3501,8 @@ relays = ["tokio-rustls", "hyper-rustls", "actix-tls", "rustls-pki-types", "rust
 #   `sets`, whose elements are the keys. The first argument of their functions `keys` is one,
 #   which is a use; what the functions `finds` give back is not one.
 # - `named`: functions of other crates that are a use by themselves (a comparison in constant
-#   time).
+#   time, a line of a log), whatever implements them. `objects`: traits that have no other
+#   function than those, so that a value made an object of one is used by them alone.
 # - `reads`: functions whose answer says nothing of the content of what they are given.
 # - `hides`: functions (`[[use]]`) that give back what hides it: the value is not in a ciphertext.
 # - `carries`: modules whose functions give back the content of all they are given, a number's
@@ -3539,8 +3540,12 @@ errors = [
 apart = ["core::task::wake::Context", "core::task::wake::Waker"]
 named = [
     "subtle::ConstantTimeEq::ct_eq", "subtle::ConstantTimeEq::ct_ne", "ctutils::traits::ct_eq::CtEq::ct_eq",
-    "ctutils::traits::ct_eq::CtEq::ct_ne",
+    "ctutils::traits::ct_eq::CtEq::ct_ne", "log::Log::log", "tracing_core::event::Event::dispatch",
+    "tracing_core::event::Event::child_of", "tracing::span::Span::new", "tracing::span::Span::new_root",
+    "tracing::span::Span::child_of", "tracing::span::Span::record", "tracing::span::Span::record_all",
+    "tracing_core::field::Value::record",
 ]
+objects = ["tracing_core::field::Value"]
 keyed = [
     "std::collections::hash", "alloc::collections::btree",
 ]
@@ -3630,6 +3635,14 @@ because = "authenticated beside a message"
 path = "^std::thread::(functions::)?sleep$"
 security = false
 because = "how long a thread sleeps"
+
+# (who reads a log looks an event up by the digest; a random number in it may be one that must not
+# be told. `println!` is what a program answers with, a digest to be compared perhaps, and none.)
+[[sink]]
+path = "^(log::Log::log|tracing_core::(event::Event::(dispatch|child_of)|field::Value::record)|tracing::span::Span::(new|new_root|child_of|record|record_all))$"
+of = ["hash", "xof"]
+security = false
+because = "written to the log"
 
 # (the name of a file whose content the digest identifies; a random name may be one that must not
 # be guessed)

@@ -44,7 +44,7 @@ fn read_file<P: AsRef<Path> + Debug>(name: P) -> Result<String> {
     Ok(data)
 }
 
-/// Undetermined: the same with the name in the log, which leaves the program.
+/// Non-security: the same with the name in the log.
 fn logged(home: &Path, start: &str) -> Option<i64> {
     let key = hex(&Sha1::digest(start.as_bytes()));
     let path = home.join(format!("{key}.json"));

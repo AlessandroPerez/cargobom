@@ -101,6 +101,7 @@ pub(crate) fn of_results(list: &str, path: &str) -> bool {
         "texts" => "results_texts",
         "passes" => "results_passes",
         "encodes" => "results_encodes",
+        "objects" => "results_objects",
         _ => "results_effects",
     });
     match list {

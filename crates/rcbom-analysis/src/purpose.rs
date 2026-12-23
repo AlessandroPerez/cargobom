@@ -181,7 +181,8 @@ pub(super) fn label(
                         return false;
                     };
                     if !crypto {
-                        return kb.sink(callee, *arg, "kdf").is_some_and(|s| s.security);
+                        let callee = crate::matcher::strip_generics(callee);
+                        return kb.sink(&callee, *arg, "kdf").is_some_and(|s| s.security);
                     }
                     let role = kb.role(&crate::matcher::strip_generics(callee), *arg);
                     let p = place(cwd, &u.at);
@@ -277,7 +278,8 @@ pub(super) fn label(
                         arg,
                     } => {
                         let to = format!("given to `{callee}`");
-                        if let Some(s) = kb.sink(callee, *arg, primitive) {
+                        let plainly = crate::matcher::strip_generics(callee);
+                        if let Some(s) = kb.sink(&plainly, *arg, primitive) {
                             let uses = match (s.security, u.sure) {
                                 (true, true) => &mut security,
                                 (true, false) => &mut open,
@@ -297,7 +299,7 @@ pub(super) fn label(
                         if *arg == 0 && cited.iter().any(|c| c.primitive == primitive) {
                             digests = digests.or(secret.get(&p));
                         }
-                        let role = kb.role(&crate::matcher::strip_generics(callee), *arg);
+                        let role = kb.role(&plainly, *arg);
                         if role == Some(crate::provenance::LENGTH) {
                             continue;
                         }

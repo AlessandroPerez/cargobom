@@ -1310,6 +1310,13 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
         let to = rustc_internal::internal(self.tcx, t);
         let object = |t: &ty::Ty<'tcx>| matches!(t.kind(), ty::Dynamic(..));
         let (a, d) = (self.contents(of), self.contents(to));
+        // (one that is only lent, for functions that are a use by themselves)
+        let lent = to.is_ref()
+            && matches!(to.peel_refs().kind(), ty::Dynamic(p, _) if p.principal_def_id()
+                .is_some_and(|d| origins::of_results("objects", &path_of(self.tcx, d))));
+        if lent {
+            return Some((Vec::new(), rest.is_empty()));
+        }
         if d.iter().any(object) && !a.iter().any(object) {
             let code = |t: &ty::Ty<'tcx>| t.is_closure() || t.is_coroutine();
             if !a.is_empty() && a.iter().all(code) {
@@ -1646,14 +1653,15 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
             }
             return;
         }
+        // (what it is for is said of the function, whatever implements it: a trait object's too)
+        if origins::of_results("named", &crate::scan::strip_generics(&path)) {
+            self.used(inst, kind, span, sure);
+            return;
+        }
         if is_virtual {
             self.used(inst, kind, span, sure);
             self.open
                 .insert("it is handed to a method of a trait object".into());
-            return;
-        }
-        if origins::of_results("named", &path) {
-            self.used(inst, kind, span, sure);
             return;
         }
         // (bytes as text: what the types' own functions say is all it runs)

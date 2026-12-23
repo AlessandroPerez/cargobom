@@ -804,7 +804,7 @@ pub(super) fn switch_value(
         _ => None,
     }
 }
-pub(super) fn strip_generics(path: &str) -> String {
+pub(crate) fn strip_generics(path: &str) -> String {
     let mut out = String::new();
     let mut depth = 0usize;
     let mut prev = ' ';
