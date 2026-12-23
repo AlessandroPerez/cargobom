@@ -1,0 +1,198 @@
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | sealer-0.1.0/src/lib.rs:13:17 | crypto_common::KeyInit::new | [reachable] [call] in sealer::seal; new: setup, not a use; key: parameter (argument 0 of the enclosing function); owner at sealer-0.1.0/src/lib.rs:12:3-12:7 within 12:0-15:1; line: `let cipher = Aes256Gcm::new(key.into());`; code: `Aes256Gcm::new`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | sealer-0.1.0/src/lib.rs:14:11 | aead::Aead::encrypt | [reachable] [call] in sealer::seal; use: encrypt; nonce: hard-coded (all zero, 12 bytes, literal at line 14); owner at sealer-0.1.0/src/lib.rs:12:3-12:7 within 12:0-15:1; line: `cipher.encrypt(Nonce::from_slice(&[0; 12]), text).unwrap()`; code: `encrypt`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:103:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::key_of_an_iterator; use: digest; owner at sealer-0.1.0/src/lib.rs:101:7-101:25 within 101:0-106:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at sealer-0.1.0/src/lib.rs:13:17-13:31 as `Aes256Gcm::new` line #9ba7cab7; used: may be given to AES-256-GCM at sealer-0.1.0/src/lib.rs:14:11-14:18 as `encrypt` line #2829b354; used: may be given to `std::fs::write` at src/main.rs:12:4-12:18 as `std::fs::write` line #7d6231e6; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:21:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::found_by; use: digest; owner at sealer-0.1.0/src/lib.rs:19:7-19:15 within 19:0-24:1; purpose: non-security; used: what a container finds an element by at sealer-0.1.0/src/lib.rs:22:9-22:15 as `insert` line #c1b9fec8; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:29:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::found_by_in_a_closure; use: digest; owner at sealer-0.1.0/src/lib.rs:27:7-27:28 within 27:0-32:1; purpose: non-security; used: what a container finds an element by at sealer-0.1.0/src/lib.rs:30:27-30:33 as `insert` line #d39f023a; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:38:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::key_in_a_helper; use: digest; owner at sealer-0.1.0/src/lib.rs:36:7-36:22 within 36:0-41:1; purpose: security; used: given to AES-256-GCM as its key at sealer-0.1.0/src/lib.rs:13:17-13:31 as `Aes256Gcm::new` line #9ba7cab7; used: given to AES-256-GCM at sealer-0.1.0/src/lib.rs:14:11-14:18 as `encrypt` line #2829b354; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:45:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::key_in_a_closure; use: digest; owner at sealer-0.1.0/src/lib.rs:43:7-43:23 within 43:0-48:1; purpose: security; used: given to AES-256-GCM as its key at sealer-0.1.0/src/lib.rs:13:17-13:31 as `Aes256Gcm::new` line #9ba7cab7; used: given to AES-256-GCM at sealer-0.1.0/src/lib.rs:14:11-14:18 as `encrypt` line #2829b354; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:56:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::key_in_a_function_by_name; use: digest; owner at sealer-0.1.0/src/lib.rs:54:7-54:32 within 54:0-59:1; purpose: security; used: given to AES-256-GCM as its key at sealer-0.1.0/src/lib.rs:13:17-13:31 as `Aes256Gcm::new` line #9ba7cab7; used: given to AES-256-GCM at sealer-0.1.0/src/lib.rs:14:11-14:18 as `encrypt` line #2829b354; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:71:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::key_when_dropped; use: digest; owner at sealer-0.1.0/src/lib.rs:69:7-69:23 within 69:0-74:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at sealer-0.1.0/src/lib.rs:13:17-13:31 as `Aes256Gcm::new` line #9ba7cab7; used: may be given to AES-256-GCM at sealer-0.1.0/src/lib.rs:14:11-14:18 as `encrypt` line #2829b354; used: may be given to `std::fs::write` at sealer-0.1.0/src/lib.rs:65:8-65:22 as `std::fs::write` line #47ca5e44; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | sealer-0.1.0/src/lib.rs:86:23 | digest::digest::Digest::digest | [reachable] [call] in sealer::key_when_shown; use: digest; owner at sealer-0.1.0/src/lib.rs:84:7-84:21 within 84:0-89:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at sealer-0.1.0/src/lib.rs:13:17-13:31 as `Aes256Gcm::new` line #9ba7cab7; used: may be given to AES-256-GCM at sealer-0.1.0/src/lib.rs:14:11-14:18 as `encrypt` line #2829b354; line: `let id: [u8; 32] = Sha256::digest(data).into();`; code: `Sha256::digest`
+  occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via purpose-08 -> sealer -> aes-gcm -> aead
+  occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via purpose-08 -> sealer -> aes-gcm -> aes
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:27:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via purpose-08 -> sealer -> aes-gcm
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:41:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via purpose-08 -> sealer -> sha2 -> digest -> block-buffer
+  occ cipher | pkg:cargo/cipher@0.4.4 | Cargo.lock:56:0 | cipher | [manifest] locked cipher 0.4.4; reached via purpose-08 -> sealer -> aes-gcm -> cipher
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:75:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via purpose-08 -> sealer -> aes-gcm -> aead -> crypto-common
+  occ ctr | pkg:cargo/ctr@0.9.2 | Cargo.lock:86:0 | ctr | [manifest] locked ctr 0.9.2; reached via purpose-08 -> sealer -> aes-gcm -> ctr
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:95:0 | digest | [manifest] locked digest 0.10.7; reached via purpose-08 -> sealer -> sha2 -> digest
+  occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:115:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via purpose-08 -> sealer -> aes-gcm -> aead -> crypto-common -> rand_core -> getrandom
+  occ ghash | pkg:cargo/ghash@0.5.1 | Cargo.lock:126:0 | ghash | [manifest] locked ghash 0.5.1; reached via purpose-08 -> sealer -> aes-gcm -> ghash
+  occ opaque-debug | pkg:cargo/opaque-debug@0.3.1 | Cargo.lock:151:0 | opaque-debug | [manifest] locked opaque-debug 0.3.1; reached via purpose-08 -> sealer -> aes-gcm -> ghash -> opaque-debug
+  occ polyval | pkg:cargo/polyval@0.6.2 | Cargo.lock:157:0 | polyval | [manifest] locked polyval 0.6.2; reached via purpose-08 -> sealer -> aes-gcm -> ghash -> polyval
+  occ rand_core | pkg:cargo/rand_core@0.6.4 | Cargo.lock:176:0 | rand_core | [manifest] locked rand_core 0.6.4; reached via purpose-08 -> sealer -> aes-gcm -> aead -> crypto-common -> rand_core
+  occ sealer | pkg:cargo/sealer@0.1.0 | Cargo.lock:185:0 | sealer | [manifest] locked sealer 0.1.0; reached via purpose-08 -> sealer
+  occ sealer | pkg:cargo/sealer@0.1.0 | Cargo.toml:9:0 | sealer | [manifest] declared by purpose-08 (dependencies)
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.lock:194:0 | sha2 | [manifest] locked sha2 0.10.9; reached via purpose-08 -> sealer -> sha2
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:205:0 | subtle | [manifest] locked subtle 2.6.1; reached via purpose-08 -> sealer -> aes-gcm -> subtle
+  occ universal-hash | pkg:cargo/universal-hash@0.5.1 | Cargo.lock:217:0 | universal-hash | [manifest] locked universal-hash 0.5.1; reached via purpose-08 -> sealer -> aes-gcm -> ghash -> polyval -> universal-hash
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:10:13 | sealer::key_when_shown | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::key_when_shown` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `out.push(sealer::key_when_shown(&data) as u8);`; code: `sealer::key_when_shown`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:11:15 | sealer::key_of_an_iterator | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::key_of_an_iterator` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(sealer::key_of_an_iterator(&data));`; code: `sealer::key_of_an_iterator`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:4:19 | sealer::found_by | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::found_by` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `println!("{}", sealer::found_by(&data));`; code: `sealer::found_by`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:5:19 | sealer::found_by_in_a_closure | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::found_by_in_a_closure` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `println!("{}", sealer::found_by_in_a_closure(&data));`; code: `sealer::found_by_in_a_closure`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:6:18 | sealer::key_in_a_helper | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::key_in_a_helper` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `let mut out = sealer::key_in_a_helper(&data);`; code: `sealer::key_in_a_helper`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:7:15 | sealer::key_in_a_closure | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::key_in_a_closure` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(sealer::key_in_a_closure(&data));`; code: `sealer::key_in_a_closure`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:8:15 | sealer::key_in_a_function_by_name | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::key_in_a_function_by_name` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(sealer::key_in_a_function_by_name(&data));`; code: `sealer::key_in_a_function_by_name`
+  occ unknown | crypto:algorithm:unknown:unknown:sealer | src/main.rs:9:4 | sealer::key_when_dropped | [reachable] [call] in purpose_08::main; use: unknown; algorithm unresolved: `sealer::key_when_dropped` of sealer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-13:1; purpose: undetermined; because what the operation does is not known; line: `sealer::key_when_dropped(&data);`; code: `sealer::key_when_dropped`
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:detection:method=type-resolved
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:finding=hard-coded-nonce
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:functions:source=observed
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=2
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:nonce_bytes=12
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=parameter
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=8
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:crypto-role=algorithm
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:usage=reachable
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:crypto-role=algorithm
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:scope=required
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:usage=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:crypto-role=trait
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:scope=required
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:crypto-role=algorithm
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:usage=reachable
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:usage=declared-not-used
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:crypto-role=algorithm
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:scope=required
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:usage=reachable
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:crypto-role=support
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:kb-coverage=unmodelled
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:scope=required
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:usage=present
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:crypto-role=algorithm
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:scope=required
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:usage=reachable
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:crypto-role=trait
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:scope=required
+  prop sealer | pkg:cargo/sealer@0.1.0 | rcbom:crypto-role=unmodelled
+  prop sealer | pkg:cargo/sealer@0.1.0 | rcbom:kb-coverage=unmodelled
+  prop sealer | pkg:cargo/sealer@0.1.0 | rcbom:scope=required
+  prop sealer | pkg:cargo/sealer@0.1.0 | rcbom:usage=reachable
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:usage=reachable
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=present
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:crypto-role=trait
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:scope=required
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:algorithm=unresolved
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:confidence=high
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:detection:method=type-resolved
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:functions:source=observed
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:kb:version=0.2.0
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:occurrences=8
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:purpose=undetermined
+  prop unknown | crypto:algorithm:unknown:unknown:sealer | rcbom:reachability=reachable
+asset AES-256-GCM | crypto:algorithm:AES-256-GCM | {"algorithmProperties": {"algorithmFamily": "AES", "cryptoFunctions": ["encrypt"], "mode": "gcm", "nistQuantumSecurityLevel": 5, "parameterSetIdentifier": "256", "primitive": "ae"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset unknown | crypto:algorithm:unknown:unknown:sealer | {"algorithmProperties": {"cryptoFunctions": ["unknown"], "primitive": "unknown"}, "assetType": "algorithm"}
+component library aead 0.5.2 | pkg:cargo/aead@0.5.2 | purl pkg:cargo/aead@0.5.2
+component library aes 0.8.4 | pkg:cargo/aes@0.8.4 | purl pkg:cargo/aes@0.8.4
+component library aes-gcm 0.10.3 | pkg:cargo/aes-gcm@0.10.3 | purl pkg:cargo/aes-gcm@0.10.3
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library cipher 0.4.4 | pkg:cargo/cipher@0.4.4 | purl pkg:cargo/cipher@0.4.4
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library ctr 0.9.2 | pkg:cargo/ctr@0.9.2 | purl pkg:cargo/ctr@0.9.2
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library getrandom 0.2.17 | pkg:cargo/getrandom@0.2.17 | purl pkg:cargo/getrandom@0.2.17
+component library ghash 0.5.1 | pkg:cargo/ghash@0.5.1 | purl pkg:cargo/ghash@0.5.1
+component library opaque-debug 0.3.1 | pkg:cargo/opaque-debug@0.3.1 | purl pkg:cargo/opaque-debug@0.3.1
+component library polyval 0.6.2 | pkg:cargo/polyval@0.6.2 | purl pkg:cargo/polyval@0.6.2
+component library rand_core 0.6.4 | pkg:cargo/rand_core@0.6.4 | purl pkg:cargo/rand_core@0.6.4
+component library sealer 0.1.0 | pkg:cargo/sealer@0.1.0 | purl pkg:cargo/sealer@0.1.0
+component library sha2 0.10.9 | pkg:cargo/sha2@0.10.9 | purl pkg:cargo/sha2@0.10.9
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+component library universal-hash 0.5.1 | pkg:cargo/universal-hash@0.5.1 | purl pkg:cargo/universal-hash@0.5.1
+dep pkg:cargo/aead@0.5.2 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aead@0.5.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aes@0.8.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ctr@0.9.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ghash@0.5.1
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/aes@0.8.4 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/cipher@0.4.4 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/crypto-common@0.1.7 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ctr@0.9.2 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/polyval@0.6.2
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/universal-hash@0.5.1
+dep pkg:cargo/purpose-08@0.1.0 -> pkg:cargo/sealer@0.1.0
+dep pkg:cargo/rand_core@0.6.4 -> pkg:cargo/getrandom@0.2.17
+dep pkg:cargo/sealer@0.1.0 -> pkg:cargo/aes-gcm@0.10.3
+dep pkg:cargo/sealer@0.1.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/sha2@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/subtle@2.6.1
+dependency crypto:algorithm:AES-256-GCM
+dependency crypto:algorithm:SHA-256
+dependency crypto:algorithm:unknown:unknown:sealer
+dependency pkg:cargo/aead@0.5.2
+dependency pkg:cargo/aes-gcm@0.10.3
+dependency pkg:cargo/aes@0.8.4
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/cipher@0.4.4
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/ctr@0.9.2
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/getrandom@0.2.17
+dependency pkg:cargo/ghash@0.5.1
+dependency pkg:cargo/opaque-debug@0.3.1
+dependency pkg:cargo/polyval@0.6.2
+dependency pkg:cargo/purpose-08@0.1.0
+dependency pkg:cargo/rand_core@0.6.4
+dependency pkg:cargo/sealer@0.1.0
+dependency pkg:cargo/sha2@0.10.9
+dependency pkg:cargo/subtle@2.6.1
+dependency pkg:cargo/universal-hash@0.5.1
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/aes-gcm@0.10.3 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/aes@0.8.4 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/sealer@0.1.0 -> crypto:algorithm:unknown:unknown:sealer
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-256
+root {"bom-ref": "pkg:cargo/purpose-08@0.1.0", "name": "purpose-08", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/purpose-08@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin purpose-08
+run rcbom:run:boundary-check=19 calls into crypto packages: 18 cited, 0 cited by the check as unknown, 1 excused (format 1)
+run rcbom:run:features=
+run rcbom:run:packages=25
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=312
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

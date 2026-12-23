@@ -809,6 +809,14 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
         out
     }
 
+    /// Does a call of a function of crate `k` go into the crypto set? A crate's calls of its own
+    /// functions do not, whatever the knowledge base says of it: the boundary check has none of
+    /// them, and they are read as any other code is (`age` mixes two secrets in a function of
+    /// its own).
+    fn enters_crypto(&self, from: Instance, k: rustc_span::def_id::CrateNum) -> bool {
+        self.w.cx.kb_crate(k) && self.did(&from).krate != k
+    }
+
     /// The functions outside the standard library that run when a value of the type is dropped.
     fn on_drop(&mut self, t: ty::Ty<'tcx>) -> Vec<Instance> {
         let tcx = self.tcx;
@@ -822,7 +830,7 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
             .flat_map(|r| r.iter().copied())
             .filter(|f| {
                 let k = rustc_internal::internal(tcx, f.def.def_id()).krate;
-                !self.w.cx.kb_crate(k)
+                !self.w.cx.stop_crate(k)
             })
             .collect();
         out.sort_by_key(|i| i.mangled_name());
@@ -1571,10 +1579,11 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
         let path = path_of(tcx, named);
         // (a trait of the crypto set's, `Aead`, implemented outside it: the CBOM has the call, and
         // the code that implements it is read)
-        let operation = self.w.cx.kb_crate(named.krate);
+        let operation = self.enters_crypto(inst, named.krate);
+        let crypto = operation || self.enters_crypto(inst, did.krate);
         let kind = UseKind::Call {
             callee: path.clone(),
-            crypto: operation || self.w.cx.kb_crate(did.krate),
+            crypto,
             arg: i,
         };
         let is_virtual = callee.is_some_and(|c| matches!(c.kind, InstanceKind::Virtual { .. }));
@@ -1691,7 +1700,7 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
         // (a dependency of an algorithm's crate, generic-array, is code like any other where
         // the program calls it)
         let entered = !self.w.cx.stop_crate(did.krate);
-        if operation || self.w.cx.kb_crate(did.krate) || !entered {
+        if crypto || !entered {
             self.used(inst, kind.clone(), span, sure);
         }
         if !entered {
@@ -1829,7 +1838,9 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
                     continue;
                 }
                 any = true;
-                if self.w.cx.kb_crate(did.krate) {
+                let entered = !self.w.cx.stop_crate(did.krate);
+                // (a closure is code of who wrote it, whoever runs it)
+                if self.enters_crypto(inst, did.krate) && !tcx.is_closure_like(did) || !entered {
                     let kind = UseKind::Call {
                         callee: path_of(tcx, did),
                         crypto: true,
@@ -1837,6 +1848,8 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
                     };
                     let span = body.blocks[block].terminator.source_info.span;
                     self.used(inst, kind, rustc_internal::internal(tcx, span), false);
+                }
+                if !entered {
                     continue;
                 }
                 let first = if tcx.is_closure_like(did) { 2 } else { 1 };
@@ -2367,7 +2380,7 @@ fn by_std(w: &Walker<'_, '_>) -> HashMap<DefId, Vec<Instance>> {
     let mut out: HashMap<DefId, Vec<Instance>> = HashMap::new();
     for (inst, callers) in &w.callers {
         let did = rustc_internal::internal(tcx, inst.def.def_id());
-        let outside = |k| !w.cx.std_crate(k) && !w.cx.kb_crate(k);
+        let outside = |k| !w.cx.std_crate(k) && !w.cx.stop_crate(k);
         if tcx.is_closure_like(did)
             || !outside(did.krate)
             || matches!(inst.kind, InstanceKind::Shim | InstanceKind::Virtual { .. })
