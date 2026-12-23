@@ -63,6 +63,8 @@ struct Raw {
     sinks: Vec<SinkEntry>,
     #[serde(rename = "advisory", default)]
     advisories: Vec<AdvisoryEntry>,
+    #[serde(rename = "offer", default)]
+    offers: Vec<OfferEntry>,
     #[serde(default)]
     unmodelled: UnmodelledRaw,
     #[serde(default)]
@@ -122,6 +124,10 @@ struct SemanticsRaw {
 fn de_regex<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Regex, D::Error> {
     let s = String::deserialize(d)?;
     Regex::new(&s).map_err(serde::de::Error::custom)
+}
+
+fn de_opt_regex<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<Regex>, D::Error> {
+    de_regex(d).map(Some)
 }
 
 /// What the uses of results mean (`[purpose]`).
@@ -256,6 +262,39 @@ pub struct QuantumEntry {
     pub pattern: Option<Regex>,
     pub category: u8,
     pub because: String,
+}
+
+/// What a package offers in place of the algorithms that a quantum computer breaks
+/// (`[[offer]]`), for the `versions` whose published source was read.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OfferEntry {
+    pub package: String,
+    /// The primitives of the algorithms it is about.
+    pub of: Vec<String>,
+    #[serde(deserialize_with = "de_req")]
+    pub versions: semver::VersionReq,
+    /// The first version that has it.
+    #[serde(default, deserialize_with = "de_opt_version")]
+    pub since: Option<semver::Version>,
+    /// The algorithms that show, reached in the package's own code, that it is on.
+    #[serde(default)]
+    pub on: Vec<String>,
+    /// Do both sides agree on it by themselves, once it is on? What is so then is `done`.
+    #[serde(default)]
+    pub negotiated: bool,
+    pub done: Option<String>,
+    /// A feature of the package's that it takes besides, and what is so without.
+    pub feature: Option<String>,
+    pub enable: Option<String>,
+    /// The package's functions and statics that never have it.
+    #[serde(default, deserialize_with = "de_opt_regex")]
+    pub apart: Option<Regex>,
+    /// How it is had.
+    pub step: Option<String>,
+    /// Or what has to change first, that the program's authors do not decide.
+    pub waits: Option<String>,
+    pub source: String,
 }
 
 /// The functions at fault in an advisory that names none itself (`[[advisory]]`), for the
@@ -794,6 +833,8 @@ pub struct Kb {
     pub quantum: Vec<QuantumEntry>,
     /// The functions at fault in advisories that name none (`[[advisory]]`).
     pub advisories: Vec<AdvisoryEntry>,
+    /// What packages offer in place of what a quantum computer breaks (`[[offer]]`).
+    pub offers: Vec<OfferEntry>,
     results: ResultsRaw,
     purpose: PurposeRaw,
     sinks: Vec<SinkEntry>,
@@ -945,6 +986,15 @@ pub fn covers(req: &semver::VersionReq, version: &semver::Version) -> bool {
 fn de_req<'de, D: serde::Deserializer<'de>>(d: D) -> Result<semver::VersionReq, D::Error> {
     let s = String::deserialize(d)?;
     semver::VersionReq::parse(&s).map_err(serde::de::Error::custom)
+}
+
+fn de_opt_version<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> Result<Option<semver::Version>, D::Error> {
+    let s = String::deserialize(d)?;
+    semver::Version::parse(&s)
+        .map(Some)
+        .map_err(serde::de::Error::custom)
 }
 
 fn de_opt_req<'de, D: serde::Deserializer<'de>>(
@@ -1176,6 +1226,7 @@ impl Kb {
                 })
                 .collect::<Result<_>>()?,
             advisories: raw.advisories,
+            offers: raw.offers,
             results: raw.results,
             purpose: raw.purpose,
             sinks: raw.sinks,
@@ -1429,6 +1480,22 @@ impl Kb {
             .find(|w| !FUNCTIONS.contains(&w.as_str()))
         {
             anyhow::bail!("[purpose]: `{w}` is not a function");
+        }
+        for o in &self.offers {
+            if let Some(w) = o.of.iter().find(|w| !PRIMITIVES.contains(&w.as_str())) {
+                bail!("[[offer]] {}: `{w}` is not a primitive", o.package);
+            }
+            let has = o.since.is_some() && o.step.is_some() && !o.on.is_empty();
+            if has == o.waits.is_some()
+                || o.negotiated != o.done.is_some()
+                || o.feature.is_some() != o.enable.is_some()
+            {
+                bail!(
+                    "[[offer]] {}: it has `since`, `on` and `step`, with `done` where it is \
+                     `negotiated` and `enable` where it takes a `feature`, or `waits` alone",
+                    o.package
+                );
+            }
         }
         for u in &self.uses {
             if !FUNCTIONS.contains(&u.function.as_str()) {

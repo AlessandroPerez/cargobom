@@ -764,7 +764,12 @@ pub fn to_cyclonedx(
                 providers.contains(&key),
             );
             let said = advisories.and_then(|a| a.packages.get(&p.id));
+            let mut offers = kb.offers.iter();
+            let asked = offers.any(|o| o.package == p.name && o.feature.is_some());
             if let Some(props) = c["properties"].as_array_mut() {
+                if asked {
+                    props.push(prop("rcbom:features", p.features.join(",")));
+                }
                 props.extend(said.into_iter().flatten().map(|(n, v)| prop(n, v)));
             }
             c

@@ -311,20 +311,25 @@ fn uri(path: &str) -> String {
     out
 }
 
-/// Is the path one of a dependency's, `<package>-<version>/..`?
-fn dependency(path: &str) -> bool {
-    path.split_once('/').is_some_and(|(first, _)| {
-        first.match_indices('-').any(|(i, _)| {
-            let mut n = first[i + 1..].splitn(3, '.');
-            let number = |p: Option<&str>| {
-                p.is_some_and(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
-            };
-            number(n.next())
-                && number(n.next())
-                && n.next()
-                    .is_some_and(|p| p.starts_with(|c: char| c.is_ascii_digit()))
-        })
+/// Where the version begins in the name of a package's directory, `<package>-<version>`.
+pub fn version_at(directory: &str) -> Option<usize> {
+    let mut all = directory.match_indices('-').map(|(i, _)| i + 1);
+    all.find(|i| {
+        let mut n = directory[*i..].splitn(3, '.');
+        let number = |p: Option<&str>| {
+            p.is_some_and(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
+        };
+        number(n.next())
+            && number(n.next())
+            && n.next()
+                .is_some_and(|p| p.starts_with(|c: char| c.is_ascii_digit()))
     })
+}
+
+/// Is the path one of a dependency's, `<package>-<version>/..`?
+pub fn dependency(path: &str) -> bool {
+    path.split_once('/')
+        .is_some_and(|(first, _)| version_at(first).is_some())
 }
 
 pub fn sarif(j: &Judged) -> Value {

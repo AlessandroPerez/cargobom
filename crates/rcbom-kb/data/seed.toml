@@ -3667,6 +3667,57 @@ of = ["hash", "xof"]
 security = false
 because = "a file's name"
 
+# --- Post-quantum cryptography that dependencies offer ----------------------------------------------
+# `cargo cbom migrate` says what is left to do for each use of an algorithm that a quantum computer
+# breaks. Where the use is in a dependency's code, that is a question of what the dependency offers:
+# - `of`: the primitives it is about; `since`: the first version that has it, of those whose
+#   published source was read (`versions`; of another it is not said);
+# - `on`: the algorithms that, reached in the dependency's own code, show that it is on. Only
+#   where the two sides of a connection agree on the best they both have (`negotiated`) is
+#   nothing left to do then: elsewhere the program chooses, and may still choose the old one;
+# - `feature`: one of the package's that it takes besides, and `enable`: what is so without. The
+#   CBOM lists the features that packages with such an entry are built with (`rcbom:features`);
+# - `apart`: the package's functions and statics that never have it, whatever else is on;
+# - `step`: how it is had. An entry with `waits` has none: what has to change first, elsewhere.
+
+# (no version read has a post-quantum group in the provider of ring; 0.23.21 has none in either)
+[[offer]]
+package = "rustls"
+of = ["key-agree"]
+versions = ">=0.20.9, <=0.23.46"
+since = "0.23.22"
+on = ["ML-KEM-768"]
+negotiated = true
+feature = "prefer-post-quantum"
+enable = "turn on rustls's feature `prefer-post-quantum` (a default one since 0.23.27, which `default-features = false` leaves out). Without it X25519MLKEM768 is offered last, and a client starts with X25519 and stays with it, even where the server would rather have the other; a server follows the client's choice, and needs no change"
+apart = "^rustls::crypto::ring::"
+done = "TLS 1.3 agrees on X25519MLKEM768 with a peer that has it, and on this only with one that does not"
+step = "use rustls's provider of aws-lc-rs (its feature `aws_lc_rs`, and no `ring`), which offers X25519MLKEM768 by default; the provider of ring has no post-quantum group"
+source = "rustls 0.23.22 to 0.23.46, src/crypto/aws_lc_rs/mod.rs (`DEFAULT_KX_GROUPS`), src/crypto/ring/mod.rs and src/manual/defaults.rs; the order was tried with both sides at 0.23.46"
+
+[[offer]]
+package = "rustls"
+of = ["signature"]
+versions = ">=0.20.9, <=0.23.46"
+waits = "the signatures are those of the peers' certificates, and change when their authorities issue post-quantum ones"
+source = "rustls 0.23.46, src/crypto/aws_lc_rs/mod.rs (`SUPPORTED_SIG_ALGS`)"
+
+[[offer]]
+package = "rustls-webpki"
+of = ["signature"]
+versions = ">=0.101.0, <0.104.0"
+waits = "the signatures are those of the peers' certificates, and change when their authorities issue post-quantum ones"
+source = "rustls-webpki 0.103.13, src/aws_lc_rs_algs.rs and src/ring_algs.rs"
+
+[[offer]]
+package = "hpke"
+of = ["key-agree"]
+versions = ">=0.12.0, <=0.15.1"
+since = "0.14.0"
+on = ["ML-KEM-768", "ML-KEM-1024", "X-Wing"]
+step = "name a post-quantum KEM where the program names hpke's (X-Wing in place of DHKEM(X25519), by the features `x25519` and `mlkem`, both on by default); both sides have to change"
+source = "hpke 0.14.0, README.md and the features of Cargo.toml"
+
 # --- The functions at fault in advisories that name none -----------------------------------------
 # A RustSec advisory may name the functions at fault (`affected.functions`); most do not, and
 # then only a build with none of the package's code is not affected. For these, on cryptography,

@@ -9,11 +9,13 @@
 
 mod diff;
 mod facts;
+mod migrate;
 mod policy;
 mod report;
 
 pub use diff::Changes;
 pub use facts::{Asset, At, Cbom, Holds, Use};
+pub use migrate::Migration;
 pub use policy::{Day, Level, Policy, Rule};
 pub use report::{json, markdown, sarif};
 

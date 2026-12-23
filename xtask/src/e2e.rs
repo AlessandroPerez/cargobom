@@ -13,6 +13,7 @@
 //!   `cargo xtask summary`);
 //! - where the fixture has `check-args` (what `cargo cbom check` is given after the CBOM: a policy
 //!   and a day), a difference of the policy's report from `expected-check.md`;
+//! - where the fixture has an `expected-migrate.md`, a difference of `cargo cbom migrate` from it;
 //! - for the labelled rusi fixtures, a score that is not perfect, or that differs in any field
 //!   from the committed one (`expected-score.json`).
 //!
@@ -356,7 +357,32 @@ impl Env {
             &self.path(name, "diff"),
             log,
         )?;
-        Ok(self.check(dir, name, log)? && same)
+        let judged = self.check(dir, name, log)?;
+        Ok(self.migrate(dir, name, log)? && judged && same)
+    }
+
+    /// What is left to migrate, where the fixture has a golden file for it (an empty one, to
+    /// have it written).
+    fn migrate(&self, dir: &Path, name: &str, log: &mut String) -> Result<bool> {
+        let expected = dir.join("expected-migrate.md");
+        if !expected.exists() {
+            return Ok(true);
+        }
+        let report = self.path(name, "migrate.md");
+        let _ = std::fs::remove_file(&report);
+        let run = self
+            .cli(dir, name)
+            .args(["cbom", "migrate"])
+            .arg(self.path(name, "cbom.json"))
+            .arg("-o")
+            .arg(&report)
+            .output()?;
+        if !run.status.success() {
+            log.push_str(&String::from_utf8_lossy(&run.stderr));
+            log.push_str("migration report: failed\n");
+            return Ok(false);
+        }
+        self.compare(&report, &expected, &self.path(name, "migrate.diff"), log)
     }
 
     /// Judge the CBOM by the policy the fixture's `check-args` name, if any.

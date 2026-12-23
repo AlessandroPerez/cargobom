@@ -130,6 +130,17 @@ enum Cmd {
         #[arg(long, value_enum, default_value = "decided")]
         fail_on: FailOn,
     },
+    /// What is left to do for each use of public-key cryptography that a quantum computer breaks:
+    /// change the program's code, configure or update a dependency, or nothing.
+    Migrate {
+        cbom: PathBuf,
+        /// JSON and not Markdown.
+        #[arg(long)]
+        json: bool,
+        /// Output file (default: stdout).
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+    },
     /// What changed in the uses of cryptography from one CBOM to another (a pull request's base
     /// and head), wherever the lines moved.
     Diff {
@@ -190,6 +201,16 @@ fn main() -> Result<()> {
             output,
             fail_on,
         }) => check(&cbom, &policy, date, format, output.as_deref(), fail_on),
+        Some(Cmd::Migrate { cbom, json, output }) => {
+            let (bom, kb) = (read_cbom(&cbom)?, Kb::seed()?);
+            let of = rcbom_policy::Migration::of(&bom, &kb);
+            let text = if json {
+                serde_json::to_string_pretty(&of.json())? + "\n"
+            } else {
+                of.markdown()
+            };
+            write(output.as_deref(), &text)
+        }
         Some(Cmd::Diff {
             old,
             new,

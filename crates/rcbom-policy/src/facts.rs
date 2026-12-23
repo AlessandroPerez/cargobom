@@ -5,7 +5,7 @@ use crate::policy::{Any, Number, Rule, plain};
 use rcbom_analysis::parts;
 use rcbom_kb::registry;
 use serde_json::Value;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub const ALGORITHM: &str = "the algorithm";
 /// What an algorithm that is known would say.
@@ -195,6 +195,19 @@ pub struct Asset {
     advisory: Fact,
     /// Where its arguments come from, over all of its uses.
     provenance: Vec<(String, Fact)>,
+    /// Is one of the algorithms it is made of post-quantum (X-Wing, of ML-KEM and X25519)?
+    hybrid: bool,
+}
+
+/// A package of the build.
+#[derive(Clone, Debug, Default)]
+pub struct Package {
+    pub name: String,
+    pub version: String,
+    /// The packages it came into the build by, from the program's: `xh -> reqwest -> rustls`.
+    pub through: Option<String>,
+    /// The features it is built with, where the CBOM says.
+    pub features: Option<BTreeSet<String>>,
 }
 
 /// What a CBOM says of its assets as a whole.
@@ -202,6 +215,8 @@ pub struct Cbom {
     pub assets: Vec<Asset>,
     /// Has it been compared with the known advisories?
     pub advisories: bool,
+    /// The packages, as the paths of their files begin: `rustls-0.23.46`.
+    packages: BTreeMap<String, Package>,
 }
 
 fn property<'a>(c: &'a Value, name: &str) -> Option<&'a str> {
@@ -240,6 +255,24 @@ fn origins(text: &str) -> Fact {
     }
 }
 
+/// How a package came into the build, as Layer 1 says it of the lock file's entry.
+fn way_in(c: &Value) -> Option<String> {
+    let all = c["evidence"]["occurrences"]
+        .as_array()
+        .into_iter()
+        .flatten();
+    let mut all = all.filter_map(|o| o["additionalContext"].as_str());
+    all.find_map(|x| {
+        Some(
+            x.split_once("reached via ")?
+                .1
+                .split(';')
+                .next()?
+                .to_string(),
+        )
+    })
+}
+
 impl Cbom {
     pub fn read(cbom: &Value) -> anyhow::Result<Cbom> {
         if cbom["bomFormat"] != "CycloneDX" {
@@ -249,6 +282,7 @@ impl Cbom {
         let advisories = !cbom["vulnerabilities"].is_null()
             || property(&cbom["metadata"], "rcbom:run:advisories").is_some();
         let mut assets = Vec::new();
+        let mut packages = BTreeMap::new();
         // (components may be nested)
         let mut work = entries(&cbom["components"]);
         work.reverse();
@@ -256,9 +290,54 @@ impl Cbom {
             work.extend(entries(&c["components"]).into_iter().rev());
             if c["type"] == "cryptographic-asset" {
                 assets.push(Asset::read(&c, cbom, advisories));
+            } else if let (Some(name), Some(version)) = (c["name"].as_str(), c["version"].as_str())
+            {
+                let package = Package {
+                    name: name.to_string(),
+                    version: version.to_string(),
+                    through: way_in(&c),
+                    features: property(&c, "rcbom:features").map(|f| {
+                        let all = f.split(',').filter(|f| !f.is_empty());
+                        all.map(str::to_string).collect()
+                    }),
+                };
+                packages.insert(format!("{name}-{version}"), package);
             }
         }
-        Ok(Cbom { assets, advisories })
+        let resists: BTreeSet<String> = assets
+            .iter()
+            .filter(|a| a.post_quantum())
+            .map(|a| a.reference.clone())
+            .collect();
+        for d in cbom["dependencies"].as_array().into_iter().flatten() {
+            let made_of = d["dependsOn"].as_array().into_iter().flatten();
+            let mut made_of = made_of.filter_map(Value::as_str);
+            if made_of.any(|r| resists.contains(r)) {
+                let mut all = assets.iter_mut();
+                if let Some(a) = all.find(|a| d["ref"] == *a.reference) {
+                    a.hybrid = true;
+                }
+            }
+        }
+        Ok(Cbom {
+            assets,
+            advisories,
+            packages,
+        })
+    }
+
+    /// The package whose files are under `path`: by its name and version alone, where the CBOM
+    /// has no entry for it.
+    pub fn package(&self, path: &str) -> Package {
+        if let Some(p) = self.packages.get(path) {
+            return p.clone();
+        }
+        let at = crate::report::version_at(path).unwrap_or(path.len());
+        Package {
+            name: path[..at].trim_end_matches('-').to_string(),
+            version: path[at..].to_string(),
+            ..Package::default()
+        }
     }
 }
 
@@ -289,6 +368,37 @@ impl Use {
 }
 
 impl Asset {
+    /// The kind of algorithm, `unknown` where the CBOM does not say one.
+    pub fn primitive(&self) -> &str {
+        self.primitive
+            .values
+            .first()
+            .map_or("unknown", String::as_str)
+    }
+
+    /// Does a quantum computer break it, by what the CBOM says?
+    pub fn quantum_vulnerable(&self) -> bool {
+        !self.hybrid && self.quantum.is(&Any::One("vulnerable".into())) == Holds::Yes
+    }
+
+    /// Is it one of NIST's security categories, or a hybrid with one that is?
+    pub fn post_quantum(&self) -> bool {
+        let category = |v: &String| v.parse::<u8>().is_ok_and(|l| l > 0);
+        let symmetric = [
+            "hash",
+            "xof",
+            "drbg",
+            "mac",
+            "kdf",
+            "ae",
+            "block-cipher",
+            "stream-cipher",
+        ];
+        self.hybrid
+            || !symmetric.contains(&self.primitive())
+                && self.quantum_level.values.iter().any(category)
+    }
+
     fn read(c: &Value, cbom: &Value, advisories: bool) -> Asset {
         let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
         let properties = &c["cryptoProperties"];
@@ -397,6 +507,7 @@ impl Asset {
             },
             advisory,
             provenance: Vec::new(),
+            hybrid: false,
             uses: Vec::new(),
             parts: 0,
             name,
