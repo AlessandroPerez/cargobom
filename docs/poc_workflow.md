@@ -18,9 +18,9 @@ The rules every layer keeps:
                   │
            CBOM (CycloneDX 1.7, schema-validated) → cargo cbom verify   built
                   │
-  Layer 3  usage purpose     rules on the Layer 2 values, then a model  designed
+  Layer 3  usage purpose     where each result goes, in the driver     built
   Layer 4  vulnerabilities   RustSec + reachability on the Layer 2 walk built
-  Layer 5  policy            rules over the finished CBOM               designed
+  Layer 5  policy            rules over the finished CBOM               built
 ```
 
 Layers 1 and 2 decide *what is there*. Layers 3 to 5 add *what it means*: what each use is for, whether a known vulnerability is reachable, and whether a policy allows it. Each later layer reads what the earlier ones wrote. None needs a second compilation: Layer 4 puts its questions to the walk of Layer 2 before it runs.
@@ -68,28 +68,21 @@ What cargo-cbom adds is the algorithm *at the call site*, resolved through gener
 - **Rejected after spikes:** SVF and PhASAR on LLVM IR, which lose pointers in Rust IR and run out of memory on xh, and a SCIP-based verifier, which has no types.
 - Details: `in-too-deep.md` 4–8.
 
-## Layer 3: usage purpose (designed)
+## Layer 3: usage purpose (built)
 
-- **What:** each use labelled `security`, `non-security` or `undetermined`, with a rationale. This is what tells SHA-1 for git object IDs, BLAKE3 for content addressing or SipHash in a `HashMap` apart from the same algorithms protecting data.
-- **How, stage A (rules):**
-  - *Trait family:* `std::hash::Hasher` and the non-cryptographic hasher crates (ahash, rustc-hash, crc32fast, xxhash) are never security uses.
-  - *Security sinks:* the output reaches MAC or signature verification, a constant-time comparison, a KDF, key or nonce construction, an authentication header, TLS or JWT configuration, or password storage.
-  - *Secret sources:* key material, passwords, tokens.
-  - *Non-security sinks:* map keys, file names, cache keys, ETags and log fields, with ordinary inputs.
-
-The rules run on the same backward value search as Layer 2. Layer 2 already provides part of their input: the use or setup label of an occurrence, `cryptoFunctions`, "configuration, not a connection", and provenance per role.
-- **How, stage B (a local model, optional):** only for what the rules leave open.
-  - The model sees the slice rendered as source, never whole files.
-  - Its output is JSON constrained by a schema with closed enums.
-  - Three local models vote.
-  - The result is recorded as `method=llm`, with the model and the prompt's hash.
-- **Undetermined:** cases that depend on the threat model, such as a checksum on a download, stay `undetermined`, with both readings.
-- **Output:** a purpose property per occurrence (planned as `rcbom:purpose`, with confidence and rationale; `rcbom:usage` already holds a package's usage tier), and the `cryptoFunctions` that policy tools read purpose from.
+- **What:** each occurrence is `security`, `non-security` or `undetermined`, with what the label rests on. It tells SHA-256 that names a cache file from the same call that makes a key. The test is what a replacement would break: with a CRC for the hash, or a plain generator for the random one, would anything the program relies on for security be weaker?
+- **How:**
+  - *By what it is:* encryption, signatures, MACs, key derivation and agreement, key material, and any operation that encrypts, signs or makes a key are `security`. The knowledge base lists them (`[purpose]`).
+  - *By where the result goes:* for a hash or a random number, the driver follows the result forwards through the whole program, across calls and returns, and records each use with its position.
+  - *Two standards of proof:* `security` needs one use the value certainly comes to; `non-security` needs every use to be known and harmless. A use that only may be one keeps the label open.
+  - *What a use means* is in the knowledge base too: the key or nonce of an operation, a constant-time comparison, a map's key, a file's name, how long a thread sleeps (`[[role]]`, `[[sink]]`).
+- **Undetermined:** what depends on more than the code says, such as a digest that is compared, printed, sent or returned to a library's users. The open uses are listed.
+- **Output:** `purpose: <label>` with `used: ...` or `because ...` in the occurrence's context, and `rcbom:purpose` on the asset. `cargo cbom verify` checks each use's position, and that the label follows from the uses.
+- **Not built, stage B (a local model, optional):** for what the rules leave open. The model would see the slice as source, answer in JSON with closed enums, and be recorded as `method=llm` with the prompt's hash; three local models would vote.
 - **Existing tools:** none classifies purpose at the call site.
   - The closest is package-level relevance by Hirsch et al.: a three-model local ensemble, F1 0.82–0.86, matching cloud models.
   - Crypistry's rule repository (Näther and Hirsch, 2026) and CodeQL's `rust/weak-sensitive-data-hashing` cover parts of the sink rules.
-  - llama.cpp, Ollama and vLLM provide schema-constrained output.
-- **Left to this and the later layers:** what Layers 1 and 2 leave out by decision (tests, build scripts, SipHash). Tests and build scripts would get their own scope.
+- **Left out by decision:** tests, build scripts, SipHash and the other hashers that are not cryptographic.
 
 ## Layer 4: vulnerabilities (built)
 
@@ -113,22 +106,23 @@ The rules run on the same backward value search as Layer 2. Layer 2 already prov
 - **Output:** CycloneDX `vulnerabilities` with their analysis (VDR/VEX).
 - Details: `in-too-deep.md` 9.
 
-## Layer 5: policy (designed)
+## Layer 5: policy (built)
 
-- **What:** a verdict per asset against the national post-quantum and deprecation policies and the organisation's own rules. Verdicts that rules decide are kept apart from those that need an analyst.
+- **What:** `cargo cbom check` says for each use at what level of a policy it is, by which rule. `cargo cbom diff` says what changed between two CBOMs, for a pull request, and with a policy judges only what is new.
 - **How:**
-  - Rules are evaluated over the finished CBOM, so any CBOM can be checked.
-  - Custom rules use FBK's TOML policy model (assessment and compliance levels, most-specific-rule matching). It is extended to match on Layer 3 purpose, scope, provenance (a hard-coded key), the VEX state and an evaluation date.
-  - For a candidate set, the worst verdict among its members counts. A `type-join` member counts as possible, not as used.
-- **Existing tools (the national packs are delegated to them, not rewritten):**
-  - cbomctl: seven YAML packs (BSI, ANSSI, ASD, the EU roadmap, EO 14412, NIST IR 8547, CNSA 2.0). It reads purpose from `cryptoFunctions`, so Layer 3's labels let it answer instead of `INDET`.
-  - sbom-tools: CNSA 2.0 and NIST IR 8547 checks, with SARIF and OSCAL output.
-  - The FBK CBOMkit fork (Foroncelli et al., SSR 2025), the origin of the custom-rule format.
-  - acdi applies the NIST IR 8547 timeline to its own findings.
-- **Output:**
-  - a compliance report (JSON, Markdown);
-  - SARIF with the occurrences' positions, for code scanning and IDEs;
-  - `cbom diff` between two commits, for pull-request gating.
+  - The finished CBOM is all that is read, so a CBOM of another tool can be judged too.
+  - A policy is a TOML file in the format of FBK's CBOMkit fork: assessment and compliance levels, and rules of which the one with the most conditions decides, or the worse of two alike.
+  - Added to the format: whether a quantum computer breaks it, Layer 3's purpose, reachability, where a key or a nonce comes from, the VEX state, the days a rule is in force, several values for one condition, a `*` in a name.
+  - A condition may also be *not known* to hold: the CBOM does not say the size of a key, or the purpose. The verdict is decided only if it is the same either way. Else it is open, with the levels it may be and what is missing: that is the analyst's part.
+  - A use that only may be (`type-join`) and one the program does not reach are listed and do not decide the whole.
+- **Policy shipped:** `policies/pqc-migration.toml`, from NIST IR 8547 (October 2026), each rule with its table or section. It puts key establishment and encryption first (what is recorded today can be read later), then signatures, and changes with the date: deprecated after 2030, disallowed after 2035.
+- **Output:** Markdown, JSON, and SARIF 2.1.0 with the position of each use. The command fails where the CBOM is at the policy's worst level (`--fail-on`).
+- **Existing tools:**
+  - The FBK CBOMkit fork (Foroncelli et al., SSR 2025) is where the format is from. There a value the CBOM does not have makes the rule not match, so a milder rule may decide without a word.
+  - cbomctl 0.1.4: seven national packs (BSI, ANSSI, ASD, the EU roadmap, EO 14412, NIST IR 8547 as a draft, CNSA 2.0) and where they contradict. It reads our CBOMs as they are, so nothing is wrapped. It answers for signatures and ML-KEM. X25519, ECDH and RSA-OAEP it leaves `INDET`: it takes `keyderive` for a key derivation whatever the primitive, and the family from the hash in the name. An unknown algorithm that encrypts it passes.
+  - sbom-tools: CNSA 2.0 and NIST IR 8547 checks, with SARIF and OSCAL output (not tried).
+  - acdi applies the NIST IR 8547 timeline to its own findings (not tried).
+- Details: `in-too-deep.md` 11.
 
 ## What we have atm
 
@@ -140,4 +134,4 @@ Layers 1 and 2 and the verifier are built, and evaluated on:
 - external reference cases by BOM Fidelity: the rusi fixture `cbom-real-crates-app` with five controlled variants, and jwt-cli 6.1.1 and hkdf 0.12.4 labelled blind; published as a citable reference package;
 - four independent reviews of the whole project, each reproducing every number. The first labelled two more crates blind (the review set); each later one attacked the analysis with new programs and blind crates, and the fourth broke the boundary check in ways since fixed in the check.
 
-The numbers are in the README's Results. Its Limitations lists what the CBOM covers, where it deliberately differs from a label written by the rules, and what it does not do yet. Layer 4 is built. Layers 3 and 5 are designed, not built.
+The numbers are in the README's Results. Its Limitations lists what the CBOM covers, where it deliberately differs from a label written by the rules, and what it does not do yet. Layers 3 to 5 are built; how well they do on programs nobody tuned them for is not measured yet.

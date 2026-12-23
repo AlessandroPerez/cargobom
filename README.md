@@ -23,10 +23,16 @@ reports:
 - what it cannot tell: an operation whose algorithm is not determined is reported as `unknown`,
   with the reason, never dropped; when several algorithms may reach one call, each says how
   (`one of N`, `possible`, `selector: configuration` for a run-time choice);
+- what each use is for: `purpose: security`, `non-security` (a digest that only names a cache
+  file) or `undetermined`, with the uses of the result it rests on, each at its position;
 - with `--advisories`, which known vulnerabilities (RustSec) the build's packages have, and
   whether the program's code reaches the functions each names, with the calls that lead there:
   `exploitable`, `not_affected` or `in_triage` in the CBOM's `vulnerabilities`, a verdict that
   is not certain being `in_triage` with the reason.
+
+Two more commands read a finished CBOM, of this tool or another: `cargo cbom check` judges each
+use by a policy, and `cargo cbom diff` says what changed between two. A policy for the
+migration to post-quantum cryptography, from NIST IR 8547, is in `policies/`.
 
 `cargo cbom verify` checks every position a CBOM cites against the source, independently of the
 analysis that chose it; where code is (its item, the macros that write it, the calls of a
@@ -45,9 +51,12 @@ cargo cbom
  |- Layer 2b (rcbom-analysis)  stable: matches the facts against the knowledge base
  |                             (rcbom-kb), follows values across functions, applies boundary
  |                             models (jsonwebtoken), classifies key provenance, labels sets
+ |- Layer 3  (in 2a and 2b)    follows what each hash and random draw gives to where it is used,
+ |                             and says whether the use is there for security
  |- Layer 4  (rcbom-vuln)      with --advisories: the RustSec advisories that match Cargo.lock,
  |                             each with a verdict from the walk of Layer 2a
  |- CycloneDX 1.7 JSON, validated against the vendored schemas on every run
+     |- Layer 5  (rcbom-policy)  cargo cbom check, cargo cbom diff: the CBOM against a policy
 ```
 
 - **Layer 1** finds the crypto packages that ship (by the knowledge base's `[[crate]]` entries,
@@ -138,6 +147,10 @@ cd <cargo project>
 <repo>/target/debug/cargo-cbom cbom --advisories <dir> ...  # also the known vulnerabilities, from
                                                     # a clone of rustsec/advisory-db (without
                                                     # a value, the copy `cargo audit` keeps)
+<repo>/target/debug/cargo-cbom cbom check cbom.json --policy <repo>/policies/pqc-migration.toml
+                                                    # --date 2031-01-01: as of that day;
+                                                    # --format sarif: for code scanning
+<repo>/target/debug/cargo-cbom cbom diff old.json new.json  # what changed (--policy: judged)
 RCBOM_DEBUG=1 <repo>/target/debug/cargo-cbom cbom -o ...    # also print the driver's caught panics
 ```
 
@@ -178,6 +191,8 @@ cargo xtask corpus-score <out> tests/fixtures/corpus/*.toml          # six real 
 cargo xtask corpus-score <out> tests/fixtures/heldout/*.toml         # seven held-out crates
 cargo xtask corpus-score <out> tests/fixtures/heldout2/*.toml        # the second held-out set
 cargo xtask corpus-score <out> tests/fixtures/review/*.toml          # the reviewer's two crates
+cargo xtask purpose-score <cbom>...                  # the purposes (Layer 3), against the
+                                                     # labels in tests/fixtures/purpose/
 cargo xtask score tests/fixtures/rusi/<fixture>/labels.toml <cbom>   # any tool's CBOM
 cargo xtask rusi-to-cbom <rusi report>               # a rusi report as a CBOM, for `score`
 cargo xtask review-sheet <fixture>...                # labels next to their source lines
@@ -214,9 +229,10 @@ honest unknown, and jwt's `Hmac<D>` signing and verification, less specific (`HM
 | held-out | boringtun, dufs, totp-rs, gcp_auth, rustic_core, ssh-key, jwt | Layer 1: 112/112 found, none reported that is not; Layer 2: 86 live sites: 72 correct, 0 less-specific, 13 honest-unknown, 1 miss, 0 wrong; 10 dead sites, nothing reported there |
 | held-out 2, as first run | openmls_basic_credential, equs-one-core-crypto, reallyme-crypto-x-wing, gencrypt (four post-quantum adopters), solana-lattice-hash, rust-bls-bn254, fuel-relayer; on the build of 26 November, before any change for them | Layer 1: 175/196 crypto packages found, 175 of the 181 reported are; Layer 2: 98 live sites: 81 correct, 0 less-specific, 11 honest-unknown, 5 miss, 1 wrong (a name more specific than its label); 8 dead sites, nothing reported there |
 | review | rbw 1.15.0, biscuit-auth 6.0.0 (the reviewer's labels) | Layer 1: 67/68 found, none reported that is not (the one not found, quinn-proto, is in rbw's lockfile but not in its build); Layer 2: 33 sites: 29 correct, 1 less-specific, 3 honest-unknown, 0 miss, 0 wrong |
+| purposes (Layer 3) | the hashes and random draws of 30 real projects and their dependencies that have a label: the 22 above and eight programs that use digests and random numbers as names | of 179 there for security, 70 said to be, 109 undetermined; of 28 that are not, 28 undetermined; of 43 that depend on the library's user, 43 undetermined; 0 wrong |
 | rusi fixtures | three labelled cdxgen fixtures, against rusi 4.1.1 | cargo-cbom: 14/14 core sites found, 19/19 reported correct, 14/14 fully named, key provenance 10/10; rusi: 12/14, 12/15, 7/14, 0/10 |
-| evidence | every cited position, `verify --self-test` | fixtures (402 outputs, the suite's included): 22,847 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 212,383 positions and spans of the compiler's record shifted by a line or a column rejected |
-| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 12,643 calls (4,350 cited, 19 cited by the check by name, 29 cited by the check as unknown, 8,245 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
+| evidence | every cited position, `verify --self-test` | fixtures (412 outputs, the suite's included): 24,527 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 234,235 positions and spans of the compiler's record shifted by a line or a column rejected |
+| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 13,603 calls (4,680 cited, 21 cited by the check by name, 41 cited by the check as unknown, 8,861 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
 | walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 390 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
 | cost | one cold run per project on 4 cores: compilation, analysis, walk check | 4 s (totp-rs) to 206 s (dufs) for the corpus and held-out projects, 347 s for rbw; peak memory of the process tree 0.3 to 3.5 GB (4.8 GB for rbw), measured on the build of 26 October; reruns reproduce each CBOM exactly |
 
@@ -246,6 +262,22 @@ Where it is not exact, the CBOM says so instead of guessing:
   The boundary check cites two calls itself as unknown: ssh-key's `Signer::try_sign` on the
   type parameter of its generic `SshSig::sign` (a signature), and rbw's `parse` of an ssh-key
   public key, which the standard library runs; and four by name, the `Uuid::new_v4` draws.
+
+**Purposes.** A label says, from the source alone, whether anything the program relies on for
+security would be weaker with an operation that is not cryptographic (`docs/suite/RULES.md`,
+L3). An agent wrote them, in two sets (`tests/fixtures/purpose/`), each before the tool was run
+on its projects; no person has checked them. The figures are of this build, and code was
+changed after the first runs of both sets, so they are development figures. As first run, on
+the build of 22 December, the eight programs (starship, just, miniserve, cuid2, himalaya,
+magic-wormhole, sccache, object_store) gave what they give now: 34 uses that are there for
+security or are not, none decided and none wrong. Encryption, signatures and the like, which
+are `security` by what they are, are not counted.
+
+The tool has not yet said `non-security` of a use in a real project; the 16 times it does are
+all in the fixtures written for it, each right. In real projects the harmless values mostly
+leave the program (printed, sent, logged) or go to a library's users, or the search ends at a
+trait object or at its limit. Two of the 28, the names of cache files in starship and himalaya,
+are open for one reason only: they are also written to the log.
 
 **A second held-out set, as first run.** The four sets above have all been used to fix code, so
 what they say of code the tool has not seen is inferred. On 27 November a fifth was drawn by a
@@ -1286,8 +1318,17 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
   0.1, and the ML-KEM and ML-DSA descriptors of aws-lc-rs. A pre-release counts as the
   release it leads to (rsa 0.10.0-rc.18 is rsa 0.10). Other versions and unmodelled crypto
   packages are reported, with their operations as unknown and the reason.
-- Layers 3 and 5 (purpose, policy) are designed, not built: no occurrence says whether it
-  protects anything (`rcbom:usage` is a package's usage tier, from the walk).
+- The purpose of a hash or a random draw is `undetermined` more often than not. It is where the
+  result goes to a library's users, into code that is not Rust's or through a pointer, and
+  where what is done with it does not say (compared, printed, sent). `security` rests on one
+  use the result certainly comes to, and `non-security` on every use being known and harmless.
+  Encryption, signatures, MACs, key derivation and key material are `security` by what they
+  are, whatever the program does with them.
+- The policy check knows what the CBOM says and no more: a use whose key size or purpose is not
+  in it is given each level it may have, for a person to decide. The CBOM gives no classical
+  security level, so a policy has to name the algorithms it means. The shipped policy is a
+  reading of NIST IR 8547, not legal advice, and makes one exception the report does not: SHA-1
+  where nothing relies on it for security.
 - Layer 4 reads RustSec alone: what a native library (OpenSSL, AWS-LC) has against it in other
   databases is not looked for, and an advisory on a package that brings native code is
   `not_affected` only for the Rust functions it names. An advisory that names no function, as
@@ -1521,6 +1562,8 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
 | `crates/rcbom-kb` | knowledge base loader and data (`data/`: the seed, and the Cryptography Registry, Apache-2.0) |
 | `crates/rcbom-analysis` | matching, values across functions, boundary models, provenance, the boundary check, CycloneDX assembly |
 | `crates/rcbom-vuln` | Layer 4: the advisories, their match with the build, the verdicts |
+| `crates/rcbom-policy` | Layer 5: a CBOM against a policy, two CBOMs compared, the reports |
+| `policies/` | the policies shipped (`pqc-migration.toml`, from NIST IR 8547) |
 | `xtask` | the project's tasks: checks, e2e, scorers, summaries |
 | `tests/fixtures/` | designed cases (`micro`, `libonly`, `threads`), the `realapp` corpus program, labelled `rusi` fixtures, `suite/` (the ground-truth suite), `regress/` (probes from every audit round), `corpus/` (labels for six real projects), `heldout/` (labels for seven crates.io crates chosen after development, frozen before any run), `heldout2/` (the second held-out set: seven more, drawn by a rule and frozen before their first run), `review/` (an independent reviewer's blind labels for two crates), `projects.toml` (the package behind each corpus, held-out and review label); each fixture with its golden `expected.txt` |
 | `results/` | committed outputs behind the reported numbers |

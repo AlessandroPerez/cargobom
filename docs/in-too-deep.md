@@ -701,17 +701,125 @@ Each match is an entry of CycloneDX's `vulnerabilities`, with the state, the rea
 
 ---
 
+## 10. The Purposes
+
+Each occurrence says whether it is there for security (Layer 3). The label is `security`, `non-security` or `undetermined`, with what it rests on. The rule is what a replacement would break: were the operation one that is not cryptographic, a CRC for a hash or a plain generator for a random one, would anything the program relies on for security be weaker?
+
+### 10.1 What says it by itself
+
+An algorithm made to protect is `security` whatever is done with its result: the primitives the knowledge base lists (`[purpose] protects`: encryption, signatures, MACs, key derivation, key agreement), key material, and any operation that encrypts, signs, verifies or makes a key, though its algorithm is unknown. That is a reading of what the algorithm is, not of what the program does with it: HKDF used to make a public label is `security` too.
+
+A hash and a random number do not say it. SHA-256 makes a key, the name of a cache file or the tag of a tree of files, and the call looks the same. For these the tool follows the result.
+
+### 10.2 Following a result
+
+`driver/results.rs` takes each call that hashes or draws (`[results] of`) and follows what it gives forwards, through the instances the walk reached: into the functions it is handed to, back to the call it came in by, into what is written through a reference, along what is computed from it. A place is a local and the fields read of it, so a digest in one field of a struct is not in the field beside it.
+
+The standard library is not entered. A call of it hands the value on to all it can write: its result, what its other arguments refer to, the closures it runs. Its types are taken for what they hold (`Some(x)` is `x`, a lock is what it guards), but for the two sides of a `Result`: what a function returns is not in the error it returns instead.
+
+What a function of the standard library can do with a value is limited by its signature. `Result::<T, E>::ok` returns no `E` and asks nothing of one, so an error that has a file's name in it ends there. `and_then` cannot write into the `E` it is given either, though an `E` may be a trait object that refers to anything. An `E` that has to be `Debug` may be printed, into a panic's message or a text the call returns. Without this, the name in the error of a file that cannot be read came out again in the parser of what was read from it.
+
+What is written to a file or a socket does not come back as the value, and the search ends there (`[results] ends`). A path is the exception: `canonicalize` and `read_dir` give the name back, so it is followed on.
+
+What comes out is a list of uses, each with its position, and what was not followed, in words: a pointer to a function, a trait object, a static, code that is not Rust's, too long a search.
+
+The search stops at 20,000 values, which one `format!("{nonce:?}")` can fill, through the formatting of an error, in code that has nothing to do with the nonce. So the values that are certainly the result (10.3) are followed first, nearest first, and those that only may be after them. A limit then costs the claim that every use is known, and not a use for security a few lines further down.
+
+### 10.3 Two questions, two standards of proof
+
+`non-security` says that *every* use is harmless, so no use may be missed. The search therefore takes more than what happens: all that a call can write may hold the value.
+
+`security` says that *one* use is there for security, so that use must be real, and a search that takes too much finds some that are not. A digest kept in a set beside a key, behind one lock, seemed to reach the key as soon as one call lost track of the field.
+
+So each value also says whether it is certainly there. A step keeps the certainty only where:
+- the fields stay known: a type of the program's that a call makes of the value holds it in some field, and which is not known;
+- the call gives back the content, not something that depends on it: a length, an index, the element a digest was used to rank;
+- the value was written before it is read, and not written over in between, on some path through the function;
+- it is not a ciphertext of the value.
+
+A use that is reached by any other step reads `may be given to AES-256-GCM as its key`. It keeps the label from being `non-security`, and never makes it `security`.
+
+### 10.4 What a use means
+
+| use | reading |
+|---|---|
+| the key, nonce, salt or password of an operation that protects, or its own state | `security` |
+| signed or authenticated, for a digest, or the associated data of an encryption | `security`: it stands for what was hashed |
+| compared in constant time (`[[sink]]`) | `security` |
+| given to HKDF or its like | `security` where what is derived is certainly used as above |
+| what a map or a set finds an element by; a digest that names a file; how long a thread sleeps | harmless |
+| encrypted; for a random number, signed or authenticated too | open: any content is |
+| compared, branched on, printed, written, sent, returned to a library's users | open |
+
+One certain use for security makes the label `security`. It is `non-security` where there is a use, every one is harmless, and nothing was left unfollowed. None of them has to be certain: the search takes more than what happens, so what does happen is among them. All else is `undetermined`, with the open uses or the reasons.
+
+A digest of a secret is never `non-security`: a session's token may be looked up by its digest. The secrets known are those the CBOM's own operations make, a number drawn, a key derived, a text decrypted. One read from a file or typed by a user is not known.
+
+### 10.5 In the document, and its check
+
+An occurrence's `additionalContext` has `purpose: <label>`, then `used: <what> at <where>` for each use and `because <reason>`. The asset has the property `rcbom:purpose`: `security` where one occurrence is, `non-security` where all are not.
+
+`cargo cbom verify` holds each use to the source like any other position (chapter 8), and `--self-test` shifts it. It asks that an operation named by a use be one the CBOM has at that place, and that the label follow from the uses given: none that may be under `security`, none that is open under `non-security`. That a use was missed it cannot see.
+
+---
+
+## 11. The Policies
+
+`cargo cbom check` (Layer 5, `crates/rcbom-policy`) reads a CBOM and a policy and says at what level each use is. It needs neither the sources nor the build.
+
+### 11.1 The policy
+
+The format is that of the custom policies of FBK's CBOMkit fork. A policy has *compliance levels*, what is said of one use ("Deprecated"), each of which has an *assessment level*, what it means for the whole ("to migrate"). A higher number is worse. A rule names an asset type, any number of conditions, and the level.
+
+The rule with the most conditions decides: "RSA under 2048 bits" over "RSA". Of two with as many, the worse one does. `from` and `until` say when a rule is one and do not count. A use no rule is about gets the policy's default, and the report says that no rule is about it.
+
+A policy that asks for what no CBOM can say (`purpose = "secure"`, a misspelled condition) is refused. Such a rule would never hold, and nobody would notice.
+
+### 11.2 What is not known
+
+A CBOM leaves things open: the size of an RSA key read from a file, where a nonce comes from, the purpose of a digest. So a condition holds, does not hold, or *may* hold.
+
+The rules are gone through from the most specific down. One that does not hold is skipped. One that may hold gives a level that is possible, and the search goes on. The first that holds ends it. If all the levels found are the same the use is *decided*. If not it is *open*, with each level it may be and what is missing.
+
+An example, with the shipped policy in 2031 and SHA-1 used for something undetermined:
+
+| rule | holds? | level |
+|---|---|---|
+| SHA-1, purpose `non-security` | may | not public-key cryptography |
+| SHA-1 | yes | disallowed |
+
+The verdict is "Disallowed or Not public-key cryptography, as it is not known whether it is there for security". Taking the unknown for a no would have given "Disallowed", and in a policy written the other way round "allowed".
+
+What a caller gives (`key: parameter`) may come from anywhere, so a rule about hard-coded keys may hold for it. `computed` is an answer: a function made it.
+
+### 11.3 What is judged
+
+Each occurrence is judged by itself, since two uses of SHA-1 may differ in purpose. Three kinds are apart:
+- a `[component]`, the SHA-256 of an HMAC-SHA-256, is judged as the HMAC;
+- a use that is only possible (a `type-join` member) is listed, and does not decide the level of the whole;
+- nor does one the program does not reach.
+
+The assessment of the whole is the worst among the rest. It is given twice where it differs: by what is decided, and at worst.
+
+### 11.4 The comparison of two CBOMs
+
+`cargo cbom diff OLD NEW` takes two uses for the same one where the same function makes the same call of the same algorithm for the same end. The line is not compared, so code that moved is no change. A use is *changed* where something else is said of it: its purpose, its reachability, where its key comes from. With `--policy`, only what is new or changed is judged.
+
+---
+
 ## Appendix A: Where Things Are
 
 | path | content |
 |---|---|
-| `crates/cargo-cbom` | the CLI (`main.rs`), schema validation (`validate.rs`), the walk check against the linker (`walkcheck.rs`), the vendored CycloneDX schemas (`schema/`), the verifier (`verify/`: `files.rs`, `lex.rs`, `source.rs`, `reads.rs`, `stores.rs`, `types.rs`, `members.rs`, `check.rs`, `macros.rs`, `manifest.rs`, and `witness.rs`, the checks of the compiler's record) |
+| `crates/cargo-cbom` | the CLI (`main.rs`), schema validation (`validate.rs`), the walk check against the linker (`walkcheck.rs`), the vendored CycloneDX schemas (`schema/`), the verifier (`verify/`: `files.rs`, `lex.rs`, `source.rs`, `reads.rs`, `stores.rs`, `types.rs`, `members.rs`, `check.rs`, `macros.rs`, `manifest.rs`, `purpose.rs`, and `witness.rs`, the checks of the compiler's record) |
 | `crates/rcbom-manifest` | Layer 1 |
-| `crates/rcbom-driver` | the nightly driver: `main.rs` (the wrapper), `cx.rs` (its context), `names.rs` (paths and names), `scan.rs` (sites, and the boundary check's calls), `origins/` (argument origins, pointers and holders), `links.rs` (values across functions), `walk.rs` (reachability, and the calls the standard library makes for walked code), `statics.rs` (named data), `pta.rs`, `pta_solve.rs`, `pta_unify.rs` (the points-to engine) |
+| `crates/rcbom-driver` | the nightly driver: `main.rs` (the wrapper), `cx.rs` (its context), `names.rs` (paths and names), `scan.rs` (sites, and the boundary check's calls), `origins/` (argument origins, pointers and holders), `links.rs` (values across functions), `walk.rs` (reachability, and the calls the standard library makes for walked code), `statics.rs` (named data), `results.rs` (Layer 3: where a result goes), `pta.rs`, `pta_solve.rs`, `pta_unify.rs` (the points-to engine) |
 | `crates/rcbom-facts` | the facts format shared by driver and analysis |
 | `crates/rcbom-kb` | the knowledge base loader; `data/seed.toml` (entries) and the CycloneDX Cryptography Registry |
-| `crates/rcbom-analysis` | `run.rs` (the run), `sites.rs` (a site's occurrences), `search.rs` (the value search), `links.rs` (values across functions), `boundary.rs` (boundary models), `pointers.rs` (pointer and trait-object calls), `engine.rs` (the engine's answers), `unknowns.rs`, `coverage.rs` (the boundary check), `matcher.rs` (knowledge-base matching), `provenance.rs`, `assets.rs`, `witness.rs` (the compiler's record, as the details give it), `cbom.rs` (CycloneDX assembly) |
+| `crates/rcbom-analysis` | `run.rs` (the run), `sites.rs` (a site's occurrences), `search.rs` (the value search), `links.rs` (values across functions), `boundary.rs` (boundary models), `pointers.rs` (pointer and trait-object calls), `engine.rs` (the engine's answers), `unknowns.rs`, `coverage.rs` (the boundary check), `matcher.rs` (knowledge-base matching), `provenance.rs`, `purpose.rs` (Layer 3: what the uses mean), `assets.rs`, `witness.rs` (the compiler's record, as the details give it), `cbom.rs` (CycloneDX assembly) |
 | `crates/rcbom-vuln` | Layer 4 (chapter 9); the driver's part is `advisories.rs` |
+| `crates/rcbom-policy` | Layer 5 (chapter 11): `policy.rs` (the file), `facts.rs` (what a CBOM says, and the conditions), `lib.rs` (the verdict), `diff.rs`, `report.rs` (Markdown, JSON, SARIF) |
+| `policies/` | the policies shipped |
 | `xtask/` | checks, e2e, scorers, summaries |
 | `tests/fixtures/` | test programs, goldens, labels |
 | `results/` | committed outputs behind the reported numbers |
