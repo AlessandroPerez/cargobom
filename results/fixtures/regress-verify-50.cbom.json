@@ -710,7 +710,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in sharks::math::random_polynomial::<..>; use: generate; owner at sharks-0.5.0/src/math.rs:35:7-35:24 within 35:0-46:1; instantiated by sharks::Sharks::dealer_rng::<rand::rngs::thread::ThreadRng> at sharks-0.5.0/src/lib.rs:98:23 as `math::random_polynomial` (call, to 98:46 as `math::random_polynomial` line #5bfbb509, caller at sharks-0.5.0/src/lib.rs:90:11-90:21 within 90:4-102:5); instantiated by sharks::Sharks::dealer at sharks-0.5.0/src/lib.rs:118:13 as `dealer_rng` (call, to 118:23 as `dealer_rng` line #70511e1e, caller at sharks-0.5.0/src/lib.rs:116:11-116:17 within 116:4-119:5); purpose: undetermined; used: may be given to `core::convert::From::from`, of unknown algorithm, at src/iter.rs:11:17-11:26 as `Vec::from` line #ed3c789e; because it is handed to a function called through a pointer; line: `poly.push(GF256(between.sample(rng)));`; code: `sample`",
+            "additionalContext": "[reachable] [call] in sharks::math::random_polynomial::<..>; use: generate; owner at sharks-0.5.0/src/math.rs:35:7-35:24 within 35:0-46:1; instantiated by sharks::Sharks::dealer_rng::<rand::rngs::thread::ThreadRng> at sharks-0.5.0/src/lib.rs:98:23 as `math::random_polynomial` (call, to 98:46 as `math::random_polynomial` line #5bfbb509, caller at sharks-0.5.0/src/lib.rs:90:11-90:21 within 90:4-102:5); instantiated by sharks::Sharks::dealer at sharks-0.5.0/src/lib.rs:118:13 as `dealer_rng` (call, to 118:23 as `dealer_rng` line #70511e1e, caller at sharks-0.5.0/src/lib.rs:116:11-116:17 within 116:4-119:5); purpose: undetermined; used: may be compared at sharks-0.5.0/src/field.rs:99:11-99:22 as `self.0 == 0` line #df376fe7; used: may be given to `core::convert::From::from`, of unknown algorithm, at src/iter.rs:11:17-11:26 as `Vec::from` line #ed3c789e; because it is handed to a function called through a pointer; line: `poly.push(GF256(between.sample(rng)));`; code: `sample`",
             "line": 41,
             "location": "sharks-0.5.0/src/math.rs",
             "offset": 32,
@@ -776,7 +776,7 @@
             "symbol": "rand::make_rng"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_50::rng::Ids::id::{closure#0}; use: generate; owner at src/rng.rs:28:24-28:27 as `|_|` line #de5f486b within 28:24-28:46; instantiated by verify_50::rng::Ids::id at src/rng.rs:28:24 (built, to 28:46 as `|_| rng.random::<u8>()` line #de5f486b, caller at src/rng.rs:26:11-26:13 within 26:4-29:5); purpose: undetermined; used: given to `core::convert::From::from` at src/main.rs:29:14-29:28 as `BTreeMap::from` line #f866b270; used: may be compared at src/backend.rs:9:0-12:1 as `id_type!` line #d5ea8306; used: may be branched on at src/boxed.rs:8:4-8:14 as `match kind` line #f3e751cf; used: may be given to `sha1_smol::Sha1::digest`, of unknown algorithm, at src/chain.rs:29:9-29:15 as `digest` line #38ad9188; used 6 times more; because it is handed to a function called through a pointer; because it is handed to a method of a trait object; because too many uses; because too many values hold it; line: `(0..length).map(|_| rng.random::<u8>()).collect()`; code: `random`",
+            "additionalContext": "[reachable] [call] in verify_50::rng::Ids::id::{closure#0}; use: generate; owner at src/rng.rs:28:24-28:27 as `|_|` line #de5f486b within 28:24-28:46; instantiated by verify_50::rng::Ids::id at src/rng.rs:28:24 (built, to 28:46 as `|_| rng.random::<u8>()` line #de5f486b, caller at src/rng.rs:26:11-26:13 within 26:4-29:5); purpose: undetermined; used: given to `core::convert::From::from` at src/main.rs:29:14-29:28 as `BTreeMap::from` line #f866b270; used: may be compared at sharks-0.5.0/src/field.rs:99:11-99:22 as `self.0 == 0` line #df376fe7; used: may be compared at src/backend.rs:9:0-12:1 as `id_type!` line #d5ea8306; used: may be branched on at src/boxed.rs:8:4-8:14 as `match kind` line #f3e751cf; used 10 times more; because it is handed to a function called through a pointer; because it is handed to a method of a trait object; because too many values hold it; line: `(0..length).map(|_| rng.random::<u8>()).collect()`; code: `random`",
             "line": 28,
             "location": "src/rng.rs",
             "offset": 32,
@@ -1682,6 +1682,10 @@
         "value": "bin verify-50"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin verify-50: linked 2192, walked 694; not walked 1606: entry 6, std 1218, modelled 381, constructor 1, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "34 calls into crypto packages: 22 cited, 2 cited by the check by name, 2 cited by the check as unknown, 8 excused (format 1, generator setup 3, named 1, step 1, wipe 2)"
       }
@@ -1696,7 +1700,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:657997da-153c-85e9-8adc-a3698f05b121",
+  "serialNumber": "urn:uuid:1b3a5748-eb5b-8c0c-8991-bf8df146153c",
   "specVersion": "1.7",
   "version": 1
 }

@@ -459,7 +459,7 @@
             "symbol": "tiny_keccak::sha3::Sha3::v256"
           },
           {
-            "additionalContext": "[reachable] [call] in a165::main; use: unknown; algorithm unresolved: `tiny_keccak::Hasher::finalize` of tiny-keccak 2.0.2, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:11:3-11:7 within 11:0-24:1; purpose: undetermined; used: given to `curve25519_dalek::montgomery::MontgomeryPoint::mul_clamped`, of unknown algorithm, at src/main.rs:18:38-18:49 as `mul_clamped` line #65f3c87d; because too many uses; line: `h.finalize(&mut out);`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in a165::main; use: unknown; algorithm unresolved: `tiny_keccak::Hasher::finalize` of tiny-keccak 2.0.2, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:11:3-11:7 within 11:0-24:1; purpose: undetermined; used: given to `curve25519_dalek::montgomery::MontgomeryPoint::mul_clamped`, of unknown algorithm, at src/main.rs:18:38-18:49 as `mul_clamped` line #65f3c87d; used: may be given to `tiny_keccak::Hasher::finalize`, of unknown algorithm, at src/main.rs:16:6-16:14 as `finalize` line #b93f9ead; used: may be given to `std::io::stdio::_print` at src/main.rs:23:4-23:65 as `println!(\"{:?} {:?} {}\", shared.0[0], public.0[0], tag.len())` line #6309aed1; line: `h.finalize(&mut out);`; code: `finalize`",
             "line": 16,
             "location": "src/main.rs",
             "offset": 6,
@@ -629,6 +629,10 @@
         "value": "bin a165"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin a165: linked 866, walked 260; not walked 655: entry 6, std 597, modelled 52, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "12 calls into crypto packages: 7 cited, 0 cited by the check as unknown, 5 excused (format 1, internal 3, step 1)"
       }
@@ -643,7 +647,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:9ee08691-f0a1-8add-b856-54f244eb49b7",
+  "serialNumber": "urn:uuid:52fd4bd0-3516-863e-824f-dac9a3593d80",
   "specVersion": "1.7",
   "version": 1
 }

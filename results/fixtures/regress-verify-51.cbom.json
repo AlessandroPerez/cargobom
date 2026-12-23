@@ -659,7 +659,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in <verify_51::shown::Tag<'_> as core::fmt::Display>::fmt; use: unknown; algorithm unresolved: `sha1_smol::Sha1::new` of sha1_smol 1.0.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/shown.rs:10:7-10:10 within 10:4-14:5; instantiated by core::fmt::rt::Argument::<..>::new_display::<..> at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/fmt/rt.rs:90:28 as `<T as Display>::fmt` (pointer, to 90:47 as `<T as Display>::fmt` line #881b3a74, caller at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/fmt/rt.rs:89:17-89:28 within 89:4-91:5); instantiated by verify_51::shown::render at src/shown.rs:19:4 (call, to 19:35 as `write!(&mut s, \"{}\", Tag(data))` line #ac41470b, from src/shown.rs:19:20-19:22 as `{}` line #98dd3105 (by rewrite format at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:610:23-610:53 line #a34abcc9, by macro $crate::format_args! at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:610:23-610:53 line #a34abcc9 defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:1004-1004, by macro write! at src/shown.rs:19:4-19:35 line #ac41470b defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:608-608), caller at src/shown.rs:17:7-17:13 within 17:0-21:1); purpose: undetermined; used: compared at sha1_smol-1.0.1/src/lib.rs:167:11-167:24 as `blocklen` line #de32b638; used: compared at sha1_smol-1.0.1/src/lib.rs:222:11-222:23 as `self.len` line #906d7882; used: compared at sha1_smol-1.0.1/src/lib.rs:226:15-226:44 as `len + amt == self.block.len()` line #a37c1d96; used: compared at sha1_smol-1.0.1/src/lib.rs:235:8-235:31 as `assert_eq!(self.len, 0)` line #6d396b0e; used 2 times more; because the standard library calls the function that makes it; because too many uses; because too many values hold it; line: `let mut h = sha1_smol::Sha1::new();`; code: `sha1_smol::Sha1::new`",
+            "additionalContext": "[reachable] [call] in <verify_51::shown::Tag<'_> as core::fmt::Display>::fmt; use: unknown; algorithm unresolved: `sha1_smol::Sha1::new` of sha1_smol 1.0.1, a crypto package the knowledge base does not model: what the call does is not known; owner at src/shown.rs:10:7-10:10 within 10:4-14:5; instantiated by core::fmt::rt::Argument::<..>::new_display::<..> at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/fmt/rt.rs:90:28 as `<T as Display>::fmt` (pointer, to 90:47 as `<T as Display>::fmt` line #881b3a74, caller at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/fmt/rt.rs:89:17-89:28 within 89:4-91:5); instantiated by verify_51::shown::render at src/shown.rs:19:4 (call, to 19:35 as `write!(&mut s, \"{}\", Tag(data))` line #ac41470b, from src/shown.rs:19:20-19:22 as `{}` line #98dd3105 (by rewrite format at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:610:23-610:53 line #a34abcc9, by macro $crate::format_args! at /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:610:23-610:53 line #a34abcc9 defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:1004-1004, by macro write! at src/shown.rs:19:4-19:35 line #ac41470b defined /rustc/f7575a9da8e4a4fca3b5668d5a2ea7476db44b3f/library/core/src/macros/mod.rs:608-608), caller at src/shown.rs:17:7-17:13 within 17:0-21:1); purpose: undetermined; used: compared at sha1_smol-1.0.1/src/lib.rs:167:11-167:24 as `blocklen` line #de32b638; used: compared at sha1_smol-1.0.1/src/lib.rs:222:11-222:23 as `self.len` line #906d7882; used: compared at sha1_smol-1.0.1/src/lib.rs:226:15-226:44 as `len + amt == self.block.len()` line #a37c1d96; used: compared at sha1_smol-1.0.1/src/lib.rs:235:8-235:31 as `assert_eq!(self.len, 0)` line #6d396b0e; used 2 times more; because the standard library calls the function that makes it; because too many values hold it; line: `let mut h = sha1_smol::Sha1::new();`; code: `sha1_smol::Sha1::new`",
             "line": 11,
             "location": "src/shown.rs",
             "offset": 20,
@@ -853,6 +853,10 @@
         "value": "bin verify-51"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin verify-51: linked 1095, walked 260; not walked 894: entry 6, std 745, modelled 143, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "17 calls into crypto packages: 14 cited, 0 cited by the check as unknown, 3 excused (format 2, step 1)"
       }
@@ -867,7 +871,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:799b71c6-baaf-883f-898c-56bc5e2afeb8",
+  "serialNumber": "urn:uuid:0ba5e1ee-2d2a-815a-aa61-b387943c96e9",
   "specVersion": "1.7",
   "version": 1
 }

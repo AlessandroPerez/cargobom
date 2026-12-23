@@ -318,7 +318,7 @@
             "symbol": "digest::digest::Digest::digest"
           },
           {
-            "additionalContext": "[reachable] [call] in purpose_05::logged; use: digest; owner at src/main.rs:48:3-48:9 within 48:0-54:1; purpose: undetermined; used: given to `log::Log::log` at log-0.4.35/src/__private_api.rs:49:17-49:20 as `log` line #c2673072; because it is handed to a method of a trait object; line: `let key = hex(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`",
+            "additionalContext": "[reachable] [call] in purpose_05::logged; use: digest; owner at src/main.rs:48:3-48:9 within 48:0-54:1; purpose: non-security; used: written to the log, given to `log::Log::log` at log-0.4.35/src/__private_api.rs:83:11-83:14 as `log` line #cc9b693d; used: a file's name, given to `std::fs::read_to_string` at src/main.rs:52:56-52:74 as `fs::read_to_string` line #fa927e37; line: `let key = hex(&Sha1::digest(start.as_bytes()));`; code: `Sha1::digest`",
             "line": 49,
             "location": "src/main.rs",
             "offset": 19,
@@ -575,6 +575,10 @@
         "value": "bin purpose-05"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin purpose-05: linked 1426, walked 874; not walked 725: entry 6, std 658, modelled 57, constructor 4, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "18 calls into crypto packages: 17 cited, 0 cited by the check as unknown, 1 excused (format 1)"
       }
@@ -589,7 +593,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:8387eaff-3262-8962-a8a1-f25fec8277c6",
+  "serialNumber": "urn:uuid:c0f7e225-c804-821d-95f9-a11aca14cb28",
   "specVersion": "1.7",
   "version": 1
 }

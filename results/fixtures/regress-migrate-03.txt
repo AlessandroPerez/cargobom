@@ -1,0 +1,222 @@
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | mixer-0.1.0/src/lib.rs:19:12 | ml_kem::KemCore::generate | [reachable] [call] in mixer::peer; use: keygen; owner at mixer-0.1.0/src/lib.rs:15:7-15:11 within 15:0-21:1; line: `ek: MlKem768::generate(&mut rng).1,`; code: `MlKem768::generate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | mixer-0.1.0/src/lib.rs:52:26 | kem::Encapsulate::encapsulate | [reachable] [call] in mixer::mixed_in_a_helper; use: encapsulate; owner at mixer-0.1.0/src/lib.rs:50:7-50:24 within 50:0-54:1; line: `let (_, pq) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | mixer-0.1.0/src/lib.rs:61:26 | kem::Encapsulate::encapsulate | [reachable] [call] in mixer::mixed_in_a_closure; use: encapsulate; owner at mixer-0.1.0/src/lib.rs:59:7-59:25 within 59:0-63:1; line: `let (_, pq) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | mixer-0.1.0/src/lib.rs:68:26 | kem::Encapsulate::encapsulate | [reachable] [call] in mixer::mixed_and_alone; use: encapsulate; owner at mixer-0.1.0/src/lib.rs:66:7-66:22 within 66:0-71:1; line: `let (_, pq) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | mixer-0.1.0/src/lib.rs:78:26 | kem::Encapsulate::encapsulate | [reachable] [call] in mixer::counted; use: encapsulate; owner at mixer-0.1.0/src/lib.rs:76:7-76:14 within 76:0-83:1; line: `let (_, pq) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ SHA-256 | crypto:algorithm:SHA-256 | mixer-0.1.0/src/lib.rs:29:16 | digest::digest::Digest::new | [reachable] [call] in mixer::combined; new: setup, not a use; owner at mixer-0.1.0/src/lib.rs:28:3-28:11 within 28:0-33:1; purpose: undetermined; used: given to `std::fs::write` at src/main.rs:10:4-10:18 as `std::fs::write` line #7d6231e6; because what it digests is a key derived; line: `let mut h = Sha256::new();`; code: `Sha256::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | mixer-0.1.0/src/lib.rs:30:6 | digest::digest::Digest::update | [reachable] [call] in mixer::combined; use: digest; owner at mixer-0.1.0/src/lib.rs:28:3-28:11 within 28:0-33:1; purpose: undetermined; used: given to `std::fs::write` at src/main.rs:10:4-10:18 as `std::fs::write` line #7d6231e6; because what it digests may be a key derived; line: `h.update(pq);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | mixer-0.1.0/src/lib.rs:31:6 | digest::digest::Digest::update | [reachable] [call] in mixer::combined; use: digest; owner at mixer-0.1.0/src/lib.rs:28:3-28:11 within 28:0-33:1; purpose: undetermined; used: given to `std::fs::write` at src/main.rs:10:4-10:18 as `std::fs::write` line #7d6231e6; because what it digests is a key derived; line: `h.update(dh);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | mixer-0.1.0/src/lib.rs:32:6 | digest::digest::Digest::finalize | [reachable] [call] in mixer::combined; use: digest; owner at mixer-0.1.0/src/lib.rs:28:3-28:11 within 28:0-33:1; purpose: undetermined; used: given to `std::fs::write` at src/main.rs:10:4-10:18 as `std::fs::write` line #7d6231e6; because what it digests is a key derived; line: `h.finalize().into()`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | mixer-0.1.0/src/lib.rs:36:4 | digest::digest::Digest::digest | [reachable] [call] in mixer::alone; use: digest; owner at mixer-0.1.0/src/lib.rs:35:3-35:8 within 35:0-37:1; purpose: undetermined; used: given to `std::fs::write` at mixer-0.1.0/src/lib.rs:69:4-69:18 as `std::fs::write` line #6ebaf7a0; used: given to `std::fs::write` at src/main.rs:10:4-10:18 as `std::fs::write` line #7d6231e6; because what it digests is a key derived; line: `Sha256::digest(dh).into()`; code: `Sha256::digest`
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:6:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via migrate-03 -> mixer -> sha2 -> digest -> block-buffer
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:30:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via migrate-03 -> mixer -> sha2 -> digest -> crypto-common
+  occ curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | Cargo.lock:40:0 | curve25519-dalek | [manifest] locked curve25519-dalek 4.1.3; reached via migrate-03 -> mixer -> x25519-dalek -> curve25519-dalek
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:66:0 | digest | [manifest] locked digest 0.10.7; reached via migrate-03 -> mixer -> sha2 -> digest
+  occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:92:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via migrate-03 -> mixer -> kem -> rand_core -> getrandom
+  occ keccak | pkg:cargo/keccak@0.1.6 | Cargo.lock:112:0 | keccak | [manifest] locked keccak 0.1.6; reached via migrate-03 -> mixer -> ml-kem -> sha3 -> keccak
+  occ kem | pkg:cargo/kem@0.3.0-pre.0 | Cargo.lock:121:0 | kem | [manifest] locked kem 0.3.0-pre.0; reached via migrate-03 -> mixer -> kem
+  occ mixer | pkg:cargo/mixer@0.1.0 | Cargo.lock:144:0 | mixer | [manifest] locked mixer 0.1.0; reached via migrate-03 -> mixer
+  occ mixer | pkg:cargo/mixer@0.1.0 | Cargo.toml:8:0 | mixer | [manifest] declared by migrate-03 (dependencies)
+  occ ml-kem | pkg:cargo/ml-kem@0.2.3 | Cargo.lock:156:0 | ml-kem | [manifest] locked ml-kem 0.2.3; reached via migrate-03 -> mixer -> ml-kem
+  occ ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | Cargo.lock:168:0 | ppv-lite86 | [manifest] locked ppv-lite86 0.2.21; reached via migrate-03 -> mixer -> rand -> rand_chacha -> ppv-lite86
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.lock:195:0 | rand | [manifest] locked rand 0.8.8; reached via migrate-03 -> mixer -> rand
+  occ rand_chacha | pkg:cargo/rand_chacha@0.3.1 | Cargo.lock:206:0 | rand_chacha | [manifest] locked rand_chacha 0.3.1; reached via migrate-03 -> mixer -> rand -> rand_chacha
+  occ rand_core | pkg:cargo/rand_core@0.6.4 | Cargo.lock:216:0 | rand_core | [manifest] locked rand_core 0.6.4; reached via migrate-03 -> mixer -> kem -> rand_core
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.lock:270:0 | sha2 | [manifest] locked sha2 0.10.9; reached via migrate-03 -> mixer -> sha2
+  occ sha3 | pkg:cargo/sha3@0.10.9 | Cargo.lock:281:0 | sha3 | [manifest] locked sha3 0.10.9; reached via migrate-03 -> mixer -> ml-kem -> sha3
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:291:0 | subtle | [manifest] locked subtle 2.6.1; reached via migrate-03 -> mixer -> x25519-dalek -> curve25519-dalek -> subtle
+  occ unknown | crypto:algorithm:unknown:unknown:mixer | src/main.rs:3:15 | mixer::peer | [reachable] [call] in migrate_03::main; use: unknown; algorithm unresolved: `mixer::peer` of mixer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-11:1; purpose: undetermined; because what the operation does is not known; line: `let peer = mixer::peer();`; code: `mixer::peer`
+  occ unknown | crypto:algorithm:unknown:unknown:mixer | src/main.rs:5:15 | mixer::mixed_in_a_helper | [reachable] [call] in migrate_03::main; use: unknown; algorithm unresolved: `mixer::mixed_in_a_helper` of mixer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-11:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(mixer::mixed_in_a_helper(&peer));`; code: `mixer::mixed_in_a_helper`
+  occ unknown | crypto:algorithm:unknown:unknown:mixer | src/main.rs:6:15 | mixer::mixed_in_a_closure | [reachable] [call] in migrate_03::main; use: unknown; algorithm unresolved: `mixer::mixed_in_a_closure` of mixer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-11:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(mixer::mixed_in_a_closure(&peer));`; code: `mixer::mixed_in_a_closure`
+  occ unknown | crypto:algorithm:unknown:unknown:mixer | src/main.rs:7:15 | mixer::mixed_and_alone | [reachable] [call] in migrate_03::main; use: unknown; algorithm unresolved: `mixer::mixed_and_alone` of mixer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-11:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(mixer::mixed_and_alone(&peer));`; code: `mixer::mixed_and_alone`
+  occ unknown | crypto:algorithm:unknown:unknown:mixer | src/main.rs:8:15 | mixer::only_the_old | [reachable] [call] in migrate_03::main; use: unknown; algorithm unresolved: `mixer::only_the_old` of mixer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-11:1; purpose: undetermined; because what the operation does is not known; line: `out.extend(mixer::only_the_old(&peer));`; code: `mixer::only_the_old`
+  occ unknown | crypto:algorithm:unknown:unknown:mixer | src/main.rs:9:19 | mixer::counted | [reachable] [call] in migrate_03::main; use: unknown; algorithm unresolved: `mixer::counted` of mixer 0.1.0, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:2:3-2:7 within 2:0-11:1; purpose: undetermined; because what the operation does is not known; line: `println!("{}", mixer::counted(&peer));`; code: `mixer::counted`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:18:12 | core::convert::From::from | [reachable] [call] in mixer::peer; from: setup, not a use; owner at mixer-0.1.0/src/lib.rs:15:7-15:11 within 15:0-21:1; line: `dh: PublicKey::from(&own()),`; code: `PublicKey::from`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:24:4 | x25519_dalek::x25519::StaticSecret::random_from_rng | [reachable] [call] in mixer::own; use: keygen; rng: rng (rngs::thread::thread_rng); owner at mixer-0.1.0/src/lib.rs:23:3-23:6 within 23:0-25:1; line: `StaticSecret::random_from_rng(rand::thread_rng())`; code: `StaticSecret::random_from_rng`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:51:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in mixer::mixed_in_a_helper; use: keyderive; owner at mixer-0.1.0/src/lib.rs:50:7-50:24 within 50:0-54:1; hybrid: yes; mixed: with ML-KEM-768, given to SHA-256 at mixer-0.1.0/src/lib.rs:31:6-31:12 as `update` line #47729f04; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:60:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in mixer::mixed_in_a_closure; use: keyderive; owner at mixer-0.1.0/src/lib.rs:59:7-59:25 within 59:0-63:1; hybrid: undetermined; mixed: with ML-KEM-768, given to SHA-256 at mixer-0.1.0/src/lib.rs:31:6-31:12 as `update` line #47729f04; also: may be given to `std::fs::write` at src/main.rs:10:4-10:18 as `std::fs::write` line #7d6231e6; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:67:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in mixer::mixed_and_alone; use: keyderive; owner at mixer-0.1.0/src/lib.rs:66:7-66:22 within 66:0-71:1; hybrid: undetermined; mixed: with ML-KEM-768, given to SHA-256 at mixer-0.1.0/src/lib.rs:31:6-31:12 as `update` line #47729f04; also: may be given to `std::fs::write` at mixer-0.1.0/src/lib.rs:69:4-69:18 as `std::fs::write` line #6ebaf7a0; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:77:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in mixer::counted; use: keyderive; owner at mixer-0.1.0/src/lib.rs:76:7-76:14 within 76:0-83:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | mixer-0.1.0/src/lib.rs:86:16 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in mixer::only_the_old; use: keyderive; owner at mixer-0.1.0/src/lib.rs:85:7-85:19 within 85:0-87:1; line: `alone(own().diffie_hellman(&peer.dh).as_bytes())`; code: `diffie_hellman`
+  occ x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | Cargo.lock:343:0 | x25519-dalek | [manifest] locked x25519-dalek 2.0.1; reached via migrate-03 -> mixer -> x25519-dalek
+  occ zeroize | pkg:cargo/zeroize@1.9.2 | Cargo.lock:375:0 | zeroize | [manifest] locked zeroize 1.9.2; reached via migrate-03 -> mixer -> kem -> zeroize
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:confidence=high
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:detection:method=type-resolved
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:functions:source=observed
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:kb:version=0.2.0
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:occurrences=5
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:purpose=security
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-768
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=5
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=undetermined
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:crypto-role=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:kb-coverage=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:scope=required
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:usage=reachable
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:usage=reachable
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:crypto-role=unmodelled
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:kb-coverage=unmodelled
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:scope=required
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:usage=reachable
+  prop kem | pkg:cargo/kem@0.3.0-pre.0 | rcbom:crypto-role=trait
+  prop kem | pkg:cargo/kem@0.3.0-pre.0 | rcbom:scope=required
+  prop mixer | pkg:cargo/mixer@0.1.0 | rcbom:crypto-role=unmodelled
+  prop mixer | pkg:cargo/mixer@0.1.0 | rcbom:kb-coverage=unmodelled
+  prop mixer | pkg:cargo/mixer@0.1.0 | rcbom:scope=required
+  prop mixer | pkg:cargo/mixer@0.1.0 | rcbom:usage=reachable
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:crypto-role=algorithm
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:scope=required
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:usage=reachable
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:crypto-role=support
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:kb-coverage=unmodelled
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:scope=required
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:usage=reachable
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:crypto-role=algorithm
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:scope=required
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:usage=reachable
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:crypto-role=algorithm
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:scope=required
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:usage=reachable
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:crypto-role=trait
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:usage=reachable
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:scope=required
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:usage=reachable
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=reachable
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:algorithm=unresolved
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:confidence=high
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:detection:method=type-resolved
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:functions:source=observed
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:kb:version=0.2.0
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:occurrences=6
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:purpose=undetermined
+  prop unknown | crypto:algorithm:unknown:unknown:mixer | rcbom:reachability=reachable
+  prop x25519 | crypto:algorithm:x25519 | rcbom:confidence=high
+  prop x25519 | crypto:algorithm:x25519 | rcbom:detection:method=type-resolved
+  prop x25519 | crypto:algorithm:x25519 | rcbom:functions:source=observed
+  prop x25519 | crypto:algorithm:x25519 | rcbom:kb:version=0.2.0
+  prop x25519 | crypto:algorithm:x25519 | rcbom:occurrences=7
+  prop x25519 | crypto:algorithm:x25519 | rcbom:provenance:rng=rng
+  prop x25519 | crypto:algorithm:x25519 | rcbom:purpose=security
+  prop x25519 | crypto:algorithm:x25519 | rcbom:quantum-level:source=quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)
+  prop x25519 | crypto:algorithm:x25519 | rcbom:reachability=reachable
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:crypto-role=algorithm
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:scope=required
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:usage=reachable
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:crypto-role=support
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:kb-coverage=unmodelled
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:scope=required
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:usage=reachable
+asset ML-KEM-768 | crypto:algorithm:ML-KEM-768 | {"algorithmProperties": {"algorithmFamily": "ML-KEM", "cryptoFunctions": ["encapsulate", "keygen"], "nistQuantumSecurityLevel": 3, "primitive": "kem"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset unknown | crypto:algorithm:unknown:unknown:mixer | {"algorithmProperties": {"cryptoFunctions": ["unknown"], "primitive": "unknown"}, "assetType": "algorithm"}
+asset x25519 | crypto:algorithm:x25519 | {"algorithmProperties": {"algorithmFamily": "ECDH", "cryptoFunctions": ["keyderive", "keygen"], "ellipticCurve": "other/Curve25519", "nistQuantumSecurityLevel": 0, "primitive": "key-agree"}, "assetType": "algorithm"}
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library curve25519-dalek 4.1.3 | pkg:cargo/curve25519-dalek@4.1.3 | purl pkg:cargo/curve25519-dalek@4.1.3
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library getrandom 0.2.17 | pkg:cargo/getrandom@0.2.17 | purl pkg:cargo/getrandom@0.2.17
+component library keccak 0.1.6 | pkg:cargo/keccak@0.1.6 | purl pkg:cargo/keccak@0.1.6
+component library kem 0.3.0-pre.0 | pkg:cargo/kem@0.3.0-pre.0 | purl pkg:cargo/kem@0.3.0-pre.0
+component library mixer 0.1.0 | pkg:cargo/mixer@0.1.0 | purl pkg:cargo/mixer@0.1.0
+component library ml-kem 0.2.3 | pkg:cargo/ml-kem@0.2.3 | purl pkg:cargo/ml-kem@0.2.3
+component library ppv-lite86 0.2.21 | pkg:cargo/ppv-lite86@0.2.21 | purl pkg:cargo/ppv-lite86@0.2.21
+component library rand 0.8.8 | pkg:cargo/rand@0.8.8 | purl pkg:cargo/rand@0.8.8
+component library rand_chacha 0.3.1 | pkg:cargo/rand_chacha@0.3.1 | purl pkg:cargo/rand_chacha@0.3.1
+component library rand_core 0.6.4 | pkg:cargo/rand_core@0.6.4 | purl pkg:cargo/rand_core@0.6.4
+component library sha2 0.10.9 | pkg:cargo/sha2@0.10.9 | purl pkg:cargo/sha2@0.10.9
+component library sha3 0.10.9 | pkg:cargo/sha3@0.10.9 | purl pkg:cargo/sha3@0.10.9
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+component library x25519-dalek 2.0.1 | pkg:cargo/x25519-dalek@2.0.1 | purl pkg:cargo/x25519-dalek@2.0.1
+component library zeroize 1.9.2 | pkg:cargo/zeroize@1.9.2 | purl pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/kem@0.3.0-pre.0 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/kem@0.3.0-pre.0 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/migrate-03@0.1.0 -> pkg:cargo/mixer@0.1.0
+dep pkg:cargo/mixer@0.1.0 -> pkg:cargo/kem@0.3.0-pre.0
+dep pkg:cargo/mixer@0.1.0 -> pkg:cargo/ml-kem@0.2.3
+dep pkg:cargo/mixer@0.1.0 -> pkg:cargo/rand@0.8.8
+dep pkg:cargo/mixer@0.1.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/mixer@0.1.0 -> pkg:cargo/x25519-dalek@2.0.1
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/kem@0.3.0-pre.0
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/sha3@0.10.9
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_chacha@0.3.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/ppv-lite86@0.2.21
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_core@0.6.4 -> pkg:cargo/getrandom@0.2.17
+dep pkg:cargo/sha2@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha3@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha3@0.10.9 -> pkg:cargo/keccak@0.1.6
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/curve25519-dalek@4.1.3
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/zeroize@1.9.2
+dependency crypto:algorithm:ML-KEM-768
+dependency crypto:algorithm:SHA-256
+dependency crypto:algorithm:unknown:unknown:mixer
+dependency crypto:algorithm:x25519
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/curve25519-dalek@4.1.3
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/getrandom@0.2.17
+dependency pkg:cargo/keccak@0.1.6
+dependency pkg:cargo/kem@0.3.0-pre.0
+dependency pkg:cargo/migrate-03@0.1.0
+dependency pkg:cargo/mixer@0.1.0
+dependency pkg:cargo/ml-kem@0.2.3
+dependency pkg:cargo/ppv-lite86@0.2.21
+dependency pkg:cargo/rand@0.8.8
+dependency pkg:cargo/rand_chacha@0.3.1
+dependency pkg:cargo/rand_core@0.6.4
+dependency pkg:cargo/sha2@0.10.9
+dependency pkg:cargo/sha3@0.10.9
+dependency pkg:cargo/subtle@2.6.1
+dependency pkg:cargo/x25519-dalek@2.0.1
+dependency pkg:cargo/zeroize@1.9.2
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/mixer@0.1.0 -> crypto:algorithm:unknown:unknown:mixer
+provides pkg:cargo/ml-kem@0.2.3 -> crypto:algorithm:ML-KEM-768
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-256
+provides pkg:cargo/x25519-dalek@2.0.1 -> crypto:algorithm:x25519
+root {"bom-ref": "pkg:cargo/migrate-03@0.1.0", "name": "migrate-03", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/migrate-03@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin migrate-03
+run rcbom:run:boundary-check=35 calls into crypto packages: 23 cited, 0 cited by the check as unknown, 12 excused (accessor 6, generator setup 6)
+run rcbom:run:features=
+run rcbom:run:packages=35
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=137
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

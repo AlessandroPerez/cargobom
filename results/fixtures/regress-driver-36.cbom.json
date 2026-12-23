@@ -233,7 +233,7 @@
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in orion::util::secure_rand_bytes; use: generate; owner at orion-0.17.15/src/util/mod.rs:76:7-76:24 within 76:0-84:1; purpose: undetermined; used: given to `orion::high_level::aead::seal`, of unknown algorithm, at src/main.rs:31:17-31:34 as `orion::aead::seal` line #1b2180d6; because too many uses; because too many values hold it; line: `getrandom::fill(dst).unwrap();`; code: `getrandom::fill`",
+            "additionalContext": "[reachable] [call] in orion::util::secure_rand_bytes; use: generate; owner at orion-0.17.15/src/util/mod.rs:76:7-76:24 within 76:0-84:1; purpose: undetermined; used: given to `orion::high_level::aead::seal`, of unknown algorithm, at src/main.rs:31:17-31:34 as `orion::aead::seal` line #1b2180d6; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:263:11-263:23 as `self.is_ietf` line #35ba04ce; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:289:11-289:23 as `self.is_ietf` line #35ba04ce; because too many values hold it; line: `getrandom::fill(dst).unwrap();`; code: `getrandom::fill`",
             "line": 81,
             "location": "orion-0.17.15/src/util/mod.rs",
             "offset": 4,
@@ -292,7 +292,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in d36::main; use: unknown; algorithm unresolved: `core::default::Default::default` of orion 0.17.15, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:26:3-26:7 within 26:0-33:1; purpose: undetermined; used: given to `orion::high_level::aead::seal`, of unknown algorithm, at src/main.rs:31:17-31:34 as `orion::aead::seal` line #1b2180d6; because what it digests was drawn at random; line: `let key = orion::aead::SecretKey::default();`; code: `orion::aead::SecretKey::default`",
+            "additionalContext": "[reachable] [call] in d36::main; use: unknown; algorithm unresolved: `core::default::Default::default` of orion 0.17.15, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:26:3-26:7 within 26:0-33:1; purpose: undetermined; used: given to `orion::high_level::aead::seal`, of unknown algorithm, at src/main.rs:31:17-31:34 as `orion::aead::seal` line #1b2180d6; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:263:11-263:23 as `self.is_ietf` line #35ba04ce; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:289:11-289:23 as `self.is_ietf` line #35ba04ce; because what it digests was drawn at random; line: `let key = orion::aead::SecretKey::default();`; code: `orion::aead::SecretKey::default`",
             "line": 30,
             "location": "src/main.rs",
             "offset": 14,
@@ -444,6 +444,10 @@
         "value": "bin d36"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin d36: linked 865, walked 329; not walked 608: entry 6, std 573, modelled 29, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "11 calls into crypto packages: 3 cited, 0 cited by the check as unknown, 8 excused (error 5, format 2, wipe 1)"
       }
@@ -458,7 +462,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:fd673e49-5c28-87e2-8e5b-100ed5f3243c",
+  "serialNumber": "urn:uuid:cd2b0b93-b8f3-8202-b396-0f5d02ceb559",
   "specVersion": "1.7",
   "version": 1
 }

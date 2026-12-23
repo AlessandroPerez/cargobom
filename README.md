@@ -25,6 +25,9 @@ reports:
   (`one of N`, `possible`, `selector: configuration` for a run-time choice);
 - what each use is for: `purpose: security`, `non-security` (a digest that only names a cache
   file) or `undetermined`, with the uses of the result it rests on, each at its position;
+- which key exchanges are half of a hybrid already: `hybrid: yes` where the secret is only used
+  together with that of a post-quantum KEM, in one hash or key derivation, with the place where
+  they meet; `in part` or `undetermined` where it is, or may be, used elsewhere too;
 - with `--advisories`, which known vulnerabilities (RustSec) the build's packages have, and
   whether the program's code reaches the functions each names, with the calls that lead there:
   `exploitable`, `not_affected` or `in_triage` in the CBOM's `vulnerabilities`, a verdict that
@@ -235,12 +238,12 @@ honest unknown, and jwt's `Hmac<D>` signing and verification, less specific (`HM
 | held-out | boringtun, dufs, totp-rs, gcp_auth, rustic_core, ssh-key, jwt | Layer 1: 112/112 found, none reported that is not; Layer 2: 86 live sites: 72 correct, 0 less-specific, 13 honest-unknown, 1 miss, 0 wrong; 10 dead sites, nothing reported there |
 | held-out 2, as first run | openmls_basic_credential, equs-one-core-crypto, reallyme-crypto-x-wing, gencrypt (four post-quantum adopters), solana-lattice-hash, rust-bls-bn254, fuel-relayer; on the build of 26 November, before any change for them | Layer 1: 175/196 crypto packages found, 175 of the 181 reported are; Layer 2: 98 live sites: 81 correct, 0 less-specific, 11 honest-unknown, 5 miss, 1 wrong (a name more specific than its label); 8 dead sites, nothing reported there |
 | review | rbw 1.15.0, biscuit-auth 6.0.0 (the reviewer's labels) | Layer 1: 67/68 found, none reported that is not (the one not found, quinn-proto, is in rbw's lockfile but not in its build); Layer 2: 33 sites: 29 correct, 1 less-specific, 3 honest-unknown, 0 miss, 0 wrong |
-| purposes (Layer 3) | the hashes and random draws of 30 real projects and their dependencies that have a label: the 22 above and eight programs that use digests and random numbers as names | of 179 there for security, 70 said to be, 109 undetermined; of 28 that are not, 28 undetermined; of 43 that depend on the library's user, 43 undetermined; 0 wrong |
+| purposes (Layer 3) | the hashes and random draws of 30 real projects and their dependencies that have a label: the 22 above and eight programs that use digests and random numbers as names | of 179 there for security, 70 said to be, 109 undetermined; of 28 that are not, 2 said not to be, 26 undetermined; of 43 that depend on the library's user, 43 undetermined; 0 wrong |
 | advisories (Layer 4) | the RustSec advisories that match the lock files of 33 crates.io packages, 777 matches of 287 advisories | 41 reached, 78 not (69 by the walk, 9 for another platform), 319 of packages that are not in the build, 339 not decided; of the functions said not to be reached, 106 are in packages with a binary, and none has a symbol in it |
 | rusi fixtures | three labelled cdxgen fixtures, against rusi 4.1.1 | cargo-cbom: 14/14 core sites found, 19/19 reported correct, 14/14 fully named, key provenance 10/10; rusi: 12/14, 12/15, 7/14, 0/10 |
-| evidence | every cited position, `verify --self-test` | fixtures (415 outputs, the suite's included): 24,549 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 234,776 positions and spans of the compiler's record shifted by a line or a column rejected |
-| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 13,610 calls (4,686 cited, 21 cited by the check by name, 41 cited by the check as unknown, 8,862 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
-| walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 404 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
+| evidence | every cited position, `verify --self-test` | fixtures (421 outputs, the suite's included): 25,988 positions verified (36 of them with a fact the text does not show, all in the six fixtures built for that), 1 more within a range of identical candidates, and 3 the verifier cannot confirm (each checked correct by hand); corpus 1,872, held-out 1,406 and review 803 verified, none within a range, none with a fact not shown; every one of 246,753 positions and spans of the compiler's record shifted by a line or a column rejected |
+| boundary check | every call the walked code makes into a crypto package, those the standard library makes for it and those of a library's generic functions (`rcbom:run:boundary-check`) | none left out: fixtures 14,334 calls (4,967 cited, 21 cited by the check by name, 41 cited by the check as unknown, 9,305 excused), corpus 1,568 (334, 0, 0, 1,234), held-out 1,138 (392, 3, 1, 742), review 801 (174, 1, 1, 625) |
+| walk vs linker | code each binary links that the walk did not reach (`--check-walk`) | gap 0 on realapp, jwt-cli, rage, rage-keygen, xh, dufs, rbw, rbw-agent, and on the 410 binaries of the fixtures that link (`cargo xtask e2e --walk`; one fixture's does not, by design) |
 | cost | one cold run per project on 4 cores: compilation, analysis, walk check | 4 s (totp-rs) to 206 s (dufs) for the corpus and held-out projects, 347 s for rbw; peak memory of the process tree 0.3 to 3.5 GB (4.8 GB for rbw), measured on the build of 26 October; reruns reproduce each CBOM exactly |
 
 Where it is not exact, the CBOM says so instead of guessing:
@@ -276,15 +279,14 @@ L3). An agent wrote them, in two sets (`tests/fixtures/purpose/`), each before t
 on its projects; no person has checked them. The figures are of this build, and code was
 changed after the first runs of both sets, so they are development figures. As first run, on
 the build of 22 December, the eight programs (starship, just, miniserve, cuid2, himalaya,
-magic-wormhole, sccache, object_store) gave what they give now: 34 uses that are there for
-security or are not, none decided and none wrong. Encryption, signatures and the like, which
-are `security` by what they are, are not counted.
+magic-wormhole, sccache, object_store) had 34 uses that are there for security or are not, none
+decided and none wrong; two are decided now, both right. Encryption, signatures and the like,
+which are `security` by what they are, are not counted.
 
-The tool has not yet said `non-security` of a use in a real project; the 16 times it does are
-all in the fixtures written for it, each right. In real projects the harmless values mostly
-leave the program (printed, sent, logged) or go to a library's users, or the search ends at a
-trait object or at its limit. Two of the 28, the names of cache files in starship and himalaya,
-are open for one reason only: they are also written to the log.
+In real projects the tool has said `non-security` of two uses, the digests that name cache
+files in starship and himalaya, which are also written to the log. The harmless values of the
+others mostly leave the program (printed, sent) or go to a library's users, or the search ends
+at a trait object or at its limit. In the fixtures it says so 30 times, each right.
 
 **Advisories.** The packages are the fewest whose lock files hold, between them, every advisory
 that names a function and matches a package drawn for the sweeps below: 46, of which 33 build
@@ -1364,6 +1366,12 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
   in any other dependency's code is listed as depending on others. It says nothing is left to
   do only where the CBOM shows it. What the other side of a connection supports it cannot see,
   nor whether a program sets rustls's groups itself: it reads the default order.
+- A hybrid in the program's code is found where the two secrets, whole, come into one call of a
+  hash, a MAC or a key derivation through what the search can read: not where they are joined
+  in a loop, in a trait object or by arithmetic, nor where what a derivation made of the KEM's
+  secret is mixed in place of the secret. Nothing is said of such an exchange, and the
+  migration report leaves it to a person. `hybrid: yes` says how the secret of the exchange is
+  used, not that the KEM's own secret is kept.
 - Layer 4 reads RustSec alone: what a native library (OpenSSL, AWS-LC) has against it in other
   databases is not looked for, and an advisory on a package that brings native code is
   `not_affected` only for the Rust functions it names. An advisory that names no function, as

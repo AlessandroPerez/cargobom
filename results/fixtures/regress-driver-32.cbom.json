@@ -233,7 +233,7 @@
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in orion::util::secure_rand_bytes; use: generate; owner at orion-0.17.15/src/util/mod.rs:76:7-76:24 within 76:0-84:1; purpose: security; used: compared in constant time, given to `subtle::ConstantTimeEq::ct_eq` at orion-0.17.15/src/util/mod.rs:116:9-116:14 as `ct_eq` line #3e64c442; line: `getrandom::fill(dst).unwrap();`; code: `getrandom::fill`",
+            "additionalContext": "[reachable] [call] in orion::util::secure_rand_bytes; use: generate; owner at orion-0.17.15/src/util/mod.rs:76:7-76:24 within 76:0-84:1; purpose: undetermined; used: given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:18:10-18:20 as `aead::open` line #ca8a861b; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:263:11-263:23 as `self.is_ietf` line #35ba04ce; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:289:11-289:23 as `self.is_ietf` line #35ba04ce; used: may be given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:17:12-17:22 as `aead::open` line #f928bfc5; used 5 times more; because the standard library calls the function that makes it; because too many values hold it; line: `getrandom::fill(dst).unwrap();`; code: `getrandom::fill`",
             "line": 81,
             "location": "orion-0.17.15/src/util/mod.rs",
             "offset": 4,
@@ -265,7 +265,7 @@
         },
         {
           "name": "rcbom:purpose",
-          "value": "security"
+          "value": "undetermined"
         },
         {
           "name": "rcbom:registry-name",
@@ -292,7 +292,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in d32::main; use: unknown; algorithm unresolved: `core::default::Default::default` of orion 0.17.15, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:8:3-8:7 within 8:0-24:1; purpose: undetermined; used: given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:17:12-17:22 as `aead::open` line #f928bfc5; used: given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:18:10-18:20 as `aead::open` line #ca8a861b; because what it digests was drawn at random; line: `let mut holder = SecretKey::default();`; code: `SecretKey::default`",
+            "additionalContext": "[reachable] [call] in d32::main; use: unknown; algorithm unresolved: `core::default::Default::default` of orion 0.17.15, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:8:3-8:7 within 8:0-24:1; purpose: undetermined; used: given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:18:10-18:20 as `aead::open` line #ca8a861b; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:263:11-263:23 as `self.is_ietf` line #35ba04ce; used: may be branched on at orion-0.17.15/src/hazardous/stream/chacha20.rs:289:11-289:23 as `self.is_ietf` line #35ba04ce; used: may be given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:17:12-17:22 as `aead::open` line #f928bfc5; because what it digests may have been drawn at random; line: `let mut holder = SecretKey::default();`; code: `SecretKey::default`",
             "line": 11,
             "location": "src/main.rs",
             "offset": 21,
@@ -521,6 +521,10 @@
         "value": "bin d32"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin d32: linked 912, walked 386; not walked 603: entry 6, std 568, modelled 29, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "19 calls into crypto packages: 9 cited, 4 cited by the check as unknown, 6 excused (format 2, named 1, wipe 3)"
       }
@@ -535,7 +539,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:7faeefd0-ecf2-8b98-91d2-5066780abb35",
+  "serialNumber": "urn:uuid:ea9a687a-5009-848c-8e38-c21d102addb6",
   "specVersion": "1.7",
   "version": 1
 }

@@ -902,7 +902,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; purpose: undetermined; because nothing is done with its content; line: `OsRng.fill_bytes(&mut *key);`; code: `fill_bytes`",
+            "additionalContext": "[reachable] [call] in t23::o1; use: generate; owner at src/main.rs:15:3-15:5 within 15:0-26:1; purpose: undetermined; used: may be given to AES-256-GCM as its key at src/main.rs:23:4-23:29 as `Aes256Gcm::new_from_slice` line #bd558db8; line: `OsRng.fill_bytes(&mut *key);`; code: `fill_bytes`",
             "line": 17,
             "location": "src/main.rs",
             "offset": 10,
@@ -1415,6 +1415,10 @@
         "value": "bin t23"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin t23: linked 1338, walked 190; not walked 1191: entry 6, std 962, modelled 223, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "16 calls into crypto packages: 15 cited, 0 cited by the check as unknown, 1 excused (view 1)"
       }
@@ -1429,7 +1433,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d71dea8f-4140-8789-befc-036c8fe28bc1",
+  "serialNumber": "urn:uuid:ae4c1064-d4d5-8d47-83f1-e3f31b4e993f",
   "specVersion": "1.7",
   "version": 1
 }

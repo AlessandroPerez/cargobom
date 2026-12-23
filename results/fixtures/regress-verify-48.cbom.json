@@ -570,7 +570,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "[reachable] [call] in curve25519_dalek::scalar::Scalar::from_hash::<..>; use: digest; owner at curve25519-dalek-4.1.3/src/scalar.rs:671:11-671:20 within 671:4-678:5; instantiated by verify_48::main at src/main.rs:28:12 as `Scalar::from_hash` (call, to 28:29 as `Scalar::from_hash` line #a9a87071, caller at src/main.rs:14:3-14:7 within 14:0-30:1); purpose: undetermined; because too many uses; line: `output.copy_from_slice(hash.finalize().as_slice());`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in curve25519_dalek::scalar::Scalar::from_hash::<..>; use: digest; owner at curve25519-dalek-4.1.3/src/scalar.rs:671:11-671:20 within 671:4-678:5; instantiated by verify_48::main at src/main.rs:28:12 as `Scalar::from_hash` (call, to 28:29 as `Scalar::from_hash` line #a9a87071, caller at src/main.rs:14:3-14:7 within 14:0-30:1); purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:29:4-29:35 as `println!(\"{:x?}\", k.to_bytes())` line #e8dc9791; used: given to `curve25519_dalek::scalar::Scalar::to_bytes`, of unknown algorithm, at src/main.rs:29:24-29:32 as `to_bytes` line #5604d8f9; line: `output.copy_from_slice(hash.finalize().as_slice());`; code: `finalize`",
             "line": 676,
             "location": "curve25519-dalek-4.1.3/src/scalar.rs",
             "offset": 36,
@@ -584,14 +584,14 @@
             "symbol": "curve25519_dalek::scalar::Scalar::from_hash"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_48::main; default: setup, not a use; owner at src/main.rs:14:3-14:7 within 14:0-30:1; purpose: undetermined; because too many uses; line: `let k = Scalar::from_hash(Sha512::default().chain_update(data));`; code: `Sha512::default`",
+            "additionalContext": "[reachable] [call] in verify_48::main; default: setup, not a use; owner at src/main.rs:14:3-14:7 within 14:0-30:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:29:4-29:35 as `println!(\"{:x?}\", k.to_bytes())` line #e8dc9791; used: given to `curve25519_dalek::scalar::Scalar::to_bytes`, of unknown algorithm, at src/main.rs:29:24-29:32 as `to_bytes` line #5604d8f9; line: `let k = Scalar::from_hash(Sha512::default().chain_update(data));`; code: `Sha512::default`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 30,
             "symbol": "core::default::Default::default"
           },
           {
-            "additionalContext": "[reachable] [call] in verify_48::main; use: digest; owner at src/main.rs:14:3-14:7 within 14:0-30:1; purpose: undetermined; because too many uses; line: `let k = Scalar::from_hash(Sha512::default().chain_update(data));`; code: `chain_update`",
+            "additionalContext": "[reachable] [call] in verify_48::main; use: digest; owner at src/main.rs:14:3-14:7 within 14:0-30:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:29:4-29:35 as `println!(\"{:x?}\", k.to_bytes())` line #e8dc9791; used: given to `curve25519_dalek::scalar::Scalar::to_bytes`, of unknown algorithm, at src/main.rs:29:24-29:32 as `to_bytes` line #5604d8f9; line: `let k = Scalar::from_hash(Sha512::default().chain_update(data));`; code: `chain_update`",
             "line": 28,
             "location": "src/main.rs",
             "offset": 48,
@@ -835,6 +835,10 @@
         "value": "bin verify-48"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin verify-48: linked 1114, walked 293; not walked 883: entry 6, std 737, modelled 140, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "12 calls into crypto packages: 12 cited, 0 cited by the check as unknown, 0 excused ()"
       }
@@ -849,7 +853,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e35f3fab-8f6e-836d-ae21-bfd3919535d7",
+  "serialNumber": "urn:uuid:9f6ace47-643a-8627-be1a-9e7086a9d7d9",
   "specVersion": "1.7",
   "version": 1
 }

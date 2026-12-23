@@ -427,7 +427,7 @@
             "symbol": "getrandom::fill"
           },
           {
-            "additionalContext": "[reachable] [call] in orion::util::secure_rand_bytes; use: generate; owner at orion-0.17.11/src/util/mod.rs:76:7-76:24 within 76:0-84:1; purpose: security; used: compared in constant time, given to `subtle::ConstantTimeEq::ct_eq` at orion-0.17.11/src/util/mod.rs:116:9-116:14 as `ct_eq` line #3e64c442; line: `getrandom::fill(dst).unwrap();`; code: `getrandom::fill`",
+            "additionalContext": "[reachable] [call] in orion::util::secure_rand_bytes; use: generate; owner at orion-0.17.11/src/util/mod.rs:76:7-76:24 within 76:0-84:1; purpose: undetermined; used: given to `orion::high_level::aead::seal`, of unknown algorithm, at src/main.rs:10:17-10:27 as `aead::seal` line #dd0085e9; used: given to `orion::high_level::aead::open`, of unknown algorithm, at src/main.rs:11:17-11:27 as `aead::open` line #9c8d70f2; because too many values hold it; line: `getrandom::fill(dst).unwrap();`; code: `getrandom::fill`",
             "line": 81,
             "location": "orion-0.17.11/src/util/mod.rs",
             "offset": 4,
@@ -459,7 +459,7 @@
         },
         {
           "name": "rcbom:purpose",
-          "value": "security"
+          "value": "undetermined"
         },
         {
           "name": "rcbom:registry-name",
@@ -507,14 +507,14 @@
             "symbol": "orion::high_level::aead::open"
           },
           {
-            "additionalContext": "[reachable] [call] in a168::main; use: unknown; algorithm unresolved: `orion::hazardous::hash::blake2::blake2b::Blake2b::new` of orion 0.17.11, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:8:3-8:7 within 8:0-20:1; purpose: undetermined; used: branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:277:15-277:32 as `self.is_finalized` line #bbd318d2; used: compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:286:15-286:33 as `self.leftover != 0` line #2203e3cc; used: compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:291:19-291:38 as `bytes.len()` line #c5e3c632; used: branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:328:15-328:32 as `self.is_finalized` line #bbd318d2; used 1 times more; because too many uses; because too many values hold it; line: `let mut state = Blake2b::new(32).unwrap();`; code: `Blake2b::new`",
+            "additionalContext": "[reachable] [call] in a168::main; use: unknown; algorithm unresolved: `orion::hazardous::hash::blake2::blake2b::Blake2b::new` of orion 0.17.11, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:8:3-8:7 within 8:0-20:1; purpose: undetermined; used: may be branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:157:15-157:27 as `was_overflow` line #d087c8fb; used: may be branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:277:15-277:32 as `self.is_finalized` line #bbd318d2; used: may be compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:286:15-286:33 as `self.leftover != 0` line #2203e3cc; used: may be compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:291:19-291:38 as `bytes.len()` line #c5e3c632; used 2 times more; because too many values hold it; line: `let mut state = Blake2b::new(32).unwrap();`; code: `Blake2b::new`",
             "line": 13,
             "location": "src/main.rs",
             "offset": 20,
             "symbol": "orion::hazardous::hash::blake2::blake2b::Blake2b::new"
           },
           {
-            "additionalContext": "[reachable] [call] in a168::main; use: unknown; algorithm unresolved: `orion::hazardous::hash::blake2::blake2b::Blake2b::finalize` of orion 0.17.11, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:8:3-8:7 within 8:0-20:1; purpose: undetermined; used: may be branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:277:15-277:32 as `self.is_finalized` line #bbd318d2; used: may be compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:286:15-286:33 as `self.leftover != 0` line #2203e3cc; used: may be branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:328:15-328:32 as `self.is_finalized` line #bbd318d2; used: may be given to `orion::hazardous::hash::blake2::blake2b::Blake2b::finalize`, of unknown algorithm, at src/main.rs:15:23-15:31 as `finalize` line #be8bbd90; used 1 times more; because too many uses; because too many values hold it; line: `let digest = state.finalize().unwrap();`; code: `finalize`",
+            "additionalContext": "[reachable] [call] in a168::main; use: unknown; algorithm unresolved: `orion::hazardous::hash::blake2::blake2b::Blake2b::finalize` of orion 0.17.11, a crypto package the knowledge base does not model: what the call does is not known; owner at src/main.rs:8:3-8:7 within 8:0-20:1; purpose: undetermined; used: may be branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:157:15-157:27 as `was_overflow` line #d087c8fb; used: may be branched on at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:277:15-277:32 as `self.is_finalized` line #bbd318d2; used: may be compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:286:15-286:33 as `self.leftover != 0` line #2203e3cc; used: may be compared at orion-0.17.11/src/hazardous/hash/blake2/mod.rs:291:19-291:38 as `bytes.len()` line #c5e3c632; used 3 times more; because too many values hold it; line: `let digest = state.finalize().unwrap();`; code: `finalize`",
             "line": 15,
             "location": "src/main.rs",
             "offset": 23,
@@ -694,6 +694,10 @@
         "value": "bin a168"
       },
       {
+        "name": "rcbom:run:walk-check",
+        "value": "bin a168: linked 1163, walked 424; not walked 828: entry 6, std 753, modelled 69, constructor 0, other 0, gap 0"
+      },
+      {
         "name": "rcbom:run:boundary-check",
         "value": "17 calls into crypto packages: 7 cited, 0 cited by the check as unknown, 10 excused (accessor 1, format 6, step 1, wipe 2)"
       }
@@ -708,7 +712,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:1f33d7c0-ce58-8a38-b40b-09ca7c16c03f",
+  "serialNumber": "urn:uuid:a10d89de-0362-8859-8ad9-1d2707eda741",
   "specVersion": "1.7",
   "version": 1
 }
