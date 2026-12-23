@@ -725,6 +725,8 @@ What a function of the standard library can do with a value is limited by its si
 
 What is written to a file or a socket does not come back as the value, and the search ends there (`[results] ends`). A path is the exception: `canonicalize` and `read_dir` give the name back, so it is followed on.
 
+A log is a use by itself too, and is not entered (`[results] named`): what `log::Log::log` or tracing's `Event::dispatch` is given is written to the log, whatever logger the program installs behind the trait object. tracing hands its fields over as `&dyn Value`; that trait's one function is on the same list, so a value made such an object is not taken for lost (`[results] objects`).
+
 What comes out is a list of uses, each with its position, and what was not followed, in words: a pointer to a function, a trait object, a static, code that is not Rust's, too long a search.
 
 The search stops at 20,000 values, which one `format!("{nonce:?}")` can fill, through the formatting of an error, in code that has nothing to do with the nonce. So the values that are certainly the result (10.3) are followed first, nearest first, and those that only may be after them. A limit then costs the claim that every use is known, and not a use for security a few lines further down.
@@ -751,8 +753,9 @@ A use that is reached by any other step reads `may be given to AES-256-GCM as it
 | signed or authenticated, for a digest, or the associated data of an encryption | `security`: it stands for what was hashed |
 | compared in constant time (`[[sink]]`) | `security` |
 | given to HKDF or its like | `security` where what is derived is certainly used as above |
-| what a map or a set finds an element by; a digest that names a file; how long a thread sleeps | harmless |
+| what a map or a set finds an element by; a digest that names a file; a digest in the log; how long a thread sleeps | harmless |
 | encrypted; for a random number, signed or authenticated too | open: any content is |
+| a random number in the log | open: it may be one that must not be told |
 | compared, branched on, printed, written, sent, returned to a library's users | open |
 
 One certain use for security makes the label `security`. It is `non-security` where there is a use, every one is harmless, and nothing was left unfollowed. None of them has to be certain: the search takes more than what happens, so what does happen is among them. All else is `undetermined`, with the open uses or the reasons.
@@ -809,6 +812,27 @@ The assessment of the whole is the worst among the rest. It is given twice where
 
 `cargo cbom diff OLD NEW` takes two uses for the same one where the same function makes the same call of the same algorithm for the same end. The line is not compared, so code that moved is no change. A use is *changed* where something else is said of it: its purpose, its reachability, where its key comes from. With `--policy`, only what is new or changed is judged.
 
+### 11.5 The migration report
+
+`cargo cbom migrate` asks another question than a policy does. A policy says how bad a use is; the report says what to do about it, and who can. It takes the uses the program reaches of algorithms that a quantum computer breaks, puts them in groups by package, and gives each group one step:
+
+| step | when |
+|---|---|
+| change the program's own code | the program itself calls the algorithm |
+| configure a dependency | the version in the build offers a post-quantum algorithm, and it is not on |
+| update a dependency | a later version offers one |
+| for a person to look at | a post-quantum algorithm is there too, and the CBOM does not say whether it protects the same thing |
+| depends on others | nothing is known that the dependency offers, or somebody else has to act first (the authorities that issue certificates) |
+| nothing to do now | a post-quantum algorithm is agreed on wherever the other side has one |
+
+What a dependency offers is not in the CBOM. It is in the knowledge base (`[[offer]]`): since which version, by which feature, in which part of the package never, and what to do. Each entry names the source it was read from and the versions it holds for.
+
+`nothing to do now` is the answer that must not be wrong, so it asks for the most. rustls shows why. A build with the provider of aws-lc-rs has the hybrid group X25519MLKEM768 since 0.23.22, and the CBOM shows that ML-KEM is reached. That does not mean it is used. A client starts with the first group of its list. Without the feature `prefer-post-quantum` the hybrid group is the last, so the connection is made with X25519, even with a server that would rather have the other; this was tried with both sides at 0.23.46. The feature is a default one since 0.23.27, and `default-features = false`, which many programs write, leaves it out. So the CBOM lists the features such a package is built with (`rcbom:features`), and without this one the step is `configure`. Of a CBOM that does not list them the step is `for a person to look at`.
+
+The provider of ring has no post-quantum group in any version read, and its functions stay apart (`apart`), even in a build that has both providers.
+
+The report ends with what it cannot say: the uses whose algorithm the CBOM does not name, each of which may be one more to migrate, and how many uses are in code the program does not reach.
+
 ---
 
 ## Appendix A: Where Things Are
@@ -822,7 +846,7 @@ The assessment of the whole is the worst among the rest. It is given twice where
 | `crates/rcbom-kb` | the knowledge base loader; `data/seed.toml` (entries) and the CycloneDX Cryptography Registry |
 | `crates/rcbom-analysis` | `run.rs` (the run), `sites.rs` (a site's occurrences), `search.rs` (the value search), `links.rs` (values across functions), `boundary.rs` (boundary models), `pointers.rs` (pointer and trait-object calls), `engine.rs` (the engine's answers), `unknowns.rs`, `coverage.rs` (the boundary check), `matcher.rs` (knowledge-base matching), `provenance.rs`, `purpose.rs` (Layer 3: what the uses mean), `assets.rs`, `witness.rs` (the compiler's record, as the details give it), `cbom.rs` (CycloneDX assembly) |
 | `crates/rcbom-vuln` | Layer 4 (chapter 9); the driver's part is `advisories.rs` |
-| `crates/rcbom-policy` | Layer 5 (chapter 11): `policy.rs` (the file), `facts.rs` (what a CBOM says, and the conditions), `lib.rs` (the verdict), `diff.rs`, `report.rs` (Markdown, JSON, SARIF) |
+| `crates/rcbom-policy` | Layer 5 (chapter 11): `policy.rs` (the file), `facts.rs` (what a CBOM says, and the conditions), `lib.rs` (the verdict), `diff.rs`, `report.rs` (Markdown, JSON, SARIF), `migrate.rs` (the migration report) |
 | `policies/` | the policies shipped |
 | `xtask/` | checks, e2e, scorers, summaries |
 | `tests/fixtures/` | test programs, goldens, labels |

@@ -75,10 +75,10 @@ What cargo-cbom adds is the algorithm *at the call site*, resolved through gener
   - *By what it is:* encryption, signatures, MACs, key derivation and agreement, key material, and any operation that encrypts, signs or makes a key are `security`. The knowledge base lists them (`[purpose]`).
   - *By where the result goes:* for a hash or a random number, the driver follows the result forwards through the whole program, across calls and returns, and records each use with its position.
   - *Two standards of proof:* `security` needs one use the value certainly comes to; `non-security` needs every use to be known and harmless. A use that only may be one keeps the label open.
-  - *What a use means* is in the knowledge base too: the key or nonce of an operation, a constant-time comparison, a map's key, a file's name, how long a thread sleeps (`[[role]]`, `[[sink]]`).
+  - *What a use means* is in the knowledge base too: the key or nonce of an operation, a constant-time comparison, a map's key, a file's name, a line of the log, how long a thread sleeps (`[[role]]`, `[[sink]]`).
 - **Undetermined:** what depends on more than the code says, such as a digest that is compared, printed, sent or returned to a library's users. The open uses are listed.
 - **Output:** `purpose: <label>` with `used: ...` or `because ...` in the occurrence's context, and `rcbom:purpose` on the asset. `cargo cbom verify` checks each use's position, and that the label follows from the uses.
-- **Not built, stage B (a local model, optional):** for what the rules leave open. The model would see the slice as source, answer in JSON with closed enums, and be recorded as `method=llm` with the prompt's hash; three local models would vote.
+- **No model, by decision:** what the rules leave open stays `undetermined`; no language model guesses at it. A linear SVM was tried on 105 labelled uses of a hash or a random number, each package judged by what was learnt from the others: at best 82 right, where always answering `security` gives 78, and 7 uses for security called harmless. That is the costly mistake, so it is not in the tool.
 - **Existing tools:** none classifies purpose at the call site.
   - The closest is package-level relevance by Hirsch et al.: a three-model local ensemble, F1 0.82–0.86, matching cloud models.
   - Crypistry's rule repository (Näther and Hirsch, 2026) and CodeQL's `rust/weak-sensitive-data-hashing` cover parts of the sink rules.
@@ -117,6 +117,10 @@ What cargo-cbom adds is the algorithm *at the call site*, resolved through gener
   - A use that only may be (`type-join`) and one the program does not reach are listed and do not decide the whole.
 - **Policy shipped:** `policies/pqc-migration.toml`, from NIST IR 8547 (October 2026), each rule with its table or section. It puts key establishment and encryption first (what is recorded today can be read later), then signatures, and changes with the date: deprecated after 2030, disallowed after 2035.
 - **Output:** Markdown, JSON, and SARIF 2.1.0 with the position of each use. The command fails where the CBOM is at the policy's worst level (`--fail-on`).
+- **Migration:** `cargo cbom migrate` turns the same CBOM into a list of things to do, for each package and algorithm that a quantum computer breaks. Key establishment and encryption come first, then signatures.
+  - *In the program's own code:* change it. Where the code reaches a post-quantum algorithm too, a person has to look: the two may already be combined.
+  - *In a dependency's code:* configure it, where the version in the build has a post-quantum algorithm that is off; update it, where a later one has; else ask its authors or replace it. What each offers is in the knowledge base (`[[offer]]`), from the source of the versions named there.
+  - *Nothing to do now:* only where a post-quantum algorithm is reached in the dependency's own code, and the two sides of a connection agree on it by themselves.
 - **Existing tools:**
   - The FBK CBOMkit fork (Foroncelli et al., SSR 2025) is where the format is from. There a value the CBOM does not have makes the rule not match, so a milder rule may decide without a word.
   - cbomctl 0.1.4: seven national packs (BSI, ANSSI, ASD, the EU roadmap, EO 14412, NIST IR 8547 as a draft, CNSA 2.0) and where they contradict. It reads our CBOMs as they are, so nothing is wrapped. It answers for signatures and ML-KEM. X25519, ECDH and RSA-OAEP it leaves `INDET`: it takes `keyderive` for a key derivation whatever the primitive, and the family from the hash in the name. An unknown algorithm that encrypts it passes.

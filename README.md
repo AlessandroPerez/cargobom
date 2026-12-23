@@ -30,7 +30,9 @@ reports:
   `exploitable`, `not_affected` or `in_triage` in the CBOM's `vulnerabilities`, a verdict that
   is not certain being `in_triage` with the reason.
 
-Two more commands read a finished CBOM, of this tool or another: `cargo cbom check` judges each
+Three more commands read a finished CBOM, of this tool or another: `cargo cbom migrate` says
+what is left to do for each use of an algorithm that a quantum computer breaks (change the
+program's own code, configure or update a dependency, nothing), `cargo cbom check` judges each
 use by a policy, and `cargo cbom diff` says what changed between two. A policy for the
 migration to post-quantum cryptography, from NIST IR 8547, is in `policies/`.
 
@@ -56,7 +58,8 @@ cargo cbom
  |- Layer 4  (rcbom-vuln)      with --advisories: the RustSec advisories that match Cargo.lock,
  |                             each with a verdict from the walk of Layer 2a
  |- CycloneDX 1.7 JSON, validated against the vendored schemas on every run
-     |- Layer 5  (rcbom-policy)  cargo cbom check, cargo cbom diff: the CBOM against a policy
+     |- Layer 5  (rcbom-policy)  cargo cbom check, cargo cbom diff: the CBOM against a policy;
+                                 cargo cbom migrate: what to do for each quantum-vulnerable use
 ```
 
 - **Layer 1** finds the crypto packages that ship (by the knowledge base's `[[crate]]` entries,
@@ -151,6 +154,9 @@ cd <cargo project>
                                                     # --date 2031-01-01: as of that day;
                                                     # --format sarif: for code scanning
 <repo>/target/debug/cargo-cbom cbom diff old.json new.json  # what changed (--policy: judged)
+<repo>/target/debug/cargo-cbom cbom migrate cbom.json       # what is left to do to move to
+                                                    # post-quantum cryptography, and who can
+                                                    # do it (--json; -o FILE)
 RCBOM_DEBUG=1 <repo>/target/debug/cargo-cbom cbom -o ...    # also print the driver's caught panics
 ```
 
@@ -1353,6 +1359,11 @@ what it does not do yet. A reviewer meeting one of these meets a known limit, no
   security level, so a policy has to name the algorithms it means. The shipped policy is a
   reading of NIST IR 8547, not legal advice, and makes one exception the report does not: SHA-1
   where nothing relies on it for security.
+- The migration report knows what a dependency offers only where the knowledge base says so
+  (`[[offer]]`: rustls, rustls-webpki and hpke, in the versions whose source was read); a use
+  in any other dependency's code is listed as depending on others. It says nothing is left to
+  do only where the CBOM shows it. What the other side of a connection supports it cannot see,
+  nor whether a program sets rustls's groups itself: it reads the default order.
 - Layer 4 reads RustSec alone: what a native library (OpenSSL, AWS-LC) has against it in other
   databases is not looked for, and an advisory on a package that brings native code is
   `not_affected` only for the Rust functions it names. An advisory that names no function, as
