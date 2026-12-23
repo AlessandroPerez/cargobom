@@ -3486,6 +3486,174 @@ steps = ["write", "write_all", "copy", "update", "chain_update", "consume", "new
 step_traits = ["core::io::write::Write", "alloc::io::read::Read", "std::io::Write", "std::io::Read"]
 relays = ["tokio-rustls", "hyper-rustls", "actix-tls", "rustls-pki-types", "rustls-pemfile", "rustls-native-certs", "tokio-native-tls", "hyper-tls"]
 
+# --- Where the results of hashes and random draws go -----------------------------------------------
+# The driver follows the results of the functions `of` (`[[use]]`: a digest and a random number for
+# what they are for, the others for what is digested of them) through the code the walk reached,
+# and those of the functions that make a hasher or a generator, `makes`. It does not enter the
+# standard library: a call of it hands the value on to all it can write.
+# - `effects`: its modules (and types) that act on something else than their arguments, so that
+#   the call is itself a use; `ends`: those that give nothing of it back.
+# - `apart`: types nothing is put into, what a future is polled with.
+# - `errors`: error types that say how a call failed and hold nothing of what it was given, where
+#   they are the other side of a `Result` (`io::Error::new` makes one of a value: there it is
+#   the result).
+# - `keyed`: the modules of the containers that find an element by a key: `containers`, and
+#   `sets`, whose elements are the keys. The first argument of their functions `keys` is one,
+#   which is a use; what the functions `finds` give back is not one.
+# - `named`: functions of other crates that are a use by themselves (a comparison in constant
+#   time).
+# - `reads`: functions whose answer says nothing of the content of what they are given.
+# - `hides`: functions (`[[use]]`) that give back what hides it: the value is not in a ciphertext.
+# - `carries`: modules whose functions give back the content of all they are given, a number's
+#   bytes, a text's; `texts`: types that are bytes or text by another name.
+# - `passes`: functions that run one function of the program's on all they are given (`x.into()`);
+#   `encodes`: functions of other crates that give back bytes as text, by looking each up.
+[results]
+of = ["digest", "generate", "keyderive", "decapsulate", "decrypt"]
+makes = [
+    "new", "default", "new_with_prefix", "thread_rng", "rng", "from_entropy", "from_os_rng", "try_from_os_rng",
+    "from_rng", "from_seed", "seed_from_u64",
+]
+effects = [
+    "std::fs", "std::io", "core::io", "alloc::io", "std::net", "std::os", "std::process", "std::env",
+    "std::sync::mpsc", "std::thread::local", "std::thread::functions::sleep", "std::thread::sleep",
+    "std::path::Path::exists", "std::path::Path::try_exists", "std::path::Path::is_file", "std::path::Path::is_dir",
+    "std::path::Path::is_symlink", "std::path::Path::metadata", "std::path::Path::symlink_metadata",
+    "std::path::Path::read_link",
+    "!std::io::error", "!core::io::error", "!alloc::io::error",
+]
+ends = [
+    "std::fs", "std::net", "std::process", "std::env", "std::sync::mpsc", "std::io::stdio", "std::thread::functions::sleep",
+    "std::thread::sleep",
+    "std::path::Path::exists", "std::path::Path::try_exists", "std::path::Path::is_file", "std::path::Path::is_dir",
+    "std::path::Path::is_symlink", "std::path::Path::metadata", "std::path::Path::symlink_metadata",
+    "std::path::Path::read_link",
+    "!std::fs::canonicalize", "!std::fs::read_dir",
+]
+errors = [
+    "std::io::error::Error", "core::io::error::Error", "alloc::io::error::Error", "core::fmt::Error",
+    "core::str::error::Utf8Error", "core::num::error::ParseIntError", "core::num::error::TryFromIntError",
+    "core::array::TryFromSliceError", "alloc::collections::TryReserveError", "std::time::SystemTimeError",
+    "std::sync::mpsc::RecvError", "std::sync::mpsc::TryRecvError", "std::thread::local::AccessError",
+]
+apart = ["core::task::wake::Context", "core::task::wake::Waker"]
+named = [
+    "subtle::ConstantTimeEq::ct_eq", "subtle::ConstantTimeEq::ct_ne", "ctutils::traits::ct_eq::CtEq::ct_eq",
+    "ctutils::traits::ct_eq::CtEq::ct_ne",
+]
+keyed = [
+    "std::collections::hash", "alloc::collections::btree",
+]
+containers = [
+    "std::collections::hash::map::HashMap", "std::collections::hash::set::HashSet",
+    "alloc::collections::btree::map::BTreeMap", "alloc::collections::btree::set::BTreeSet",
+]
+sets = ["std::collections::hash::set::HashSet", "alloc::collections::btree::set::BTreeSet"]
+keys = [
+    "insert", "get", "get_mut", "get_key_value", "contains_key", "contains", "remove", "remove_entry", "entry", "take",
+    "replace", "range", "index",
+]
+finds = [
+    "insert", "get", "get_mut", "contains_key", "contains", "remove", "entry", "index", "values", "values_mut",
+    "into_values", "or_insert", "or_insert_with", "or_default", "and_modify", "clear", "reserve",
+]
+hides = ["encrypt", "sign"]
+carries = [
+    "core::fmt", "alloc::fmt", "core::num", "core::convert", "alloc::string::ToString", "core::time::Duration",
+    "std::path::Path", "std::path::PathBuf",
+]
+passes = [
+    "core::convert::Into::into", "core::convert::TryInto::try_into", "core::fmt::Write::write_fmt",
+    "core::io::write::Write::write_fmt", "core::io::write::Write::write_all",
+]
+encodes = [
+    "hex::encode", "hex::encode_upper", "hex::encode_to_slice", "hex::ToHex::encode_hex",
+    "base64::engine::Engine::encode", "base64::engine::Engine::encode_string", "base64::engine::Engine::encode_slice",
+    "data_encoding::Encoding::encode", "data_encoding::Encoding::encode_append",
+]
+texts = [
+    "alloc::string::String", "std::ffi::os_str::OsStr", "std::ffi::os_str::OsString", "std::path::Path",
+    "std::path::PathBuf", "core::ffi::c_str::CStr", "alloc::ffi::c_str::CString",
+]
+reads = ["len", "capacity", "count", "size_hint", "is_empty", "is_some", "is_none", "is_ok", "is_err", "drop", "forget"]
+
+# --- What operations are for ----------------------------------------------------------------------
+# `protects`: the primitives that are there for security whatever is done with their results;
+# `functions`: what an operation does that is, where its algorithm is not known. A value given to
+# one of these operations is there for security with it, but for the data of those in `encrypts`,
+# which may be any content, and a random number among the data of those in `authenticates`. A
+# digest and a random number are by what is done with theirs, which `[[sink]]` entries say of the
+# functions it is given to. A use that neither these entries nor the CBOM's own operations explain
+# leaves the purpose undetermined, so an entry is needed only where a function's meaning is
+# certain: `security = false` asks that no property of the algorithm but its spread matters.
+[purpose]
+protects = [
+    "ae", "signature", "mac", "kdf", "key-agree", "kem", "pke", "block-cipher", "stream-cipher", "key-wrap",
+]
+functions = ["encrypt", "decrypt", "sign", "verify", "tag", "keygen", "keyderive", "encapsulate", "decapsulate"]
+encrypts = ["ae", "block-cipher", "stream-cipher"]
+authenticates = ["signature", "mac"]
+derives = ["kdf"]
+passwords = ["Argon2", "bcrypt", "PBKDF2", "scrypt"]
+
+[[sink]]
+path = "^(subtle::ConstantTimeEq|ctutils::(traits::ct_eq::)?CtEq)::ct_(eq|ne)$"
+security = true
+because = "compared in constant time"
+
+# Associated data is authenticated and not encrypted, so a digest given as it is like a digest that
+# a MAC is computed on (aead 0.5 and 0.6 `associated_data`; ring 0.17 and aws-lc-rs 1.x `aad`).
+# `Aead::encrypt` takes it in one `Payload` with the message, which does not say which of the two
+# a digest in it is.
+[[sink]]
+path = "^aead::(AeadInPlace|AeadMutInPlace|AeadInOut)::(encrypt|decrypt)_(in_place|inout)(_detached)?$"
+args = [2]
+of = ["hash", "xof"]
+security = true
+because = "authenticated beside a message"
+
+[[sink]]
+path = "^(ring|aws_lc_rs)::aead::(\\w+::)*(LessSafeKey::(open|seal)_\\w+|RandomizedNonceKey::open_\\w+)$"
+args = [2]
+of = ["hash", "xof"]
+security = true
+because = "authenticated beside a message"
+
+[[sink]]
+path = "^(ring|aws_lc_rs)::aead::(\\w+::)*((SealingKey|OpeningKey)::(open|seal)_\\w+|RandomizedNonceKey::seal_\\w+)$"
+args = [1]
+of = ["hash", "xof"]
+security = true
+because = "authenticated beside a message"
+
+[[sink]]
+path = "^std::thread::(functions::)?sleep$"
+security = false
+because = "how long a thread sleeps"
+
+# (the name of a file whose content the digest identifies; a random name may be one that must not
+# be guessed)
+[[sink]]
+path = "^std::(fs::(write|read|read_to_string|read_dir|read_link|canonicalize|(symlink_)?metadata|exists|set_(times|permissions)(_nofollow)?|(create|remove)_dir(_all)?|remove_file|File::(open|create)(_buffered)?|File::create_new|Dir::open(_with|_for_traversal)?)|os::unix::fs::(l?chown|chroot|mkfifo)|path::Path::(exists|try_exists|is_file|is_dir|is_symlink|(symlink_)?metadata|read_link))$"
+args = [0]
+of = ["hash", "xof"]
+security = false
+because = "a file's name"
+
+[[sink]]
+path = "^std::(fs::(rename|copy|hard_link|soft_link)|os::(unix|windows)::fs::(symlink(_file|_dir)?|junction_point))$"
+args = [0, 1]
+of = ["hash", "xof"]
+security = false
+because = "a file's name"
+
+[[sink]]
+path = "^std::fs::(OpenOptions::open|DirBuilder::create|Dir::(open_file|open_file_with|open_dir|open_dir_with|create_dir|remove_dir|remove_file))$"
+args = [1]
+of = ["hash", "xof"]
+security = false
+because = "a file's name"
+
 # --- The functions at fault in advisories that name none -----------------------------------------
 # A RustSec advisory may name the functions at fault (`affected.functions`); most do not, and
 # then only a build with none of the package's code is not affected. For these, on cryptography,

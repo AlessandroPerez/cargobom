@@ -1577,7 +1577,12 @@ impl Files<'_> {
             .filter_map(witness::owner_detail)
             .filter_map(|(item, _)| item)
             .collect();
+        self.check_purpose(details)?;
         for part in parts(details) {
+            // (what it is for is read whole, above)
+            if purpose::detail(part) {
+                continue;
+            }
             if let Some(c) = &callee
                 && chain.last().is_none_or(|(k, _)| k != c)
             {
@@ -1766,7 +1771,7 @@ impl Files<'_> {
                     let c = &self.occs[j].context;
                     c.find("] in ")
                         .and_then(|k| {
-                            super::lex::parts(&c[k + "] in ".len()..])
+                            rcbom_analysis::parts(&c[k + "] in ".len()..])
                                 .into_iter()
                                 .next()
                         })

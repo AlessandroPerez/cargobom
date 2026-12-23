@@ -228,6 +228,14 @@ fn context(o: &Occurrence, several_artifacts: bool) -> String {
             None => s.push_str(d),
         }
     }
+    // (what an operation that always protects is there for is its asset's to say)
+    if let Some(p) = &o.purpose
+        && !(p.uses.is_empty() && p.because.is_empty())
+    {
+        for d in p.details() {
+            s.push_str(&format!("; {d}"));
+        }
+    }
     // last, so they can be read back: the source line, and the exact text at the position
     // (the line may hold backquotes, in a literal or a comment; the code text never does)
     if let Some(l) = &o.line_text {
@@ -237,6 +245,26 @@ fn context(o: &Occurrence, several_artifacts: bool) -> String {
         s.push_str(&format!("; code: `{c}`"));
     }
     s
+}
+
+/// A context's parts, split at the `; ` outside brackets (`in <[u8; 32] as From>::from; ..`).
+pub fn parts(details: &str) -> Vec<&str> {
+    let b = details.as_bytes();
+    let (mut out, mut depth, mut start) = (Vec::new(), 0i32, 0);
+    for (i, &c) in b.iter().enumerate() {
+        match c {
+            b'<' | b'[' | b'(' => depth += 1,
+            b'>' if i == 0 || b[i - 1] != b'-' => depth -= 1,
+            b']' | b')' => depth -= 1,
+            b';' if depth <= 0 && b.get(i + 1) == Some(&b' ') => {
+                out.push(&details[start..i]);
+                start = i + 2;
+            }
+            _ => {}
+        }
+    }
+    out.push(&details[start..]);
+    out
 }
 
 /// bom-refs of the assets, by key: `crypto:algorithm:<name>`, `crypto:material:<type>:<name>`
@@ -351,6 +379,9 @@ fn asset_component(kb: &Kb, a: &Asset, bom_ref: &str, several_artifacts: bool) -
         prop("rcbom:functions:source", source),
         prop("rcbom:kb:version", &kb.version),
     ];
+    if let Some(p) = a.purpose() {
+        props.push(prop("rcbom:purpose", p.as_str()));
+    }
     props.extend(quantum);
     if !direct && !a.occurrences.is_empty() {
         props.push(prop("rcbom:only-as-component", "true"));

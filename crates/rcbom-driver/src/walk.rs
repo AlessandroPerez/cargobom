@@ -420,6 +420,7 @@ impl<'a, 'tcx> Walker<'a, 'tcx> {
             points_to: None,
             boundary,
             advisories: Vec::new(),
+            results: Vec::new(),
         }
     }
 

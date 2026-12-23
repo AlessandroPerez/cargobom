@@ -252,7 +252,7 @@ pub fn real_of<'a>(s: &'a str, names: &[String]) -> std::borrow::Cow<'a, str> {
 }
 
 /// Bumped whenever the shape below changes; the analysis refuses mismatched facts.
-pub const FACTS_VERSION: u32 = 57;
+pub const FACTS_VERSION: u32 = 59;
 
 /// How the links name a static's initializer as the owner of what it stores and calls
 /// (`FieldStore::func`, `LocalCall::caller`): `static <path> <id>`, so that a value stored there
@@ -1748,6 +1748,9 @@ pub struct Reach {
     /// for each asked.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub advisories: Vec<AdvisoryAnswer>,
+    /// Where the results of hashes and of random draws go.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub results: Vec<ResultOf>,
 }
 
 /// The variable by which `cargo cbom` asks the walks about the security advisories that match a
@@ -1793,6 +1796,56 @@ pub enum Found {
         name: String,
         chain: Vec<ViaStep>,
     },
+}
+
+/// Where the result of one call goes, in one function (or instance) making it: every use found
+/// of it and of what is computed from it, and why there may be others.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct ResultOf {
+    pub call: CallId,
+    /// The instance the call is in.
+    pub function: String,
+    pub uses: Vec<ResultUse>,
+    /// What was not followed: none where the uses are all there are.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub open: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct ResultUse {
+    pub kind: UseKind,
+    /// Where: the callee's name for a call, the expression for a comparison or a branch, the
+    /// function for a value returned to who is not in the artifact.
+    pub at: Loc,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mark: Option<String>,
+    /// The instance the use is in.
+    pub function: String,
+    /// Does the value certainly come there? Where not, it may: a call that is not read can
+    /// write it into more than it does.
+    pub sure: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum UseKind {
+    /// Argument `arg` of a call that acts on something else than its arguments, compares, or
+    /// is one into the crypto set.
+    Call {
+        callee: String,
+        /// Is it one into the crypto set? The boundary check cites or excuses each of those.
+        crypto: bool,
+        arg: usize,
+    },
+    /// What a container finds an element by (`of`: the function it is given to).
+    Key { of: String },
+    /// An operand of `==`, `<`, or given to a function that answers with a truth value.
+    Compared,
+    /// What the code does next depends on it.
+    Branched,
+    /// Returned by a function no code of the artifact calls: a library's, to its users.
+    Returned,
 }
 
 /// A call of walked code into a crate of the crypto set (`RCBOM_KB_CRATES`: the knowledge

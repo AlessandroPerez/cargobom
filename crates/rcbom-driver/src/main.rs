@@ -55,6 +55,7 @@ mod origins;
 mod pta;
 mod pta_solve;
 mod pta_unify;
+mod results;
 mod scan;
 mod statics;
 mod walk;
@@ -563,6 +564,9 @@ fn analyze(tcx: TyCtxt<'_>) {
             // (an item that could not be analysed may have led anywhere)
             let complete = r.crates_complete && w.cx.errors == errors;
             r.advisories = advisories::answers(&w, complete, &generic_defs);
+            let results_timer = std::time::Instant::now();
+            r.results = results::of(&w);
+            phase("where results go", results_timer);
             // a library's generic functions' calls, where no walked instance makes the same call
             let walked: HashSet<(Loc, Option<rcbom_facts::CallId>)> = r
                 .boundary

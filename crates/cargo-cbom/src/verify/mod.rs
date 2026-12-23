@@ -328,6 +328,7 @@ mod lex;
 mod macros;
 mod manifest;
 mod members;
+mod purpose;
 mod reads;
 mod source;
 mod stores;
@@ -337,6 +338,7 @@ mod witness;
 use lex::*;
 use macros::*;
 use manifest::*;
+use rcbom_analysis::parts;
 use reads::*;
 use source::*;
 use stores::*;
@@ -977,7 +979,7 @@ fn moved(context: &str, dl: i64, dc: i64) -> Vec<Moved> {
         (m, marked)
     });
     let spans = re!(
-        r"(?:expanded (?:`[^`]*` )?from|owner(?: `[^`]*`)? at|caller at|, from|by (?:macro|derive|attribute|rewrite) \S+ at|coerced to `[^`]+` (?:in a static )?at) [^\s;]+?:(\d+):(\d+)-\d+:\d+(?: as `[^`]*`)?( line #[0-9a-f]{8})?"
+        r"(?:used: [^;]*? at|expanded (?:`[^`]*` )?from|owner(?: `[^`]*`)? at|caller at|, from|by (?:macro|derive|attribute|rewrite) \S+ at|coerced to `[^`]+` (?:in a static )?at) [^\s;]+?:(\d+):(\d+)-\d+:\d+(?: as `[^`]*`)?( line #[0-9a-f]{8})?"
     )
     .captures_iter(context)
     .map(|m| {

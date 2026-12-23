@@ -40,7 +40,7 @@ pub fn call_paths(target: &Target) -> Vec<String> {
 
 /// The role of an argument that only gives an output length: neither key material nor the
 /// algorithm.
-const LENGTH: &str = "length";
+pub(crate) const LENGTH: &str = "length";
 
 /// The arguments of a call (by its callee's paths) that only give a length.
 pub(crate) fn length_args(kb: &Kb, paths: &[String]) -> HashSet<usize> {

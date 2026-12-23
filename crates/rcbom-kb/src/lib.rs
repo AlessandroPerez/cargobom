@@ -55,6 +55,12 @@ struct Raw {
     asides: Vec<AsideRaw>,
     #[serde(rename = "quantum", default)]
     quantum: Vec<QuantumRaw>,
+    #[serde(default)]
+    results: ResultsRaw,
+    #[serde(default)]
+    purpose: PurposeRaw,
+    #[serde(rename = "sink", default)]
+    sinks: Vec<SinkEntry>,
     #[serde(rename = "advisory", default)]
     advisories: Vec<AdvisoryEntry>,
     #[serde(default)]
@@ -111,6 +117,89 @@ struct SemanticsRaw {
     wrappers: Vec<String>,
     #[serde(default)]
     value_passes: Vec<String>,
+}
+
+fn de_regex<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Regex, D::Error> {
+    let s = String::deserialize(d)?;
+    Regex::new(&s).map_err(serde::de::Error::custom)
+}
+
+/// What the uses of results mean (`[purpose]`).
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PurposeRaw {
+    /// The primitives that are there to protect, whatever is done with their results.
+    protects: Vec<String>,
+    /// The functions (`cryptoFunctions`) that do, whatever the algorithm.
+    functions: Vec<String>,
+    /// The primitives whose data are any content, and those whose data say what is protected.
+    encrypts: Vec<String>,
+    authenticates: Vec<String>,
+    /// The primitives that make what others use, and the families of these that are made for
+    /// passwords.
+    derives: Vec<String>,
+    passwords: Vec<String>,
+}
+
+/// A function that says by itself what a digest or a random number given to it is for.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SinkEntry {
+    /// The function's defining path.
+    #[serde(deserialize_with = "de_regex")]
+    path: Regex,
+    /// The arguments it is said of; all where empty.
+    #[serde(default)]
+    args: Vec<usize>,
+    /// The primitives whose results it is said of; all where empty.
+    #[serde(default)]
+    of: Vec<String>,
+    /// Is it a use for security?
+    pub security: bool,
+    pub because: String,
+}
+
+/// How the driver follows the result of a hash or of a random draw (`[results]`).
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ResultsRaw {
+    /// The functions of `[[use]]` whose results are followed.
+    of: Vec<String>,
+    /// The functions that make a hasher or a generator, whose results are followed as those of
+    /// what it computes.
+    makes: Vec<String>,
+    /// Modules and types of the standard library that act on something else than what they are
+    /// given: a file, a socket, a channel. `!`: but for these, inside of them.
+    effects: Vec<String>,
+    /// Those of `effects` that give nothing back of what they are given (`!`: but for these).
+    ends: Vec<String>,
+    /// Types nothing is put into: what a future is polled with.
+    apart: Vec<String>,
+    /// Errors that say how a call failed, and not with what.
+    errors: Vec<String>,
+    /// The modules of the containers that find an element by a key.
+    keyed: Vec<String>,
+    /// Those containers, and those of them whose elements are the keys.
+    containers: Vec<String>,
+    sets: Vec<String>,
+    /// Their functions whose first argument is the key.
+    keys: Vec<String>,
+    /// Those that give nothing back of the keys but, for an entry, the entry.
+    finds: Vec<String>,
+    /// Functions of other crates that are a use by themselves, and are not entered.
+    named: Vec<String>,
+    /// Functions that say nothing of the value's content.
+    reads: Vec<String>,
+    /// The functions of `[[use]]` that give back what hides the value.
+    hides: Vec<String>,
+    /// Modules whose functions give back the content of any argument, of whatever type.
+    carries: Vec<String>,
+    /// Types of the standard library that are text, or a path.
+    texts: Vec<String>,
+    /// Functions of the standard library that are the one function of the program's they run.
+    passes: Vec<String>,
+    /// Functions of other crates that give back the bytes they are given as text.
+    encodes: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -703,6 +792,9 @@ pub struct Kb {
     pub quantum: Vec<QuantumEntry>,
     /// The functions at fault in advisories that name none (`[[advisory]]`).
     pub advisories: Vec<AdvisoryEntry>,
+    results: ResultsRaw,
+    purpose: PurposeRaw,
+    sinks: Vec<SinkEntry>,
     /// Packages without `[[crate]]` entries that are cryptographic although their metadata does
     /// not say so (age-core), and crypto-adjacent helpers whose metadata says cryptography.
     pub unmodelled_crypto: Vec<String>,
@@ -860,6 +952,11 @@ fn de_opt_req<'de, D: serde::Deserializer<'de>>(
     semver::VersionReq::parse(&s)
         .map(Some)
         .map_err(serde::de::Error::custom)
+}
+
+/// Is a word one of those listed? (`Kb::lists` is for packages, and compares crates' names.)
+fn among(words: &[String], word: &str) -> bool {
+    words.iter().any(|w| w == word)
 }
 
 impl Kb {
@@ -1077,6 +1174,9 @@ impl Kb {
                 })
                 .collect::<Result<_>>()?,
             advisories: raw.advisories,
+            results: raw.results,
+            purpose: raw.purpose,
+            sinks: raw.sinks,
             unmodelled_crypto: raw.unmodelled.crypto,
             unmodelled_support: raw.unmodelled.support,
             not_crypto: raw.unmodelled.not_crypto,
@@ -1309,6 +1409,24 @@ impl Kb {
                     );
                 }
             }
+        }
+        let p = &self.purpose;
+        let primitives = [&p.protects, &p.encrypts, &p.authenticates, &p.derives];
+        for w in primitives
+            .into_iter()
+            .flatten()
+            .chain(self.sinks.iter().flat_map(|s| &s.of))
+        {
+            if !PRIMITIVES.contains(&w.as_str()) {
+                anyhow::bail!("[purpose]: `{w}` is not a primitive");
+            }
+        }
+        if let Some(w) = p
+            .functions
+            .iter()
+            .find(|w| !FUNCTIONS.contains(&w.as_str()))
+        {
+            anyhow::bail!("[purpose]: `{w}` is not a function");
         }
         for u in &self.uses {
             if !FUNCTIONS.contains(&u.function.as_str()) {
@@ -1582,12 +1700,52 @@ impl Kb {
             .collect();
         implements.sort();
         implements.dedup();
+        let mut of: Vec<&str> = self
+            .uses
+            .iter()
+            .filter(|u| self.results.of.contains(&u.function))
+            .flat_map(|u| u.methods.iter().map(String::as_str))
+            .chain(self.results.makes.iter().map(String::as_str))
+            .collect();
+        of.sort();
+        of.dedup();
+        let mut hides: Vec<&str> = self
+            .uses
+            .iter()
+            .filter(|u| self.results.hides.contains(&u.function))
+            .flat_map(|u| &u.methods)
+            .map(String::as_str)
+            .filter(|m| !of.contains(m))
+            .collect();
+        hides.sort();
+        hides.dedup();
         format!(
-            "fills={}\ngenerators={}\nwrappers={}\nimplements={}\n",
+            "fills={}\ngenerators={}\nwrappers={}\nimplements={}\nresults_of={}\n\
+             results_effects={}\nresults_ends={}\nresults_keyed={}\nresults_named={}\n\
+             results_reads={}\nresults_containers={}\nresults_sets={}\nresults_keys={}\n\
+             results_finds={}\nresults_apart={}\nresults_errors={}\nresults_hides={}\n\
+             results_carries={}\nresults_texts={}\nresults_passes={}\nresults_encodes={}\n",
             self.buffer_fills.join(","),
             self.generator_suffixes.join(","),
             wrappers.join(","),
-            implements.join(",")
+            implements.join(","),
+            of.join(","),
+            self.results.effects.join(","),
+            self.results.ends.join(","),
+            self.results.keyed.join(","),
+            self.results.named.join(","),
+            self.results.reads.join(","),
+            self.results.containers.join(","),
+            self.results.sets.join(","),
+            self.results.keys.join(","),
+            self.results.finds.join(","),
+            self.results.apart.join(","),
+            self.results.errors.join(","),
+            hides.join(","),
+            self.results.carries.join(","),
+            self.results.texts.join(","),
+            self.results.passes.join(","),
+            self.results.encodes.join(",")
         )
     }
 
@@ -1630,6 +1788,52 @@ impl Kb {
             o.krates.iter().any(|k| k == krate)
                 && o.pattern.is_match(path)
                 && self.applies(o.versions.as_ref(), krate, stable_id)
+        })
+    }
+
+    /// Is the primitive there to protect, whatever is done with its result?
+    pub fn protects(&self, primitive: &str) -> bool {
+        among(&self.purpose.protects, primitive)
+    }
+
+    /// Do all the functions an operation may have (`encrypt or decrypt`) protect something?
+    pub fn protects_by(&self, function: &str) -> bool {
+        function
+            .split(" or ")
+            .all(|f| among(&self.purpose.functions, f))
+    }
+
+    /// Is a digest or a random number (`primitive`) that is the data of an operation of `on`
+    /// only what it works on: any content is encrypted, and a random number that is signed is one
+    /// of the message's? A digest that is signed stands for what was hashed.
+    pub fn is_content(&self, primitive: &str, on: &str) -> bool {
+        among(&self.purpose.encrypts, on)
+            || primitive == "drbg" && among(&self.purpose.authenticates, on)
+    }
+
+    /// Is an operation there for security with what it makes: a key derivation that is not one
+    /// for passwords, which may also make a public label?
+    pub fn derives(&self, primitive: &str, family: &str) -> bool {
+        among(&self.purpose.derives, primitive) && !among(&self.purpose.passwords, family)
+    }
+
+    /// The role (`key`, `nonce`) of argument `arg` of a function, by its path without generic
+    /// arguments.
+    pub fn role(&self, path: &str, arg: usize) -> Option<&str> {
+        self.roles
+            .iter()
+            .filter(|r| r.pattern.is_match(path))
+            .find_map(|r| r.args.get(&arg))
+            .map(String::as_str)
+    }
+
+    /// What a digest or a random number (`primitive`) given to a function as argument `arg` is
+    /// for, where the function says it by itself.
+    pub fn sink(&self, path: &str, arg: usize, primitive: &str) -> Option<&SinkEntry> {
+        self.sinks.iter().find(|s| {
+            (s.args.is_empty() || s.args.contains(&arg))
+                && (s.of.is_empty() || among(&s.of, primitive))
+                && s.path.is_match(path)
         })
     }
 
@@ -1854,6 +2058,27 @@ mod tests {
     fn rejects_values_outside_the_cyclonedx_enums() {
         let bad = SEED.replace("primitive = \"ae\"", "primitive = \"aead\"");
         assert!(Kb::parse(&bad).is_err());
+    }
+
+    #[test]
+    fn what_protects() {
+        let kb = Kb::seed().unwrap();
+        for p in [
+            "ae",
+            "block-cipher",
+            "stream-cipher",
+            "key-agree",
+            "key-wrap",
+            "mac",
+        ] {
+            assert!(kb.protects(p), "{p}");
+        }
+        for p in ["hash", "xof", "drbg", "unknown"] {
+            assert!(!kb.protects(p), "{p}");
+        }
+        assert!(kb.is_content("hash", "stream-cipher") && !kb.is_content("hash", "mac"));
+        assert!(kb.derives("kdf", "HKDF") && !kb.derives("kdf", "Argon2"));
+        assert!(kb.protects_by("encrypt or decrypt") && !kb.protects_by("sign or digest"));
     }
 
     #[test]

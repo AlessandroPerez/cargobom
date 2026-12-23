@@ -80,20 +80,59 @@ fn semantics(key: &str) -> &'static [String] {
 pub(crate) fn wrapper_crate(krate: &str) -> bool {
     semantics("wrappers").iter().any(|w| w == krate)
 }
+/// Does a list of the knowledge base's `[results]` have the function or the type, by its
+/// defining path: in the lists of functions by its name, in the others by a module or a type it
+/// is in? But for what is in one that is listed with a `!`.
+pub(crate) fn of_results(list: &str, path: &str) -> bool {
+    let of = semantics(match list {
+        "of" => "results_of",
+        "reads" => "results_reads",
+        "keyed" => "results_keyed",
+        "containers" => "results_containers",
+        "sets" => "results_sets",
+        "keys" => "results_keys",
+        "finds" => "results_finds",
+        "ends" => "results_ends",
+        "apart" => "results_apart",
+        "errors" => "results_errors",
+        "named" => "results_named",
+        "hides" => "results_hides",
+        "carries" => "results_carries",
+        "texts" => "results_texts",
+        "passes" => "results_passes",
+        "encodes" => "results_encodes",
+        _ => "results_effects",
+    });
+    match list {
+        "of" | "reads" | "keys" | "finds" | "hides" => {
+            let name = path.rsplit("::").next().unwrap_or(path);
+            of.iter().any(|n| n == name)
+        }
+        _ => {
+            let within = |m: &str| {
+                path.strip_prefix(m)
+                    .is_some_and(|rest| rest.is_empty() || rest.starts_with("::"))
+            };
+            of.iter().any(|m| within(m))
+                && !of.iter().any(|m| m.strip_prefix('!').is_some_and(within))
+        }
+    }
+}
 /// The traits (by defining path) whose implementors the knowledge base asks for (`[[aside]]
 /// implements`: `core::error::Error`, an error type's own functions being no operation).
 pub(crate) fn asked_traits() -> &'static [String] {
     semantics("implements")
 }
+/// Is a type of the name a random generator?
+pub(crate) fn generator(name: &str) -> bool {
+    semantics("generators")
+        .iter()
+        .any(|s| name.ends_with(s.as_str()))
+}
 /// Is the local a random generator (`ThreadRng`, `OsRng`, `StdRng`, `ChaCha20Rng`)?
 pub(super) fn is_rng(body: &Body, local: Local) -> bool {
     match body.locals()[local].ty.kind_of() {
-        TyKind::RigidTy(RigidTy::Adt(def, _)) => {
-            let name = def.name();
-            semantics("generators")
-                .iter()
-                .any(|s| name.ends_with(s.as_str()))
-        }
+        TyKind::RigidTy(RigidTy::Adt(def, _)) => generator(&def.name()),
         _ => false,
     }
 }

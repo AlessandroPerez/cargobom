@@ -417,25 +417,6 @@ pub(super) fn literal_at(src: &Source, line: usize, col: usize) -> bool {
         cls.get(col) == Some(&Class::Literal) && (col == 0 || cls[col - 1] != Class::Literal)
     })
 }
-/// A context's parts, split at the `; ` outside brackets (`in <[u8; 32] as From>::from; ..`).
-pub(super) fn parts(details: &str) -> Vec<&str> {
-    let b = details.as_bytes();
-    let (mut out, mut depth, mut start) = (Vec::new(), 0i32, 0);
-    for (i, &c) in b.iter().enumerate() {
-        match c {
-            b'<' | b'[' | b'(' => depth += 1,
-            b'>' if i == 0 || b[i - 1] != b'-' => depth -= 1,
-            b']' | b')' => depth -= 1,
-            b';' if depth <= 0 && b.get(i + 1) == Some(&b' ') => {
-                out.push(&details[start..i]);
-                start = i + 2;
-            }
-            _ => {}
-        }
-    }
-    out.push(&details[start..]);
-    out
-}
 /// The identifier just before a position (whitespace and comments skipped, over a few lines),
 /// when the token before it is one: `fn` in `fn seal<..>`, `macro_rules` in `macro_rules! m`.
 pub(super) fn word_before(src: &Source, line: usize, offset: usize) -> Option<String> {

@@ -12,6 +12,7 @@ mod links;
 mod matcher;
 mod pointers;
 mod provenance;
+mod purpose;
 mod run;
 mod search;
 mod sites;
@@ -27,12 +28,13 @@ use rcbom_kb::{Algo, Kb, Role};
 use rcbom_manifest::Manifest;
 
 pub use advisories::{Advisories, Chain, assets_of, chain};
-pub use cbom::{RunInfo, to_cyclonedx};
+pub use cbom::{RunInfo, parts, to_cyclonedx};
 pub use coverage::{Checked, Coverage};
 use matcher::{
     Match, match_constructor, match_fn, match_fn_with, match_protocol, match_static, match_types,
 };
 pub use matcher::{floor_names, fn_names, static_names};
+pub use purpose::{Label, Purpose};
 pub use run::analyze;
 
 use assets::*;
@@ -106,6 +108,8 @@ pub struct Occurrence {
     /// a pointer runs. The boundary check's edges of functions held in that item, where
     /// other code names the item (`BoundaryEdge::holder`).
     pub held: BTreeSet<(String, String)>,
+    /// Whether it is there for security (Layer 3); none before that was asked.
+    pub purpose: Option<Purpose>,
 }
 
 #[derive(Clone, Debug)]
