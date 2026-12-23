@@ -25,6 +25,8 @@
 //! length, an index), and that write it before it is read. What only may hold it goes on being
 //! followed, for the first question's sake.
 
+mod hybrid;
+
 use super::*;
 use rcbom_facts::{ResultOf, ResultUse, UseKind};
 use rustc_hir::def::DefKind;
@@ -194,6 +196,7 @@ struct Flow<'w, 'a, 'tcx> {
     runs_of: HashMap<Instance, Option<Rc<HashSet<Instance>>>>,
     uses: BTreeSet<ResultUse>,
     open: BTreeSet<String>,
+    hybrid: hybrid::Hybrid,
 }
 
 /// The locals a place reads as indices (`table[i]`).
@@ -845,11 +848,26 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
     /// The value, in `rest` of a value of type `t`, is dropped with it.
     fn dropped(&mut self, v: &Value, block: usize, t: ty::Ty<'tcx>, rest: &Path) {
         for f in self.on_drop(t) {
+            if self.clears(self.did(&f)) {
+                continue;
+            }
             let Some(of) = self.self_of(f) else { continue };
             let to = self.enter(v.inst, (block, None), true, v.from);
             let path = self.kept(rest, t, of, &Ran::Nothing).unwrap_or_default().0;
             self.put(f, 1, path, false, to, None);
         }
+    }
+
+    /// Before another result is followed.
+    fn forget(&mut self) {
+        self.seen.clear();
+        self.known.clear();
+        self.entered.clear();
+        self.entered_at.clear();
+        self.again.clear();
+        self.left.clear();
+        self.uses.clear();
+        self.open.clear();
     }
 
     fn body(&mut self, inst: Instance) -> Option<Rc<Indexed>> {
@@ -1080,15 +1098,26 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
             self.open.insert("too many uses".into());
             return;
         }
+        let u = self.use_of(inst, kind, span, sure);
+        self.uses.insert(u);
+    }
+
+    fn use_of(
+        &self,
+        inst: Instance,
+        kind: UseKind,
+        span: rustc_span::Span,
+        sure: bool,
+    ) -> ResultUse {
         let (at, text, mark) = crate::names::place(self.tcx, span);
-        self.uses.insert(ResultUse {
+        ResultUse {
             kind,
             at,
             text,
             mark,
             function: instance_name(self.tcx, &inst),
             sure,
-        });
+        }
     }
 
     fn follow(&mut self) {
@@ -1532,6 +1561,9 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
         let named = rustc_internal::internal(tcx, def.def_id());
         let callee = Instance::resolve(def, &gargs).ok();
         let did = callee.as_ref().map_or(named, |c| self.did(c));
+        if self.clears(did) {
+            return;
+        }
         // the call of a closure: its arguments are a tuple's fields
         if let Some(c) = callee
             && tcx.is_closure_like(did)
@@ -1700,6 +1732,11 @@ impl<'tcx> Flow<'_, '_, 'tcx> {
         // (a dependency of an algorithm's crate, generic-array, is code like any other where
         // the program calls it)
         let entered = !self.w.cx.stop_crate(did.krate);
+        if (self.enters_crypto(inst, did.krate) || !entered)
+            && self.mixes(v, body, block, &kind, span, sure)
+        {
+            return;
+        }
         if crypto || !entered {
             self.used(inst, kind.clone(), span, sure);
         }
@@ -2456,6 +2493,7 @@ pub(super) fn of(w: &Walker<'_, '_>) -> Vec<ResultOf> {
         runs_of: HashMap::new(),
         uses: BTreeSet::new(),
         open: BTreeSet::new(),
+        hybrid: hybrid::Hybrid::new(w),
     };
     let mut callers: Vec<Instance> = w
         .seen
@@ -2472,6 +2510,7 @@ pub(super) fn of(w: &Walker<'_, '_>) -> Vec<ResultOf> {
         .collect();
     callers.sort_by_key(|i| i.mangled_name());
     let mut out = Vec::new();
+    let mut hybrids = std::time::Duration::ZERO;
     for inst in callers {
         let Some(b) = flow.body(inst) else { continue };
         for (i, block) in b.body.blocks.iter().enumerate() {
@@ -2502,14 +2541,7 @@ pub(super) fn of(w: &Walker<'_, '_>) -> Vec<ResultOf> {
             {
                 continue;
             }
-            flow.seen.clear();
-            flow.known.clear();
-            flow.entered.clear();
-            flow.entered_at.clear();
-            flow.again.clear();
-            flow.left.clear();
-            flow.uses.clear();
-            flow.open.clear();
+            flow.forget();
             let at = Value {
                 inst,
                 local: 0,
@@ -2530,13 +2562,25 @@ pub(super) fn of(w: &Walker<'_, '_>) -> Vec<ResultOf> {
                     "rcbom-driver: result of {named} in {f}: {took:.1} s, {n} values, {m} bodies"
                 );
             }
+            let uses = certain(std::mem::take(&mut flow.uses));
+            let open = std::mem::take(&mut flow.open).into_iter().collect();
+            let timer = std::time::Instant::now();
+            let mixed = origins::of_hybrid("agrees", named)
+                .then(|| flow.mixed(&at, &b.body, i))
+                .flatten();
+            hybrids += timer.elapsed();
             out.push(ResultOf {
                 call,
                 function: instance_name(tcx, &inst),
-                uses: certain(std::mem::take(&mut flow.uses)),
-                open: std::mem::take(&mut flow.open).into_iter().collect(),
+                uses,
+                open,
+                mixed,
             });
         }
+    }
+    if std::env::var_os("RCBOM_DEBUG").is_some() {
+        let (all, took) = (out.len(), hybrids.as_secs_f64());
+        eprintln!("rcbom-driver: {all} results, of which hybrids took {took:.1} s");
     }
     out.sort();
     out.dedup();

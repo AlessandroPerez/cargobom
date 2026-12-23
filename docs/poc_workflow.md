@@ -112,15 +112,15 @@ What cargo-cbom adds is the algorithm *at the call site*, resolved through gener
 - **How:**
   - The finished CBOM is all that is read, so a CBOM of another tool can be judged too.
   - A policy is a TOML file in the format of FBK's CBOMkit fork: assessment and compliance levels, and rules of which the one with the most conditions decides, or the worse of two alike.
-  - Added to the format: whether a quantum computer breaks it, Layer 3's purpose, reachability, where a key or a nonce comes from, the VEX state, the days a rule is in force, several values for one condition, a `*` in a name.
+  - Added to the format: whether a quantum computer breaks it, Layer 3's purpose, reachability, whether a key exchange is half of a hybrid, where a key or a nonce comes from, the VEX state, the days a rule is in force, several values for one condition, a `*` in a name.
   - A condition may also be *not known* to hold: the CBOM does not say the size of a key, or the purpose. The verdict is decided only if it is the same either way. Else it is open, with the levels it may be and what is missing: that is the analyst's part.
   - A use that only may be (`type-join`) and one the program does not reach are listed and do not decide the whole.
 - **Policy shipped:** `policies/pqc-migration.toml`, from NIST IR 8547 (October 2026), each rule with its table or section. It puts key establishment and encryption first (what is recorded today can be read later), then signatures, and changes with the date: deprecated after 2030, disallowed after 2035.
 - **Output:** Markdown, JSON, and SARIF 2.1.0 with the position of each use. The command fails where the CBOM is at the policy's worst level (`--fail-on`).
 - **Migration:** `cargo cbom migrate` turns the same CBOM into a list of things to do, for each package and algorithm that a quantum computer breaks. Key establishment and encryption come first, then signatures.
-  - *In the program's own code:* change it. Where the code reaches a post-quantum algorithm too, a person has to look: the two may already be combined.
+  - *In the program's own code:* change it, unless it is half of a hybrid already. The driver follows the secret of each key exchange, and that of each KEM, to the hash or key derivation that takes both. Where the exchange's secret goes nowhere else, there is nothing to do. Where it does, or may, or where the two are not seen to meet, a person has to look, and is told where.
   - *In a dependency's code:* configure it, where the version in the build has a post-quantum algorithm that is off; update it, where a later one has; else ask its authors or replace it. What each offers is in the knowledge base (`[[offer]]`), from the source of the versions named there.
-  - *Nothing to do now:* only where a post-quantum algorithm is reached in the dependency's own code, and the two sides of a connection agree on it by themselves.
+  - *Nothing to do now:* for a dependency, only where a post-quantum algorithm is reached in its own code and the two sides of a connection agree on it by themselves.
 - **Existing tools:**
   - The FBK CBOMkit fork (Foroncelli et al., SSR 2025) is where the format is from. There a value the CBOM does not have makes the rule not match, so a milder rule may decide without a word.
   - cbomctl 0.1.4: seven national packs (BSI, ANSSI, ASD, the EU roadmap, EO 14412, NIST IR 8547 as a draft, CNSA 2.0) and where they contradict. It reads our CBOMs as they are, so nothing is wrapped. It answers for signatures and ML-KEM. X25519, ECDH and RSA-OAEP it leaves `INDET`: it takes `keyderive` for a key derivation whatever the primitive, and the family from the hash in the name. An unknown algorithm that encrypts it passes.

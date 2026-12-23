@@ -41,7 +41,7 @@ A later version offers a post-quantum algorithm.
 
 ### Nothing to do now
 
-A post-quantum algorithm is agreed on wherever the other side has one.
+A post-quantum algorithm protects the same thing already, or does wherever the other side has one.
 
 - **rustls 0.23.46**: ECDH-P-256, ECDH-P-384, x25519. TLS 1.3 agrees on X25519MLKEM768 with a peer that has it, and on this only with one that does not.
   - in the build by `migrate-01 -> rustls`

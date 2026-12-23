@@ -1578,6 +1578,7 @@ impl Files<'_> {
             .filter_map(|(item, _)| item)
             .collect();
         self.check_purpose(details)?;
+        self.check_hybrid(details)?;
         for part in parts(details) {
             // (what it is for is read whole, above)
             if purpose::detail(part) {

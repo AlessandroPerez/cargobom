@@ -195,6 +195,9 @@ pub struct Rule {
     /// Where an argument comes from, by its role: `{ nonce = "hard-coded" }`.
     #[serde(default)]
     pub provenance: std::collections::BTreeMap<String, Any>,
+    /// Is a key exchange half of a hybrid, its secret only used together with that of a
+    /// post-quantum KEM: `yes` or `in part`?
+    pub hybrid: Option<Any>,
     /// The state of a known vulnerability of the asset (Layer 4): `exploitable`.
     pub advisory: Option<Any>,
     /// The first and the last day the rule is in force.
@@ -294,6 +297,7 @@ impl Rule {
             &self.quantum,
             &self.purpose,
             &self.reachability,
+            &self.hybrid,
             &self.advisory,
         ];
         let numbers = [
@@ -387,6 +391,7 @@ const WORDS: &[(&str, &[&str])] = &[
     ("quantum", &["vulnerable"]),
     ("purpose", &["security", "non-security"]),
     ("reachability", &["reachable", "present"]),
+    ("hybrid", &["yes", "in part"]),
     (
         "advisory",
         &[
@@ -442,6 +447,7 @@ impl Policy {
                 ("quantum", &r.quantum),
                 ("purpose", &r.purpose),
                 ("reachability", &r.reachability),
+                ("hybrid", &r.hybrid),
                 ("advisory", &r.advisory),
             ];
             for (field, given) in words

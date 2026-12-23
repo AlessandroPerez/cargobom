@@ -69,7 +69,7 @@ impl Purpose {
 type At = (String, usize, usize);
 
 /// How a use names an operation whose algorithm is not known.
-const UNKNOWN: &str = "an unknown algorithm";
+pub(super) const UNKNOWN: &str = "an unknown algorithm";
 
 /// The operation the CBOM cites at a position.
 struct Cited {

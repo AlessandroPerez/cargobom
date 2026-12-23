@@ -236,6 +236,9 @@ fn context(o: &Occurrence, several_artifacts: bool) -> String {
             s.push_str(&format!("; {d}"));
         }
     }
+    for d in o.hybrid.iter().flat_map(crate::Hybrid::details) {
+        s.push_str(&format!("; {d}"));
+    }
     // last, so they can be read back: the source line, and the exact text at the position
     // (the line may hold backquotes, in a literal or a comment; the code text never does)
     if let Some(l) = &o.line_text {

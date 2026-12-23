@@ -677,6 +677,7 @@ pub fn run(cbom: &Path, manifest_path: &Path, self_test: bool) -> Result<()> {
         at_pos,
         at_line,
         cited,
+        post_quantum: post_quantum(&doc),
         graph,
         inst: Vec::new(),
         alg_arg: None,
@@ -960,6 +961,16 @@ struct Moved {
     cited: String,
 }
 
+fn post_quantum(doc: &Value) -> HashSet<String> {
+    let all = doc["components"].as_array().into_iter().flatten();
+    all.filter(|c| {
+        let a = &c["cryptoProperties"]["algorithmProperties"];
+        a["primitive"] == "kem" && a["nistQuantumSecurityLevel"].as_u64() > Some(0)
+    })
+    .filter_map(|c| Some(c["name"].as_str()?.to_string()))
+    .collect()
+}
+
 /// The contexts the self-test tries: each position the details give, moved by `dl` lines or
 /// `dc` columns. One for each function, position and text cited: the instances of a generic
 /// function cite the same lines (thousands, in a chain of macro-made types).
@@ -979,7 +990,7 @@ fn moved(context: &str, dl: i64, dc: i64) -> Vec<Moved> {
         (m, marked)
     });
     let spans = re!(
-        r"(?:used: [^;]*? at|expanded (?:`[^`]*` )?from|owner(?: `[^`]*`)? at|caller at|, from|by (?:macro|derive|attribute|rewrite) \S+ at|coerced to `[^`]+` (?:in a static )?at) [^\s;]+?:(\d+):(\d+)-\d+:\d+(?: as `[^`]*`)?( line #[0-9a-f]{8})?"
+        r"(?:(?:used|mixed|also): [^;]*? at|expanded (?:`[^`]*` )?from|owner(?: `[^`]*`)? at|caller at|, from|by (?:macro|derive|attribute|rewrite) \S+ at|coerced to `[^`]+` (?:in a static )?at) [^\s;]+?:(\d+):(\d+)-\d+:\d+(?: as `[^`]*`)?( line #[0-9a-f]{8})?"
     )
     .captures_iter(context)
     .map(|m| {
@@ -1141,6 +1152,8 @@ struct Files<'a> {
     /// (location, line, column) -> the assets whose details cite it (`instantiated by X at
     /// F:L:C`)
     cited: HashMap<Pos, HashSet<(String, Vec<Pos>)>>,
+    /// The KEMs that the CBOM gives one of NIST's security categories, by name.
+    post_quantum: HashSet<String>,
     graph: Graph,
     /// the type arguments of the generic function's instance the occurrence being checked is
     /// in, by the function's type parameters (`Reads::inst`)

@@ -119,6 +119,27 @@ pub(crate) fn of_results(list: &str, path: &str) -> bool {
         }
     }
 }
+
+/// Is a function in a list of the knowledge base's `[hybrid]`, or a crate, by its name?
+pub(crate) fn of_hybrid(list: &str, name: &str) -> bool {
+    let of = semantics(match list {
+        "encapsulates" => "hybrid_encapsulates",
+        "decapsulates" => "hybrid_decapsulates",
+        "agrees" => "hybrid_agrees",
+        "mixes" => "hybrid_mixes",
+        "absorbs" => "hybrid_absorbs",
+        "keeps" => "hybrid_keeps",
+        "passes" => "hybrid_passes",
+        "views" => "hybrid_views",
+        "appends" => "hybrid_appends",
+        "copies" => "hybrid_copies",
+        "clears" => "hybrid_clears",
+        "secret_first" => "hybrid_secret_first",
+        _ => "hybrid_secret_second",
+    });
+    of.iter().any(|n| n == name)
+}
+
 /// The traits (by defining path) whose implementors the knowledge base asks for (`[[aside]]
 /// implements`: `core::error::Error`, an error type's own functions being no operation).
 pub(crate) fn asked_traits() -> &'static [String] {

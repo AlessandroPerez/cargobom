@@ -158,6 +158,9 @@ pub struct Use {
     /// One of the algorithms that may reach the call, by a way that may not be taken.
     pub possible: bool,
     pub reachable: bool,
+    /// Is the secret of a key exchange only used together with that of a post-quantum KEM
+    /// (`yes`, `in part`, `undetermined`), and where: none where the CBOM says nothing of it.
+    pub hybrid: Option<(String, Vec<String>)>,
     functions: Fact,
     purpose: Fact,
     reachability: Fact,
@@ -342,6 +345,21 @@ impl Cbom {
 }
 
 impl Use {
+    /// The directory of the dependency whose code it is in, `rustls-0.23.46`; None for the
+    /// program's own.
+    pub fn holder(&self) -> Option<&str> {
+        let file = &self.at.as_ref()?.file;
+        crate::report::dependency(file)
+            .then(|| file.split_once('/').map(|(p, _)| p))
+            .flatten()
+    }
+
+    /// Does it agree on a key (or may: what it does is not known), where the program gets?
+    fn exchanges(&self) -> bool {
+        let does = |f: &String| f == "keyderive";
+        self.reachable && (self.functions.values.iter().any(does) || self.functions.open)
+    }
+
     /// What the CBOM says of it beside where it is.
     pub fn said(&self) -> String {
         let text = |f: &Fact| {
@@ -541,6 +559,7 @@ impl Asset {
                 open: functions.iter().any(|f| f == "unknown") || functions.is_empty(),
                 ..Fact::all(functions.iter().filter(|f| *f != "unknown").cloned())
             },
+            hybrid: None,
             purpose,
             reachability,
             details: Vec::new(),
@@ -584,13 +603,36 @@ impl Asset {
                 Some(p) => one.purpose = Fact::known([p]),
                 None => {}
             }
+            if let Some(h) = detail("hybrid: ") {
+                let said = details.iter().filter(|d| {
+                    let says = ["mixed: ", "also: ", "not followed: "];
+                    says.iter().any(|s| d.starts_with(s))
+                });
+                one.hybrid = Some((h.to_string(), said.cloned().collect()));
+            }
             one.details = details;
             asset.uses.push(one);
         }
         if asset.uses.is_empty() && asset.parts == 0 {
             asset.uses.push(whole);
         }
+        asset.set_up_hybrids();
         asset
+    }
+
+    /// The keys of an exchange are half of a hybrid with it: where each exchange in the code of
+    /// one package is, what else is done there with the algorithm is too.
+    fn set_up_hybrids(&mut self) {
+        let mut by: BTreeMap<Option<String>, bool> = BTreeMap::new();
+        for u in self.uses.iter().filter(|u| u.exchanges()) {
+            let yes = u.hybrid.as_ref().is_some_and(|(h, _)| h == "yes");
+            *by.entry(u.holder().map(str::to_string)).or_insert(true) &= yes;
+        }
+        for u in self.uses.iter_mut().filter(|u| u.hybrid.is_none()) {
+            if by.get(&u.holder().map(str::to_string)) == Some(&true) && !u.exchanges() {
+                u.hybrid = Some(("yes".to_string(), Vec::new()));
+            }
+        }
     }
 
     /// Whether a rule is about a use of the asset, and what is not known where it may be.
@@ -646,6 +688,16 @@ impl Asset {
         ask(purpose, "whether it is there for security");
         let reachability = is(&u.reachability, &rule.reachability);
         ask(reachability, "whether the program reaches it");
+        let hybrid = match &u.hybrid {
+            Some((h, _)) if h != "undetermined" => Fact::known([h.as_str()]),
+            Some(_) => Fact::unknown(),
+            None => Fact::none(),
+        };
+        let hybrid = is(&hybrid, &rule.hybrid);
+        ask(
+            hybrid,
+            "whether it is only used together with a post-quantum KEM",
+        );
         let advisory = is(&self.advisory, &rule.advisory);
         ask(advisory, "whether a known vulnerability is reached");
         for (role, asked) in &rule.provenance {

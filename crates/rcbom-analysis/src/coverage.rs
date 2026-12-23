@@ -514,6 +514,7 @@ fn floor(
     }
     let occ = Occurrence {
         purpose: None,
+        hybrid: None,
         location: location.to_string(),
         line: e.span.line,
         offset: e.span.col.saturating_sub(1),

@@ -3582,6 +3582,51 @@ texts = [
 ]
 reads = ["len", "capacity", "count", "size_hint", "is_empty", "is_some", "is_none", "is_ok", "is_err", "drop", "forget"]
 
+# --- Secrets that are used together ----------------------------------------------------------------
+# A key exchange a quantum computer breaks can stay where its secret is only used together with
+# that of a post-quantum KEM: where every hash or key derivation it comes to takes that one too.
+# The driver looks for these by the names of functions. All but `passes` are of the standard
+# library or of a crate of an algorithm, which it does not read; a function of the program's or of
+# another crate is read.
+# - `agrees`: the key exchanges (`[[use]]` has them with the key derivations); the KEMs are those
+#   of `encapsulate` and `decapsulate` there. `secret_first`, `secret_second`: the crates by where
+#   `encapsulate` gives the secret, beside the ciphertext; it is not looked for in another's.
+# - `by`: the primitives that mix what they take, so that who lacks one part knows nothing of what
+#   they give.
+# - `idle`: the `[[aside]]` kinds that are no use of a secret given to them: what they give back is
+#   followed on. The others are (`generator setup`: the secret is a generator's seed).
+# - What a hash, a MAC or a key derivation takes is all functions of `digest`, `tag` and
+#   `keyderive` there but the key exchanges, and `absorbs`: those that give back (or are methods
+#   of) a state that has all they were given.
+# - `keeps`: what they give back has all of the first argument, as it was. `views`: those among
+#   them that give a reference into it, of which `index` and its like have all only for `..`;
+#   `passes`: those that run one function of the type's on it.
+# - `appends`: they add the second argument to the first, and leave what is there; `copies`: they
+#   write it over what is there. `clears`: the crates whose `zeroize` and `drop` do no more than
+#   write over what they are given, which is no use of it.
+# A function that is missing here leaves a hybrid unseen, and one too many could show one that is
+# not: `split_off`, `truncate`, `next` and what gives a part are not to be listed.
+[hybrid]
+by = ["hash", "xof", "mac", "kdf"]
+idle = ["view", "copy", "encoding", "accessor", "comparison", "wipe", "error"]
+agrees = ["diffie_hellman", "agree", "agree_ephemeral"]
+secret_first = ["pqcrypto_mlkem", "fips203"]
+secret_second = ["ml_kem", "kem", "aws_lc_rs", "x_wing"]
+absorbs = [
+    "new", "new_from_slice", "new_with_prefix", "new_keyed", "update", "chain_update", "chain", "from_prk",
+]
+keeps = [
+    "clone", "to_vec", "to_owned", "into_vec", "into_boxed_slice", "into_inner", "from", "try_from", "from_slice", "clone_from_slice",
+    "as_ref", "as_mut", "as_slice", "as_mut_slice", "as_bytes", "to_bytes", "into_bytes", "deref", "deref_mut",
+    "borrow", "as_deref", "concat", "unwrap", "expect", "ok", "ok_or", "ok_or_else", "map_err", "branch", "from_output",
+    "into", "try_into", "secret_bytes", "to_array", "into_array",
+]
+passes = ["into", "try_into"]
+views = ["as_mut", "as_mut_slice", "deref_mut", "borrow_mut", "index_mut", "as_ref", "as_slice", "deref", "borrow", "index"]
+appends = ["extend_from_slice", "extend", "append"]
+copies = ["copy_from_slice", "clone_from_slice"]
+clears = ["zeroize"]
+
 # --- What operations are for ----------------------------------------------------------------------
 # `protects`: the primitives that are there for security whatever is done with their results;
 # `functions`: what an operation does that is, where its algorithm is not known. A value given to
@@ -4195,6 +4240,12 @@ name = "comparison"
 crate = ["ed25519-dalek", "ecdsa", "ssh-cipher", "blake3"]
 path = "^((signing::SigningKey|verifying::VerifyingKey)::eq|Cipher::eq|Hash::eq)$"
 why = "two keys or cipher names compared: no cryptographic function"
+
+[[aside]]
+name = "comparison"
+crate = ["x25519-dalek"]
+path = "^x25519::SharedSecret::was_contributory$"
+why = "an agreed secret compared with zero: the agreement is cited where it is made"
 
 [[aside]]
 name = "comparison"

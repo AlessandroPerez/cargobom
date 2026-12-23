@@ -660,6 +660,7 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
                 }
                 entry.occurrences.push(Occurrence {
                     purpose: None,
+                    hybrid: None,
                     location: man.location(&path),
                     line: site.span.line,
                     offset: site.span.col.saturating_sub(1),
@@ -949,6 +950,7 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
                     .collect();
                 let occ = Occurrence {
                     purpose: None,
+                    hybrid: None,
                     location,
                     line: site.span.line,
                     offset,
@@ -1307,6 +1309,7 @@ pub fn analyze(kb: &Kb, man: &Manifest, facts: &mut [CrateFacts]) -> Analysis {
     }
     let coverage = coverage::check(&ctx, man, facts, &mut assets, &protocols, &mut usage);
     purpose::label(kb, man, facts, &mut assets);
+    hybrid::label(kb, man, facts, &coverage.calls, &mut assets);
     let crate_versions = facts
         .iter()
         .filter_map(|f| {

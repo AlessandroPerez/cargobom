@@ -42,4 +42,4 @@ Symmetric cryptography, hash functions and random numbers are not what a quantum
 
 8 occurrences are a part of another algorithm (the hash of an HMAC), and are judged as that algorithm.
 
-4 of the policy's 13 rules are not in force on 2026-12-22.
+4 of the policy's 14 rules are not in force on 2026-12-22.

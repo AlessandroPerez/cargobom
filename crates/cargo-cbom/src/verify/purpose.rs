@@ -1,6 +1,6 @@
 //! What an occurrence says it is there for (Layer 3): each use it cites is held to the source
 //! as the compiler records it, an operation it names is one the CBOM has there, and the label is
-//! the one its own statements give.
+//! the one its own statements give. And whether a key exchange is half of a hybrid, likewise.
 
 use super::*;
 
@@ -9,9 +9,16 @@ const UNKNOWN: &str = "an unknown algorithm";
 
 /// Is a detail one of those that say what the operation is for?
 pub(super) fn detail(part: &str) -> bool {
-    ["purpose: ", "used: ", "used ", "because "]
-        .iter()
-        .any(|p| part.starts_with(p))
+    let purpose = ["purpose: ", "used: ", "used ", "because "];
+    let hybrid = [
+        "hybrid: ",
+        "mixed: ",
+        "mixed ",
+        "also: ",
+        "also ",
+        "not followed: ",
+    ];
+    purpose.iter().chain(&hybrid).any(|p| part.starts_with(p))
 }
 
 impl Files<'_> {
@@ -98,6 +105,90 @@ impl Files<'_> {
                 "its purpose is said to be {label}, which its uses do not give"
             )),
             l => Err(format!("a purpose that is none of the tool's: `{l}`")),
+        }
+    }
+
+    /// A key exchange said to be half of a hybrid: each place where its secret comes together
+    /// with a KEM's, or goes also, is held to the source, with the operation the CBOM has there;
+    /// the KEM is one of the CBOM's that it gives a security category; and the label is the one
+    /// these statements give.
+    pub(super) fn check_hybrid(&mut self, details: &str) -> Result<(), String> {
+        let (mut label, mut mixed, mut also) = (None, Vec::new(), Vec::new());
+        let mut open = false;
+        for part in parts(details) {
+            if let Some(l) = part.strip_prefix("hybrid: ") {
+                if label.replace(l.to_string()).is_some() {
+                    return Err("whether it is half of a hybrid is said twice".into());
+                }
+            } else if let Some(u) = part.strip_prefix("mixed: ") {
+                mixed.push(u.to_string());
+            } else if let Some(u) = part.strip_prefix("also: ") {
+                also.push(u.to_string());
+            } else if part.starts_with("not followed: ") {
+                open = true;
+            }
+        }
+        let Some(label) = label else {
+            return if mixed.is_empty() && also.is_empty() && !open {
+                Ok(())
+            } else {
+                Err("where its secret is mixed is cited, and not what follows".into())
+            };
+        };
+        if mixed.is_empty() {
+            return Err("half of a hybrid, and its secret is mixed nowhere".into());
+        }
+        for u in mixed.iter().chain(&also) {
+            let m = re!(r"^(.*?) at ([^\s;]+?:\d+:\d+-\d+:\d+.*)$")
+                .captures(u)
+                .ok_or_else(|| format!("`{u}`: where it is cannot be read"))?;
+            let (what, record) = (&m[1], &m[2]);
+            self.check_place(record)?;
+            let w = witness::written_whole(record).ok_or("a use that cannot be read")?;
+            let at = (w.at.file.clone(), w.at.start.0, w.at.start.1);
+            let there = |files: &Self, name: &str| {
+                let all = files.at_pos.get(&at).into_iter().flatten();
+                all.into_iter().any(|i| files.occs[*i].component == name)
+            };
+            let what = what.strip_prefix("may be ").unwrap_or(what);
+            let what = match what.strip_prefix("if at all, ") {
+                Some(_) if label != "yes" => {
+                    return Err(format!("`{u}`: that it is mixed at all is not known"));
+                }
+                Some(w) => w,
+                None => what,
+            };
+            let to = match what.strip_prefix("with ") {
+                Some(rest) => {
+                    let (kems, to) = rest
+                        .split_once(", given to ")
+                        .ok_or_else(|| format!("`{u}`: to what it is given cannot be read"))?;
+                    for kem in kems.split(" or ") {
+                        if !self.post_quantum.contains(kem) {
+                            return Err(format!("`{u}`: the CBOM has no post-quantum KEM {kem}"));
+                        }
+                    }
+                    Some(to)
+                }
+                None => what
+                    .strip_prefix("given to ")
+                    .filter(|n| !n.starts_with('`')),
+            };
+            for name in to.into_iter().flat_map(|t| t.split(" or ")) {
+                let known = if name == UNKNOWN { "unknown" } else { name };
+                if !there(self, known) {
+                    return Err(format!("`{u}`: the CBOM has no {name} there"));
+                }
+            }
+        }
+        let certain = also.iter().any(|u| !u.starts_with("may be "));
+        match label.as_str() {
+            "yes" if also.is_empty() && !open => Ok(()),
+            "in part" if certain => Ok(()),
+            "undetermined" if !certain && (open || !also.is_empty()) => Ok(()),
+            l => Err(format!(
+                "it is said to be half of a hybrid ({l}), which its statements do not give"
+            )),
         }
     }
 }

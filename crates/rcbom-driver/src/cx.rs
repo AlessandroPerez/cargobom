@@ -146,7 +146,7 @@ impl Cx<'_> {
 
     /// Is this crate a dependency of a stop crate (`RCBOM_IMPL_CRATES`): part of how an
     /// algorithm is implemented, when a stop crate calls into it?
-    pub(super) fn impl_crate(&self, c: rustc_span::def_id::CrateNum) -> bool {
+    pub(crate) fn impl_crate(&self, c: rustc_span::def_id::CrateNum) -> bool {
         self.in_set(&self.impl_crates, c)
     }
 

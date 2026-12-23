@@ -5,11 +5,12 @@
 //!
 //! That nothing is left to do is said only where the CBOM shows it: a post-quantum algorithm is
 //! reached in the dependency's own code, and the knowledge base says that the two sides of a
-//! connection agree on it by themselves. A post-quantum algorithm that is merely there, beside
-//! the one a use names, may protect something else, and is for a person to look at.
+//! connection agree on it by themselves; or the secret of an exchange is only used together with
+//! that of a post-quantum KEM (`hybrid: yes`). A post-quantum algorithm that is merely there,
+//! beside the one a use names, may protect something else, and is for a person to look at.
 
 use crate::facts::{Asset, Cbom, Package, Use};
-use crate::report::{cell, dependency, location, place};
+use crate::report::{cell, location, place};
 use rcbom_kb::{Kb, OfferEntry};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -56,7 +57,8 @@ const STEPS: [(Step, &str, &str); 6] = [
     (
         Step::Nothing,
         "Nothing to do now",
-        "A post-quantum algorithm is agreed on wherever the other side has one",
+        "A post-quantum algorithm protects the same thing already, or does wherever the other \
+         side has one",
     ),
 ];
 
@@ -138,14 +140,6 @@ pub struct Migration<'a> {
     pub there: BTreeSet<&'a str>,
 }
 
-/// The package whose code the use is in, as the CBOM's paths have it: `rustls-0.23.46`.
-fn holder(u: &Use) -> Option<&str> {
-    let file = &u.at.as_ref()?.file;
-    dependency(file)
-        .then(|| file.split_once('/').map(|(p, _)| p))
-        .flatten()
-}
-
 fn sentence(names: &BTreeSet<&str>) -> String {
     let names: Vec<&str> = names.iter().copied().collect();
     names.join(", ")
@@ -161,7 +155,7 @@ impl<'a> Migration<'a> {
                 continue;
             };
             for u in &a.uses {
-                let (reached, present) = offered.entry((holder(u), kind)).or_default();
+                let (reached, present) = offered.entry((u.holder(), kind)).or_default();
                 if u.reachable && !u.possible {
                     reached.insert(&a.name);
                     there.insert(a.name.as_str());
@@ -189,11 +183,12 @@ impl<'a> Migration<'a> {
                     not_reached += 1;
                     continue;
                 }
-                let of = holder(u);
+                let of = u.holder();
                 let none = Beside::default();
                 let beside = offered.get(&(of, kind)).unwrap_or(&none);
                 let package = of.map(|p| cbom.package(p));
                 let (step, what, source) = match &package {
+                    _ if u.hybrid.is_some() => hybrid(u, &beside.0),
                     None => own(kind, &beside.0),
                     Some(p) => dependency_step(kb, a, u, p, kind, beside),
                 };
@@ -407,12 +402,46 @@ fn own<'a>(kind: Kind, beside: &BTreeSet<&str>) -> (Step, String, Option<&'a str
         (Step::ChangeCode, instead(kind).to_string(), None)
     } else {
         let what = format!(
-            "The program's own code reaches {} too: where the two are combined, this one is \
-             half of a hybrid and can stay",
+            "The program's own code reaches {} too, and the two are not seen to be combined: \
+             where they are, this one is half of a hybrid and can stay",
             sentence(beside)
         );
         (Step::Look, what, None)
     }
+}
+
+/// A key exchange whose secret goes together with a post-quantum KEM's.
+fn hybrid<'a>(u: &Use, beside: &BTreeSet<&str>) -> (Step, String, Option<&'a str>) {
+    let kems = match beside.is_empty() {
+        true => "a post-quantum KEM".to_string(),
+        false => sentence(beside),
+    };
+    let (label, said) = u.hybrid.as_ref().expect("asked by the caller");
+    if label == "yes" {
+        let what = format!(
+            "It is half of a hybrid and can stay: its secret is only used together with that of \
+             {kems}"
+        );
+        return (Step::Nothing, what, None);
+    }
+    let also: Vec<&str> = said
+        .iter()
+        .filter_map(|d| d.strip_prefix("also: "))
+        .map(|d| d.split(" line #").next().unwrap_or(d))
+        .collect();
+    let what = match also.first() {
+        Some(a) => format!(
+            "Its secret is used together with that of {kems}, and elsewhere too: {a}{}",
+            match also.len() {
+                1 => String::new(),
+                n => format!(", and {} more", n - 1),
+            }
+        ),
+        None => format!(
+            "Its secret is used together with that of {kems}; not all of where it goes is known"
+        ),
+    };
+    (Step::Look, what, None)
 }
 
 fn dependency_step<'a>(
@@ -569,6 +598,64 @@ mod tests {
         assert_eq!(steps.len(), 1, "{steps:?}");
         assert_eq!(steps[0].1.as_deref(), Some(&*format!("rustls {version}")));
         steps[0].0
+    }
+
+    /// The steps for an exchange of the program's own code, of which the CBOM says `said`, and
+    /// for the making of its key.
+    fn exchange(said: &str) -> Vec<(Step, String)> {
+        let agree = format!("[reachable] in app::agree; use: keyderive{said}");
+        let all = vec![
+            algorithm(
+                "x25519",
+                "key-agree",
+                Some(0),
+                &[
+                    ["src/main.rs", "[reachable] in app::key; use: keygen", "new"],
+                    ["src/main.rs", &agree, "diffie_hellman"],
+                ],
+            ),
+            algorithm(
+                "ML-KEM-768",
+                "kem",
+                Some(3),
+                &[[
+                    "src/main.rs",
+                    "[reachable] in app::agree; use: decapsulate",
+                    "d",
+                ]],
+            ),
+        ];
+        let steps = steps(all, json!([]));
+        steps.into_iter().map(|(s, _, what)| (s, what)).collect()
+    }
+
+    #[test]
+    fn half_of_a_hybrid() {
+        let mixed = "mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:9:4-9:8 as `new` line #00000000";
+        // its key is half of the hybrid too
+        let yes = exchange(&format!("; hybrid: yes; {mixed}"));
+        assert!(yes.iter().all(|(s, _)| *s == Step::Nothing), "{yes:?}");
+        assert!(yes[0].1.contains("half of a hybrid"), "{yes:?}");
+        // used elsewhere too, or perhaps, it is for a person to look at, and so is its key
+        let part = exchange(&format!(
+            "; hybrid: in part; {mixed}; also: given to `std::fs::write` at src/main.rs:7:4-7:9 as `write` line #00000000"
+        ));
+        assert!(part.iter().all(|(s, _)| *s == Step::Look), "{part:?}");
+        let said = |of: &[(Step, String)], what: &str| of.iter().any(|(_, w)| w.contains(what));
+        assert!(
+            said(&part, "elsewhere too: given to `std::fs::write` at"),
+            "{part:?}"
+        );
+        assert!(!said(&part, "line #"), "{part:?}");
+        let open = exchange(&format!(
+            "; hybrid: undetermined; {mixed}; not followed: it is made a trait object"
+        ));
+        assert!(open.iter().all(|(s, _)| *s == Step::Look), "{open:?}");
+        assert!(said(&open, "not all of where it goes is known"), "{open:?}");
+        // a KEM beside it, of which nothing is said, is no hybrid
+        let beside = exchange("");
+        assert!(beside.iter().all(|(s, _)| *s == Step::Look), "{beside:?}");
+        assert!(said(&beside, "not seen to be combined"), "{beside:?}");
     }
 
     #[test]

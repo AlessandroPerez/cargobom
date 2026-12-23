@@ -8,6 +8,7 @@ mod boundary;
 mod cbom;
 mod coverage;
 mod engine;
+mod hybrid;
 mod links;
 mod matcher;
 mod pointers;
@@ -30,6 +31,7 @@ use rcbom_manifest::Manifest;
 pub use advisories::{Advisories, Chain, assets_of, chain};
 pub use cbom::{RunInfo, parts, to_cyclonedx};
 pub use coverage::{Checked, Coverage};
+pub use hybrid::Hybrid;
 use matcher::{
     Match, match_constructor, match_fn, match_fn_with, match_protocol, match_static, match_types,
 };
@@ -110,6 +112,9 @@ pub struct Occurrence {
     pub held: BTreeSet<(String, String)>,
     /// Whether it is there for security (Layer 3); none before that was asked.
     pub purpose: Option<Purpose>,
+    /// For a key exchange whose secret goes together with that of a post-quantum KEM into a hash
+    /// or a key derivation: where, and where else it goes.
+    pub hybrid: Option<Hybrid>,
 }
 
 #[derive(Clone, Debug)]

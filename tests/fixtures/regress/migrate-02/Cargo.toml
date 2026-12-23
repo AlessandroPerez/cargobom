@@ -1,0 +1,20 @@
+# A key exchange beside a post-quantum KEM: only one whose secret always goes into a derivation
+# together with the KEM's is half of a hybrid
+[package]
+name = "migrate-02"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aes-gcm = "0.10"
+hkdf = "0.12"
+hmac = "0.12"
+kem = "=0.3.0-pre.0"
+ml-kem = "0.2"
+rand = "0.8"
+sha2 = "0.10"
+sha3 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+zeroize = "1"
+
+[workspace]

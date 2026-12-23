@@ -58,6 +58,8 @@ struct Raw {
     #[serde(default)]
     results: ResultsRaw,
     #[serde(default)]
+    hybrid: HybridRaw,
+    #[serde(default)]
     purpose: PurposeRaw,
     #[serde(rename = "sink", default)]
     sinks: Vec<SinkEntry>,
@@ -163,6 +165,35 @@ pub struct SinkEntry {
     /// Is it a use for security?
     pub security: bool,
     pub because: String,
+}
+
+/// How the driver finds the secrets of key exchanges that are only used together with a KEM's
+/// (`[hybrid]`): by the names of functions, and of the crates of KEMs.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct HybridRaw {
+    /// The primitives that mix what they are given.
+    by: Vec<String>,
+    /// The kinds of `[[aside]]` that are no use of a secret.
+    idle: Vec<String>,
+    /// The key exchanges, among the functions of the use `keyderive`.
+    agrees: Vec<String>,
+    /// The crates whose `encapsulate` gives the secret before the ciphertext, and after it.
+    secret_first: Vec<String>,
+    secret_second: Vec<String>,
+    /// Those that give a state which has all they were given.
+    absorbs: Vec<String>,
+    /// Those that give back all of their first argument.
+    keeps: Vec<String>,
+    /// Those that run one function of the program's on it.
+    passes: Vec<String>,
+    /// Those that give a reference into it.
+    views: Vec<String>,
+    /// Those that add the second argument to the first, and that write it over the first.
+    appends: Vec<String>,
+    copies: Vec<String>,
+    /// The crates whose `zeroize` and `drop` only write over what they are given.
+    clears: Vec<String>,
 }
 
 /// How the driver follows the result of a hash or of a random draw (`[results]`).
@@ -836,6 +867,7 @@ pub struct Kb {
     /// What packages offer in place of what a quantum computer breaks (`[[offer]]`).
     pub offers: Vec<OfferEntry>,
     results: ResultsRaw,
+    hybrid: HybridRaw,
     purpose: PurposeRaw,
     sinks: Vec<SinkEntry>,
     /// Packages without `[[crate]]` entries that are cryptographic although their metadata does
@@ -1228,6 +1260,7 @@ impl Kb {
             advisories: raw.advisories,
             offers: raw.offers,
             results: raw.results,
+            hybrid: raw.hybrid,
             purpose: raw.purpose,
             sinks: raw.sinks,
             unmodelled_crypto: raw.unmodelled.crypto,
@@ -1303,6 +1336,11 @@ impl Kb {
                 .find(|n| *n >= groups)
             {
                 bail!("[[type]] {}: no capture group {n} in its `module`", t.name);
+            }
+        }
+        for kind in &self.hybrid.idle {
+            if !self.asides.iter().any(|a| a.name == *kind) {
+                bail!("[hybrid] idle: no [[aside]] is named {kind:?}");
             }
         }
         for f in &self.fns {
@@ -1733,6 +1771,18 @@ impl Kb {
         })
     }
 
+    /// Does an algorithm of the primitive mix all it is given, so that who lacks one part of it
+    /// knows nothing of the result (`[hybrid] by`)?
+    pub fn mixes(&self, primitive: &str) -> bool {
+        self.hybrid.by.iter().any(|p| p == primitive)
+    }
+
+    /// Is a call that needs no occurrence for this reason (an `[[aside]]` kind) no use of a secret
+    /// that is given to it (`[hybrid] idle`)?
+    pub fn idle(&self, aside: &str) -> bool {
+        self.hybrid.idle.iter().any(|n| n == aside)
+    }
+
     /// The `[[aside]]` a call is: of a method of one of its traits, of a function of a type
     /// implementing one of its `implements` (`implemented`: the traits of those the call's own
     /// type implements), or of its crate at a path it names (`path`: inside the crate, generic
@@ -1788,13 +1838,49 @@ impl Kb {
             .collect();
         hides.sort();
         hides.dedup();
+        // (what takes a secret: every hash, MAC and key derivation but the exchanges)
+        let named = |f: &'static str| {
+            let of = self.uses.iter().filter(move |u| u.function == f);
+            of.flat_map(|u| &u.methods).map(String::as_str)
+        };
+        let h = &self.hybrid;
+        let mut mixes: Vec<&str> = ["digest", "tag", "keyderive"]
+            .into_iter()
+            .flat_map(named)
+            .filter(|m| !h.agrees.iter().any(|a| a == m))
+            .chain(h.absorbs.iter().map(String::as_str))
+            .collect();
+        mixes.sort();
+        mixes.dedup();
+        let hybrid = [
+            (
+                "encapsulates",
+                named("encapsulate").collect::<Vec<_>>().join(","),
+            ),
+            (
+                "decapsulates",
+                named("decapsulate").collect::<Vec<_>>().join(","),
+            ),
+            ("mixes", mixes.join(",")),
+            ("agrees", h.agrees.join(",")),
+            ("secret_first", h.secret_first.join(",")),
+            ("secret_second", h.secret_second.join(",")),
+            ("absorbs", h.absorbs.join(",")),
+            ("keeps", h.keeps.join(",")),
+            ("passes", h.passes.join(",")),
+            ("views", h.views.join(",")),
+            ("appends", h.appends.join(",")),
+            ("copies", h.copies.join(",")),
+            ("clears", h.clears.join(",")),
+        ];
+        let hybrid = hybrid.map(|(k, v)| format!("hybrid_{k}={v}\n")).concat();
         format!(
             "fills={}\ngenerators={}\nwrappers={}\nimplements={}\nresults_of={}\n\
              results_effects={}\nresults_ends={}\nresults_keyed={}\nresults_named={}\n\
              results_reads={}\nresults_containers={}\nresults_sets={}\nresults_keys={}\n\
              results_finds={}\nresults_apart={}\nresults_errors={}\nresults_hides={}\n\
              results_carries={}\nresults_texts={}\nresults_passes={}\nresults_encodes={}\n\
-             results_objects={}\n",
+             results_objects={}\n{hybrid}",
             self.buffer_fills.join(","),
             self.generator_suffixes.join(","),
             wrappers.join(","),

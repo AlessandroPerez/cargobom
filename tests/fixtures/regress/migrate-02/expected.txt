@@ -1,0 +1,489 @@
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:231:4 | crypto_common::KeyInit::new | [reachable] [call] in migrate_02::and_alone; new: setup, not a use; key: derived (x25519::StaticSecret::diffie_hellman); owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `Aes256Gcm::new(dh.as_bytes().into())`; code: `Aes256Gcm::new`
+  occ AES-256-GCM | crypto:algorithm:AES-256-GCM | src/main.rs:232:9 | aead::AeadInPlace::encrypt_in_place | [reachable] [call] in migrate_02::and_alone; use: encrypt; nonce: hard-coded (all zero, 12 bytes, literal at line 232); owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `.encrypt_in_place(&[0; 12].into(), b"", &mut early)`; code: `encrypt_in_place`
+  occ ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | src/main.rs:258:64 | rand_core::RngCore::next_u64 | [reachable] [call] in migrate_02::and_seeded; use: generate; owner at src/main.rs:254:3-254:13 within 254:0-264:1; purpose: undetermined; because nothing is done with its content; line: `let padding = rand::rngs::StdRng::from_seed(*dh.as_bytes()).next_u64();`; code: `next_u64`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:117:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::in_two_steps; use: keyderive; salt: computed (migrate_02::expand); ikm: parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:113:3-113:15 within 113:0-121:1; line: `Hkdf::<Sha256>::new(Some(&first), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:118:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::in_two_steps; use: keyderive; owner at src/main.rs:113:3-113:15 within 113:0-121:1; line: `.expand(b"two steps", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:154:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::either; use: keyderive; ikm: derived (x25519::StaticSecret::diffie_hellman) or parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:144:3-144:9 within 144:0-158:1; line: `Hkdf::<Sha256>::new(None, &secret)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:155:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::either; use: keyderive; owner at src/main.rs:144:3-144:9 within 144:0-158:1; line: `.expand(b"either", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:169:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::sometimes; use: keyderive; ikm: derived (x25519::StaticSecret::diffie_hellman) or parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:161:3-161:12 within 161:0-173:1; line: `Hkdf::<Sha256>::new(None, &ikm)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:170:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::sometimes; use: keyderive; owner at src/main.rs:161:3-161:12 within 161:0-173:1; line: `.expand(b"sometimes", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:195:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::written_over; use: keyderive; ikm: derived (x25519::StaticSecret::diffie_hellman); owner at src/main.rs:187:3-187:15 within 187:0-199:1; line: `Hkdf::<Sha256>::new(None, &buffer)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:196:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::written_over; use: keyderive; owner at src/main.rs:187:3-187:15 within 187:0-199:1; line: `.expand(b"over", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:208:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::a_part; use: keyderive; ikm: derived (x25519::StaticSecret::diffie_hellman) or parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:202:3-202:9 within 202:0-212:1; line: `Hkdf::<Sha256>::new(None, &both[..32])`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:209:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::a_part; use: keyderive; owner at src/main.rs:202:3-202:9 within 202:0-212:1; line: `.expand(b"part", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:235:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::and_alone; use: keyderive; salt: derived (x25519::StaticSecret::diffie_hellman); ikm: parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:236:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::and_alone; use: keyderive; owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `.expand(b"later", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:23:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::expand; use: keyderive; ikm: computed (hybrid_array::Array::as_slice) or computed (migrate_02::kept::agree) or derived (x25519::StaticSecret::diffie_hellman) or parameter (argument 0 of migrate_02::apart) or parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:21:3-21:9 within 21:0-27:1; line: `Hkdf::<Sha256>::new(None, ikm)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:247:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::and_written; use: keyderive; salt: derived (x25519::StaticSecret::diffie_hellman); ikm: parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:242:3-242:14 within 242:0-251:1; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:248:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::and_written; use: keyderive; owner at src/main.rs:242:3-242:14 within 242:0-251:1; line: `.expand(b"written", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:24:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::expand; use: keyderive; owner at src/main.rs:21:3-21:9 within 21:0-27:1; line: `.expand(b"key", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:260:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::and_seeded; use: keyderive; salt: derived (x25519::StaticSecret::diffie_hellman); ikm: parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:254:3-254:13 within 254:0-264:1; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:261:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::and_seeded; use: keyderive; owner at src/main.rs:254:3-254:13 within 254:0-264:1; line: `.expand(b"seeded", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:274:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::with; use: keyderive; salt: computed (migrate_02::agreed); ikm: parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:271:3-271:7 within 271:0-278:1; line: `Hkdf::<Sha256>::new(Some(&agreed(peer)), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:275:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::with; use: keyderive; owner at src/main.rs:271:3-271:7 within 271:0-278:1; line: `.expand(b"with", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:39:4 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::joined; use: keyderive; ikm: derived (x25519::StaticSecret::diffie_hellman) or parameter (argument 0 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:32:3-32:9 within 32:0-43:1; line: `Hkdf::<Sha256>::new(None, &ikm)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:40:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::joined; use: keyderive; owner at src/main.rs:32:3-32:9 within 32:0-43:1; line: `.expand(b"joined", &mut key)`; code: `expand`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:81:8 | hkdf::Hkdf::<H, I>::new | [reachable] [call] in migrate_02::salted::combine; use: keyderive; salt: derived (x25519::StaticSecret::diffie_hellman) or parameter (argument 0 of the enclosing function); ikm: parameter (argument 0 of migrate_02::salted) or parameter (argument 1 of the enclosing function) or rng (rngs::thread::thread_rng); owner at src/main.rs:79:7-79:14 within 79:4-85:5; line: `Hkdf::<Sha256>::new(Some(classical), quantum)`; code: `Hkdf::<Sha256>::new`
+  occ HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | src/main.rs:82:13 | hkdf::Hkdf::<H, I>::expand | [reachable] [call] in migrate_02::salted::combine; use: keyderive; owner at src/main.rs:79:7-79:14 within 79:4-85:5; line: `.expand(b"salted", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:117:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::in_two_steps; part of HKDF-SHA-256; owner at src/main.rs:113:3-113:15 within 113:0-121:1; line: `Hkdf::<Sha256>::new(Some(&first), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:118:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::in_two_steps; part of HKDF-SHA-256; owner at src/main.rs:113:3-113:15 within 113:0-121:1; line: `.expand(b"two steps", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:154:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::either; part of HKDF-SHA-256; owner at src/main.rs:144:3-144:9 within 144:0-158:1; line: `Hkdf::<Sha256>::new(None, &secret)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:155:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::either; part of HKDF-SHA-256; owner at src/main.rs:144:3-144:9 within 144:0-158:1; line: `.expand(b"either", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:169:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::sometimes; part of HKDF-SHA-256; owner at src/main.rs:161:3-161:12 within 161:0-173:1; line: `Hkdf::<Sha256>::new(None, &ikm)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:170:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::sometimes; part of HKDF-SHA-256; owner at src/main.rs:161:3-161:12 within 161:0-173:1; line: `.expand(b"sometimes", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:195:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::written_over; part of HKDF-SHA-256; owner at src/main.rs:187:3-187:15 within 187:0-199:1; line: `Hkdf::<Sha256>::new(None, &buffer)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:196:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::written_over; part of HKDF-SHA-256; owner at src/main.rs:187:3-187:15 within 187:0-199:1; line: `.expand(b"over", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:208:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::a_part; part of HKDF-SHA-256; owner at src/main.rs:202:3-202:9 within 202:0-212:1; line: `Hkdf::<Sha256>::new(None, &both[..32])`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:209:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::a_part; part of HKDF-SHA-256; owner at src/main.rs:202:3-202:9 within 202:0-212:1; line: `.expand(b"part", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:235:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::and_alone; part of HKDF-SHA-256; owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:236:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::and_alone; part of HKDF-SHA-256; owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `.expand(b"later", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:23:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::expand; part of HKDF-SHA-256; owner at src/main.rs:21:3-21:9 within 21:0-27:1; line: `Hkdf::<Sha256>::new(None, ikm)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:247:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::and_written; part of HKDF-SHA-256; owner at src/main.rs:242:3-242:14 within 242:0-251:1; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:248:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::and_written; part of HKDF-SHA-256; owner at src/main.rs:242:3-242:14 within 242:0-251:1; line: `.expand(b"written", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:24:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::expand; part of HKDF-SHA-256; owner at src/main.rs:21:3-21:9 within 21:0-27:1; line: `.expand(b"key", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:260:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::and_seeded; part of HKDF-SHA-256; owner at src/main.rs:254:3-254:13 within 254:0-264:1; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:261:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::and_seeded; part of HKDF-SHA-256; owner at src/main.rs:254:3-254:13 within 254:0-264:1; line: `.expand(b"seeded", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:274:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::with; part of HKDF-SHA-256; owner at src/main.rs:271:3-271:7 within 271:0-278:1; line: `Hkdf::<Sha256>::new(Some(&agreed(peer)), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:275:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::with; part of HKDF-SHA-256; owner at src/main.rs:271:3-271:7 within 271:0-278:1; line: `.expand(b"with", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:282:18 | digest::mac::Mac::new_from_slice | [reachable] [call] in migrate_02::without; new_from_slice: setup, not a use; key: computed (migrate_02::agreed); owner at src/main.rs:280:3-280:10 within 280:0-287:1; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&agreed(peer)).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:283:8 | digest::mac::Mac::update | [reachable] [call] in migrate_02::without; use: tag; owner at src/main.rs:280:3-280:10 within 280:0-287:1; line: `mac.update(b"message");`; code: `update`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:284:18 | digest::mac::Mac::finalize | [reachable] [call] in migrate_02::without; use: tag; owner at src/main.rs:280:3-280:10 within 280:0-287:1; line: `let tag = mac.finalize().into_bytes().to_vec();`; code: `finalize`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:284:29 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [call] in migrate_02::without; into_bytes: setup, not a use; owner at src/main.rs:280:3-280:10 within 280:0-287:1; line: `let tag = mac.finalize().into_bytes().to_vec();`; code: `into_bytes`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:39:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::joined; part of HKDF-SHA-256; owner at src/main.rs:32:3-32:9 within 32:0-43:1; line: `Hkdf::<Sha256>::new(None, &ikm)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:40:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::joined; part of HKDF-SHA-256; owner at src/main.rs:32:3-32:9 within 32:0-43:1; line: `.expand(b"joined", &mut key)`; code: `expand`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:81:8 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::salted::combine; part of HKDF-SHA-256; owner at src/main.rs:79:7-79:14 within 79:4-85:5; line: `Hkdf::<Sha256>::new(Some(classical), quantum)`; code: `Hkdf::<Sha256>::new`
+  occ HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | src/main.rs:82:13 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::salted::combine; part of HKDF-SHA-256; owner at src/main.rs:79:7-79:14 within 79:4-85:5; line: `.expand(b"salted", &mut key)`; code: `expand`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:115:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::in_two_steps; use: encapsulate; owner at src/main.rs:113:3-113:15 within 113:0-121:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:128:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::apart; use: encapsulate; owner at src/main.rs:126:3-126:8 within 126:0-130:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:135:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::in_turn; use: encapsulate; owner at src/main.rs:133:3-133:10 within 133:0-141:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:146:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::either; use: encapsulate; owner at src/main.rs:144:3-144:9 within 144:0-158:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:165:30 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::sometimes; use: encapsulate; owner at src/main.rs:161:3-161:12 within 161:0-173:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:178:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::with_the_ciphertext; use: encapsulate; owner at src/main.rs:176:3-176:22 within 176:0-184:1; line: `let (ct, _) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:189:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::written_over; use: encapsulate; owner at src/main.rs:187:3-187:15 within 187:0-199:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:204:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::a_part; use: encapsulate; owner at src/main.rs:202:3-202:9 within 202:0-212:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:217:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::started_again; use: encapsulate; owner at src/main.rs:215:3-215:16 within 215:0-223:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:229:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::and_alone; use: encapsulate; owner at src/main.rs:226:3-226:12 within 226:0-239:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:244:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::and_written; use: encapsulate; owner at src/main.rs:242:3-242:14 within 242:0-251:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:257:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::and_seeded; use: encapsulate; owner at src/main.rs:254:3-254:13 within 254:0-264:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:272:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::with; use: encapsulate; owner at src/main.rs:271:3-271:7 within 271:0-278:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:290:19 | ml_kem::KemCore::generate | [reachable] [call] in migrate_02::main; use: keygen; owner at src/main.rs:289:3-289:7 within 289:0-320:1; line: `let (dk, ek) = MlKem768::generate(&mut rand::thread_rng());`; code: `MlKem768::generate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:293:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::main; use: encapsulate; owner at src/main.rs:289:3-289:7 within 289:0-320:1; line: `let (ct, _) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:34:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::joined; use: encapsulate; owner at src/main.rs:32:3-32:9 within 32:0-43:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:48:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::joined_in_a_call; use: encapsulate; owner at src/main.rs:46:3-46:19 within 46:0-50:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:55:16 | kem::Decapsulate::decapsulate | [reachable] [call] in migrate_02::hashed; use: decapsulate; owner at src/main.rs:53:3-53:9 within 53:0-61:1; line: `let ss = dk.decapsulate(ct).unwrap();`; code: `decapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:69:16 | kem::Decapsulate::decapsulate | [reachable] [call] in migrate_02::hashed_after; use: decapsulate; owner at src/main.rs:64:3-64:15 within 64:0-75:1; line: `let ss = dk.decapsulate(ct).ok()?;`; code: `decapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:87:26 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::salted; use: encapsulate; owner at src/main.rs:78:3-78:9 within 78:0-89:1; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ ML-KEM-768 | crypto:algorithm:ML-KEM-768 | src/main.rs:99:30 | kem::Encapsulate::encapsulate | [reachable] [call] in migrate_02::kept::agree; use: encapsulate; owner at src/main.rs:98:7-98:12 within 98:4-104:5; line: `let (_, ss) = peer.ek.encapsulate(&mut rand::thread_rng()).unwrap();`; code: `encapsulate`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:117:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::in_two_steps; part of HKDF-SHA-256; owner at src/main.rs:113:3-113:15 within 113:0-121:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(Some(&first), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:118:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::in_two_steps; part of HKDF-SHA-256; owner at src/main.rs:113:3-113:15 within 113:0-121:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"two steps", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:138:18 | digest::digest::Digest::digest | [reachable] [call] in migrate_02::in_turn; use: digest; owner at src/main.rs:133:3-133:10 within 133:0-141:1; purpose: undetermined; used: given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `keys.push(Sha256::digest(one).into());`; code: `Sha256::digest`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:154:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::either; part of HKDF-SHA-256; owner at src/main.rs:144:3-144:9 within 144:0-158:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(None, &secret)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:155:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::either; part of HKDF-SHA-256; owner at src/main.rs:144:3-144:9 within 144:0-158:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"either", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:169:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::sometimes; part of HKDF-SHA-256; owner at src/main.rs:161:3-161:12 within 161:0-173:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(None, &ikm)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:170:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::sometimes; part of HKDF-SHA-256; owner at src/main.rs:161:3-161:12 within 161:0-173:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"sometimes", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:179:4 | digest::digest::Digest::new | [reachable] [call] in migrate_02::with_the_ciphertext; new: setup, not a use; owner at src/main.rs:176:3-176:22 within 176:0-184:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `Sha256::new()`; code: `Sha256::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:180:9 | digest::digest::Digest::chain_update | [reachable] [call] in migrate_02::with_the_ciphertext; use: digest; owner at src/main.rs:176:3-176:22 within 176:0-184:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `.chain_update(dh.as_bytes())`; code: `chain_update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:181:9 | digest::digest::Digest::chain_update | [reachable] [call] in migrate_02::with_the_ciphertext; use: digest; owner at src/main.rs:176:3-176:22 within 176:0-184:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `.chain_update(ct)`; code: `chain_update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:182:9 | digest::digest::Digest::finalize | [reachable] [call] in migrate_02::with_the_ciphertext; use: digest; owner at src/main.rs:176:3-176:22 within 176:0-184:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `.finalize()`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:195:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::written_over; part of HKDF-SHA-256; owner at src/main.rs:187:3-187:15 within 187:0-199:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(None, &buffer)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:196:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::written_over; part of HKDF-SHA-256; owner at src/main.rs:187:3-187:15 within 187:0-199:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"over", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:208:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::a_part; part of HKDF-SHA-256; owner at src/main.rs:202:3-202:9 within 202:0-212:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(None, &both[..32])`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:209:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::a_part; part of HKDF-SHA-256; owner at src/main.rs:202:3-202:9 within 202:0-212:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"part", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:218:16 | digest::digest::Digest::new | [reachable] [call] in migrate_02::started_again; new: setup, not a use; owner at src/main.rs:215:3-215:16 within 215:0-223:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `let mut h = Sha256::new();`; code: `Sha256::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:219:6 | digest::digest::Digest::update | [reachable] [call] in migrate_02::started_again; use: digest; owner at src/main.rs:215:3-215:16 within 215:0-223:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests may be a key derived; line: `h.update(&ss);`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:220:14 | digest::digest::Digest::finalize_reset | [reachable] [call] in migrate_02::started_again; use: digest; owner at src/main.rs:215:3-215:16 within 215:0-223:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests may be a key derived; line: `let _ = h.finalize_reset();`; code: `finalize_reset`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:221:6 | digest::digest::Digest::update | [reachable] [call] in migrate_02::started_again; use: digest; owner at src/main.rs:215:3-215:16 within 215:0-223:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `h.update(dh.as_bytes());`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:222:6 | digest::digest::Digest::finalize | [reachable] [call] in migrate_02::started_again; use: digest; owner at src/main.rs:215:3-215:16 within 215:0-223:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `h.finalize().into()`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:235:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::and_alone; part of HKDF-SHA-256; owner at src/main.rs:226:3-226:12 within 226:0-239:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:236:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::and_alone; part of HKDF-SHA-256; owner at src/main.rs:226:3-226:12 within 226:0-239:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"later", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:23:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::expand; part of HKDF-SHA-256; owner at src/main.rs:21:3-21:9 within 21:0-27:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(None, ikm)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:247:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::and_written; part of HKDF-SHA-256; owner at src/main.rs:242:3-242:14 within 242:0-251:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:248:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::and_written; part of HKDF-SHA-256; owner at src/main.rs:242:3-242:14 within 242:0-251:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"written", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:24:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::expand; part of HKDF-SHA-256; owner at src/main.rs:21:3-21:9 within 21:0-27:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"key", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:260:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::and_seeded; part of HKDF-SHA-256; owner at src/main.rs:254:3-254:13 within 254:0-264:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(Some(dh.as_bytes()), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:261:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::and_seeded; part of HKDF-SHA-256; owner at src/main.rs:254:3-254:13 within 254:0-264:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"seeded", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:274:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::with; part of HKDF-SHA-256; owner at src/main.rs:271:3-271:7 within 271:0-278:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(Some(&agreed(peer)), &ss)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:275:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::with; part of HKDF-SHA-256; owner at src/main.rs:271:3-271:7 within 271:0-278:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"with", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:282:18 | digest::mac::Mac::new_from_slice | [reachable] [component] in migrate_02::without; part of HMAC-SHA-256; owner at src/main.rs:280:3-280:10 within 280:0-287:1; purpose: security; because it is part of HMAC-SHA-256; line: `let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&agreed(peer)).unwrap();`; code: `<Hmac<Sha256> as Mac>::new_from_slice`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:283:8 | digest::mac::Mac::update | [reachable] [component] in migrate_02::without; part of HMAC-SHA-256; owner at src/main.rs:280:3-280:10 within 280:0-287:1; purpose: security; because it is part of HMAC-SHA-256; line: `mac.update(b"message");`; code: `update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:284:18 | digest::mac::Mac::finalize | [reachable] [component] in migrate_02::without; part of HMAC-SHA-256; owner at src/main.rs:280:3-280:10 within 280:0-287:1; purpose: security; because it is part of HMAC-SHA-256; line: `let tag = mac.finalize().into_bytes().to_vec();`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:284:29 | digest::mac::CtOutput::<T>::into_bytes | [reachable] [component] in migrate_02::without; part of HMAC-SHA-256; owner at src/main.rs:280:3-280:10 within 280:0-287:1; purpose: security; because it is part of HMAC-SHA-256; line: `let tag = mac.finalize().into_bytes().to_vec();`; code: `into_bytes`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:39:4 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::joined; part of HKDF-SHA-256; owner at src/main.rs:32:3-32:9 within 32:0-43:1; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(None, &ikm)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:40:9 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::joined; part of HKDF-SHA-256; owner at src/main.rs:32:3-32:9 within 32:0-43:1; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"joined", &mut key)`; code: `expand`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:70:17 | digest::digest::Digest::new | [reachable] [call] in migrate_02::hashed_after; new: setup, not a use; owner at src/main.rs:64:3-64:15 within 64:0-75:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `let digest = Sha256::new()`; code: `Sha256::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:71:9 | digest::digest::Digest::chain_update | [reachable] [call] in migrate_02::hashed_after; use: digest; owner at src/main.rs:64:3-64:15 within 64:0-75:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `.chain_update(dh.as_bytes())`; code: `chain_update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:72:9 | digest::digest::Digest::chain_update | [reachable] [call] in migrate_02::hashed_after; use: digest; owner at src/main.rs:64:3-64:15 within 64:0-75:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `.chain_update(ss)`; code: `chain_update`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:73:9 | digest::digest::Digest::finalize | [reachable] [call] in migrate_02::hashed_after; use: digest; owner at src/main.rs:64:3-64:15 within 64:0-75:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `.finalize();`; code: `finalize`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:81:8 | hkdf::Hkdf::<H, I>::new | [reachable] [component] in migrate_02::salted::combine; part of HKDF-SHA-256; owner at src/main.rs:79:7-79:14 within 79:4-85:5; purpose: security; because it is part of HKDF-SHA-256; line: `Hkdf::<Sha256>::new(Some(classical), quantum)`; code: `Hkdf::<Sha256>::new`
+  occ SHA-256 | crypto:algorithm:SHA-256 | src/main.rs:82:13 | hkdf::Hkdf::<H, I>::expand | [reachable] [component] in migrate_02::salted::combine; part of HKDF-SHA-256; owner at src/main.rs:79:7-79:14 within 79:4-85:5; purpose: security; because it is part of HKDF-SHA-256; line: `.expand(b"salted", &mut key)`; code: `expand`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:56:16 | digest::digest::Digest::new | [reachable] [call] in migrate_02::hashed; new: setup, not a use; owner at src/main.rs:53:3-53:9 within 53:0-61:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `let mut h = sha3::Sha3_256::new();`; code: `sha3::Sha3_256::new`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:57:6 | digest::digest::Digest::update | [reachable] [call] in migrate_02::hashed; use: digest; owner at src/main.rs:53:3-53:9 within 53:0-61:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a secret agreed on; line: `h.update(ss);`; code: `update`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:58:6 | digest::digest::Digest::update | [reachable] [call] in migrate_02::hashed; use: digest; owner at src/main.rs:53:3-53:9 within 53:0-61:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `h.update(dh.as_bytes());`; code: `update`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:59:6 | digest::digest::Digest::update | [reachable] [call] in migrate_02::hashed; use: digest; owner at src/main.rs:53:3-53:9 within 53:0-61:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `h.update(peer.dh.as_bytes());`; code: `update`
+  occ SHA3-256 | crypto:algorithm:SHA3-256 | src/main.rs:60:6 | digest::digest::Digest::finalize | [reachable] [call] in migrate_02::hashed; use: digest; owner at src/main.rs:53:3-53:9 within 53:0-61:1; purpose: undetermined; used: may be given to `std::io::stdio::_print` at src/main.rs:318:8-318:28 as `println!("{key:x?}")` line #f9be9dc3; because what it digests is a key derived; line: `h.finalize().into()`; code: `finalize`
+  occ aead | pkg:cargo/aead@0.5.2 | Cargo.lock:6:0 | aead | [manifest] locked aead 0.5.2; reached via migrate-02 -> aes-gcm -> aead
+  occ aes | pkg:cargo/aes@0.8.4 | Cargo.lock:16:0 | aes | [manifest] locked aes 0.8.4; reached via migrate-02 -> aes-gcm -> aes
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.lock:27:0 | aes-gcm | [manifest] locked aes-gcm 0.10.3; reached via migrate-02 -> aes-gcm
+  occ aes-gcm | pkg:cargo/aes-gcm@0.10.3 | Cargo.toml:9:0 | aes-gcm | [manifest] declared by migrate-02 (dependencies)
+  occ block-buffer | pkg:cargo/block-buffer@0.10.4 | Cargo.lock:41:0 | block-buffer | [manifest] locked block-buffer 0.10.4; reached via migrate-02 -> hmac -> digest -> block-buffer
+  occ cipher | pkg:cargo/cipher@0.4.4 | Cargo.lock:56:0 | cipher | [manifest] locked cipher 0.4.4; reached via migrate-02 -> aes-gcm -> cipher
+  occ crypto-common | pkg:cargo/crypto-common@0.1.7 | Cargo.lock:75:0 | crypto-common | [manifest] locked crypto-common 0.1.7; reached via migrate-02 -> aes-gcm -> aead -> crypto-common
+  occ ctr | pkg:cargo/ctr@0.9.2 | Cargo.lock:86:0 | ctr | [manifest] locked ctr 0.9.2; reached via migrate-02 -> aes-gcm -> ctr
+  occ curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | Cargo.lock:95:0 | curve25519-dalek | [manifest] locked curve25519-dalek 4.1.3; reached via migrate-02 -> x25519-dalek -> curve25519-dalek
+  occ digest | pkg:cargo/digest@0.10.7 | Cargo.lock:121:0 | digest | [manifest] locked digest 0.10.7; reached via migrate-02 -> hmac -> digest
+  occ getrandom | pkg:cargo/getrandom@0.2.17 | Cargo.lock:148:0 | getrandom | [manifest] locked getrandom 0.2.17; reached via migrate-02 -> kem -> rand_core -> getrandom
+  occ ghash | pkg:cargo/ghash@0.5.1 | Cargo.lock:159:0 | ghash | [manifest] locked ghash 0.5.1; reached via migrate-02 -> aes-gcm -> ghash
+  occ hkdf | pkg:cargo/hkdf@0.12.4 | Cargo.lock:169:0 | hkdf | [manifest] locked hkdf 0.12.4; reached via migrate-02 -> hkdf
+  occ hkdf | pkg:cargo/hkdf@0.12.4 | Cargo.toml:10:0 | hkdf | [manifest] declared by migrate-02 (dependencies)
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.lock:178:0 | hmac | [manifest] locked hmac 0.12.1; reached via migrate-02 -> hmac
+  occ hmac | pkg:cargo/hmac@0.12.1 | Cargo.toml:11:0 | hmac | [manifest] declared by migrate-02 (dependencies)
+  occ keccak | pkg:cargo/keccak@0.1.6 | Cargo.lock:205:0 | keccak | [manifest] locked keccak 0.1.6; reached via migrate-02 -> sha3 -> keccak
+  occ kem | pkg:cargo/kem@0.3.0-pre.0 | Cargo.lock:214:0 | kem | [manifest] locked kem 0.3.0-pre.0; reached via migrate-02 -> kem
+  occ kem | pkg:cargo/kem@0.3.0-pre.0 | Cargo.toml:12:0 | kem | [manifest] declared by migrate-02 (dependencies)
+  occ ml-kem | pkg:cargo/ml-kem@0.2.3 | Cargo.lock:246:0 | ml-kem | [manifest] locked ml-kem 0.2.3; reached via migrate-02 -> ml-kem
+  occ ml-kem | pkg:cargo/ml-kem@0.2.3 | Cargo.toml:13:0 | ml-kem | [manifest] declared by migrate-02 (dependencies)
+  occ opaque-debug | pkg:cargo/opaque-debug@0.3.1 | Cargo.lock:258:0 | opaque-debug | [manifest] locked opaque-debug 0.3.1; reached via migrate-02 -> aes-gcm -> ghash -> opaque-debug
+  occ polyval | pkg:cargo/polyval@0.6.2 | Cargo.lock:264:0 | polyval | [manifest] locked polyval 0.6.2; reached via migrate-02 -> aes-gcm -> ghash -> polyval
+  occ ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | Cargo.lock:276:0 | ppv-lite86 | [manifest] locked ppv-lite86 0.2.21; reached via migrate-02 -> rand -> rand_chacha -> ppv-lite86
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.lock:303:0 | rand | [manifest] locked rand 0.8.8; reached via migrate-02 -> rand
+  occ rand | pkg:cargo/rand@0.8.8 | Cargo.toml:14:0 | rand | [manifest] declared by migrate-02 (dependencies)
+  occ rand_chacha | pkg:cargo/rand_chacha@0.3.1 | Cargo.lock:314:0 | rand_chacha | [manifest] locked rand_chacha 0.3.1; reached via migrate-02 -> rand -> rand_chacha
+  occ rand_core | pkg:cargo/rand_core@0.6.4 | Cargo.lock:324:0 | rand_core | [manifest] locked rand_core 0.6.4; reached via migrate-02 -> kem -> rand_core
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.lock:378:0 | sha2 | [manifest] locked sha2 0.10.9; reached via migrate-02 -> sha2
+  occ sha2 | pkg:cargo/sha2@0.10.9 | Cargo.toml:15:0 | sha2 | [manifest] declared by migrate-02 (dependencies)
+  occ sha3 | pkg:cargo/sha3@0.10.9 | Cargo.lock:389:0 | sha3 | [manifest] locked sha3 0.10.9; reached via migrate-02 -> sha3
+  occ sha3 | pkg:cargo/sha3@0.10.9 | Cargo.toml:16:0 | sha3 | [manifest] declared by migrate-02 (dependencies)
+  occ subtle | pkg:cargo/subtle@2.6.1 | Cargo.lock:399:0 | subtle | [manifest] locked subtle 2.6.1; reached via migrate-02 -> aes-gcm -> subtle
+  occ universal-hash | pkg:cargo/universal-hash@0.5.1 | Cargo.lock:439:0 | universal-hash | [manifest] locked universal-hash 0.5.1; reached via migrate-02 -> aes-gcm -> ghash -> polyval -> universal-hash
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:101:44 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::kept::agree; use: keyderive; owner at src/main.rs:98:7-98:12 within 98:4-104:5; hybrid: yes; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:23:4-23:23 as `Hkdf::<Sha256>::new` line #c4c3bbb1; line: `classical: Zeroizing::new(own().diffie_hellman(&peer.dh).to_bytes()),`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:114:29 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::in_two_steps; use: keyderive; owner at src/main.rs:113:3-113:15 within 113:0-121:1; hybrid: yes; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:117:4-117:23 as `Hkdf::<Sha256>::new` line #d9593429; line: `let first = expand(own().diffie_hellman(&peer.dh).as_bytes());`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:127:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::apart; use: keyderive; owner at src/main.rs:126:3-126:8 within 126:0-130:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:134:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::in_turn; use: keyderive; owner at src/main.rs:133:3-133:10 within 133:0-141:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:145:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::either; use: keyderive; owner at src/main.rs:144:3-144:9 within 144:0-158:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:162:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::sometimes; use: keyderive; owner at src/main.rs:161:3-161:12 within 161:0-173:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:177:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::with_the_ciphertext; use: keyderive; owner at src/main.rs:176:3-176:22 within 176:0-184:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:188:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::written_over; use: keyderive; owner at src/main.rs:187:3-187:15 within 187:0-199:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:18:4 | x25519_dalek::x25519::StaticSecret::random_from_rng | [reachable] [call] in migrate_02::own; use: keygen; rng: rng (rngs::thread::thread_rng); owner at src/main.rs:17:3-17:6 within 17:0-19:1; line: `StaticSecret::random_from_rng(rand::thread_rng())`; code: `StaticSecret::random_from_rng`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:203:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::a_part; use: keyderive; owner at src/main.rs:202:3-202:9 within 202:0-212:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:216:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::started_again; use: keyderive; owner at src/main.rs:215:3-215:16 within 215:0-223:1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:228:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::and_alone; use: keyderive; owner at src/main.rs:226:3-226:12 within 226:0-239:1; hybrid: in part; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:235:4-235:23 as `Hkdf::<Sha256>::new` line #9a2a5b88; also: given to AES-256-GCM at src/main.rs:232:9-232:25 as `encrypt_in_place` line #ad1bac49; not followed: it is given to a trait object; not followed: it is made a trait object; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:243:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::and_written; use: keyderive; owner at src/main.rs:242:3-242:14 within 242:0-251:1; hybrid: in part; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:247:4-247:23 as `Hkdf::<Sha256>::new` line #9a2a5b88; also: given to `std::fs::write` at src/main.rs:245:4-245:18 as `std::fs::write` line #6687ee6f; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:256:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::and_seeded; use: keyderive; owner at src/main.rs:254:3-254:13 within 254:0-264:1; hybrid: in part; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:260:4-260:23 as `Hkdf::<Sha256>::new` line #9a2a5b88; also: given to ChaCha12-RNG at src/main.rs:258:64-258:72 as `next_u64` line #c6da5072; also: given to `rand_core::SeedableRng::from_seed` at src/main.rs:258:18-258:47 as `rand::rngs::StdRng::from_seed` line #e8588180; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:268:10 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::agreed; use: keyderive; owner at src/main.rs:267:3-267:9 within 267:0-269:1; hybrid: undetermined; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:274:4-274:23 as `Hkdf::<Sha256>::new` line #863a5000; also: may be given to HMAC-SHA-256 at src/main.rs:284:29-284:39 as `into_bytes` line #876b586c; also: may be given to `std::fs::write` at src/main.rs:285:4-285:18 as `std::fs::write` line #a7683ae8; line: `own().diffie_hellman(&peer.dh).to_bytes()`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:291:13 | core::convert::From::from | [reachable] [call] in migrate_02::main; from: setup, not a use; owner at src/main.rs:289:3-289:7 within 289:0-320:1; line: `let dh = PublicKey::from(&own());`; code: `PublicKey::from`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:33:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::joined; use: keyderive; owner at src/main.rs:32:3-32:9 within 32:0-43:1; hybrid: yes; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:39:4-39:23 as `Hkdf::<Sha256>::new` line #8d926d05; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:47:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::joined_in_a_call; use: keyderive; owner at src/main.rs:46:3-46:19 within 46:0-50:1; hybrid: yes; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:23:4-23:23 as `Hkdf::<Sha256>::new` line #c4c3bbb1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:54:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::hashed; use: keyderive; owner at src/main.rs:53:3-53:9 within 53:0-61:1; hybrid: yes; mixed: with ML-KEM-768, given to SHA3-256 at src/main.rs:58:6-58:12 as `update` line #2b7084c5; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:59:21 | x25519_dalek::x25519::PublicKey::as_bytes | [reachable] [call] in migrate_02::hashed; as_bytes: setup, not a use; owner at src/main.rs:53:3-53:9 within 53:0-61:1; line: `h.update(peer.dh.as_bytes());`; code: `as_bytes`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:65:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::hashed_after; use: keyderive; owner at src/main.rs:64:3-64:15 within 64:0-75:1; hybrid: yes; mixed: with ML-KEM-768, given to SHA-256 at src/main.rs:72:9-72:21 as `chain_update` line #679476c1; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519 | crypto:algorithm:x25519 | src/main.rs:86:19 | x25519_dalek::x25519::StaticSecret::diffie_hellman | [reachable] [call] in migrate_02::salted; use: keyderive; owner at src/main.rs:78:3-78:9 within 78:0-89:1; hybrid: yes; mixed: with ML-KEM-768, given to HKDF-SHA-256 at src/main.rs:81:8-81:27 as `Hkdf::<Sha256>::new` line #e400239f; line: `let dh = own().diffie_hellman(&peer.dh);`; code: `diffie_hellman`
+  occ x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | Cargo.lock:461:0 | x25519-dalek | [manifest] locked x25519-dalek 2.0.1; reached via migrate-02 -> x25519-dalek
+  occ x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | Cargo.toml:17:0 | x25519-dalek | [manifest] declared by migrate-02 (dependencies); features ["static_secrets"]
+  occ zeroize | pkg:cargo/zeroize@1.9.2 | Cargo.lock:493:0 | zeroize | [manifest] locked zeroize 1.9.2; reached via migrate-02 -> zeroize
+  occ zeroize | pkg:cargo/zeroize@1.9.2 | Cargo.toml:18:0 | zeroize | [manifest] declared by migrate-02 (dependencies)
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:confidence=high
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:detection:method=type-resolved
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:finding=hard-coded-nonce
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:functions:source=observed
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:kb:version=0.2.0
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:occurrences=2
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:nonce_bytes=12
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:param:tag_bytes=16
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:key=derived
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:provenance:nonce=hard-coded
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:purpose=security
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:quantum-level:source=NIST IR 8547, Table 6: AES-256 (the block cipher's key, whatever the mode)
+  prop AES-256-GCM | crypto:algorithm:AES-256-GCM | rcbom:reachability=reachable
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:confidence=high
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:detection:method=type-resolved
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:functions:source=observed
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:kb:version=0.2.0
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:occurrences=1
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:purpose=undetermined
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:reachability=reachable
+  prop ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | rcbom:registry-name=unmatched
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:confidence=high
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:detection:method=type-resolved
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:functions:source=observed
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:kb:version=0.2.0
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:occurrences=24
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:ikm=computed,derived,parameter,rng
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:provenance:salt=computed,derived,parameter
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:purpose=security
+  prop HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | rcbom:reachability=reachable
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:confidence=high
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:detection:method=type-resolved
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:functions:source=observed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:kb:version=0.2.0
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:occurrences=28
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:provenance:key=computed
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:purpose=security
+  prop HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | rcbom:reachability=reachable
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:confidence=high
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:detection:method=type-resolved
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:functions:source=observed
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:kb:version=0.2.0
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:occurrences=21
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:purpose=security
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:quantum-level:source=NIST IR 8547, Table 5: ML-KEM-768
+  prop ML-KEM-768 | crypto:algorithm:ML-KEM-768 | rcbom:reachability=reachable
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:confidence=high
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:detection:method=type-resolved
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:functions:source=observed
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:kb:version=0.2.0
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:occurrences=42
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:purpose=security
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA-256 and SHA-512/256, collision category (preimage: 5)
+  prop SHA-256 | crypto:algorithm:SHA-256 | rcbom:reachability=reachable
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:confidence=high
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:detection:method=type-resolved
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:functions:source=observed
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:kb:version=0.2.0
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:occurrences=5
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:purpose=undetermined
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:quantum-level:source=NIST IR 8547, Table 8: SHA3-256, collision category (preimage: 5)
+  prop SHA3-256 | crypto:algorithm:SHA3-256 | rcbom:reachability=reachable
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:crypto-role=trait
+  prop aead | pkg:cargo/aead@0.5.2 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:crypto-role=algorithm
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:scope=required
+  prop aes | pkg:cargo/aes@0.8.4 | rcbom:usage=reachable
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:crypto-role=algorithm
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:scope=required
+  prop aes-gcm | pkg:cargo/aes-gcm@0.10.3 | rcbom:usage=reachable
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:crypto-role=support
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:kb-coverage=unmodelled
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:scope=required
+  prop block-buffer | pkg:cargo/block-buffer@0.10.4 | rcbom:usage=reachable
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:crypto-role=trait
+  prop cipher | pkg:cargo/cipher@0.4.4 | rcbom:scope=required
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:crypto-role=trait
+  prop crypto-common | pkg:cargo/crypto-common@0.1.7 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:crypto-role=algorithm
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:scope=required
+  prop ctr | pkg:cargo/ctr@0.9.2 | rcbom:usage=reachable
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:crypto-role=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:kb-coverage=unmodelled
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:scope=required
+  prop curve25519-dalek | pkg:cargo/curve25519-dalek@4.1.3 | rcbom:usage=reachable
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:crypto-role=trait
+  prop digest | pkg:cargo/digest@0.10.7 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:crypto-role=algorithm
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:scope=required
+  prop getrandom | pkg:cargo/getrandom@0.2.17 | rcbom:usage=reachable
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:crypto-role=algorithm
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:scope=required
+  prop ghash | pkg:cargo/ghash@0.5.1 | rcbom:usage=reachable
+  prop hkdf | pkg:cargo/hkdf@0.12.4 | rcbom:crypto-role=algorithm
+  prop hkdf | pkg:cargo/hkdf@0.12.4 | rcbom:scope=required
+  prop hkdf | pkg:cargo/hkdf@0.12.4 | rcbom:usage=reachable
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:crypto-role=algorithm
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:scope=required
+  prop hmac | pkg:cargo/hmac@0.12.1 | rcbom:usage=reachable
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:crypto-role=unmodelled
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:kb-coverage=unmodelled
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:scope=required
+  prop keccak | pkg:cargo/keccak@0.1.6 | rcbom:usage=reachable
+  prop kem | pkg:cargo/kem@0.3.0-pre.0 | rcbom:crypto-role=trait
+  prop kem | pkg:cargo/kem@0.3.0-pre.0 | rcbom:scope=required
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:crypto-role=algorithm
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:scope=required
+  prop ml-kem | pkg:cargo/ml-kem@0.2.3 | rcbom:usage=reachable
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:crypto-role=support
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:kb-coverage=unmodelled
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:scope=required
+  prop opaque-debug | pkg:cargo/opaque-debug@0.3.1 | rcbom:usage=present
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:crypto-role=algorithm
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:scope=required
+  prop polyval | pkg:cargo/polyval@0.6.2 | rcbom:usage=reachable
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:crypto-role=support
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:kb-coverage=unmodelled
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:scope=required
+  prop ppv-lite86 | pkg:cargo/ppv-lite86@0.2.21 | rcbom:usage=reachable
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:crypto-role=algorithm
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:scope=required
+  prop rand | pkg:cargo/rand@0.8.8 | rcbom:usage=reachable
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:crypto-role=algorithm
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:scope=required
+  prop rand_chacha | pkg:cargo/rand_chacha@0.3.1 | rcbom:usage=reachable
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:crypto-role=trait
+  prop rand_core | pkg:cargo/rand_core@0.6.4 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:scope=required
+  prop sha2 | pkg:cargo/sha2@0.10.9 | rcbom:usage=reachable
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:crypto-role=algorithm
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:scope=required
+  prop sha3 | pkg:cargo/sha3@0.10.9 | rcbom:usage=reachable
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:crypto-role=support
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:kb-coverage=unmodelled
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:scope=required
+  prop subtle | pkg:cargo/subtle@2.6.1 | rcbom:usage=reachable
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:crypto-role=trait
+  prop universal-hash | pkg:cargo/universal-hash@0.5.1 | rcbom:scope=required
+  prop x25519 | crypto:algorithm:x25519 | rcbom:confidence=high
+  prop x25519 | crypto:algorithm:x25519 | rcbom:detection:method=type-resolved
+  prop x25519 | crypto:algorithm:x25519 | rcbom:functions:source=observed
+  prop x25519 | crypto:algorithm:x25519 | rcbom:kb:version=0.2.0
+  prop x25519 | crypto:algorithm:x25519 | rcbom:occurrences=22
+  prop x25519 | crypto:algorithm:x25519 | rcbom:provenance:rng=rng
+  prop x25519 | crypto:algorithm:x25519 | rcbom:purpose=security
+  prop x25519 | crypto:algorithm:x25519 | rcbom:quantum-level:source=quantum-vulnerable: elliptic-curve Diffie-Hellman, broken by Shor's algorithm (NIST IR 8547, Table 4)
+  prop x25519 | crypto:algorithm:x25519 | rcbom:reachability=reachable
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:crypto-role=algorithm
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:scope=required
+  prop x25519-dalek | pkg:cargo/x25519-dalek@2.0.1 | rcbom:usage=reachable
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:crypto-role=support
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:kb-coverage=unmodelled
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:scope=required
+  prop zeroize | pkg:cargo/zeroize@1.9.2 | rcbom:usage=reachable
+asset AES-256-GCM | crypto:algorithm:AES-256-GCM | {"algorithmProperties": {"algorithmFamily": "AES", "cryptoFunctions": ["encrypt"], "mode": "gcm", "nistQuantumSecurityLevel": 5, "parameterSetIdentifier": "256", "primitive": "ae"}, "assetType": "algorithm"}
+asset ChaCha12-RNG | crypto:algorithm:ChaCha12-RNG | {"algorithmProperties": {"cryptoFunctions": ["generate"], "primitive": "drbg"}, "assetType": "algorithm"}
+asset HKDF-SHA-256 | crypto:algorithm:HKDF-SHA-256 | {"algorithmProperties": {"algorithmFamily": "HKDF", "cryptoFunctions": ["keyderive"], "primitive": "kdf"}, "assetType": "algorithm"}
+asset HMAC-SHA-256 | crypto:algorithm:HMAC-SHA-256 | {"algorithmProperties": {"algorithmFamily": "HMAC", "cryptoFunctions": ["tag"], "primitive": "mac"}, "assetType": "algorithm"}
+asset ML-KEM-768 | crypto:algorithm:ML-KEM-768 | {"algorithmProperties": {"algorithmFamily": "ML-KEM", "cryptoFunctions": ["decapsulate", "encapsulate", "keygen"], "nistQuantumSecurityLevel": 3, "primitive": "kem"}, "assetType": "algorithm"}
+asset SHA-256 | crypto:algorithm:SHA-256 | {"algorithmProperties": {"algorithmFamily": "SHA-2", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset SHA3-256 | crypto:algorithm:SHA3-256 | {"algorithmProperties": {"algorithmFamily": "SHA-3", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2, "primitive": "hash"}, "assetType": "algorithm"}
+asset x25519 | crypto:algorithm:x25519 | {"algorithmProperties": {"algorithmFamily": "ECDH", "cryptoFunctions": ["keyderive", "keygen"], "ellipticCurve": "other/Curve25519", "nistQuantumSecurityLevel": 0, "primitive": "key-agree"}, "assetType": "algorithm"}
+component library aead 0.5.2 | pkg:cargo/aead@0.5.2 | purl pkg:cargo/aead@0.5.2
+component library aes 0.8.4 | pkg:cargo/aes@0.8.4 | purl pkg:cargo/aes@0.8.4
+component library aes-gcm 0.10.3 | pkg:cargo/aes-gcm@0.10.3 | purl pkg:cargo/aes-gcm@0.10.3
+component library block-buffer 0.10.4 | pkg:cargo/block-buffer@0.10.4 | purl pkg:cargo/block-buffer@0.10.4
+component library cipher 0.4.4 | pkg:cargo/cipher@0.4.4 | purl pkg:cargo/cipher@0.4.4
+component library crypto-common 0.1.7 | pkg:cargo/crypto-common@0.1.7 | purl pkg:cargo/crypto-common@0.1.7
+component library ctr 0.9.2 | pkg:cargo/ctr@0.9.2 | purl pkg:cargo/ctr@0.9.2
+component library curve25519-dalek 4.1.3 | pkg:cargo/curve25519-dalek@4.1.3 | purl pkg:cargo/curve25519-dalek@4.1.3
+component library digest 0.10.7 | pkg:cargo/digest@0.10.7 | purl pkg:cargo/digest@0.10.7
+component library getrandom 0.2.17 | pkg:cargo/getrandom@0.2.17 | purl pkg:cargo/getrandom@0.2.17
+component library ghash 0.5.1 | pkg:cargo/ghash@0.5.1 | purl pkg:cargo/ghash@0.5.1
+component library hkdf 0.12.4 | pkg:cargo/hkdf@0.12.4 | purl pkg:cargo/hkdf@0.12.4
+component library hmac 0.12.1 | pkg:cargo/hmac@0.12.1 | purl pkg:cargo/hmac@0.12.1
+component library keccak 0.1.6 | pkg:cargo/keccak@0.1.6 | purl pkg:cargo/keccak@0.1.6
+component library kem 0.3.0-pre.0 | pkg:cargo/kem@0.3.0-pre.0 | purl pkg:cargo/kem@0.3.0-pre.0
+component library ml-kem 0.2.3 | pkg:cargo/ml-kem@0.2.3 | purl pkg:cargo/ml-kem@0.2.3
+component library opaque-debug 0.3.1 | pkg:cargo/opaque-debug@0.3.1 | purl pkg:cargo/opaque-debug@0.3.1
+component library polyval 0.6.2 | pkg:cargo/polyval@0.6.2 | purl pkg:cargo/polyval@0.6.2
+component library ppv-lite86 0.2.21 | pkg:cargo/ppv-lite86@0.2.21 | purl pkg:cargo/ppv-lite86@0.2.21
+component library rand 0.8.8 | pkg:cargo/rand@0.8.8 | purl pkg:cargo/rand@0.8.8
+component library rand_chacha 0.3.1 | pkg:cargo/rand_chacha@0.3.1 | purl pkg:cargo/rand_chacha@0.3.1
+component library rand_core 0.6.4 | pkg:cargo/rand_core@0.6.4 | purl pkg:cargo/rand_core@0.6.4
+component library sha2 0.10.9 | pkg:cargo/sha2@0.10.9 | purl pkg:cargo/sha2@0.10.9
+component library sha3 0.10.9 | pkg:cargo/sha3@0.10.9 | purl pkg:cargo/sha3@0.10.9
+component library subtle 2.6.1 | pkg:cargo/subtle@2.6.1 | purl pkg:cargo/subtle@2.6.1
+component library universal-hash 0.5.1 | pkg:cargo/universal-hash@0.5.1 | purl pkg:cargo/universal-hash@0.5.1
+component library x25519-dalek 2.0.1 | pkg:cargo/x25519-dalek@2.0.1 | purl pkg:cargo/x25519-dalek@2.0.1
+component library zeroize 1.9.2 | pkg:cargo/zeroize@1.9.2 | purl pkg:cargo/zeroize@1.9.2
+dep crypto:algorithm:HKDF-SHA-256 -> crypto:algorithm:HMAC-SHA-256
+dep crypto:algorithm:HKDF-SHA-256 -> crypto:algorithm:SHA-256
+dep crypto:algorithm:HMAC-SHA-256 -> crypto:algorithm:SHA-256
+dep pkg:cargo/aead@0.5.2 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aead@0.5.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/aes@0.8.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ctr@0.9.2
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/ghash@0.5.1
+dep pkg:cargo/aes-gcm@0.10.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/aes@0.8.4 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/cipher@0.4.4 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/crypto-common@0.1.7 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ctr@0.9.2 -> pkg:cargo/cipher@0.4.4
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/curve25519-dalek@4.1.3 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/block-buffer@0.10.4
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/digest@0.10.7 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/ghash@0.5.1 -> pkg:cargo/polyval@0.6.2
+dep pkg:cargo/hkdf@0.12.4 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/hmac@0.12.1 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/kem@0.3.0-pre.0 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/kem@0.3.0-pre.0 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/aes-gcm@0.10.3
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/hkdf@0.12.4
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/hmac@0.12.1
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/kem@0.3.0-pre.0
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/ml-kem@0.2.3
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/rand@0.8.8
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/sha2@0.10.9
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/sha3@0.10.9
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/x25519-dalek@2.0.1
+dep pkg:cargo/migrate-02@0.1.0 -> pkg:cargo/zeroize@1.9.2
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/kem@0.3.0-pre.0
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/ml-kem@0.2.3 -> pkg:cargo/sha3@0.10.9
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/opaque-debug@0.3.1
+dep pkg:cargo/polyval@0.6.2 -> pkg:cargo/universal-hash@0.5.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_chacha@0.3.1
+dep pkg:cargo/rand@0.8.8 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/ppv-lite86@0.2.21
+dep pkg:cargo/rand_chacha@0.3.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/rand_core@0.6.4 -> pkg:cargo/getrandom@0.2.17
+dep pkg:cargo/sha2@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha3@0.10.9 -> pkg:cargo/digest@0.10.7
+dep pkg:cargo/sha3@0.10.9 -> pkg:cargo/keccak@0.1.6
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/crypto-common@0.1.7
+dep pkg:cargo/universal-hash@0.5.1 -> pkg:cargo/subtle@2.6.1
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/curve25519-dalek@4.1.3
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/rand_core@0.6.4
+dep pkg:cargo/x25519-dalek@2.0.1 -> pkg:cargo/zeroize@1.9.2
+dependency crypto:algorithm:AES-256-GCM
+dependency crypto:algorithm:ChaCha12-RNG
+dependency crypto:algorithm:HKDF-SHA-256
+dependency crypto:algorithm:HMAC-SHA-256
+dependency crypto:algorithm:ML-KEM-768
+dependency crypto:algorithm:SHA-256
+dependency crypto:algorithm:SHA3-256
+dependency crypto:algorithm:x25519
+dependency pkg:cargo/aead@0.5.2
+dependency pkg:cargo/aes-gcm@0.10.3
+dependency pkg:cargo/aes@0.8.4
+dependency pkg:cargo/block-buffer@0.10.4
+dependency pkg:cargo/cipher@0.4.4
+dependency pkg:cargo/crypto-common@0.1.7
+dependency pkg:cargo/ctr@0.9.2
+dependency pkg:cargo/curve25519-dalek@4.1.3
+dependency pkg:cargo/digest@0.10.7
+dependency pkg:cargo/getrandom@0.2.17
+dependency pkg:cargo/ghash@0.5.1
+dependency pkg:cargo/hkdf@0.12.4
+dependency pkg:cargo/hmac@0.12.1
+dependency pkg:cargo/keccak@0.1.6
+dependency pkg:cargo/kem@0.3.0-pre.0
+dependency pkg:cargo/migrate-02@0.1.0
+dependency pkg:cargo/ml-kem@0.2.3
+dependency pkg:cargo/opaque-debug@0.3.1
+dependency pkg:cargo/polyval@0.6.2
+dependency pkg:cargo/ppv-lite86@0.2.21
+dependency pkg:cargo/rand@0.8.8
+dependency pkg:cargo/rand_chacha@0.3.1
+dependency pkg:cargo/rand_core@0.6.4
+dependency pkg:cargo/sha2@0.10.9
+dependency pkg:cargo/sha3@0.10.9
+dependency pkg:cargo/subtle@2.6.1
+dependency pkg:cargo/universal-hash@0.5.1
+dependency pkg:cargo/x25519-dalek@2.0.1
+dependency pkg:cargo/zeroize@1.9.2
+doc bomFormat="CycloneDX"
+doc specVersion="1.7"
+doc version=1
+provides pkg:cargo/aes-gcm@0.10.3 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/aes@0.8.4 -> crypto:algorithm:AES-256-GCM
+provides pkg:cargo/hkdf@0.12.4 -> crypto:algorithm:HKDF-SHA-256
+provides pkg:cargo/hmac@0.12.1 -> crypto:algorithm:HMAC-SHA-256
+provides pkg:cargo/ml-kem@0.2.3 -> crypto:algorithm:ML-KEM-768
+provides pkg:cargo/rand@0.8.8 -> crypto:algorithm:ChaCha12-RNG
+provides pkg:cargo/rand_chacha@0.3.1 -> crypto:algorithm:ChaCha12-RNG
+provides pkg:cargo/sha2@0.10.9 -> crypto:algorithm:SHA-256
+provides pkg:cargo/sha3@0.10.9 -> crypto:algorithm:SHA3-256
+provides pkg:cargo/x25519-dalek@2.0.1 -> crypto:algorithm:x25519
+root {"bom-ref": "pkg:cargo/migrate-02@0.1.0", "name": "migrate-02", "properties": [{"name": "rcbom:scope", "value": "required"}], "purl": "pkg:cargo/migrate-02@0.1.0", "type": "application", "version": "0.1.0"}
+run rcbom:kb:version=0.2.0
+run rcbom:run:artifact=bin migrate-02
+run rcbom:run:boundary-check=151 calls into crypto packages: 93 cited, 0 cited by the check as unknown, 58 excused (accessor 22, comparison 1, format 14, generator setup 21)
+run rcbom:run:features=
+run rcbom:run:packages=46
+run rcbom:run:profile=release
+run rcbom:run:reachable-instances=355
+run rcbom:run:sandbox=none (draft: run only on trusted code)
+run rcbom:run:target=x86_64-unknown-linux-gnu
+run rcbom:run:toolchain=nightly-2026-09-25
+tools {"components": [{"name": "cargo-cbom", "type": "application", "version": "0.1.0"}]}

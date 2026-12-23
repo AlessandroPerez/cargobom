@@ -825,7 +825,7 @@ The assessment of the whole is the worst among the rest. It is given twice where
 | update a dependency | a later version offers one |
 | for a person to look at | a post-quantum algorithm is there too, and the CBOM does not say whether it protects the same thing |
 | depends on others | nothing is known that the dependency offers, or somebody else has to act first (the authorities that issue certificates) |
-| nothing to do now | a post-quantum algorithm is agreed on wherever the other side has one |
+| nothing to do now | a post-quantum algorithm is agreed on wherever the other side has one, or protects the same thing already (11.6) |
 
 What a dependency offers is not in the CBOM. It is in the knowledge base (`[[offer]]`): since which version, by which feature, in which part of the package never, and what to do. Each entry names the source it was read from and the versions it holds for.
 
@@ -835,6 +835,33 @@ The provider of ring has no post-quantum group in any version read, and its func
 
 The report ends with what it cannot say: the uses whose algorithm the CBOM does not name, each of which may be one more to migrate, and how many uses are in code the program does not reach.
 
+### 11.6 Half of a hybrid
+
+A program that moves to post-quantum cryptography seldom drops the old key exchange. It adds a KEM beside it and derives the key from both secrets, so that an attacker has to break both. The X25519 in such a hybrid can stay, and a report that lists it as work to do would be wrong. A program that merely has both, one for each version of its protocol, still has the work to do. The calls look the same. What differs is where the secrets go.
+
+Two questions are asked, each answered on its safe side (`driver/results/hybrid.rs`):
+
+- *Where may the secret of the exchange go?* The search of 10.2 is run again for it. A hash or a key derivation that certainly takes a KEM's secret too ends the way there. One that does not is no use yet, and what it makes is followed on. This search takes more than what happens, so nothing it does not find is a use.
+- *What does a call certainly take?* The secret of each KEM is followed forwards through a function, block by block. A place has it only where it has it on every way to there, and whole. Half of an array, one element, what a function that is not listed gives back are not it, and a place that is written again no longer has it. This search takes less than what happens, so what it finds is so.
+
+The label comes from both:
+
+| label | when |
+|---|---|
+| `yes` | every way the secret goes ends in a hash, a MAC or a key derivation that takes a post-quantum KEM's secret too |
+| `in part` | it does so somewhere, and certainly goes elsewhere too |
+| `undetermined` | it does so somewhere, and may go elsewhere, or something was not followed |
+
+Where the two are not found to meet, nothing is said.
+
+The second search can miss a KEM's secret. So where a hash took the exchange's secret and no KEM's was found with it, what comes of that hash is never *certainly* a use by itself: it is `may be given to ..`, and the label is `undetermined`.
+
+Some calls into a crypto package are no use of the secret: they give its bytes, compare it with zero, wipe it. The boundary check (6.10) has a reason for each call it excuses, and the knowledge base lists the reasons that are harmless here (`[hybrid] idle`). A generator that takes the secret as its seed is excused as an operation by that check, and is a use all the same. A call the check does not have at that place is listed as a use too.
+
+What it does not see: secrets joined in a loop over slices, combined by arithmetic, or handed on through a trait object; and a KEM's secret that went through a derivation of its own first, since what a derivation makes may be meant to be sent. It does not ask what else is done with the KEM's secret: a program that prints it has a hybrid by this rule, and no protection from its KEM.
+
+In the document an occurrence of the exchange has `hybrid: <label>`, then `mixed: with <KEM>, given to <operation> at <where>`, `also: <what> at <where>` and `not followed: <why>`. `cargo cbom verify` holds each place to the source and asks that the operation be one the CBOM has there, that the KEM be one it gives a security category, and that the label follow from what is listed.
+
 ---
 
 ## Appendix A: Where Things Are
@@ -843,10 +870,10 @@ The report ends with what it cannot say: the uses whose algorithm the CBOM does 
 |---|---|
 | `crates/cargo-cbom` | the CLI (`main.rs`), schema validation (`validate.rs`), the walk check against the linker (`walkcheck.rs`), the vendored CycloneDX schemas (`schema/`), the verifier (`verify/`: `files.rs`, `lex.rs`, `source.rs`, `reads.rs`, `stores.rs`, `types.rs`, `members.rs`, `check.rs`, `macros.rs`, `manifest.rs`, `purpose.rs`, and `witness.rs`, the checks of the compiler's record) |
 | `crates/rcbom-manifest` | Layer 1 |
-| `crates/rcbom-driver` | the nightly driver: `main.rs` (the wrapper), `cx.rs` (its context), `names.rs` (paths and names), `scan.rs` (sites, and the boundary check's calls), `origins/` (argument origins, pointers and holders), `links.rs` (values across functions), `walk.rs` (reachability, and the calls the standard library makes for walked code), `statics.rs` (named data), `results.rs` (Layer 3: where a result goes), `pta.rs`, `pta_solve.rs`, `pta_unify.rs` (the points-to engine) |
+| `crates/rcbom-driver` | the nightly driver: `main.rs` (the wrapper), `cx.rs` (its context), `names.rs` (paths and names), `scan.rs` (sites, and the boundary check's calls), `origins/` (argument origins, pointers and holders), `links.rs` (values across functions), `walk.rs` (reachability, and the calls the standard library makes for walked code), `statics.rs` (named data), `results.rs` (Layer 3: where a result goes) and `results/hybrid.rs` (secrets used together), `pta.rs`, `pta_solve.rs`, `pta_unify.rs` (the points-to engine) |
 | `crates/rcbom-facts` | the facts format shared by driver and analysis |
 | `crates/rcbom-kb` | the knowledge base loader; `data/seed.toml` (entries) and the CycloneDX Cryptography Registry |
-| `crates/rcbom-analysis` | `run.rs` (the run), `sites.rs` (a site's occurrences), `search.rs` (the value search), `links.rs` (values across functions), `boundary.rs` (boundary models), `pointers.rs` (pointer and trait-object calls), `engine.rs` (the engine's answers), `unknowns.rs`, `coverage.rs` (the boundary check), `matcher.rs` (knowledge-base matching), `provenance.rs`, `purpose.rs` (Layer 3: what the uses mean), `assets.rs`, `witness.rs` (the compiler's record, as the details give it), `cbom.rs` (CycloneDX assembly) |
+| `crates/rcbom-analysis` | `run.rs` (the run), `sites.rs` (a site's occurrences), `search.rs` (the value search), `links.rs` (values across functions), `boundary.rs` (boundary models), `pointers.rs` (pointer and trait-object calls), `engine.rs` (the engine's answers), `unknowns.rs`, `coverage.rs` (the boundary check), `matcher.rs` (knowledge-base matching), `provenance.rs`, `purpose.rs` (Layer 3: what the uses mean), `hybrid.rs` (which key exchanges are half of a hybrid), `assets.rs`, `witness.rs` (the compiler's record, as the details give it), `cbom.rs` (CycloneDX assembly) |
 | `crates/rcbom-vuln` | Layer 4 (chapter 9); the driver's part is `advisories.rs` |
 | `crates/rcbom-policy` | Layer 5 (chapter 11): `policy.rs` (the file), `facts.rs` (what a CBOM says, and the conditions), `lib.rs` (the verdict), `diff.rs`, `report.rs` (Markdown, JSON, SARIF), `migrate.rs` (the migration report) |
 | `policies/` | the policies shipped |

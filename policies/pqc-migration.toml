@@ -5,8 +5,8 @@
 #   cargo cbom check cbom.json --policy policies/pqc-migration.toml --date 2031-01-01
 #
 # The format is that of the custom policies of the FBK fork of CBOMkit. `quantum`, `purpose`,
-# `from`, `until` and a `*` in a name are cargo-cbom's own. The rule with the most conditions
-# decides, the dates not counted.
+# `hybrid`, `from`, `until` and a `*` in a name are cargo-cbom's own. The rule with the most
+# conditions decides, the dates not counted.
 #
 # What is weak already (RSA-1024, MD5, 3DES) is not this policy's matter: the report's tables are
 # of what is approved today. Two things are this policy's and not the report's: a key is listed on
@@ -121,6 +121,14 @@ primitive = ["kem", "signature"]
 nist_quantum_security_level = ">=1"
 compliance_level = 3
 description = "A post-quantum algorithm, of one of NIST's security categories (Tables 3 and 5)"
+
+[[rule]]
+asset_type = "algorithm"
+quantum = "vulnerable"
+primitive = "key-agree"
+hybrid = "yes"
+compliance_level = 3
+description = "Half of a hybrid: its secret is only used together with that of a post-quantum KEM, and one approved input is enough (Sec. 4.1.2)"
 
 [[rule]]
 asset_type = "algorithm"

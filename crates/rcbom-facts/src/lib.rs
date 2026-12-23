@@ -252,7 +252,7 @@ pub fn real_of<'a>(s: &'a str, names: &[String]) -> std::borrow::Cow<'a, str> {
 }
 
 /// Bumped whenever the shape below changes; the analysis refuses mismatched facts.
-pub const FACTS_VERSION: u32 = 60;
+pub const FACTS_VERSION: u32 = 61;
 
 /// How the links name a static's initializer as the owner of what it stores and calls
 /// (`FieldStore::func`, `LocalCall::caller`): `static <path> <id>`, so that a value stored there
@@ -1820,6 +1820,39 @@ pub struct ResultOf {
     /// What was not followed: none where the uses are all there are.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub open: Vec<String>,
+    /// For the secret of a key exchange that goes together with a KEM's into a hash or a key
+    /// derivation: where, and where else it goes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mixed: Option<Mixed>,
+}
+
+/// Where a secret goes, followed up to each hash or key derivation that certainly takes the
+/// secret of a KEM too. One that does not is no use here: what it makes of the secret is
+/// followed on.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct Mixed {
+    /// At least one.
+    pub at: Vec<MixedAt>,
+    /// The other uses of the secret, or of what was derived of it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub uses: Vec<ResultUse>,
+    /// What was not followed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub open: Vec<String>,
+    /// The calls that took it, may be of a hash or a derivation by their names, and with which a
+    /// KEM's was not found, which is not to say that there is none: what is made there and used
+    /// is not certainly made without.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unseen: Vec<CallId>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct MixedAt {
+    /// The call that takes both, and as what use of the secret it is written.
+    pub call: CallId,
+    pub given: ResultUse,
+    /// The calls of KEMs whose secrets it takes: of each list, that of one.
+    pub with: Vec<Vec<CallId>>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
